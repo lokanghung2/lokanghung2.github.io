@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TC-02（F2）場域驗證測試個案設計｜ERV 智慧焓值旁通與 Free Cooling｜PO 3000886971</title>
+  <link rel="stylesheet" href="assets/guide.css" />
+  <script defer src="assets/guide.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">PO 3000886971 · TC-02／5</div>
+    <nav class="topbar-nav">
+      <a href="00_交付封面與清單.html">交付封面</a>
+      <a href="TC-01_MPC預冷降載.html">TC-01</a>
+      <a href="TC-02_ERV焓值旁通.html" class="active">TC-02</a>
+      <a href="TC-03_CO2變頻DCV.html">TC-03</a>
+      <a href="TC-04_需量卸載DR.html">TC-04</a>
+      <a href="TC-05_數位雙生試車.html">TC-05</a>
+      <a href="附錄A_能源基線與FDD.html">附錄 A</a>
+      <a href="附錄B_測試個案需求來源.html">附錄 B</a>
+      <a href="SPEC-01_前端後端介接規格.html">SPEC-01</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">PO 3000886971｜AI感知動態事件驅動決策支援系統場域驗證測試個案設計｜測試個案 2／5（陽明情境 2／F2）</div>
+      <h1>TC-02（F2）：全熱交換器（ERV）智慧焓值旁通與 Free Cooling</h1>
+      <p>精算室內外濕空氣總焓值（包含溫度與濕度潛熱），在早晚或春秋乾爽日自動開啟 ERV 旁通引進自然冷風；遇低溫高濕陰雨天則保持全熱交換，避免 VRV 除濕更耗電。本文件定義該情境於 Event-Driven Decision Support System（EDDSS）平台之場域驗證測試個案設計與實作組態。</p>
+      <div class="meta-grid">
+        <div class="meta-box"><strong>演算法參考</strong>PsychroLib 焓值 + 遲滯帶 + Contextual Bandit</div>
+        <div class="meta-box"><strong>Hub 點位</strong>外氣溫濕度、外氣 PM2.5、室內溫濕度、ERV 模式</div>
+        <div class="meta-box"><strong>安全鎖定</strong>PM2.5 &gt; 35 µg/m³ 或室內 RH &gt; 65% 禁止旁通</div>
+        <div class="meta-box"><strong>驗收目標</strong>換季 VRV 降載 15~30%、日切換 ≤ 4 次</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>一、 設計階段與驗證分工總表</h2>
+      <div class="callout callout-info">
+        <strong>演算法設計說明：</strong>原始規劃情境提及「多變量決策樹與神經網路」，本設計實務上採用 <code>PsychroLib</code> 物理焓值精算搭配遲滯帶狀態機與 <code>Contextual Bandit</code>（及 LightGBM），以確保溫濕度潛熱物理準確性並防止閥門頻繁震盪切換。
+      </div>
+      <table>
+        <thead>
+          <tr><th>階段</th><th><span class="badge badge-ai">AI 服務設計（Backend）</span></th><th><span class="badge badge-user">平台組態操作（Frontend / Hub）</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>階段 A（氣象與 ERV）</td><td>提供氣象站/PM2.5 模擬點位 JSON</td><td>於 <code>/iots/admin/devices.html</code> 建置外氣溫濕度、PM2.5 與 ERV 模式控制點</td></tr>
+          <tr><td>階段 B（焓值服務）</td><td>實作 <code>/api/v1/f2/enthalpy</code>（PsychroLib + LightGBM + Bandit）</td><td>確認 ERV 支援 <code>Bypass / HeatRecovery</code> 切換點位</td></tr>
+          <tr><td>階段 C（EDDSS 編排）</td><td>提供遲滯帶狀態機與空品鎖定安全護欄腳本</td><td>於 <code>/eddss/designer</code> 建立 10 分鐘模式評估工作流</td></tr>
+          <tr><td>階段 D（陷阱情境驗證）</td><td>提供「20.5°C 但 92% RH」陰雨陷阱模擬腳本</td><td>於 <code>/eddss/lab</code> 驗證系統不會誤開旁通，並查看 LLM 解釋摘要</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>二、 階段 A &amp; B：氣象點位建置與焓值計算邏輯</h2>
+
+      <div class="step-block role-user">
+        <label class="step-check"><input type="checkbox" data-step-id="f2_a1" /><span class="step-title"><span class="badge badge-user">平台組態</span> A1. 於 Hub 新增獨立外氣氣象站與空品感測器</span></label>
+        <p>於測試棟別 <code>BLD_AIOT_TEST</code>（規劃新增）之 <code>/iots/admin/devices.html</code> 新增 <code>DEV_WEATHER_EXT</code>（含 <code>temp_oa</code>、<code>rh_oa</code>、<code>pm25_oa</code>）與 <code>DEV_ERV_3F_01</code> 的 <code>exchange_mode</code>（<code>HeatRecovery</code> / <code>Bypass</code>）。（注意：不可使用室外機內建溫度，因受日照與排熱干擾極大。）</p>
+      </div>
+
+      <div class="step-block role-ai">
+        <label class="step-check"><input type="checkbox" data-step-id="f2_b1" /><span class="step-title"><span class="badge badge-ai">AI 服務</span> B1. 建置遲滯帶與空品安全護欄（JS 腳本）</span></label>
+<pre>// 安全護欄 + 遲滯帶 (Hysteresis) 防震盪邏輯
+if (input.pm25_oa > 35.0 || input.rh_in > 65.0 || input.temp_oa < 14.0) {
+  return { erv_mode: "HeatRecovery", reason: "安全護欄觸發：空品/濕度/低溫保護" };
+}
+const dh = input.h_in - input.h_oa; // 室內焓值 - 室外焓值 (kJ/kg)
+if (input.curr_mode === "HeatRecovery" && dh >= 3.0 && (input.temp_in - input.temp_oa) >= 1.5) {
+  return { erv_mode: "Bypass", reason: "焓值差達標，開啟自然冷卻" };
+}
+if (input.curr_mode === "Bypass" && dh <= 0.5) {
+  return { erv_mode: "HeatRecovery", reason: "焓值優勢消失，切回全熱交換" };
+}
+return { erv_mode: input.curr_mode, reason: "處於遲滯緩衝帶，維持現況" };</pre>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>三、 階段 C &amp; D：EDDSS 編排與「低溫高濕陷阱」驗收</h2>
+
+      <div class="step-block role-user">
+        <label class="step-check"><input type="checkbox" data-step-id="f2_c1" /><span class="step-title"><span class="badge badge-user">平台組態</span> C1. 於 <code>/eddss/designer</code> 串接 F2 工作流</span></label>
+        <p>串接 <code>觀測設備 (室內外溫濕度/PM2.5)</code> → <code>AI Model (/api/v1/f2/enthalpy)</code> → <code>通用腳本 (遲滯帶與護欄)</code> → <code>AI Agent (產出反直覺決策解釋)</code> → <code>致動端 (切換 ERV 模式並下調 VRV 頻率上限；寫回 AI BOS /deci)</code>。</p>
+      </div>
+
+      <div class="step-block role-verify">
+        <label class="step-check"><input type="checkbox" data-step-id="f2_d1" /><span class="step-title"><span class="badge badge-verify">系統驗證</span> D1. 於 <code>/eddss/lab</code> 驗證三種氣候情境</span></label>
+        <p>依序跑過「① 18°C / 55%（開啟 Bypass）」、「② 20.5°C / 92% 陰雨（維持 HeatRecovery）」與「③ 31°C / 72%（維持 HeatRecovery）」，確認戰情室能正確顯示切換原因與預估節能量。</p>
+        <div class="shot-card">
+          <div class="shot-caption"><span>畫面對照：EDDSS 策略實驗室（<code>/eddss/lab</code>）</span><span>點擊圖片放大</span></div>
+          <img src="assets/eddss_lab.png" alt="EDDSS 策略實驗室" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>四、 測試個案彙整表（驗收索引）</h2>
+      <table>
+        <thead><tr><th>編號</th><th>測試情境與輸入</th><th>預期結果</th><th>通過判定</th><th>實測結果</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>TC-02-1</td>
+            <td>乾爽外氣情境：<code>temp_oa=18°C</code>、<code>rh_oa=55%</code>（焓值差 <code>dh ≥ 3.0 kJ/kg</code> 且溫差 <code>≥ 1.5°C</code>，<code>pm25_oa ≤ 35</code>）</td>
+            <td>切換 <code>exchange_mode</code> 為 <code>Bypass</code>，並下調 VRV 頻率上限</td>
+            <td>模式確實切換為 <code>Bypass</code>，<code>/deci</code> 顯示切換原因與節能估計</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>TC-02-2</td>
+            <td>低溫高濕陰雨陷阱：<code>temp_oa=20.5°C</code>、<code>rh_oa=92%</code></td>
+            <td>因外氣潛熱高，維持全熱交換，不誤開旁通</td>
+            <td>100% 維持 <code>HeatRecovery</code>；AI Agent 產出反直覺解釋摘要</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>TC-02-3</td>
+            <td>高溫高濕情境：<code>temp_oa=31°C</code>、<code>rh_oa=72%</code></td>
+            <td>外氣焓值高於室內，維持全熱交換</td>
+            <td>維持 <code>HeatRecovery</code></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>TC-02-4</td>
+            <td>安全護欄保護：<code>pm25_oa &gt; 35 µg/m³</code> 或 <code>rh_in &gt; 65%</code> 或 <code>temp_oa &lt; 14°C</code></td>
+            <td>觸發安全鎖定，強制維持或切回全熱交換</td>
+            <td>100% 回傳 <code>HeatRecovery</code> 與保護原因</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>TC-02-5</td>
+            <td>遲滯帶防震盪：<code>dh</code> 於 <code>0.5 ~ 3.0 kJ/kg</code> 之間波動</td>
+            <td>維持目前模式不切換，避免閥門頻繁動作</td>
+            <td>單日模式切換次數 ≤ 4 次；換季 VRV 降載目標 15～30%（場域參考）</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

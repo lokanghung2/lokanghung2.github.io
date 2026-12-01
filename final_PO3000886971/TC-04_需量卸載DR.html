@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TC-04（F4）場域驗證測試個案設計｜時間電價與需量控制（DR）輪換卸載｜PO 3000886971</title>
+  <link rel="stylesheet" href="assets/guide.css" />
+  <script defer src="assets/guide.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">PO 3000886971 · TC-04／5</div>
+    <nav class="topbar-nav">
+      <a href="00_交付封面與清單.html">交付封面</a>
+      <a href="TC-01_MPC預冷降載.html">TC-01</a>
+      <a href="TC-02_ERV焓值旁通.html">TC-02</a>
+      <a href="TC-03_CO2變頻DCV.html">TC-03</a>
+      <a href="TC-04_需量卸載DR.html" class="active">TC-04</a>
+      <a href="TC-05_數位雙生試車.html">TC-05</a>
+      <a href="附錄A_能源基線與FDD.html">附錄 A</a>
+      <a href="附錄B_測試個案需求來源.html">附錄 B</a>
+      <a href="SPEC-01_前端後端介接規格.html">SPEC-01</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">PO 3000886971｜AI感知動態事件驅動決策支援系統場域驗證測試個案設計｜測試個案 4／5（陽明情境 4／F4）</div>
+      <h1>TC-04（F4）：時間電價與需量控制（DR）AI 負載轉移與輪換卸載</h1>
+      <p>對齊台電 15 分鐘需量區間，在即將超約或尖峰電價時，透過 MILP / A3C 自動輪流對非核心區 VRV 調升 1°C 或限制室外機功率上限，避免天價超約罰款。本文件定義該情境於 Event-Driven Decision Support System（EDDSS）平台之場域驗證測試個案設計與實作組態。</p>
+      <div class="meta-grid">
+        <div class="meta-box"><strong>演算法參考</strong>LightGBM P90 需量預測 + OR-Tools MILP / A3C</div>
+        <div class="meta-box"><strong>Hub 點位</strong>受電端主表 (1–5s)、各分區 VRV 優先權等級</div>
+        <div class="meta-box"><strong>仲裁優先權</strong>僅次於安全護欄，可強制壓低 F1 壓縮機上限</div>
+        <div class="meta-box"><strong>驗收目標</strong>契約容量超約 0 次、尖峰電費降 10~18%</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>一、 設計階段與驗證分工總表</h2>
+      <div class="callout callout-info">
+        <strong>演算法設計說明：</strong>原始規劃情境提及「深度強化學習（Deep RL，如 A3C 演算法）」，本設計於場域落地時採 <code>LightGBM P90</code> 需量預測搭配 <code>OR-Tools MILP</code> 卸載排程（並可與 A3C 策略並用），以確保嚴格滿足契約容量硬約束、VIP 豁免與跨區輪換公平性。
+      </div>
+      <table>
+        <thead>
+          <tr><th>階段</th><th><span class="badge badge-ai">AI 服務設計（Backend）</span></th><th><span class="badge badge-user">平台組態操作（Frontend / Hub）</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>階段 A（主表與分區）</td><td>提供 Edge 15 分鐘滾動需量計算腳本</td><td>設定契約容量（如 800 kW）與各區域卸載優先級（走廊 &lt; 辦公 &lt; 核心）</td></tr>
+          <tr><td>階段 B（MILP 卸載 API）</td><td>實作 <code>/api/v1/f4/dr_schedule</code>（含輪換公平與白名單約束）</td><td>確認台電電能脈衝與 15 分鐘同步訊號介接</td></tr>
+          <tr><td>階段 C（EDDSS 編排）</td><td>提供 Ollama VIP 豁免白名單解析 JSON 與卸載播報模板</td><td>於 <code>/eddss/designer</code> 串接高優先權卸載與 F1 聯鎖旗標</td></tr>
+          <tr><td>階段 D（壓測與審核）</td><td>提供「第 7 分鐘推估超約 835 kW」模擬壓測腳本</td><td>於 <code>/eddss/hitl</code> 與 <code>/deci</code> 確認分梯次卸載與自動恢復</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>二、 階段 A：受電端主表與區域優先級設定</h2>
+
+      <div class="step-block role-user">
+        <label class="step-check"><input type="checkbox" data-step-id="f4_a1" /><span class="step-title"><span class="badge badge-user">平台組態</span> A1. 於 Hub 確認全棟主表與可卸載群組</span></label>
+        <ul>
+          <li><code>DEV_METER_MAIN_TPC</code>：受電端總表（即時 <code>power_kw</code>、本區間累計 <code>interval_kwh</code>），建置於 <code>BLD_AIOT_TEST</code>（規劃新增）</li>
+          <li>區域群組標籤：第 1 梯次（走廊/茶水間）、第 2/3 梯次（一般辦公區）、豁免區（機房/貴賓室）</li>
+        </ul>
+        <div class="callout callout-warn">
+          <strong>效能提醒：</strong>台電需量計算建議每 1–5 秒讀取一次，但請在 Edge 端或外部 Python 服務做滑動計算後，再每 1 分鐘上報警戒狀態給 <code>aipc.serma.tw</code>，避免高頻寫入增加 Hub 資料庫負擔。
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>三、 階段 B &amp; C：MILP 排程 API 與 EDDSS 聯鎖工作流</h2>
+
+      <div class="step-block role-ai">
+        <label class="step-check"><input type="checkbox" data-step-id="f4_b1" /><span class="step-title"><span class="badge badge-ai">AI 服務</span> B1. 提供 F4 卸載排程 API 與安全護欄</span></label>
+        <p>當推估 15 分鐘需量超過契約容量 <code>93%</code>（如 <code>744 kW</code>）時，呼叫 <code>POST /api/v1/f4/dr_schedule</code>，並於 EDDSS <code>通用腳本</code> 加入強制退出保護：</p>
+<pre>// 安全護欄：若任何卸載區室溫已超過 27.5°C，強制剔除該區卸載資格並換下一區
+const safeActions = input.milp_actions.filter(a => a.zone_temp_c <= 27.5 && !a.is_vip_exempt);
+return { f4_dr_active: true, actions: safeActions };</pre>
+      </div>
+
+      <div class="step-block role-user">
+        <label class="step-check"><input type="checkbox" data-step-id="f4_c1" /><span class="step-title"><span class="badge badge-user">平台組態</span> C1. 於 <code>/eddss/designer</code> 建立需量聯鎖與 HITL 閘門</span></label>
+        <p>於畫布串接：<code>觀測主表</code> → <code>條件判斷 (D_est &gt; 93% 契約容量)</code> → <code>AI Agent (解析今日 VIP 豁免通知)</code> → <code>AI Model (/api/v1/f4/dr_schedule)</code> → <code>人工核准閘 (或自動緊急放行)</code> → <code>致動端 (寫入 ODU 限載 % 與 IDU +1°C)</code>。</p>
+        <div class="shot-card">
+          <div class="shot-caption"><span>畫面對照：EDDSS 首頁顯示決策 API 與 HITL 狀態（<code>/eddss/</code>）</span><span>點擊圖片放大</span></div>
+          <img src="assets/eddss_home.png" alt="EDDSS 首頁" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>四、 階段 D：超約壓測與 AI BOS 決策事件驗收</h2>
+
+      <div class="step-block role-verify">
+        <label class="step-check"><input type="checkbox" data-step-id="f4_d1" /><span class="step-title"><span class="badge badge-verify">系統驗證</span> D1. 確認 15 分鐘區間壓回契約容量內且於下週期自動釋放</span></label>
+        <p>透過模擬腳本推入「第 7 分鐘推估達 835 kW」負載，確認系統依序啟動第 1~3 梯次將結算需量壓回 <code>731 kW &lt; 800 kW</code>，且於 AI BOS <code>/deci</code> 留下完整決策歷程與預估避免罰款金額。</p>
+        <div class="shot-card">
+          <div class="shot-caption"><span>畫面對照：AI BOS DECI 決策事件紀錄（<code>/deci</code>）</span><span>點擊圖片放大</span></div>
+          <img src="assets/ai_bos_deci.png" alt="AI BOS DECI" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>五、 測試個案彙整表（驗收索引）</h2>
+      <table>
+        <thead><tr><th>編號</th><th>測試情境與輸入</th><th>預期結果</th><th>通過判定</th><th>實測結果</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>TC-04-1</td>
+            <td>超約壓測：契約容量 <code>800 kW</code>，第 7 分鐘推估 15 分鐘需量達 <code>835 kW</code>（超過 93% 即 744 kW 門檻）</td>
+            <td>觸發 <code>/api/v1/f4/dr_schedule</code>，依第 1~3 梯次寫入 ODU 限載 % 與 IDU +1°C，並於下週期自動釋放</td>
+            <td>結算需量壓回契約容量內（如 731 kW &lt; 800 kW），15 分鐘需量超約 0 次</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>TC-04-2</td>
+            <td>高溫退出與 VIP 豁免護欄：某卸載區室溫 &gt; 27.5°C 或被 AI Agent 標為 <code>is_vip_exempt=true</code></td>
+            <td>安全護欄剔除該區卸載資格並自動順延至下一順位區域</td>
+            <td><code>safeActions</code> 不包含高於 27.5°C 或 VIP 豁免區</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>TC-04-3</td>
+            <td>F4 與 F1 聯鎖仲裁：<code>f4_dr_active=true</code> 時</td>
+            <td>F4 強制壓低 F1 室外機壓縮機頻率上限</td>
+            <td>F1 送出之 <code>safe_odu_cap</code> 不得超過 F4 限載上限</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>TC-04-4</td>
+            <td>決策歷程與電費效益：完成一次模擬卸載</td>
+            <td>AI BOS <code>/deci</code> 留下完整決策卡片與預估避免罰款金額</td>
+            <td><code>/deci</code> 出現對應紀錄；尖峰電費降 10～18%（場域參考目標）</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

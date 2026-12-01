@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>附錄 B 測試個案需求來源：陽明首批 AI 節能六大規劃情境｜PO 3000886971</title>
+  <link rel="stylesheet" href="assets/guide.css" />
+  <script defer src="assets/guide.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">PO 3000886971 · 附錄 B（需求來源參考）</div>
+    <nav class="topbar-nav">
+      <a href="00_交付封面與清單.html">交付封面</a>
+      <a href="TC-01_MPC預冷降載.html">TC-01</a>
+      <a href="TC-02_ERV焓值旁通.html">TC-02</a>
+      <a href="TC-03_CO2變頻DCV.html">TC-03</a>
+      <a href="TC-04_需量卸載DR.html">TC-04</a>
+      <a href="TC-05_數位雙生試車.html">TC-05</a>
+      <a href="附錄A_能源基線與FDD.html">附錄 A</a>
+      <a href="附錄B_測試個案需求來源.html" class="active">附錄 B</a>
+      <a href="SPEC-01_前端後端介接規格.html">SPEC-01</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">PO 3000886971｜附錄 B（附加參考資料，不列入本案驗收範圍）｜測試個案需求追溯來源</div>
+      <h1>附錄 B：測試個案需求來源（首批 AI 節能六大規劃情境）</h1>
+      <p>本附錄收錄本案測試個案設計（TC-01～TC-05）與附錄 A 之原始規劃情境需求來源（「陽明進行首批 AI 節能運用的規劃情境」），供審查人員進行需求追溯對照。</p>
+      <div class="meta-grid">
+        <div class="meta-box"><strong>來源性質</strong>原始規劃情境參考（陽明六大情境）</div>
+        <div class="meta-box"><strong>對應驗收項</strong>情境 1～5 → TC-01～TC-05</div>
+        <div class="meta-box"><strong>對應附加項</strong>情境 6 → 附錄 A（前置基礎）</div>
+        <div class="meta-box"><strong>驗收計數</strong>附錄不列入本案 5 項測試個案驗收</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="callout callout-info">
+        <strong>附錄定位聲明：</strong>本附錄為測試個案需求來源之附加參考資料，<strong>不列入 PO 3000886971 本案之驗收範圍</strong>，亦不影響 TC-01～TC-05 及 SPEC-01 之驗收。
+      </div>
+      <h2>一、 需求來源與本案交付物對照表</h2>
+      <table>
+        <thead>
+          <tr><th>原始情境編號</th><th>規劃情境名稱</th><th>本案交付對應</th><th>連結</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>情境 1</td><td>熱負荷預測與 VRV 壓縮機預冷降載控制（MPC 負載預測）</td><td>TC-01（F1）</td><td><a href="TC-01_MPC預冷降載.html">開啟</a></td></tr>
+          <tr><td>情境 2</td><td>全熱交換器（ERV）智慧焓值旁通與自然冷源利用（Free Cooling）</td><td>TC-02（F2）</td><td><a href="TC-02_ERV焓值旁通.html">開啟</a></td></tr>
+          <tr><td>情境 3</td><td>基於 CO₂ 累積速率與動態擴散的 ERV 變頻需量通氣（DCV）</td><td>TC-03（F3）</td><td><a href="TC-03_CO2變頻DCV.html">開啟</a></td></tr>
+          <tr><td>情境 4</td><td>結合時間電價與需量控制（DR）的 AI 負載轉移與輪換卸載</td><td>TC-04（F4）</td><td><a href="TC-04_需量卸載DR.html">開啟</a></td></tr>
+          <tr><td>情境 5</td><td>數位雙生（Digital Twin + C-TimeGAN）虛擬試車與自適應調優</td><td>TC-05（F5）</td><td><a href="TC-05_數位雙生試車.html">開啟</a></td></tr>
+          <tr><td>情境 6</td><td>能源基線（Energy Baseline）自動建立與 ISO 50001 異常偏離告警</td><td>附錄 A（F6，附加前置基礎）</td><td><a href="附錄A_能源基線與FDD.html">開啟</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>二、 原始規劃情境需求全文</h2>
+
+      <h3>1. 熱負荷預測與 VRV 壓縮機預冷降載控制（MPC 負載預測） → 對應 <a href="TC-01_MPC預冷降載.html">TC-01</a></h3>
+      <ul>
+        <li><strong>應用情境：</strong>早晨員工進駐前，AI 避免上班瞬間全開空調造成尖峰用電衝擊（Peak Demand）；下午西曬或大型會議前，AI 提前平穩預冷，並在會議結束前 15 分鐘利用建築熱慣性提前關閉冷媒供給，維持舒適同時省電。</li>
+      </ul>
+
+      <h3>2. 全熱交換器（ERV）智慧焓值旁通與自然冷源利用（Free Cooling） → 對應 <a href="TC-02_ERV焓值旁通.html">TC-02</a></h3>
+      <ul>
+        <li><strong>應用情境：</strong>在早晚或秋季室外空氣涼爽乾爽時（焓值低於室內），AI 自動啟動 ERV 的旁通模式（Bypass Mode），直接引入室外自然冷源，並切換 VRV 壓縮機至低頻或停機運轉；若室外高溫高濕，則啟動全熱熱交換回收冷能。</li>
+        <li><strong>AI 運作原理：</strong>透過多變量決策樹與神經網路即時計算室內外的空氣焓值（Enthalpy），結合邊緣 AI 預測氣候趨勢，動態優化旁通風閥開度與 VRV 設定點，確保室內濕度符合規範的前提下，極小化空調機械製冷耗能。（註：TC-02 設計實作採用 PsychroLib 物理焓值精算搭配遲滯帶狀態機與 Contextual Bandit。）</li>
+      </ul>
+
+      <h3>3. 基於 CO₂ 累積速率與動態擴散的 ERV 變頻需量通氣（DCV） → 對應 <a href="TC-03_CO2變頻DCV.html">TC-03</a></h3>
+      <ul>
+        <li><strong>應用情境：</strong>大型會議室或開放辦公區人數變動頻繁。AI 依據 CO₂ 濃度變化率，動態調節 ERV 變頻風機風量，人少時低速運轉節省風機功耗與外氣熱負荷，人多時精準補足外氣。</li>
+        <li><strong>AI 運作原理：</strong>採用<strong>卡爾曼濾波（Kalman Filter）與模糊控制（Fuzzy Logic）</strong>分析 CO₂ 濃度的上升/下降斜率，克服感測器反應延遲問題，預測人流對空氣品質的影響，實現外氣引進量的最佳化給定。</li>
+      </ul>
+
+      <h3>4. 結合時間電價與需量控制（DR）的 AI 負載轉移與輪換卸載 → 對應 <a href="TC-04_需量卸載DR.html">TC-04</a></h3>
+      <ul>
+        <li><strong>應用情境：</strong>夏季用電尖峰或即將超過契約容量時，AI-BEMS 自動執行需量控制，輪流對非核心區域（如走廊、茶水間或非重要辦公區）的 VRV 室內機進行 1°C 的微幅上調或限制最大功率，避免超約罰款與高尖峰電費。</li>
+        <li><strong>AI 運作原理：</strong>採用深度強化學習（Deep RL，如 A3C 演算法：Actor-Critic 架構、Advantage 優勢函數、Asynchronous 非同步多執行緒訓練、熵正規化 Entropy Regularization），以「電費與碳排極小化」及「舒適度偏差極小化」為雙目標，自動學習各區域的熱耐受度與負載優先順序，進行動態輪流卸載（Load Shedding）。（註：TC-04 設計採 LightGBM P90 需量預測搭配 OR-Tools MILP 排程，確保嚴格滿足契約容量硬約束與輪換公平性。）</li>
+      </ul>
+
+      <h3>5. 數位雙生（Digital Twin + C-TimeGAN）虛擬試車與自適應調優 → 對應 <a href="TC-05_數位雙生試車.html">TC-05</a></h3>
+      <ul>
+        <li><strong>應用情境：</strong>在進行組織調整或辦公型態變更時，AI 先在虛擬模型中模擬各種 VRV/ERV 控制策略，找出能耗與舒適度的最佳參數後再部署至實體大樓，避免現場測試造成溫度震盪。</li>
+        <li><strong>AI 運作原理：</strong>運用<strong>條件式時間序列生成模型（C-TimeGAN）</strong>結合 BIM 建立高擬真的建築熱力學數位鏡像，在虛擬環境中進行強化學習（RL）無風險訓練，能使實體大樓運轉時的溫度震盪大幅降低（最高降低 52.1%）。</li>
+      </ul>
+
+      <h3>6. 能源基線（Energy Baseline）自動建立與 ISO 50001 異常偏離告警 → 對應 <a href="附錄A_能源基線與FDD.html">附錄 A</a></h3>
+      <ul>
+        <li><strong>應用情境：</strong>符合 ISO 50001 能源管理體系規範。AI 自動排除氣溫、到班人數與營運天數等干擾變數，建立高精度的動態能源基線。當某區域能耗偏離基線超過臨界值時，自動發出診斷告警並定位故障原因。</li>
+        <li><strong>AI 運作原理：</strong>運用極限梯度提升（XGBoost）與多變量非線性迴歸，自動進行數據歸一化（Normalization），並即時計算 CUSUM（累積和）能耗偏離統計量。</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TC-01（F1）場域驗證測試個案設計｜熱負荷預測與 VRV 預冷降載（MPC-LLM）｜PO 3000886971</title>
+  <link rel="stylesheet" href="assets/guide.css" />
+  <script defer src="assets/guide.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">PO 3000886971 · TC-01／5</div>
+    <nav class="topbar-nav">
+      <a href="00_交付封面與清單.html">交付封面</a>
+      <a href="TC-01_MPC預冷降載.html" class="active">TC-01</a>
+      <a href="TC-02_ERV焓值旁通.html">TC-02</a>
+      <a href="TC-03_CO2變頻DCV.html">TC-03</a>
+      <a href="TC-04_需量卸載DR.html">TC-04</a>
+      <a href="TC-05_數位雙生試車.html">TC-05</a>
+      <a href="附錄A_能源基線與FDD.html">附錄 A</a>
+      <a href="附錄B_測試個案需求來源.html">附錄 B</a>
+      <a href="SPEC-01_前端後端介接規格.html">SPEC-01</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">PO 3000886971｜AI感知動態事件驅動決策支援系統場域驗證測試個案設計｜測試個案 1／5（陽明情境 1／F1）</div>
+      <h1>TC-01（F1）：熱負荷預測與 VRV 壓縮機預冷降載（MPC + LLM）</h1>
+      <p>早晨進駐前或大型會議前 30 分鐘平穩預冷（避免全開衝擊尖峰需量），並於結束前 15 分鐘利用建築 2R2C 熱慣性提前關閉冷媒供給。本文件定義該情境於 Event-Driven Decision Support System（EDDSS）平台之場域驗證測試個案設計與實作組態。</p>
+      <div class="meta-grid">
+        <div class="meta-box"><strong>演算法參考</strong>LightGBM 負荷預測 + 2R2C 模型 + CasADi MPC</div>
+        <div class="meta-box"><strong>LLM 角色</strong>行事曆語意轉權重 JSON + 降溫異常根因診斷</div>
+        <div class="meta-box"><strong>滾動週期</strong>每 5 分鐘求解未來 6 步（30 分鐘）</div>
+        <div class="meta-box"><strong>驗收目標</strong>達標率 ≥ 90%、過衝 &lt; 5%、省電 12~22%</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>一、 設計階段與驗證分工總表</h2>
+      <table>
+        <thead>
+          <tr><th>階段</th><th><span class="badge badge-ai">AI 服務設計（Backend）</span></th><th><span class="badge badge-user">平台組態操作（Frontend / Hub）</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>階段 A（Hub 建點）</td><td>提供 VRV IDU/ODU 與氣象站點位範本 JSON</td><td>於 <code>/iots/admin/devices.html</code> 建立雙向可控 VRV 設備</td></tr>
+          <tr><td>階段 B（MPC 微服務）</td><td>實作 <code>/api/v1/f1/mpc</code>（2R2C + CasADi + Ollama JSON 解析）</td><td>啟動外部 Python MPC 服務並確保 EDDSS 可存取</td></tr>
+          <tr><td>階段 C（EDDSS 編排）</td><td>撰寫「確定性安全護欄」JS/C# 腳本（露點/限幅/F4 仲裁）</td><td>於 <code>/eddss/designer</code> 串接 5 分鐘滾動控制工作流</td></tr>
+          <tr><td>階段 D（實驗室與審核）</td><td>提供「30 分鐘 24°C → 22°C」熱慣性模擬器腳本</td><td>先於 <code>/eddss/lab</code> 驗證軌跡，初期掛載 <code>/eddss/hitl</code> 審核</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>二、 階段 A：ModularIoTHub VRV 雙向控制點位建置</h2>
+      <div class="callout callout-info">
+        <strong>設備對齊提醒：</strong>原理論模型參考中的公式以 <code>AHU/VAV</code> 示範；在實際 VRV 場域設計中，MPC 輸出會對應至 VRV 室內機 <code>setpoint</code> 與室外機 <code>capacity_limit_%</code>。
+      </div>
+
+      <div class="step-block role-user">
+        <label class="step-check"><input type="checkbox" data-step-id="f1_a1" /><span class="step-title"><span class="badge badge-user">平台組態</span> A1. 於 <code>/iots/admin/devices.html</code> 建立雙向 VRV 設備</span></label>
+        <p>在測試棟別 <code>BLD_AIOT_TEST</code>（規劃新增）中建立以下設備，設定為<strong>雙向（可觀測＋可致動）</strong>：</p>
+        <ul>
+          <li><code>DEV_VRV_IDU_5F01</code>：讀取 <code>room_temp</code>、<code>thermo_on</code>；寫入 <code>setpoint</code>（18–28°C）、<code>mode</code></li>
+          <li><code>DEV_VRV_ODU_01</code>：讀取 <code>power_kw</code>、<code>freq_hz</code>；寫入 <code>capacity_limit_pct</code>（40/60/80/100%）</li>
+          <li><code>DEV_WEATHER_EXT</code>：外氣乾球溫度 <code>T_oa</code> 與濕度 <code>RH_oa</code></li>
+        </ul>
+        <div class="shot-card">
+          <div class="shot-caption"><span>畫面對照：ModularIoTHub 設備管理（<code>/iots/admin/devices.html</code>）</span><span>點擊圖片放大</span></div>
+          <img src="assets/iots_admin_devices.png" alt="ModularIoTHub 設備管理" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>三、 階段 B &amp; C：MPC-LLM 混合管線與 EDDSS 工作流組裝</h2>
+
+      <div class="step-block role-ai">
+        <label class="step-check"><input type="checkbox" data-step-id="f1_b1" /><span class="step-title"><span class="badge badge-ai">AI 服務</span> B1. 建置安全護欄腳本（Deterministic Shield）</span></label>
+        <p>提供可貼入 EDDSS <code>通用腳本（JS / C#）</code> 節點的安全檢查程式，確保不論 AI 或 LLM 算出什麼值，絕對遵守硬約束：</p>
+<pre>// 貼入 EDDSS 通用腳本節點 (Deterministic Shield)
+const dewPoint = input.room_dew_point || 13.0;
+const minSafeSetpoint = Math.max(20.0, dewPoint + 1.0);
+const maxSafeSetpoint = 27.5;
+// 1. 檢查 F4 需量鎖定旗標 (F4 優先權 > F1)
+let targetCap = input.f4_dr_active ? Math.min(input.mpc_odu_cap, input.f4_cap_limit) : input.mpc_odu_cap;
+// 2. 溫度上下限與單步變化率限幅 (±1.0°C / 5min)
+let nextSp = Math.min(maxSafeSetpoint, Math.max(minSafeSetpoint, input.mpc_setpoint));
+nextSp = Math.max(input.curr_setpoint - 1.0, Math.min(input.curr_setpoint + 1.0, nextSp));
+return { safe_setpoint: nextSp, safe_odu_cap: targetCap };</pre>
+      </div>
+
+      <div class="step-block role-user">
+        <label class="step-check"><input type="checkbox" data-step-id="f1_c1" /><span class="step-title"><span class="badge badge-user">平台組態</span> C1. 於 <code>/eddss/designer</code> 串接 5 分鐘滾動 MPC 工作流</span></label>
+        <ol>
+          <li><code>定時/觀測觸發</code>：讀取 <code>DEV_VRV_IDU_5F01</code> 室溫與 <code>DEV_WEATHER_EXT</code>。</li>
+          <li><code>AI Agent（Ollama）</code>：讀取今日行事曆文字（例如「14:00 會議需達 22°C」），輸出 <code>target_temp_30m</code> 與 <code>mpc_weights</code> JSON。</li>
+          <li><code>AI Model（FastAPI）</code>：呼叫 <code>POST /api/v1/f1/mpc</code>，回傳最佳控制指令與預測溫度軌跡。</li>
+          <li><code>通用腳本</code>：貼入上方安全護欄程式。</li>
+          <li><code>人工核准閘</code>（試運轉階段）→ <code>致動端</code>（寫回 Hub <code>setpoint</code> 與 <code>capacity_limit_pct</code>；同步寫回 AI BOS <code>/deci</code>）。</li>
+        </ol>
+        <div class="shot-card">
+          <div class="shot-caption"><span>畫面對照：EDDSS 設計器（<code>/eddss/designer</code>）</span><span>點擊圖片放大</span></div>
+          <img src="assets/eddss_designer.png" alt="EDDSS 設計器" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>四、 階段 D：策略實驗室模擬與 HITL 人工審核驗收</h2>
+
+      <div class="step-block role-ai">
+        <label class="step-check"><input type="checkbox" data-step-id="f1_d1" /><span class="step-title"><span class="badge badge-ai">AI 服務</span> D1. 執行 2R2C 虛擬房間降溫模擬（24°C → 22°C）</span></label>
+        <p>透過虛擬房間模擬器模擬 <code>T_z(0)=24.0°C</code>、<code>T_oa=30.0°C</code> 情境並持續上報給 Hub，讓 MPC 每 5 分鐘滾動修正一次。</p>
+      </div>
+
+      <div class="step-block role-verify">
+        <label class="step-check"><input type="checkbox" data-step-id="f1_d2" /><span class="step-title"><span class="badge badge-verify">系統驗證</span> D2. 於 <code>/eddss/lab</code> 與 <code>/eddss/hitl</code> 確認無過衝且平穩著陸</span></label>
+        <p>確認在 20–25 分鐘段 MPC 自動提前收斂冷量、室溫平穩收斂於 22.0°C ± 0.3°C（未跌破 21.5°C），且 <code>/eddss/hitl</code> 審核卡片附帶 LLM 產出的中文決策理由摘要。</p>
+        <div class="shot-card">
+          <div class="shot-caption"><span>畫面對照：EDDSS 人工審核（<code>/eddss/hitl</code>）</span><span>點擊圖片放大</span></div>
+          <img src="assets/eddss_hitl.png" alt="EDDSS 人工審核" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>五、 測試個案彙整表（驗收索引）</h2>
+      <table>
+        <thead><tr><th>編號</th><th>測試情境與輸入</th><th>預期結果</th><th>通過判定</th><th>實測結果</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>TC-01-1</td>
+            <td>會議前預冷：模擬 <code>T_z(0)=24.0°C</code>、<code>T_oa=30.0°C</code>，行事曆「14:00 會議需達 22°C」</td>
+            <td>MPC 提前約 30 分鐘平穩降溫，20–25 分鐘段提前收斂冷量，室溫平穩落在目標</td>
+            <td>室溫落在 22.0°C ± 0.3°C；未跌破 21.5°C（過衝 &lt; 5%）</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>TC-01-2</td>
+            <td>滾動修正：每 5 分鐘以最新室溫重新求解未來 6 步</td>
+            <td>每個週期皆產生新的控制指令與預測軌跡</td>
+            <td>連續各週期皆有回傳；達標率 ≥ 90%</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>TC-01-3</td>
+            <td>會議結束前 15 分鐘提前關閉冷媒供給（利用 2R2C 熱慣性）</td>
+            <td>室外機限載下降，結束時室溫仍維持在舒適範圍</td>
+            <td>結束時室溫偏差在設定舒適範圍內；耗電低於不提前關閉的對照組</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>TC-01-4</td>
+            <td>護欄限幅：AI 輸出 setpoint 低於 <code>minSafeSetpoint</code> 或單步變化大於 ±1.0°C</td>
+            <td>輸出被限幅，不超出護欄</td>
+            <td>送出之 <code>safe_setpoint</code> 皆在 [minSafeSetpoint, 27.5°C] 且單步 ≤ ±1.0°C</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>TC-01-5</td>
+            <td>F4 優先：<code>f4_dr_active=true</code> 且 <code>f4_cap_limit</code> 低於 MPC 要求</td>
+            <td>室外機限載取兩者較小值</td>
+            <td><code>safe_odu_cap</code> ≤ <code>f4_cap_limit</code></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>TC-01-6</td>
+            <td>人工審核：試運轉階段送入 <code>/eddss/hitl</code></td>
+            <td>審核卡片帶 LLM 產出的中文決策理由摘要；核准後才致動</td>
+            <td>未核准不下發；核准後 Hub 設備值改變；<code>/deci</code> 有對應事件</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>TC-01-7</td>
+            <td>場域節能（場域階段）：與未導入期間比較</td>
+            <td>尖峰需量不增加，耗電下降</td>
+            <td>省電目標 12～22%（場域實測目標值，供參考）</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

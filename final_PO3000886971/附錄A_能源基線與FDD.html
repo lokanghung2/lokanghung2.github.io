@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>附錄 A（F6）前置基礎：能源基線與 ISO 50001 異常告警（FDD）｜PO 3000886971</title>
+  <link rel="stylesheet" href="assets/guide.css" />
+  <script defer src="assets/guide.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">PO 3000886971 · 附錄 A（附加參考）</div>
+    <nav class="topbar-nav">
+      <a href="00_交付封面與清單.html">交付封面</a>
+      <a href="TC-01_MPC預冷降載.html">TC-01</a>
+      <a href="TC-02_ERV焓值旁通.html">TC-02</a>
+      <a href="TC-03_CO2變頻DCV.html">TC-03</a>
+      <a href="TC-04_需量卸載DR.html">TC-04</a>
+      <a href="TC-05_數位雙生試車.html">TC-05</a>
+      <a href="附錄A_能源基線與FDD.html" class="active">附錄 A</a>
+      <a href="附錄B_測試個案需求來源.html">附錄 B</a>
+      <a href="SPEC-01_前端後端介接規格.html">SPEC-01</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">PO 3000886971｜附錄 A（附加參考資料，不列入本案驗收範圍）｜陽明情境 6／F6</div>
+      <h1>附錄 A（F6）：能源基線（EnB）與 ISO 50001 異常偏離告警（FDD）</h1>
+      <p>作為 TC-01～TC-05 節能成效（M&amp;V）的比較基準並驗證電表／感測器資料品質。當區間能耗異常偏離基線時，透過 CUSUM + SHAP + LLM Tool Calling 精準定位故障設備。</p>
+      <div class="meta-grid">
+        <div class="meta-box"><strong>演算法參考</strong>XGBoost / 多變量迴歸 + CUSUM + SHAP</div>
+        <div class="meta-box"><strong>Hub 點位</strong>主盤電表、VRV 室外機分表、高低壓/濾網</div>
+        <div class="meta-box"><strong>EDDSS 節點</strong>觀測設備 → AI Model → MCP Agent → 人工審核</div>
+        <div class="meta-box"><strong>參考指標</strong>CV(RMSE) ≤ 15%、NMBE ±5%、誤報 &lt; 10%</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="callout callout-info">
+        <strong>附錄定位聲明：</strong>本附錄為附加提供之前置基礎參考資料（對應「陽明首批 AI 節能六大規劃情境」情境 6），<strong>不列入 PO 3000886971 本案之驗收範圍</strong>，亦不影響 TC-01～TC-05 及 SPEC-01 之驗收。
+      </div>
+      <h2>一、 設計階段與分工總表</h2>
+      <table>
+        <thead>
+          <tr><th>階段</th><th><span class="badge badge-ai">AI 服務設計（Backend）</span></th><th><span class="badge badge-user">平台組態操作（Frontend / Hub）</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>階段 A（Hub 建點）</td><td>提供電表／VRV 診斷點位標準 JSON 與模擬電表腳本</td><td>於 <code>/iots/admin/devices.html</code> 與 <code>categories.html</code> 新增電表與門檻</td></tr>
+          <tr><td>階段 B（外部 AI API）</td><td>實作 <code>/api/v1/f6/evaluate</code>（含基線 + CUSUM + SHAP + ADWIN）</td><td>啟動 Python AI 微服務容器並確認與 EDDSS 網路互通</td></tr>
+          <tr><td>階段 C（EDDSS 編排）</td><td>提供工作流節點邏輯與 Tool Calling JSON Schema</td><td>於 <code>/eddss/designer</code> 拉線建立 F6 監控工作流</td></tr>
+          <tr><td>階段 D（測試與標註）</td><td>提供模擬「冷媒微漏／濾網阻塞」異常測試腳本</td><td>於 <code>/eddss/lab</code> 驗證告警，並於 <code>/eddss/hitl</code> 標註真偽（Active Learning）</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>二、 階段 A：ModularIoTHub 電表與診斷點位建置</h2>
+
+      <div class="step-block role-user">
+        <label class="step-check"><input type="checkbox" data-step-id="f6_a1" /><span class="step-title"><span class="badge badge-user">平台組態</span> A1. 於 <code>/iots/admin/devices.html</code> 新增電表與 VRV 診斷設備</span></label>
+        <p>在測試建築 <code>BLD_AIOT_TEST</code>（規劃新增）下新增以下設備（協議可用 <code>Modbus</code> 或 <code>MQTT Simulator</code>）：</p>
+        <ul>
+          <li><code>DEV_METER_HVAC_MAIN</code>：空調總盤分表（累計 <code>kWh</code>、即時 <code>kW</code>）</li>
+          <li><code>DEV_VRV_ODU_03</code>：VRV 室外機分表與運轉點位（<code>kWh</code>、壓縮機頻率 <code>Hz</code>、高壓/低壓、吐出溫度、故障碼）</li>
+          <li><code>DEV_VRV_IDU_3F01</code>：室內機點位（<code>thermo_on</code> 狀態、濾網訊號、<code>setpoint</code>）</li>
+        </ul>
+        <div class="shot-card">
+          <div class="shot-caption"><span>畫面對照：ModularIoTHub 設備管理（<code>/iots/admin/devices.html</code>）</span><span>點擊圖片放大</span></div>
+          <img src="assets/iots_admin_devices.png" alt="ModularIoTHub 設備管理" />
+        </div>
+      </div>
+
+      <div class="step-block role-user">
+        <label class="step-check"><input type="checkbox" data-step-id="f6_a2" /><span class="step-title"><span class="badge badge-user">平台組態</span> A2. 於 <code>/iots/admin/categories.html</code> 設定基線與硬體門檻</span></label>
+        <p>確認電表與壓縮機類別已設定物理合理範圍（例如累計 kWh 不可負值、低壓下限告警），避免髒資料進入基線訓練。</p>
+        <div class="shot-card">
+          <div class="shot-caption"><span>畫面對照：ModularIoTHub 類別與門檻設定（<code>/iots/admin/categories.html</code>）</span><span>點擊圖片放大</span></div>
+          <img src="assets/iots_admin_categories.png" alt="ModularIoTHub 類別與門檻" />
+        </div>
+      </div>
+
+      <div class="step-block role-verify">
+        <label class="step-check"><input type="checkbox" data-step-id="f6_a3" /><span class="step-title"><span class="badge badge-verify">系統驗證</span> A3. 確認 EDDSS 已同步並轉換為 WoT TD / LwM2M</span></label>
+        <p>開啟 <code>http://aipc.serma.tw/eddss/devices</code>，確認新增的電表與 VRV 設備已出現在列表中（具備 <code>urn:eddss:thing:...</code> 識別碼）。</p>
+        <div class="shot-card">
+          <div class="shot-caption"><span>畫面對照：EDDSS 設備參照（<code>/eddss/devices</code>）</span><span>點擊圖片放大</span></div>
+          <img src="assets/eddss_devices.png" alt="EDDSS 設備參照" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>三、 階段 B &amp; C：外部 AI 服務與 EDDSS 工作流串接</h2>
+
+      <div class="step-block role-ai">
+        <label class="step-check"><input type="checkbox" data-step-id="f6_b1" /><span class="step-title"><span class="badge badge-ai">AI 服務</span> B1. 提供 F6 基線與 CUSUM/SHAP 微服務端點</span></label>
+        <p>實作以下 REST API（由 EDDSS <code>AI Model</code> 節點呼叫），輸入當日氣象 CDD、到班人數與實際用電，回傳基線預測與 CUSUM 狀態：</p>
+<pre>POST /api/v1/f6/evaluate
+{
+  "device_id": "DEV_VRV_ODU_03",
+  "actual_kwh": 146.0,
+  "cdd": 8.5,
+  "occupancy": 42,
+  "day_type": "workday",
+  "telemetry": { "thermo_on_ratio": 0.88, "low_pressure": 0.62, "discharge_temp": 94.5 }
+}
+// 回傳：{"e_base": 128.0, "cusum_pos": 42.0, "alert": true, "top_shap": ["thermo_on_ratio +42%", "low_pressure +28%"]}</pre>
+      </div>
+
+      <div class="step-block role-user">
+        <label class="step-check"><input type="checkbox" data-step-id="f6_c1" /><span class="step-title"><span class="badge badge-user">平台組態</span> C1. 於 <code>/eddss/designer</code> 建立 F6 異常診斷工作流</span></label>
+        <p>從左側元件庫（<code>/eddss/components</code>）拖曳以下節點並依序連線：</p>
+        <ol>
+          <li><code>觀測設備</code>（綁定 <code>DEV_METER_HVAC_MAIN</code> 與 <code>DEV_VRV_ODU_03</code>）</li>
+          <li><code>AI Model</code>（呼叫 <code>/api/v1/f6/evaluate</code> 取得 <code>cusum_pos</code> 與 <code>alert</code>）</li>
+          <li><code>條件分支</code>（當 <code>alert == true</code> 時觸發）</li>
+          <li><code>AI Agent</code>（綁定 Ollama + MCP 工具，查詢近 7 天操作紀錄排除加班/人為調溫誤報）</li>
+          <li><code>人工核准閘</code>（送入 HITL 佇列供維運人員確認是否開立檢修工單，並回饋 Active Learning）</li>
+        </ol>
+        <div class="shot-card">
+          <div class="shot-caption"><span>畫面對照：EDDSS 元件庫（<code>/eddss/components</code>）</span><span>點擊圖片放大</span></div>
+          <img src="assets/eddss_components.png" alt="EDDSS 元件庫" />
+        </div>
+        <div class="shot-card">
+          <div class="shot-caption"><span>畫面對照：EDDSS 事件管理設計器（<code>/eddss/designer</code>）</span><span>點擊圖片放大</span></div>
+          <img src="assets/eddss_designer.png" alt="EDDSS 設計器" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>四、 階段 D：策略實驗室測試與 AI BOS 追蹤</h2>
+
+      <div class="step-block role-ai">
+        <label class="step-check"><input type="checkbox" data-step-id="f6_d1" /><span class="step-title"><span class="badge badge-ai">AI 服務</span> D1. 執行連續 5 天能耗偏高模擬腳本</span></label>
+        <p>透過 Python 模擬腳本向 Hub 推送「基線 128 kWh 但連續 5 天實測 134~146 kWh、且低壓偏低」的測試數據，觸發 CUSUM 突破閾值 <code>H = 27 kWh</code>。</p>
+      </div>
+
+      <div class="step-block role-verify">
+        <label class="step-check"><input type="checkbox" data-step-id="f6_d2" /><span class="step-title"><span class="badge badge-verify">系統驗證</span> D2. 於 <code>/eddss/lab</code>、<code>/eddss/hitl</code> 與 AI BOS <code>/deci</code> 確認結果</span></label>
+        <p>先於 <code>/eddss/lab</code> 觀察推論軌跡；發布測試工作流後，在 <code>/eddss/hitl</code> 應出現「建議檢查 ODU #3 冷媒低壓側」之待審項目，同時 AI BOS <code>/deci</code> 會新增對應決策事件卡片。</p>
+        <div class="shot-card">
+          <div class="shot-caption"><span>畫面對照：EDDSS 策略實驗室（<code>/eddss/lab</code>）</span><span>點擊圖片放大</span></div>
+          <img src="assets/eddss_lab.png" alt="EDDSS 策略實驗室" />
+        </div>
+        <div class="shot-card">
+          <div class="shot-caption"><span>畫面對照：AI BOS DECI 決策事件（<code>/deci</code>）</span><span>點擊圖片放大</span></div>
+          <img src="assets/ai_bos_deci.png" alt="AI BOS DECI" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>五、 參考驗證情境彙整表（附錄參考，不列驗收）</h2>
+      <table>
+        <thead><tr><th>編號</th><th>情境與輸入</th><th>預期結果</th><th>參考指標</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>F6-1</td>
+            <td>設備建置與門檻檢查：於 <code>BLD_AIOT_TEST</code> 新增電表與 VRV 診斷點，設累計 kWh 不可負值</td>
+            <td>設備同步至 <code>/eddss/devices</code> 並具 <code>urn:eddss:thing:...</code> 識別碼；髒資料被擋下</td>
+            <td>基線 CV(RMSE) ≤ 15%、NMBE ±5%</td>
+          </tr>
+          <tr>
+            <td>F6-2</td>
+            <td>連續 5 天能耗偏高模擬：基線 128 kWh，實測 134~146 kWh 且低壓偏低（<code>0.62</code>）</td>
+            <td>CUSUM 突破閾值 <code>H = 27 kWh</code>，<code>alert=true</code> 並輸出 SHAP 主要貢獻因子</td>
+            <td><code>/eddss/hitl</code> 出現「建議檢查 ODU #3 冷媒低壓側」，<code>/deci</code> 新增卡片</td>
+          </tr>
+          <tr>
+            <td>F6-3</td>
+            <td>MCP Agent 排除誤報：近 7 天有合法加班或人為調溫紀錄</td>
+            <td>AI Agent 透過 MCP 工具查核後排除誤報</td>
+            <td>誤報率 &lt; 10%</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

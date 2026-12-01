@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TC-05（F5）場域驗證測試個案設計｜數位雙生（Digital Twin + C-TimeGAN）虛擬試車｜PO 3000886971</title>
+  <link rel="stylesheet" href="assets/guide.css" />
+  <script defer src="assets/guide.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">PO 3000886971 · TC-05／5</div>
+    <nav class="topbar-nav">
+      <a href="00_交付封面與清單.html">交付封面</a>
+      <a href="TC-01_MPC預冷降載.html">TC-01</a>
+      <a href="TC-02_ERV焓值旁通.html">TC-02</a>
+      <a href="TC-03_CO2變頻DCV.html">TC-03</a>
+      <a href="TC-04_需量卸載DR.html">TC-04</a>
+      <a href="TC-05_數位雙生試車.html" class="active">TC-05</a>
+      <a href="附錄A_能源基線與FDD.html">附錄 A</a>
+      <a href="附錄B_測試個案需求來源.html">附錄 B</a>
+      <a href="SPEC-01_前端後端介接規格.html">SPEC-01</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">PO 3000886971｜AI感知動態事件驅動決策支援系統場域驗證測試個案設計｜測試個案 5／5（陽明情境 5／F5）</div>
+      <h1>TC-05（F5）：數位雙生（Digital Twin + C-TimeGAN）虛擬試車與自適應調優</h1>
+      <p>累積足夠實測資料後，透過 EnergyPlus 物理校準與 C-TimeGAN 情境合成建立虛擬大樓，讓組織異動或新演算法先在虛擬環境與 Shadow Mode 試車達標，再安全上線。本文件定義該情境於 Event-Driven Decision Support System（EDDSS）平台之場域驗證測試個案設計與實作組態。</p>
+      <div class="meta-grid">
+        <div class="meta-box"><strong>演算法參考</strong>EnergyPlus + Sinergym + C-TimeGAN + Optuna</div>
+        <div class="meta-box"><strong>資料來源</strong>AI BOS <code>QURY</code> (/catalog) &amp; <code>XCHG</code> (/xchg)</div>
+        <div class="meta-box"><strong>上線三關卡</strong>數位雙生驗證 → Shadow Mode (1–2 週) → Canary</div>
+        <div class="meta-box"><strong>驗收目標</strong>校準符合 ASHRAE 14、溫度震盪降低最高 52.1%</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>一、 設計階段與驗證分工總表</h2>
+      <table>
+        <thead>
+          <tr><th>階段</th><th><span class="badge badge-ai">AI 服務設計（Backend / 離線）</span></th><th><span class="badge badge-user">平台組態操作（Frontend / 中台）</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>階段 A（歷史取數）</td><td>撰寫從 AI BOS <code>QURY</code> API 拉取歷史時序之 Python ETL</td><td>提供建築幾何/樓層面積與設備銘牌規格（供建置 IDF 檔）</td></tr>
+          <tr><td>階段 B（校準與合成）</td><td>實作 Bayesian Calibration、C-TimeGAN 訓練與 Optuna 調優腳本</td><td>審視校準後 <code>CV(RMSE)</code> 與組織調整假設情境</td></tr>
+          <tr><td>階段 C（Shadow Mode）</td><td>產出候選參數版號並於 EDDSS <code>/lab</code> 設定影子比對工作流</td><td>觀察 1–2 週 Shadow Mode 報告，核准進入 Canary 試點</td></tr>
+          <tr><td>階段 D（Canary 上線）</td><td>配置 MLflow Model Registry 與一鍵 Rollback 腳本</td><td>先開放 1–2 台室外機試點，穩定後全區套用</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>二、 階段 A &amp; B：串接 AI BOS 中台歷史資料與虛擬試車</h2>
+
+      <div class="step-block role-ai">
+        <label class="step-check"><input type="checkbox" data-step-id="f5_a1" /><span class="step-title"><span class="badge badge-ai">AI 服務</span> A1. 透過 AI BOS <code>QURY</code> 與 <code>XCHG</code> 拉取校準用歷史資料</span></label>
+        <p>利用 <code>http://aipc.serma.tw/catalog</code> 提供的標準 REST API 契約讀取空間目錄、設備索引與歷史遙測，自動轉換為 EnergyPlus / C-TimeGAN 訓練集。</p>
+        <div class="shot-card">
+          <div class="shot-caption"><span>畫面對照：AI BOS XCHG 標準交換工作台（<code>/xchg</code>）</span><span>點擊圖片放大</span></div>
+          <img src="assets/ai_bos_xchg.png" alt="AI BOS XCHG" />
+        </div>
+      </div>
+
+      <div class="step-block role-user">
+        <label class="step-check"><input type="checkbox" data-step-id="f5_b1" /><span class="step-title"><span class="badge badge-user">平台組態</span> B1. 輸入營運異動情境假設並檢視 Pareto 報告</span></label>
+        <p>透過 EDDSS Copilot 或參數設定輸入情境（例如：「下月起 4F 實施混合辦公，週五到班率降至 45%」），檢視 AI 產出的「能耗 vs 溫度震盪」Pareto 最佳參數組合。</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>三、 階段 C &amp; D：Shadow Mode（只算不控）與 Canary 漸進上線</h2>
+
+      <div class="step-block role-user">
+        <label class="step-check"><input type="checkbox" data-step-id="f5_c1" /><span class="step-title"><span class="badge badge-user">平台組態</span> C1. 於 <code>/eddss/lab</code> 啟動 1–2 週 Shadow Mode</span></label>
+        <p>將調優後的新參數（如 F1 預冷權重與 F3 最低換氣門檻）掛載在 <code>/eddss/lab</code> 策略實驗室中，<strong>接上真實即時資料但關閉致動寫回</strong>，與現行版本平行比對 1–2 週。</p>
+        <div class="shot-card">
+          <div class="shot-caption"><span>畫面對照：EDDSS 策略實驗室（<code>/eddss/lab</code>）</span><span>點擊圖片放大</span></div>
+          <img src="assets/eddss_lab.png" alt="EDDSS 策略實驗室" />
+        </div>
+      </div>
+
+      <div class="step-block role-verify">
+        <label class="step-check"><input type="checkbox" data-step-id="f5_d1" /><span class="step-title"><span class="badge badge-verify">系統驗證</span> D1. Canary 小範圍試點與安全 Rollback 確認</span></label>
+        <p>Shadow Mode 無異常後，先對 1–2 台室外機進行 Canary 實際控制；確認節能率、舒適度與 0 抱怨後，才全區套用。若任一指標超標，透過 BACnet 釋放寫入（Relinquish）或切回上一版 MLflow 模型立即退回。</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>四、 測試個案彙整表（驗收索引）</h2>
+      <table>
+        <thead><tr><th>編號</th><th>測試情境與輸入</th><th>預期結果</th><th>通過判定</th><th>實測結果</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>TC-05-1</td>
+            <td>中台取數與模型校準：由 <code>/catalog</code> 讀取空間、設備與歷史遙測執行 EnergyPlus 校準</td>
+            <td>自動完成歷史時序 ETL 並校準建築熱力模型</td>
+            <td>校準誤差符合 ASHRAE 14 規範（場域校準指標）</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>TC-05-2</td>
+            <td>營運異動情境合成：輸入「4F 混合辦公，週五到班率 45%」，以 C-TimeGAN + Optuna 調優</td>
+            <td>產出「能耗 vs 溫度震盪」Pareto 最佳參數組合與候選版號</td>
+            <td>成功產出候選參數與 Pareto 報告；模擬溫度震盪較基準下降（目標最高 52.1%）</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>TC-05-3</td>
+            <td>Shadow Mode 影子試車：於 <code>/eddss/lab</code> 掛載候選參數接真實資料</td>
+            <td>只運算與記錄建議結果，完全不寫回致動設備</td>
+            <td>Hub 實際設備 <code>setpoint</code> / 模式不受 Shadow 工作流改寫，<code>/lab</code> 有完整比對軌跡</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>TC-05-4</td>
+            <td>Canary 試點與一鍵 Rollback：開放 1～2 台室外機後模擬指標超標</td>
+            <td>觸發 Relinquish 或切回上一版模型</td>
+            <td>設備控制權立即釋放或回復上一版參數</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

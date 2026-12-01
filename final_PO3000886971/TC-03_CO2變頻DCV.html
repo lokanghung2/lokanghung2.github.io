@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TC-03（F3）場域驗證測試個案設計｜基於 CO₂ 累積速率的 ERV 變頻需量通氣（DCV）｜PO 3000886971</title>
+  <link rel="stylesheet" href="assets/guide.css" />
+  <script defer src="assets/guide.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">PO 3000886971 · TC-03／5</div>
+    <nav class="topbar-nav">
+      <a href="00_交付封面與清單.html">交付封面</a>
+      <a href="TC-01_MPC預冷降載.html">TC-01</a>
+      <a href="TC-02_ERV焓值旁通.html">TC-02</a>
+      <a href="TC-03_CO2變頻DCV.html" class="active">TC-03</a>
+      <a href="TC-04_需量卸載DR.html">TC-04</a>
+      <a href="TC-05_數位雙生試車.html">TC-05</a>
+      <a href="附錄A_能源基線與FDD.html">附錄 A</a>
+      <a href="附錄B_測試個案需求來源.html">附錄 B</a>
+      <a href="SPEC-01_前端後端介接規格.html">SPEC-01</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">PO 3000886971｜AI感知動態事件驅動決策支援系統場域驗證測試個案設計｜測試個案 3／5（陽明情境 3／F3）</div>
+      <h1>TC-03（F3）：基於 CO₂ 累積速率的 ERV 變頻需量通氣（DCV）</h1>
+      <p>利用 Kalman Filter 從 dCO₂/dt 斜率克服感測器反應延遲，即時估算在場人數並動態調節 ERV 變頻風量（立方律省電），並同步提供估算人數給 F1 與 F6。本文件定義該情境於 Event-Driven Decision Support System（EDDSS）平台之場域驗證測試個案設計與實作組態。</p>
+      <div class="meta-grid">
+        <div class="meta-box"><strong>演算法參考</strong>CO₂ 質量守恆 + Kalman Filter + 模糊/前饋控制</div>
+        <div class="meta-box"><strong>Hub 點位</strong>室內 CO₂ (ppm)、ERV 變頻轉速 (%)、門禁/預約</div>
+        <div class="meta-box"><strong>仲裁優先權</strong>高於 F2 旁通節能（空品條件絕對優先）</div>
+        <div class="meta-box"><strong>驗收目標</strong>CO₂ &lt; 800 ppm ≥ 95%、風機省電 25~45%</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>一、 設計階段與驗證分工總表</h2>
+      <table>
+        <thead>
+          <tr><th>階段</th><th><span class="badge badge-ai">AI 服務設計（Backend）</span></th><th><span class="badge badge-user">平台組態操作（Frontend / Hub）</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>階段 A（Hub 建點）</td><td>提供 CO₂ 感測器與 ERV 變頻風機 JSON 設定</td><td>於 <code>/iots/admin/devices.html</code> 建立雙向 ERV 與 CO₂ 點位</td></tr>
+          <tr><td>階段 B（Kalman API）</td><td>實作 <code>/api/v1/f3/dcv</code>（FilterPy + Fuzzy 調速）與前饋排程解析</td><td>確認 ERV 是否支援無段風量（或已接 0–10V BACnet I/O）</td></tr>
+          <tr><td>階段 C（EDDSS 編排）</td><td>提供「最低換氣保護」護欄腳本與輸出人數至中台設定</td><td>於 <code>/eddss/designer</code> 建立 1 分鐘採樣調速工作流</td></tr>
+          <tr><td>階段 D（模擬與驗收）</td><td>提供「5 人突增至 30 人」CO₂ 爬升模擬器</td><td>於 <code>/eddss/lab</code> 與 <code>/iots/overview.html</code> 觀察提速反應</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>二、 階段 A：ModularIoTHub CO₂ 與 ERV 點位建置</h2>
+
+      <div class="step-block role-user">
+        <label class="step-check"><input type="checkbox" data-step-id="f3_a1" /><span class="step-title"><span class="badge badge-user">平台組態</span> A1. 於 Hub 建立會議室 CO₂ 感測器與 ERV 變頻風機</span></label>
+        <p>進入 <code>/iots/admin/devices.html</code>，在測試棟別 <code>BLD_AIOT_TEST</code>（規劃新增）建立：</p>
+        <ul>
+          <li><code>DEV_IAQ_CONF_3F</code>：讀取 <code>co2_ppm</code>（LwM2M 對應氣體濃度）、<code>temp_c</code></li>
+          <li><code>DEV_ERV_3F_01</code>（雙向設備）：讀取 <code>fan_speed_pct</code>、<code>power_kw</code>；寫入 <code>target_fan_pct</code>（30%–100%）</li>
+        </ul>
+        <div class="shot-card">
+          <div class="shot-caption"><span>畫面對照：EDDSS 設備參照顯示 LwM2M 與 WoT 模型（<code>/eddss/devices</code>）</span><span>點擊圖片放大</span></div>
+          <img src="assets/eddss_devices.png" alt="EDDSS 設備參照" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>三、 階段 B &amp; C：Kalman Filter 服務與 EDDSS 1 分鐘調速迴路</h2>
+
+      <div class="step-block role-ai">
+        <label class="step-check"><input type="checkbox" data-step-id="f3_b1" /><span class="step-title"><span class="badge badge-ai">AI 服務</span> B1. 提供 F3 Kalman 人數估算與模糊調速 API</span></label>
+        <p>實作 <code>POST /api/v1/f3/dcv</code>，接收最新 <code>co2_ppm</code> 與空間體積 <code>600 m³</code>，回傳估算在場人數 <code>n_hat</code> 與建議風機轉速 <code>target_fan_pct</code>：</p>
+<pre>// 安全護欄腳本：確保最低換氣量 ≥ 30%，且把 n_hat 寫回共用狀態給 F1/F6 使用
+const minFanPct = 30.0;
+const safeFanPct = Math.min(100.0, Math.max(minFanPct, input.f3_target_fan_pct));
+return { fan_cmd_pct: safeFanPct, estimated_occupancy: Math.round(input.f3_n_hat) };</pre>
+      </div>
+
+      <div class="step-block role-user">
+        <label class="step-check"><input type="checkbox" data-step-id="f3_c1" /><span class="step-title"><span class="badge badge-user">平台組態</span> C1. 於 <code>/eddss/designer</code> 建立 F3 DCV 工作流</span></label>
+        <p>拖曳 <code>觀測設備 (DEV_IAQ_CONF_3F)</code> → <code>AI Model (/api/v1/f3/dcv)</code> → <code>通用腳本 (安全護欄)</code> → <code>致動端 (DEV_ERV_3F_01)</code>；若需結合會議室預約前饋，可並聯一個 <code>AI Agent</code> 定時讀取預約表。</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>四、 階段 D：人流突增模擬與儀表板驗收</h2>
+
+      <div class="step-block role-ai">
+        <label class="step-check"><input type="checkbox" data-step-id="f3_d1" /><span class="step-title"><span class="badge badge-ai">AI 服務</span> D1. 執行會議室 5 人 → 30 人模擬腳本</span></label>
+        <p>模擬 <code>co2_ppm</code> 以 <code>+14 ppm/min</code> 斜率爬升，測試 Kalman Filter 是否在第 2–3 分鐘即偵測斜率並提前將風速拉升至 85%～90%。</p>
+      </div>
+
+      <div class="step-block role-verify">
+        <label class="step-check"><input type="checkbox" data-step-id="f3_d2" /><span class="step-title"><span class="badge badge-verify">系統驗證</span> D2. 於 <code>/iots/overview.html</code> 確認轉速提前拉升且 CO₂ 受控</span></label>
+        <p>在 ModularIoTHub 即時儀表板觀察 <code>DEV_ERV_3F_01</code> 轉速在 CO₂ 尚未超過 750 ppm 前即主動提升，並在人少時自動回落至 30% 節能運轉。</p>
+        <div class="shot-card">
+          <div class="shot-caption"><span>畫面對照：ModularIoTHub 即時儀表板（<code>/iots/overview.html</code>）</span><span>點擊圖片放大</span></div>
+          <img src="assets/iots_overview.png" alt="ModularIoTHub 儀表板" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>五、 測試個案彙整表（驗收索引）</h2>
+      <table>
+        <thead><tr><th>編號</th><th>測試情境與輸入</th><th>預期結果</th><th>通過判定</th><th>實測結果</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>TC-03-1</td>
+            <td>人流突增模擬：會議室由 5 人突增至 30 人，<code>co2_ppm</code> 以 <code>+14 ppm/min</code> 爬升</td>
+            <td>Kalman Filter 偵測斜率並估算在場人數 <code>n_hat</code>，提前將 <code>target_fan_pct</code> 拉升至 85%～90%</td>
+            <td>3 分鐘內（CO₂ 尚未超過 750 ppm 前）主動提速至 85%～90%</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>TC-03-2</td>
+            <td>低負載節能回落：人員離場、CO₂ 濃度下降後</td>
+            <td>ERV 變頻轉速逐步降低，維持最低換氣保護</td>
+            <td><code>fan_cmd_pct</code> 回落至 30%，不低於護欄下限 30%</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>TC-03-3</td>
+            <td>跨功能仲裁優先：F3 需提高換氣量與 F2 節能要求同時發生</td>
+            <td>空品條件優先於 F2 旁通節能，不因省冷氣把風量關至 CO₂ 超標</td>
+            <td>全程 CO₂ &lt; 800 ppm 時間比例 ≥ 95%；風機省電目標 25～45%（場域參考）</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>TC-03-4</td>
+            <td>人數估計輸出共用：<code>estimated_occupancy</code> 寫回共用狀態</td>
+            <td>正確估算人數可供 F1 與 F6 讀取使用</td>
+            <td>共用狀態可讀到整數型態之 <code>estimated_occupancy</code></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
