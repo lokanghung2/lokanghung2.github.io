@@ -1,0 +1,3280 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>住宅 BAS 示範選擇 1202 — aipc.serma.tw 實作建置手冊</title>
+<style>
+  :root {
+    --bg: #f6f8fa; --card: #ffffff; --text: #1f2937; --muted: #6b7280;
+    --primary: #2563eb; --primary-bg: #eff6ff; --border: #e5e7eb;
+    --warn-bg: #fffbeb; --warn-border: #f59e0b; --ok-bg: #ecfdf5; --ok-border: #10b981;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; margin: 0; padding: 24px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  header { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  h1 { margin: 0 0 8px 0; font-size: 24px; }
+  .subtitle { color: var(--muted); font-size: 14px; }
+  .callout { border-left: 4px solid var(--warn-border); background: var(--warn-bg); padding: 14px 18px; border-radius: 8px; margin: 16px 0; font-size: 14px; }
+  .callout.info { border-left-color: var(--primary); background: var(--primary-bg); }
+  .callout.ok { border-left-color: var(--ok-border); background: var(--ok-bg); }
+  .step-section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; margin-bottom: 20px; }
+  .step-title { display: flex; align-items: center; gap: 10px; margin: 0 0 12px 0; font-size: 19px; }
+  .step-num { background: var(--primary); color: #fff; font-weight: 700; font-size: 13px; padding: 3px 10px; border-radius: 999px; }
+  .url-box { background: #f3f4f6; padding: 8px 12px; border-radius: 6px; font-family: monospace; font-size: 13px; display: inline-block; margin: 4px 0 12px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f9fafb; font-weight: 600; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; }
+  .btn { background: var(--primary); color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+  .btn:hover { opacity: 0.9; }
+  .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+  .btn-sm { padding: 4px 10px; font-size: 12px; }
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; align-items: center; }
+  .device-card { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; background: #fff; }
+  .device-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .device-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .points-list { font-size: 12px; color: #374151; margin-top: 6px; word-break: break-all; }
+  .badge { background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+  .json-wrap { margin-top: 10px; background: #111827; color: #e5e7eb; padding: 12px; border-radius: 8px; overflow-x: auto; }
+  pre { margin: 0; font-size: 12px; line-height: 1.45; font-family: Consolas, monospace; }
+  .chk-label { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  ol, ul { padding-left: 20px; }
+  .device-card.color-yellow { border-left: 6px solid #eab308; background: #fefce8; }
+  .device-card.color-blue { border-left: 6px solid #0284c7; background: #f0f9ff; }
+  .device-card.color-white { border-left: 6px solid #cbd5e1; background: #ffffff; }
+  .badge-yellow { background: #fef08a; color: #854d0e; }
+  .badge-blue { background: #bae6fd; color: #075985; }
+  .badge-white { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>住宅 BAS 示範選擇 1202 — aipc.serma.tw 實作建置手冊</h1>
+    <div class="subtitle">資料來源：<code>住宅BAS_已部署點位與API_示範選擇1202.xlsx</code>（共 <strong>53 台／組設備</strong>、<strong>159 個 RW 點位</strong>）｜ 目標平台：<a href="http://aipc.serma.tw/iots/admin/" target="_blank">http://aipc.serma.tw/iots/admin/</a></div>
+    <div class="callout">
+      <strong>建置前必讀（3 個重點）：</strong>
+      <ol style="margin:6px 0 0 0;">
+        <li><strong>檔案區分</strong>：<code>住宅BAS_已部署點位與API_示範選擇1202.json</code> 是整本 Excel 的「原始資料總表」，<strong>不能直接貼進網站</strong>；真正要貼進網站表單的，是下方「步驟 4」幫您拆好的 <strong>53 份單機版設備 JSON</strong>。</li>
+        <li><strong>C 棟位置設計</strong>：經核對 JSON，B2F 僅標示樓層 <code>B2F</code>、未再細分水泵房，因此 C 棟統一建 <strong>3 個位置</strong>（<code>1F 大廳</code>、<code>B1F 停車場</code>、<code>B2F 機房</code>）即可，乾淨好管理。</li>
+        <li><strong>HTTP 協定提醒</strong>：本案外部 API 為 <code>http://10.1.7.139:8080/api/external/v1/points</code>，請先完成下方「步驟 0」工作事項確認後端支援度，再進行批次建置。</li>
+      </ol>
+    </div>
+  </header>
+
+  <!-- Step 0 -->
+  <section class="step-section">
+    <h2 class="step-title"><span class="step-num" style="background:#0f766e;">步驟 0</span> 原理教學與開發人員確認清單（動手前必看）</h2>
+
+    <div class="callout info">
+      <strong>0-1 白話教學：為什麼在裝置表單和 JSON 裡，看不到 <code>/api/external/v1/points/.../value</code> 這段 API？</strong>
+      <p style="margin:6px 0 0 0;">
+        在 <code>aipc.serma.tw</code> 的架構裡，「<strong>填資料（前端表單）</strong>」跟「<strong>拼網址去抓資料（後端程式）</strong>」是分開的：
+      </p>
+      <ul style="margin:6px 0 0 0;">
+        <li><strong>設備 JSON／表單只負責填兩件事</strong>：對方的門牌 <code>baseUrl</code>（<code>http://10.1.7.139:8080</code>），以及點位代號 <code>tag</code>（例如 <code>bas.1f.lt01.command</code>）。表單上<strong>沒有欄位</strong>讓你寫死每一個點位的完整網址路徑。</li>
+        <li><strong>後端程式才負責「拼網址」與「拆回傳值」</strong>：<code>aipc.serma.tw</code> 的後端伺服器（<code>BA_Gateway</code> 驅動程式）會自己拿 <code>baseUrl</code> + <code>tag</code> 去拼出完整的 HTTP 請求。</li>
+        <li><strong>這代表什麼？</strong> 把 53 份設備 JSON 貼進網站「建檔儲存」一定沒問題；但建完之後「能不能真的抓到 <code>10.1.7.139:8080</code> 的即時數字」，取決於 <strong><code>aipc.serma.tw</code> 後端程式有沒有支援 <code>/api/external/v1/points</code> 這套格式</strong>。</li>
+      </ul>
+    </div>
+
+    <p><strong>0-2 跟系統開發人員確認的 3 個問題（可複製發問）：</strong></p>
+    <div class="json-wrap" style="background:#1e293b;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-size:12px;color:#94a3b8;">給 aipc.serma.tw 開發工程師的確認訊息範本</span>
+        <button class="btn btn-sm" onclick="copyJson('dev_ask_tpl', this)">複製提問範本</button>
+      </div>
+      <pre id="dev_ask_tpl" style="white-space:pre-wrap;">我們要將住宅 BAS（10.1.7.139:8080）的 53 台設備建進 aipc.serma.tw，想先確認三件事：
+1. 【HTTP API 相容性】目前 aipc.serma.tw 後端的 BA_Gateway（Http）已經改好支援讀取 10.1.7.139:8080 的 /api/external/v1/points 格式了嗎？還是目前只支援舊版 192.168.200.3:8880 的 TAG API？
+2. 【運作模式 mode】在 devices.html 新增 BA Gateway (Http) 設備時，mode 應該選「Simulator」還是「真實設備」，後端才會真的定時去 poll baseUrl 的資料？
+3. 【14 種類別限制】目前網站只有 14 種固定類別（無照明/水泵/充電樁/車位），我們暫時借用光感測(LIGHT_SENSOR)、風扇(FAN_ACTUATOR)、智慧電表(SMART_METER)、人體雷達(RADAR_SENSOR)等類別，這些類別在步驟 3 都選得到 BA Gateway (Http) 嗎？儀表板顯示會有問題嗎？
+4. 【網路連通性】aipc.serma.tw 主機本身連得到內網 IP http://10.1.7.139:8080 嗎？（若連不到，就需改由內網中繼腳本往外推給 aipc.serma.tw）</pre>
+    </div>
+
+    <p><strong>0-3 問完開發人員後，依結果走哪一條路（重要提醒）：</strong></p>
+    <div class="callout ok">
+      <strong>情境 A｜如果後端「已支援」<code>10.1.7.139:8080</code>：</strong>
+      <ul style="margin:6px 0 0 0;">
+        <li><strong>運作模式 <code>mode</code></strong>：若需改設「真實設備」（而非 <code>Simulator</code>），請確認表單選「真實設備」時對應的 JSON 值，並告訴 AI 一聲，即可批次把 53 台 JSON 的 <code>mode</code> 一次換掉。</li>
+        <li><strong>廠商識別 <code>vendor</code></strong>：確認 <code>connection.vendor</code> 是維持填 <code>BA_Gateway</code>，還是後端有指定新的名稱（例如 <code>Residential_BAS</code>）。</li>
+        <li><strong>類別選法 <code>categoryId</code></strong>：確認目前借用的現有類別（<code>LIGHT_SENSOR</code>、<code>FAN_ACTUATOR</code>、<code>SMART_METER</code>、<code>RADAR_SENSOR</code> 等）是否都能正常選 <code>BA Gateway (Http)</code> 與顯示，若有需調整的對應關係也可一次批次替換。</li>
+      </ul>
+    </div>
+    <div class="callout">
+      <strong>情境 B｜如果後端「還沒支援」（只吃舊版 TAG API 或 MQTT）：</strong>
+      <ul style="margin:6px 0 0 0;">
+        <li><strong>做法 1</strong>：請系統開發人員修改 <code>aipc.serma.tw</code> 後端，新增對 <code>/api/external/v1/points</code> 的輪詢解析。</li>
+        <li><strong>做法 2</strong>：不改網站後端，改寫一支「<strong>中繼轉接腳本</strong>」（定時從 <code>http://10.1.7.139:8080/api/external/v1/points</code> 抓資料，轉成網站原本就吃得進去的 MQTT 或舊版 TAG 格式送進來）。</li>
+      </ul>
+    </div>
+
+    <p><strong>0-4 前置工作事項（確認完再勾選）：</strong></p>
+    <ul style="list-style:none;padding-left:4px;">
+      <li><label class="chk-label"><input type="checkbox" class="step-chk" data-key="s0_api_support"> <strong>[待確認]</strong> 已向開發人員確認 <code>aipc.serma.tw</code> 後端是否已支援 <code>10.1.7.139:8080</code> 的 <code>/api/external/v1/points</code> API（情境 A 或 情境 B）。</label></li>
+      <li><label class="chk-label"><input type="checkbox" class="step-chk" data-key="s0_mode_cat"> <strong>[待確認]</strong> 若走情境 A，已確認 <code>mode</code>（是否改「真實設備」）、<code>vendor</code> 名稱與 14 類別借用選法，並通知更新 53 台 JSON。</label></li>
+      <li><label class="chk-label"><input type="checkbox" class="step-chk" data-key="s0_net"> <strong>[待確認]</strong> 已確認 <code>aipc.serma.tw</code> 主機連得到內網 <code>http://10.1.7.139:8080</code>（若主機在外部雲端連不到，則需走情境 B 的內網轉接腳本）。</label></li>
+    </ul>
+  </section>
+
+  <!-- Step 1 -->
+  <section class="step-section">
+    <h2 class="step-title"><span class="step-num">步驟 1</span> 建立「C 棟」與 3 個樓層</h2>
+    <div>前往「🏢 物業與樓層」：<span class="url-box"><a href="http://aipc.serma.tw/iots/admin/property.html" target="_blank">http://aipc.serma.tw/iots/admin/property.html</a></span></div>
+    <p><label class="chk-label"><input type="checkbox" class="step-chk" data-key="s1_bld"> <strong>1-1 新增建築物（點擊「＋ 新增建築物」）</strong></label></p>
+    <table>
+      <tr><th>欄位</th><th>填入值</th><th>說明</th></tr>
+      <tr><td>代碼</td><td><code>C</code></td><td>與既有 A、B 棟並列</td></tr>
+      <tr><td>顯示名稱</td><td><code>C 棟</code></td><td>或填 <code>C 棟（住宅示範）</code></td></tr>
+      <tr><td>地址</td><td><code>台北市信義區智慧路 5 號</code></td><td>可依實際示範地址調整</td></tr>
+    </table>
+    <p><label class="chk-label"><input type="checkbox" class="step-chk" data-key="s1_flr"> <strong>1-2 在 C 棟底下新增 3 個樓層（點擊「＋ 新增樓層」）</strong></label></p>
+    <table>
+      <tr><th>樓層 ID</th><th>代碼</th><th>名稱</th><th>排序</th></tr>
+      <tr><td><code>C_1F</code></td><td><code>1F</code></td><td><code>一樓</code></td><td><code>1</code></td></tr>
+      <tr><td><code>C_B1</code></td><td><code>B1F</code></td><td><code>地下一樓</code></td><td><code>-1</code></td></tr>
+      <tr><td><code>C_B2</code></td><td><code>B2F</code></td><td><code>地下二樓</code></td><td><code>-2</code></td></tr>
+    </table>
+  </section>
+
+  <!-- Step 2 -->
+  <section class="step-section">
+    <h2 class="step-title"><span class="step-num">步驟 2</span> 建立 C 棟 3 個安裝位置</h2>
+    <div>前往「📍 位置管理」：<span class="url-box"><a href="http://aipc.serma.tw/iots/admin/locations.html" target="_blank">http://aipc.serma.tw/iots/admin/locations.html</a></span></div>
+    <p><label class="chk-label"><input type="checkbox" class="step-chk" data-key="s2_loc"> <strong>點擊「＋ 新增位置」，依序建立以下 3 筆位置：</strong></label></p>
+    <table>
+      <tr><th>建築物</th><th>樓層</th><th>位置代碼</th><th>顯示名稱</th><th>類型</th><th>位置 ID（必填）</th><th>容納設備</th></tr>
+      <tr><td><code>C 棟</code></td><td><code>一樓</code></td><td><code>P01</code></td><td><code>1F 大廳</code></td><td><code>公共空間</code></td><td><code>C_1F_P01</code></td><td>8 台（照明、空調、門禁、電梯等）</td></tr>
+      <tr><td><code>C 棟</code></td><td><code>地下一樓</code></td><td><code>P01</code></td><td><code>B1F 停車場</code></td><td><code>停車場</code></td><td><code>C_B1_P01</code></td><td>31 台（車位、充電樁、CO、排送風等）</td></tr>
+      <tr><td><code>C 棟</code></td><td><code>地下二樓</code></td><td><code>M01</code></td><td><code>B2F 機房</code></td><td><code>機房 / 設備</code></td><td><code>C_B2_M01</code></td><td>14 台（給排水、總電表、發電機、消防等）</td></tr>
+    </table>
+  </section>
+
+  <!-- Step 3 -->
+  <section class="step-section">
+    <h2 class="step-title"><span class="step-num">步驟 3</span> 確認 IoT 類別對照（系統固定 14 類）</h2>
+    <div>參考頁面「📊 類別與門檻」：<span class="url-box"><a href="http://aipc.serma.tw/iots/admin/categories.html" target="_blank">http://aipc.serma.tw/iots/admin/categories.html</a></span></div>
+    <p><label class="chk-label"><input type="checkbox" class="step-chk" data-key="s3_cat"> 網站無法新增自訂類別，已於下方 JSON 自動將 13 種住宅系統對應到既有類別：</label></p>
+    <table>
+      <tr><th>住宅 BAS 系統</th><th>對應系統 categoryId</th><th>顯示類別</th></tr>
+      <tr><td>照明、戶外照度 (LUX01)</td><td><code>LIGHT_SENSOR</code></td><td>💡 光感測器</td></tr>
+      <tr><td>空調</td><td><code>TEMPERATURE_SENSOR</code></td><td>🌡️ 溫度感測器</td></tr>
+      <tr><td>環境 (CO01)</td><td><code>CO2_SENSOR</code></td><td>💨 CO₂ 感測器</td></tr>
+      <tr><td>環境 (ENV01)、水箱/集水坑/壓力/水表</td><td><code>ENVIRONMENT_SENSOR</code></td><td>🌿 環境感測器</td></tr>
+      <tr><td>通風 (排/送風/新風)、給水泵/排水泵</td><td><code>FAN_ACTUATOR</code></td><td>🌀 風扇致動器</td></tr>
+      <tr><td>電力、備援電力 (GEN/ATS)、充電樁 (EV)</td><td><code>SMART_METER</code></td><td>⚡ 智慧電表</td></tr>
+      <tr><td>門禁、消防 (FACP/FT/FP)、車道柵欄機</td><td><code>ACCESS_CONTROL</code></td><td>🚪 門禁控制盤</td></tr>
+      <tr><td>停車位 (PK01, PS01~PS20)</td><td><code>RADAR_SENSOR</code></td><td>📡 人體雷達感測器</td></tr>
+      <tr><td>電梯</td><td><code>ELEVATOR_PANEL</code></td><td>🛗 電梯控制盤</td></tr>
+    </table>
+  </section>
+
+  <!-- Step 4 -->
+  <section class="step-section">
+    <h2 class="step-title"><span class="step-num">步驟 4</span> 依序建立 53 台設備（使用 JSON 自動填表）</h2>
+    <div>前往「📡 設備管理」：<span class="url-box"><a href="http://aipc.serma.tw/iots/admin/devices.html" target="_blank">http://aipc.serma.tw/iots/admin/devices.html</a></span></div>
+    <div class="callout info">
+      <strong>每台設備的操作步驟：</strong>
+      1. 點擊 <code>＋ 新增設備</code> → 2. 直接點步驟 <code>4 資產與維護</code> → 3. 展開 <code>進階：檢視 / 編輯 JSON</code> → 4. 點下方對應設備的「複製 JSON」貼入並按 <code>從 JSON 載入到表單</code> → 5. 確認無誤後儲存。
+    </div>
+    <div class="filter-bar">
+      <strong>篩選樓層：</strong>
+      <button class="btn btn-sm" onclick="filterFloor('ALL')">全部 (53)</button>
+      <button class="btn btn-sm btn-outline" onclick="filterFloor('1F')">1F (8)</button>
+      <button class="btn btn-sm btn-outline" onclick="filterFloor('B1F')">B1F (31)</button>
+      <button class="btn btn-sm btn-outline" onclick="filterFloor('B2F')">B2F (14)</button>
+      <span style="margin-left:12px;"><strong>依 Excel 底色篩選：</strong></span>
+      <button class="btn btn-sm btn-outline" onclick="filterColor('ALL')">全部顏色</button>
+      <button class="btn btn-sm btn-outline" style="background:#fef9c3;color:#854d0e;border-color:#eab308;" onclick="filterColor('yellow')">🟨 黃底 (13)</button>
+      <button class="btn btn-sm btn-outline" style="background:#e0f2fe;color:#075985;border-color:#0284c7;" onclick="filterColor('blue')">🟦 藍底 (7)</button>
+      <button class="btn btn-sm btn-outline" onclick="filterColor('white')">⬜ 白底／無底色 (33)</button>
+      <button class="btn btn-sm" style="background:#0f766e;" onclick="exportAllZip()">📦 匯出全部 JSON（依底色分資料夾 ZIP）</button>
+      <span style="margin-left:auto;font-size:13px;color:var(--muted);" id="progressText">已完成：0 / 53 台</span>
+    </div>
+    
+    <div class="device-card color-yellow" data-floor="1F" data-color="yellow">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_1"> <strong>#01 [1F] 大廳照明</strong> <span class="badge">LT01</span></label> <span class="badge badge-yellow">🟨 黃底</span>
+          <div class="device-meta">系統：照明 ｜ 類別：<code>LIGHT_SENSOR</code> (💡 光感測器) ｜ 位置：<code>C_1F_P01</code> (1F 大廳) ｜ 點位數：7</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_1', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_1')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.1f.lt01.command</code>, <code>bas.1f.lt01.running</code>, <code>bas.1f.lt01.mode</code>, <code>bas.1f.lt01.fault</code>, <code>bas.1f.lt01.brightness</code>, <code>bas.1f.lt01.power</code>, <code>bas.1f.lt01.energy</code></div>
+      <div id="wrap_1" class="json-wrap" style="display:none;">
+        <pre id="json_1">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_1F_LT01&quot;,
+  &quot;categoryId&quot;: &quot;LIGHT_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_1F_LT01&quot;,
+  &quot;displayName&quot;: &quot;1F 大廳照明 (LT01)&quot;,
+  &quot;locationId&quot;: &quot;C_1F_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.command.tag&quot;: &quot;bas.1f.lt01.command&quot;,
+    &quot;map.command.type&quot;: &quot;DI&quot;,
+    &quot;cmd.command.tag&quot;: &quot;bas.1f.lt01.command&quot;,
+    &quot;map.running.tag&quot;: &quot;bas.1f.lt01.running&quot;,
+    &quot;map.running.type&quot;: &quot;DI&quot;,
+    &quot;cmd.running.tag&quot;: &quot;bas.1f.lt01.running&quot;,
+    &quot;map.mode.tag&quot;: &quot;bas.1f.lt01.mode&quot;,
+    &quot;cmd.mode.tag&quot;: &quot;bas.1f.lt01.mode&quot;,
+    &quot;map.fault.tag&quot;: &quot;bas.1f.lt01.fault&quot;,
+    &quot;map.fault.type&quot;: &quot;DI&quot;,
+    &quot;cmd.fault.tag&quot;: &quot;bas.1f.lt01.fault&quot;,
+    &quot;map.brightness.tag&quot;: &quot;bas.1f.lt01.brightness&quot;,
+    &quot;map.brightness.unit&quot;: &quot;%&quot;,
+    &quot;cmd.brightness.tag&quot;: &quot;bas.1f.lt01.brightness&quot;,
+    &quot;map.power.tag&quot;: &quot;bas.1f.lt01.power&quot;,
+    &quot;map.power.unit&quot;: &quot;kW&quot;,
+    &quot;cmd.power.tag&quot;: &quot;bas.1f.lt01.power&quot;,
+    &quot;map.energy.tag&quot;: &quot;bas.1f.lt01.energy&quot;,
+    &quot;map.energy.unit&quot;: &quot;kWh&quot;,
+    &quot;cmd.energy.tag&quot;: &quot;bas.1f.lt01.energy&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 1F 大廳 - 大廳照明&quot;,
+  &quot;environment&quot;: &quot;indoor&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;LT01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（照明，7點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-blue" data-floor="1F" data-color="blue">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_2"> <strong>#02 [1F] 戶外照度</strong> <span class="badge">LUX01</span></label> <span class="badge badge-blue">🟦 藍底</span>
+          <div class="device-meta">系統：環境 ｜ 類別：<code>LIGHT_SENSOR</code> (💡 光感測器) ｜ 位置：<code>C_1F_P01</code> (1F 大廳) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_2', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_2')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.1f.lux01.lux</code></div>
+      <div id="wrap_2" class="json-wrap" style="display:none;">
+        <pre id="json_2">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_1F_LUX01&quot;,
+  &quot;categoryId&quot;: &quot;LIGHT_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_1F_LUX01&quot;,
+  &quot;displayName&quot;: &quot;1F 戶外照度 (LUX01)&quot;,
+  &quot;locationId&quot;: &quot;C_1F_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.lux.tag&quot;: &quot;bas.1f.lux01.lux&quot;,
+    &quot;map.lux.unit&quot;: &quot;lux&quot;,
+    &quot;cmd.lux.tag&quot;: &quot;bas.1f.lux01.lux&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 1F 大廳 - 戶外照度&quot;,
+  &quot;environment&quot;: &quot;indoor&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;LUX01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（環境，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-yellow" data-floor="1F" data-color="yellow">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_3"> <strong>#03 [1F] 大廳空調</strong> <span class="badge">AC01</span></label> <span class="badge badge-yellow">🟨 黃底</span>
+          <div class="device-meta">系統：空調 ｜ 類別：<code>TEMPERATURE_SENSOR</code> (🌡️ 溫度感測器) ｜ 位置：<code>C_1F_P01</code> (1F 大廳) ｜ 點位數：9</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_3', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_3')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.1f.ac01.command</code>, <code>bas.1f.ac01.running</code>, <code>bas.1f.ac01.mode</code>, <code>bas.1f.ac01.fault</code>, <code>bas.1f.ac01.runtime</code>, <code>bas.1f.ac01.setpoint</code>, <code>bas.1f.ac01.temperature</code>, <code>bas.1f.ac01.fan_speed</code>, <code>bas.1f.ac01.power</code></div>
+      <div id="wrap_3" class="json-wrap" style="display:none;">
+        <pre id="json_3">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_1F_AC01&quot;,
+  &quot;categoryId&quot;: &quot;TEMPERATURE_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_1F_AC01&quot;,
+  &quot;displayName&quot;: &quot;1F 大廳空調 (AC01)&quot;,
+  &quot;locationId&quot;: &quot;C_1F_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.command.tag&quot;: &quot;bas.1f.ac01.command&quot;,
+    &quot;map.command.type&quot;: &quot;DI&quot;,
+    &quot;cmd.command.tag&quot;: &quot;bas.1f.ac01.command&quot;,
+    &quot;map.running.tag&quot;: &quot;bas.1f.ac01.running&quot;,
+    &quot;map.running.type&quot;: &quot;DI&quot;,
+    &quot;cmd.running.tag&quot;: &quot;bas.1f.ac01.running&quot;,
+    &quot;map.mode.tag&quot;: &quot;bas.1f.ac01.mode&quot;,
+    &quot;cmd.mode.tag&quot;: &quot;bas.1f.ac01.mode&quot;,
+    &quot;map.fault.tag&quot;: &quot;bas.1f.ac01.fault&quot;,
+    &quot;map.fault.type&quot;: &quot;DI&quot;,
+    &quot;cmd.fault.tag&quot;: &quot;bas.1f.ac01.fault&quot;,
+    &quot;map.runtime.tag&quot;: &quot;bas.1f.ac01.runtime&quot;,
+    &quot;map.runtime.unit&quot;: &quot;h&quot;,
+    &quot;cmd.runtime.tag&quot;: &quot;bas.1f.ac01.runtime&quot;,
+    &quot;map.setpoint.tag&quot;: &quot;bas.1f.ac01.setpoint&quot;,
+    &quot;map.setpoint.unit&quot;: &quot;°C&quot;,
+    &quot;cmd.setpoint.tag&quot;: &quot;bas.1f.ac01.setpoint&quot;,
+    &quot;map.temperature.tag&quot;: &quot;bas.1f.ac01.temperature&quot;,
+    &quot;map.temperature.unit&quot;: &quot;°C&quot;,
+    &quot;cmd.temperature.tag&quot;: &quot;bas.1f.ac01.temperature&quot;,
+    &quot;map.fan_speed.tag&quot;: &quot;bas.1f.ac01.fan_speed&quot;,
+    &quot;cmd.fan_speed.tag&quot;: &quot;bas.1f.ac01.fan_speed&quot;,
+    &quot;map.power.tag&quot;: &quot;bas.1f.ac01.power&quot;,
+    &quot;map.power.unit&quot;: &quot;kW&quot;,
+    &quot;cmd.power.tag&quot;: &quot;bas.1f.ac01.power&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 1F 大廳 - 大廳空調&quot;,
+  &quot;environment&quot;: &quot;indoor&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;AC01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（空調，9點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-blue" data-floor="1F" data-color="blue">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_4"> <strong>#04 [1F] 大廳新風機</strong> <span class="badge">FA01</span></label> <span class="badge badge-blue">🟦 藍底</span>
+          <div class="device-meta">系統：通風 ｜ 類別：<code>FAN_ACTUATOR</code> (🌀 風扇致動器) ｜ 位置：<code>C_1F_P01</code> (1F 大廳) ｜ 點位數：5</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_4', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_4')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.1f.fa01.command</code>, <code>bas.1f.fa01.running</code>, <code>bas.1f.fa01.mode</code>, <code>bas.1f.fa01.fault</code>, <code>bas.1f.fa01.runtime</code></div>
+      <div id="wrap_4" class="json-wrap" style="display:none;">
+        <pre id="json_4">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_1F_FA01&quot;,
+  &quot;categoryId&quot;: &quot;FAN_ACTUATOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_1F_FA01&quot;,
+  &quot;displayName&quot;: &quot;1F 大廳新風機 (FA01)&quot;,
+  &quot;locationId&quot;: &quot;C_1F_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.command.tag&quot;: &quot;bas.1f.fa01.command&quot;,
+    &quot;map.command.type&quot;: &quot;DI&quot;,
+    &quot;cmd.command.tag&quot;: &quot;bas.1f.fa01.command&quot;,
+    &quot;map.running.tag&quot;: &quot;bas.1f.fa01.running&quot;,
+    &quot;map.running.type&quot;: &quot;DI&quot;,
+    &quot;cmd.running.tag&quot;: &quot;bas.1f.fa01.running&quot;,
+    &quot;map.mode.tag&quot;: &quot;bas.1f.fa01.mode&quot;,
+    &quot;cmd.mode.tag&quot;: &quot;bas.1f.fa01.mode&quot;,
+    &quot;map.fault.tag&quot;: &quot;bas.1f.fa01.fault&quot;,
+    &quot;map.fault.type&quot;: &quot;DI&quot;,
+    &quot;cmd.fault.tag&quot;: &quot;bas.1f.fa01.fault&quot;,
+    &quot;map.runtime.tag&quot;: &quot;bas.1f.fa01.runtime&quot;,
+    &quot;map.runtime.unit&quot;: &quot;h&quot;,
+    &quot;cmd.runtime.tag&quot;: &quot;bas.1f.fa01.runtime&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 1F 大廳 - 大廳新風機&quot;,
+  &quot;environment&quot;: &quot;indoor&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;FA01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（通風，5點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-yellow" data-floor="1F" data-color="yellow">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_5"> <strong>#05 [1F] 公共區域電表</strong> <span class="badge">EM01</span></label> <span class="badge badge-yellow">🟨 黃底</span>
+          <div class="device-meta">系統：電力 ｜ 類別：<code>SMART_METER</code> (⚡ 智慧電表) ｜ 位置：<code>C_1F_P01</code> (1F 大廳) ｜ 點位數：5</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_5', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_5')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.1f.em01.voltage</code>, <code>bas.1f.em01.current</code>, <code>bas.1f.em01.power</code>, <code>bas.1f.em01.pf</code>, <code>bas.1f.em01.energy</code></div>
+      <div id="wrap_5" class="json-wrap" style="display:none;">
+        <pre id="json_5">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_1F_EM01&quot;,
+  &quot;categoryId&quot;: &quot;SMART_METER&quot;,
+  &quot;catalogId&quot;: &quot;BAS_1F_EM01&quot;,
+  &quot;displayName&quot;: &quot;1F 公共區域電表 (EM01)&quot;,
+  &quot;locationId&quot;: &quot;C_1F_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.voltage.tag&quot;: &quot;bas.1f.em01.voltage&quot;,
+    &quot;map.voltage.unit&quot;: &quot;V&quot;,
+    &quot;cmd.voltage.tag&quot;: &quot;bas.1f.em01.voltage&quot;,
+    &quot;map.current.tag&quot;: &quot;bas.1f.em01.current&quot;,
+    &quot;map.current.unit&quot;: &quot;A&quot;,
+    &quot;cmd.current.tag&quot;: &quot;bas.1f.em01.current&quot;,
+    &quot;map.power.tag&quot;: &quot;bas.1f.em01.power&quot;,
+    &quot;map.power.unit&quot;: &quot;kW&quot;,
+    &quot;cmd.power.tag&quot;: &quot;bas.1f.em01.power&quot;,
+    &quot;map.pf.tag&quot;: &quot;bas.1f.em01.pf&quot;,
+    &quot;cmd.pf.tag&quot;: &quot;bas.1f.em01.pf&quot;,
+    &quot;map.energy.tag&quot;: &quot;bas.1f.em01.energy&quot;,
+    &quot;map.energy.unit&quot;: &quot;kWh&quot;,
+    &quot;cmd.energy.tag&quot;: &quot;bas.1f.em01.energy&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 1F 大廳 - 公共區域電表&quot;,
+  &quot;environment&quot;: &quot;indoor&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;EM01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（電力，5點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-blue" data-floor="1F" data-color="blue">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_6"> <strong>#06 [1F] 大廳大門</strong> <span class="badge">DR01</span></label> <span class="badge badge-blue">🟦 藍底</span>
+          <div class="device-meta">系統：門禁 ｜ 類別：<code>ACCESS_CONTROL</code> (🚪 門禁控制盤) ｜ 位置：<code>C_1F_P01</code> (1F 大廳) ｜ 點位數：2</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_6', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_6')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.1f.dr01.open</code>, <code>bas.1f.dr01.online</code></div>
+      <div id="wrap_6" class="json-wrap" style="display:none;">
+        <pre id="json_6">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_1F_DR01&quot;,
+  &quot;categoryId&quot;: &quot;ACCESS_CONTROL&quot;,
+  &quot;catalogId&quot;: &quot;BAS_1F_DR01&quot;,
+  &quot;displayName&quot;: &quot;1F 大廳大門 (DR01)&quot;,
+  &quot;locationId&quot;: &quot;C_1F_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.open.tag&quot;: &quot;bas.1f.dr01.open&quot;,
+    &quot;map.open.type&quot;: &quot;DI&quot;,
+    &quot;cmd.open.tag&quot;: &quot;bas.1f.dr01.open&quot;,
+    &quot;map.online.tag&quot;: &quot;bas.1f.dr01.online&quot;,
+    &quot;map.online.type&quot;: &quot;DI&quot;,
+    &quot;cmd.online.tag&quot;: &quot;bas.1f.dr01.online&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 1F 大廳 - 大廳大門&quot;,
+  &quot;environment&quot;: &quot;indoor&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;DR01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（門禁，2點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-yellow" data-floor="1F" data-color="yellow">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_7"> <strong>#07 [1F] 共用電梯（跨三層）</strong> <span class="badge">EL01</span></label> <span class="badge badge-yellow">🟨 黃底</span>
+          <div class="device-meta">系統：電梯 ｜ 類別：<code>ELEVATOR_PANEL</code> (🛗 電梯控制盤) ｜ 位置：<code>C_1F_P01</code> (1F 大廳) ｜ 點位數：5</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_7', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_7')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.1f.el01.floor</code>, <code>bas.1f.el01.direction</code>, <code>bas.1f.el01.door</code>, <code>bas.1f.el01.moving</code>, <code>bas.1f.el01.fault</code></div>
+      <div id="wrap_7" class="json-wrap" style="display:none;">
+        <pre id="json_7">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_1F_EL01&quot;,
+  &quot;categoryId&quot;: &quot;ELEVATOR_PANEL&quot;,
+  &quot;catalogId&quot;: &quot;BAS_1F_EL01&quot;,
+  &quot;displayName&quot;: &quot;1F 共用電梯（跨三層） (EL01)&quot;,
+  &quot;locationId&quot;: &quot;C_1F_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.floor.tag&quot;: &quot;bas.1f.el01.floor&quot;,
+    &quot;cmd.floor.tag&quot;: &quot;bas.1f.el01.floor&quot;,
+    &quot;map.direction.tag&quot;: &quot;bas.1f.el01.direction&quot;,
+    &quot;cmd.direction.tag&quot;: &quot;bas.1f.el01.direction&quot;,
+    &quot;map.door.tag&quot;: &quot;bas.1f.el01.door&quot;,
+    &quot;cmd.door.tag&quot;: &quot;bas.1f.el01.door&quot;,
+    &quot;map.moving.tag&quot;: &quot;bas.1f.el01.moving&quot;,
+    &quot;map.moving.type&quot;: &quot;DI&quot;,
+    &quot;cmd.moving.tag&quot;: &quot;bas.1f.el01.moving&quot;,
+    &quot;map.fault.tag&quot;: &quot;bas.1f.el01.fault&quot;,
+    &quot;map.fault.type&quot;: &quot;DI&quot;,
+    &quot;cmd.fault.tag&quot;: &quot;bas.1f.el01.fault&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 1F 大廳 - 共用電梯（跨三層）&quot;,
+  &quot;environment&quot;: &quot;indoor&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;EL01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（電梯，5點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-blue" data-floor="1F" data-color="blue">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_8"> <strong>#08 [1F] 消防受信狀態</strong> <span class="badge">FACP01</span></label> <span class="badge badge-blue">🟦 藍底</span>
+          <div class="device-meta">系統：消防 ｜ 類別：<code>ACCESS_CONTROL</code> (🚪 門禁控制盤) ｜ 位置：<code>C_1F_P01</code> (1F 大廳) ｜ 點位數：3</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_8', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_8')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.1f.facp01.fire</code>, <code>bas.1f.facp01.fault</code>, <code>bas.1f.facp01.online</code></div>
+      <div id="wrap_8" class="json-wrap" style="display:none;">
+        <pre id="json_8">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_1F_FACP01&quot;,
+  &quot;categoryId&quot;: &quot;ACCESS_CONTROL&quot;,
+  &quot;catalogId&quot;: &quot;BAS_1F_FACP01&quot;,
+  &quot;displayName&quot;: &quot;1F 消防受信狀態 (FACP01)&quot;,
+  &quot;locationId&quot;: &quot;C_1F_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.fire.tag&quot;: &quot;bas.1f.facp01.fire&quot;,
+    &quot;map.fire.type&quot;: &quot;DI&quot;,
+    &quot;cmd.fire.tag&quot;: &quot;bas.1f.facp01.fire&quot;,
+    &quot;map.fault.tag&quot;: &quot;bas.1f.facp01.fault&quot;,
+    &quot;map.fault.type&quot;: &quot;DI&quot;,
+    &quot;cmd.fault.tag&quot;: &quot;bas.1f.facp01.fault&quot;,
+    &quot;map.online.tag&quot;: &quot;bas.1f.facp01.online&quot;,
+    &quot;map.online.type&quot;: &quot;DI&quot;,
+    &quot;cmd.online.tag&quot;: &quot;bas.1f.facp01.online&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 1F 大廳 - 消防受信狀態&quot;,
+  &quot;environment&quot;: &quot;indoor&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;FACP01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（消防，3點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-yellow" data-floor="B1F" data-color="yellow">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_9"> <strong>#09 [B1F] 停車場照明</strong> <span class="badge">LT01</span></label> <span class="badge badge-yellow">🟨 黃底</span>
+          <div class="device-meta">系統：照明 ｜ 類別：<code>LIGHT_SENSOR</code> (💡 光感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：7</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_9', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_9')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.lt01.command</code>, <code>bas.b1f.lt01.running</code>, <code>bas.b1f.lt01.mode</code>, <code>bas.b1f.lt01.fault</code>, <code>bas.b1f.lt01.brightness</code>, <code>bas.b1f.lt01.power</code>, <code>bas.b1f.lt01.energy</code></div>
+      <div id="wrap_9" class="json-wrap" style="display:none;">
+        <pre id="json_9">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_LT01&quot;,
+  &quot;categoryId&quot;: &quot;LIGHT_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_LT01&quot;,
+  &quot;displayName&quot;: &quot;B1F 停車場照明 (LT01)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.command.tag&quot;: &quot;bas.b1f.lt01.command&quot;,
+    &quot;map.command.type&quot;: &quot;DI&quot;,
+    &quot;cmd.command.tag&quot;: &quot;bas.b1f.lt01.command&quot;,
+    &quot;map.running.tag&quot;: &quot;bas.b1f.lt01.running&quot;,
+    &quot;map.running.type&quot;: &quot;DI&quot;,
+    &quot;cmd.running.tag&quot;: &quot;bas.b1f.lt01.running&quot;,
+    &quot;map.mode.tag&quot;: &quot;bas.b1f.lt01.mode&quot;,
+    &quot;cmd.mode.tag&quot;: &quot;bas.b1f.lt01.mode&quot;,
+    &quot;map.fault.tag&quot;: &quot;bas.b1f.lt01.fault&quot;,
+    &quot;map.fault.type&quot;: &quot;DI&quot;,
+    &quot;cmd.fault.tag&quot;: &quot;bas.b1f.lt01.fault&quot;,
+    &quot;map.brightness.tag&quot;: &quot;bas.b1f.lt01.brightness&quot;,
+    &quot;map.brightness.unit&quot;: &quot;%&quot;,
+    &quot;cmd.brightness.tag&quot;: &quot;bas.b1f.lt01.brightness&quot;,
+    &quot;map.power.tag&quot;: &quot;bas.b1f.lt01.power&quot;,
+    &quot;map.power.unit&quot;: &quot;kW&quot;,
+    &quot;cmd.power.tag&quot;: &quot;bas.b1f.lt01.power&quot;,
+    &quot;map.energy.tag&quot;: &quot;bas.b1f.lt01.energy&quot;,
+    &quot;map.energy.unit&quot;: &quot;kWh&quot;,
+    &quot;cmd.energy.tag&quot;: &quot;bas.b1f.lt01.energy&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 停車場照明&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;LT01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（照明，7點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_10"> <strong>#10 [B1F] 車道照明</strong> <span class="badge">LT02</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：照明 ｜ 類別：<code>LIGHT_SENSOR</code> (💡 光感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：7</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_10', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_10')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.lt02.command</code>, <code>bas.b1f.lt02.running</code>, <code>bas.b1f.lt02.mode</code>, <code>bas.b1f.lt02.fault</code>, <code>bas.b1f.lt02.brightness</code>, <code>bas.b1f.lt02.power</code>, <code>bas.b1f.lt02.energy</code></div>
+      <div id="wrap_10" class="json-wrap" style="display:none;">
+        <pre id="json_10">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_LT02&quot;,
+  &quot;categoryId&quot;: &quot;LIGHT_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_LT02&quot;,
+  &quot;displayName&quot;: &quot;B1F 車道照明 (LT02)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.command.tag&quot;: &quot;bas.b1f.lt02.command&quot;,
+    &quot;map.command.type&quot;: &quot;DI&quot;,
+    &quot;cmd.command.tag&quot;: &quot;bas.b1f.lt02.command&quot;,
+    &quot;map.running.tag&quot;: &quot;bas.b1f.lt02.running&quot;,
+    &quot;map.running.type&quot;: &quot;DI&quot;,
+    &quot;cmd.running.tag&quot;: &quot;bas.b1f.lt02.running&quot;,
+    &quot;map.mode.tag&quot;: &quot;bas.b1f.lt02.mode&quot;,
+    &quot;cmd.mode.tag&quot;: &quot;bas.b1f.lt02.mode&quot;,
+    &quot;map.fault.tag&quot;: &quot;bas.b1f.lt02.fault&quot;,
+    &quot;map.fault.type&quot;: &quot;DI&quot;,
+    &quot;cmd.fault.tag&quot;: &quot;bas.b1f.lt02.fault&quot;,
+    &quot;map.brightness.tag&quot;: &quot;bas.b1f.lt02.brightness&quot;,
+    &quot;map.brightness.unit&quot;: &quot;%&quot;,
+    &quot;cmd.brightness.tag&quot;: &quot;bas.b1f.lt02.brightness&quot;,
+    &quot;map.power.tag&quot;: &quot;bas.b1f.lt02.power&quot;,
+    &quot;map.power.unit&quot;: &quot;kW&quot;,
+    &quot;cmd.power.tag&quot;: &quot;bas.b1f.lt02.power&quot;,
+    &quot;map.energy.tag&quot;: &quot;bas.b1f.lt02.energy&quot;,
+    &quot;map.energy.unit&quot;: &quot;kWh&quot;,
+    &quot;cmd.energy.tag&quot;: &quot;bas.b1f.lt02.energy&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車道照明&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;LT02&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（照明，7點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-yellow" data-floor="B1F" data-color="yellow">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_11"> <strong>#11 [B1F] 停車場CO感測器</strong> <span class="badge">CO01</span></label> <span class="badge badge-yellow">🟨 黃底</span>
+          <div class="device-meta">系統：環境 ｜ 類別：<code>CO2_SENSOR</code> (💨 CO₂ 感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：2</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_11', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_11')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.co01.co</code>, <code>bas.b1f.co01.fault</code></div>
+      <div id="wrap_11" class="json-wrap" style="display:none;">
+        <pre id="json_11">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_CO01&quot;,
+  &quot;categoryId&quot;: &quot;CO2_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_CO01&quot;,
+  &quot;displayName&quot;: &quot;B1F 停車場CO感測器 (CO01)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.co.tag&quot;: &quot;bas.b1f.co01.co&quot;,
+    &quot;map.co.unit&quot;: &quot;ppm&quot;,
+    &quot;cmd.co.tag&quot;: &quot;bas.b1f.co01.co&quot;,
+    &quot;map.fault.tag&quot;: &quot;bas.b1f.co01.fault&quot;,
+    &quot;map.fault.type&quot;: &quot;DI&quot;,
+    &quot;cmd.fault.tag&quot;: &quot;bas.b1f.co01.fault&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 停車場CO感測器&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;CO01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（環境，2點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-blue" data-floor="B1F" data-color="blue">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_12"> <strong>#12 [B1F] 停車場排風機</strong> <span class="badge">EF01</span></label> <span class="badge badge-blue">🟦 藍底</span>
+          <div class="device-meta">系統：通風 ｜ 類別：<code>FAN_ACTUATOR</code> (🌀 風扇致動器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：7</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_12', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_12')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ef01.command</code>, <code>bas.b1f.ef01.running</code>, <code>bas.b1f.ef01.mode</code>, <code>bas.b1f.ef01.fault</code>, <code>bas.b1f.ef01.runtime</code>, <code>bas.b1f.ef01.frequency</code>, <code>bas.b1f.ef01.power</code></div>
+      <div id="wrap_12" class="json-wrap" style="display:none;">
+        <pre id="json_12">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_EF01&quot;,
+  &quot;categoryId&quot;: &quot;FAN_ACTUATOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_EF01&quot;,
+  &quot;displayName&quot;: &quot;B1F 停車場排風機 (EF01)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.command.tag&quot;: &quot;bas.b1f.ef01.command&quot;,
+    &quot;map.command.type&quot;: &quot;DI&quot;,
+    &quot;cmd.command.tag&quot;: &quot;bas.b1f.ef01.command&quot;,
+    &quot;map.running.tag&quot;: &quot;bas.b1f.ef01.running&quot;,
+    &quot;map.running.type&quot;: &quot;DI&quot;,
+    &quot;cmd.running.tag&quot;: &quot;bas.b1f.ef01.running&quot;,
+    &quot;map.mode.tag&quot;: &quot;bas.b1f.ef01.mode&quot;,
+    &quot;cmd.mode.tag&quot;: &quot;bas.b1f.ef01.mode&quot;,
+    &quot;map.fault.tag&quot;: &quot;bas.b1f.ef01.fault&quot;,
+    &quot;map.fault.type&quot;: &quot;DI&quot;,
+    &quot;cmd.fault.tag&quot;: &quot;bas.b1f.ef01.fault&quot;,
+    &quot;map.runtime.tag&quot;: &quot;bas.b1f.ef01.runtime&quot;,
+    &quot;map.runtime.unit&quot;: &quot;h&quot;,
+    &quot;cmd.runtime.tag&quot;: &quot;bas.b1f.ef01.runtime&quot;,
+    &quot;map.frequency.tag&quot;: &quot;bas.b1f.ef01.frequency&quot;,
+    &quot;map.frequency.unit&quot;: &quot;Hz&quot;,
+    &quot;cmd.frequency.tag&quot;: &quot;bas.b1f.ef01.frequency&quot;,
+    &quot;map.power.tag&quot;: &quot;bas.b1f.ef01.power&quot;,
+    &quot;map.power.unit&quot;: &quot;kW&quot;,
+    &quot;cmd.power.tag&quot;: &quot;bas.b1f.ef01.power&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 停車場排風機&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;EF01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（通風，7點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_13"> <strong>#13 [B1F] 停車場送風機</strong> <span class="badge">SF01</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：通風 ｜ 類別：<code>FAN_ACTUATOR</code> (🌀 風扇致動器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：5</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_13', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_13')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.sf01.command</code>, <code>bas.b1f.sf01.running</code>, <code>bas.b1f.sf01.mode</code>, <code>bas.b1f.sf01.fault</code>, <code>bas.b1f.sf01.runtime</code></div>
+      <div id="wrap_13" class="json-wrap" style="display:none;">
+        <pre id="json_13">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_SF01&quot;,
+  &quot;categoryId&quot;: &quot;FAN_ACTUATOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_SF01&quot;,
+  &quot;displayName&quot;: &quot;B1F 停車場送風機 (SF01)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.command.tag&quot;: &quot;bas.b1f.sf01.command&quot;,
+    &quot;map.command.type&quot;: &quot;DI&quot;,
+    &quot;cmd.command.tag&quot;: &quot;bas.b1f.sf01.command&quot;,
+    &quot;map.running.tag&quot;: &quot;bas.b1f.sf01.running&quot;,
+    &quot;map.running.type&quot;: &quot;DI&quot;,
+    &quot;cmd.running.tag&quot;: &quot;bas.b1f.sf01.running&quot;,
+    &quot;map.mode.tag&quot;: &quot;bas.b1f.sf01.mode&quot;,
+    &quot;cmd.mode.tag&quot;: &quot;bas.b1f.sf01.mode&quot;,
+    &quot;map.fault.tag&quot;: &quot;bas.b1f.sf01.fault&quot;,
+    &quot;map.fault.type&quot;: &quot;DI&quot;,
+    &quot;cmd.fault.tag&quot;: &quot;bas.b1f.sf01.fault&quot;,
+    &quot;map.runtime.tag&quot;: &quot;bas.b1f.sf01.runtime&quot;,
+    &quot;map.runtime.unit&quot;: &quot;h&quot;,
+    &quot;cmd.runtime.tag&quot;: &quot;bas.b1f.sf01.runtime&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 停車場送風機&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;SF01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（通風，5點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_14"> <strong>#14 [B1F] 停車位統計</strong> <span class="badge">PK01</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：4</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_14', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_14')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.pk01.capacity</code>, <code>bas.b1f.pk01.occupied</code>, <code>bas.b1f.pk01.available</code>, <code>bas.b1f.pk01.occupancy</code></div>
+      <div id="wrap_14" class="json-wrap" style="display:none;">
+        <pre id="json_14">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PK01&quot;,
+  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_PK01&quot;,
+  &quot;displayName&quot;: &quot;B1F 停車位統計 (PK01)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.capacity.tag&quot;: &quot;bas.b1f.pk01.capacity&quot;,
+    &quot;map.capacity.unit&quot;: &quot;位&quot;,
+    &quot;cmd.capacity.tag&quot;: &quot;bas.b1f.pk01.capacity&quot;,
+    &quot;map.occupied.tag&quot;: &quot;bas.b1f.pk01.occupied&quot;,
+    &quot;map.occupied.unit&quot;: &quot;位&quot;,
+    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.pk01.occupied&quot;,
+    &quot;map.available.tag&quot;: &quot;bas.b1f.pk01.available&quot;,
+    &quot;map.available.unit&quot;: &quot;位&quot;,
+    &quot;cmd.available.tag&quot;: &quot;bas.b1f.pk01.available&quot;,
+    &quot;map.occupancy.tag&quot;: &quot;bas.b1f.pk01.occupancy&quot;,
+    &quot;map.occupancy.unit&quot;: &quot;%&quot;,
+    &quot;cmd.occupancy.tag&quot;: &quot;bas.b1f.pk01.occupancy&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 停車位統計&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PK01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，4點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_15"> <strong>#15 [B1F] 車位01</strong> <span class="badge">PS01</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_15', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_15')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ps01.occupied</code></div>
+      <div id="wrap_15" class="json-wrap" style="display:none;">
+        <pre id="json_15">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS01&quot;,
+  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_PS01&quot;,
+  &quot;displayName&quot;: &quot;B1F 車位01 (PS01)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps01.occupied&quot;,
+    &quot;map.occupied.type&quot;: &quot;DI&quot;,
+    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps01.occupied&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位01&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PS01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_16"> <strong>#16 [B1F] 車位02</strong> <span class="badge">PS02</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_16', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_16')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ps02.occupied</code></div>
+      <div id="wrap_16" class="json-wrap" style="display:none;">
+        <pre id="json_16">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS02&quot;,
+  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_PS02&quot;,
+  &quot;displayName&quot;: &quot;B1F 車位02 (PS02)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps02.occupied&quot;,
+    &quot;map.occupied.type&quot;: &quot;DI&quot;,
+    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps02.occupied&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位02&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PS02&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_17"> <strong>#17 [B1F] 車位03</strong> <span class="badge">PS03</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_17', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_17')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ps03.occupied</code></div>
+      <div id="wrap_17" class="json-wrap" style="display:none;">
+        <pre id="json_17">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS03&quot;,
+  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_PS03&quot;,
+  &quot;displayName&quot;: &quot;B1F 車位03 (PS03)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps03.occupied&quot;,
+    &quot;map.occupied.type&quot;: &quot;DI&quot;,
+    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps03.occupied&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位03&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PS03&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_18"> <strong>#18 [B1F] 車位04</strong> <span class="badge">PS04</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_18', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_18')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ps04.occupied</code></div>
+      <div id="wrap_18" class="json-wrap" style="display:none;">
+        <pre id="json_18">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS04&quot;,
+  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_PS04&quot;,
+  &quot;displayName&quot;: &quot;B1F 車位04 (PS04)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps04.occupied&quot;,
+    &quot;map.occupied.type&quot;: &quot;DI&quot;,
+    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps04.occupied&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位04&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PS04&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_19"> <strong>#19 [B1F] 車位05</strong> <span class="badge">PS05</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_19', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_19')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ps05.occupied</code></div>
+      <div id="wrap_19" class="json-wrap" style="display:none;">
+        <pre id="json_19">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS05&quot;,
+  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_PS05&quot;,
+  &quot;displayName&quot;: &quot;B1F 車位05 (PS05)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps05.occupied&quot;,
+    &quot;map.occupied.type&quot;: &quot;DI&quot;,
+    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps05.occupied&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位05&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PS05&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_20"> <strong>#20 [B1F] 車位06</strong> <span class="badge">PS06</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_20', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_20')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ps06.occupied</code></div>
+      <div id="wrap_20" class="json-wrap" style="display:none;">
+        <pre id="json_20">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS06&quot;,
+  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_PS06&quot;,
+  &quot;displayName&quot;: &quot;B1F 車位06 (PS06)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps06.occupied&quot;,
+    &quot;map.occupied.type&quot;: &quot;DI&quot;,
+    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps06.occupied&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位06&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PS06&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_21"> <strong>#21 [B1F] 車位07</strong> <span class="badge">PS07</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_21', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_21')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ps07.occupied</code></div>
+      <div id="wrap_21" class="json-wrap" style="display:none;">
+        <pre id="json_21">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS07&quot;,
+  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_PS07&quot;,
+  &quot;displayName&quot;: &quot;B1F 車位07 (PS07)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps07.occupied&quot;,
+    &quot;map.occupied.type&quot;: &quot;DI&quot;,
+    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps07.occupied&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位07&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PS07&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_22"> <strong>#22 [B1F] 車位08</strong> <span class="badge">PS08</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_22', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_22')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ps08.occupied</code></div>
+      <div id="wrap_22" class="json-wrap" style="display:none;">
+        <pre id="json_22">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS08&quot;,
+  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_PS08&quot;,
+  &quot;displayName&quot;: &quot;B1F 車位08 (PS08)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps08.occupied&quot;,
+    &quot;map.occupied.type&quot;: &quot;DI&quot;,
+    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps08.occupied&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位08&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PS08&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_23"> <strong>#23 [B1F] 車位09</strong> <span class="badge">PS09</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_23', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_23')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ps09.occupied</code></div>
+      <div id="wrap_23" class="json-wrap" style="display:none;">
+        <pre id="json_23">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS09&quot;,
+  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_PS09&quot;,
+  &quot;displayName&quot;: &quot;B1F 車位09 (PS09)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps09.occupied&quot;,
+    &quot;map.occupied.type&quot;: &quot;DI&quot;,
+    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps09.occupied&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位09&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PS09&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_24"> <strong>#24 [B1F] 車位10</strong> <span class="badge">PS10</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_24', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_24')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ps10.occupied</code></div>
+      <div id="wrap_24" class="json-wrap" style="display:none;">
+        <pre id="json_24">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS10&quot;,
+  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_PS10&quot;,
+  &quot;displayName&quot;: &quot;B1F 車位10 (PS10)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps10.occupied&quot;,
+    &quot;map.occupied.type&quot;: &quot;DI&quot;,
+    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps10.occupied&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位10&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PS10&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_25"> <strong>#25 [B1F] 車位11</strong> <span class="badge">PS11</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_25', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_25')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ps11.occupied</code></div>
+      <div id="wrap_25" class="json-wrap" style="display:none;">
+        <pre id="json_25">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS11&quot;,
+  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_PS11&quot;,
+  &quot;displayName&quot;: &quot;B1F 車位11 (PS11)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps11.occupied&quot;,
+    &quot;map.occupied.type&quot;: &quot;DI&quot;,
+    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps11.occupied&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位11&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PS11&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_26"> <strong>#26 [B1F] 車位12</strong> <span class="badge">PS12</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_26', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_26')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ps12.occupied</code></div>
+      <div id="wrap_26" class="json-wrap" style="display:none;">
+        <pre id="json_26">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS12&quot;,
+  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_PS12&quot;,
+  &quot;displayName&quot;: &quot;B1F 車位12 (PS12)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps12.occupied&quot;,
+    &quot;map.occupied.type&quot;: &quot;DI&quot;,
+    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps12.occupied&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位12&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PS12&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_27"> <strong>#27 [B1F] 車位13</strong> <span class="badge">PS13</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_27', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_27')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ps13.occupied</code></div>
+      <div id="wrap_27" class="json-wrap" style="display:none;">
+        <pre id="json_27">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS13&quot;,
+  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_PS13&quot;,
+  &quot;displayName&quot;: &quot;B1F 車位13 (PS13)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps13.occupied&quot;,
+    &quot;map.occupied.type&quot;: &quot;DI&quot;,
+    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps13.occupied&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位13&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PS13&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_28"> <strong>#28 [B1F] 車位14</strong> <span class="badge">PS14</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_28', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_28')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ps14.occupied</code></div>
+      <div id="wrap_28" class="json-wrap" style="display:none;">
+        <pre id="json_28">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS14&quot;,
+  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_PS14&quot;,
+  &quot;displayName&quot;: &quot;B1F 車位14 (PS14)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps14.occupied&quot;,
+    &quot;map.occupied.type&quot;: &quot;DI&quot;,
+    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps14.occupied&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位14&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PS14&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_29"> <strong>#29 [B1F] 車位15</strong> <span class="badge">PS15</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_29', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_29')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ps15.occupied</code></div>
+      <div id="wrap_29" class="json-wrap" style="display:none;">
+        <pre id="json_29">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS15&quot;,
+  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_PS15&quot;,
+  &quot;displayName&quot;: &quot;B1F 車位15 (PS15)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps15.occupied&quot;,
+    &quot;map.occupied.type&quot;: &quot;DI&quot;,
+    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps15.occupied&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位15&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PS15&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_30"> <strong>#30 [B1F] 車位16</strong> <span class="badge">PS16</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_30', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_30')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ps16.occupied</code></div>
+      <div id="wrap_30" class="json-wrap" style="display:none;">
+        <pre id="json_30">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS16&quot;,
+  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_PS16&quot;,
+  &quot;displayName&quot;: &quot;B1F 車位16 (PS16)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps16.occupied&quot;,
+    &quot;map.occupied.type&quot;: &quot;DI&quot;,
+    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps16.occupied&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位16&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PS16&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_31"> <strong>#31 [B1F] 車位17</strong> <span class="badge">PS17</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_31', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_31')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ps17.occupied</code></div>
+      <div id="wrap_31" class="json-wrap" style="display:none;">
+        <pre id="json_31">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS17&quot;,
+  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_PS17&quot;,
+  &quot;displayName&quot;: &quot;B1F 車位17 (PS17)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps17.occupied&quot;,
+    &quot;map.occupied.type&quot;: &quot;DI&quot;,
+    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps17.occupied&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位17&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PS17&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_32"> <strong>#32 [B1F] 車位18</strong> <span class="badge">PS18</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_32', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_32')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ps18.occupied</code></div>
+      <div id="wrap_32" class="json-wrap" style="display:none;">
+        <pre id="json_32">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS18&quot;,
+  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_PS18&quot;,
+  &quot;displayName&quot;: &quot;B1F 車位18 (PS18)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps18.occupied&quot;,
+    &quot;map.occupied.type&quot;: &quot;DI&quot;,
+    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps18.occupied&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位18&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PS18&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_33"> <strong>#33 [B1F] 車位19</strong> <span class="badge">PS19</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_33', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_33')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ps19.occupied</code></div>
+      <div id="wrap_33" class="json-wrap" style="display:none;">
+        <pre id="json_33">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS19&quot;,
+  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_PS19&quot;,
+  &quot;displayName&quot;: &quot;B1F 車位19 (PS19)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps19.occupied&quot;,
+    &quot;map.occupied.type&quot;: &quot;DI&quot;,
+    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps19.occupied&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位19&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PS19&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_34"> <strong>#34 [B1F] 車位20</strong> <span class="badge">PS20</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_34', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_34')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ps20.occupied</code></div>
+      <div id="wrap_34" class="json-wrap" style="display:none;">
+        <pre id="json_34">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS20&quot;,
+  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_PS20&quot;,
+  &quot;displayName&quot;: &quot;B1F 車位20 (PS20)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps20.occupied&quot;,
+    &quot;map.occupied.type&quot;: &quot;DI&quot;,
+    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps20.occupied&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位20&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PS20&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_35"> <strong>#35 [B1F] 車道柵欄機</strong> <span class="badge">GT01</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>ACCESS_CONTROL</code> (🚪 門禁控制盤) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：3</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_35', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_35')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.gt01.open</code>, <code>bas.b1f.gt01.vehicle</code>, <code>bas.b1f.gt01.fault</code></div>
+      <div id="wrap_35" class="json-wrap" style="display:none;">
+        <pre id="json_35">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_GT01&quot;,
+  &quot;categoryId&quot;: &quot;ACCESS_CONTROL&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_GT01&quot;,
+  &quot;displayName&quot;: &quot;B1F 車道柵欄機 (GT01)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.open.tag&quot;: &quot;bas.b1f.gt01.open&quot;,
+    &quot;map.open.type&quot;: &quot;DI&quot;,
+    &quot;cmd.open.tag&quot;: &quot;bas.b1f.gt01.open&quot;,
+    &quot;map.vehicle.tag&quot;: &quot;bas.b1f.gt01.vehicle&quot;,
+    &quot;map.vehicle.type&quot;: &quot;DI&quot;,
+    &quot;cmd.vehicle.tag&quot;: &quot;bas.b1f.gt01.vehicle&quot;,
+    &quot;map.fault.tag&quot;: &quot;bas.b1f.gt01.fault&quot;,
+    &quot;map.fault.type&quot;: &quot;DI&quot;,
+    &quot;cmd.fault.tag&quot;: &quot;bas.b1f.gt01.fault&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車道柵欄機&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;GT01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（停車，3點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-yellow" data-floor="B1F" data-color="yellow">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_36"> <strong>#36 [B1F] 電動車充電樁</strong> <span class="badge">EV01</span></label> <span class="badge badge-yellow">🟨 黃底</span>
+          <div class="device-meta">系統：充電 ｜ 類別：<code>SMART_METER</code> (⚡ 智慧電表) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：5</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_36', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_36')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.ev01.state</code>, <code>bas.b1f.ev01.enable</code>, <code>bas.b1f.ev01.power</code>, <code>bas.b1f.ev01.energy</code>, <code>bas.b1f.ev01.fault</code></div>
+      <div id="wrap_36" class="json-wrap" style="display:none;">
+        <pre id="json_36">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_EV01&quot;,
+  &quot;categoryId&quot;: &quot;SMART_METER&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_EV01&quot;,
+  &quot;displayName&quot;: &quot;B1F 電動車充電樁 (EV01)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.state.tag&quot;: &quot;bas.b1f.ev01.state&quot;,
+    &quot;cmd.state.tag&quot;: &quot;bas.b1f.ev01.state&quot;,
+    &quot;map.enable.tag&quot;: &quot;bas.b1f.ev01.enable&quot;,
+    &quot;map.enable.type&quot;: &quot;DI&quot;,
+    &quot;cmd.enable.tag&quot;: &quot;bas.b1f.ev01.enable&quot;,
+    &quot;map.power.tag&quot;: &quot;bas.b1f.ev01.power&quot;,
+    &quot;map.power.unit&quot;: &quot;kW&quot;,
+    &quot;cmd.power.tag&quot;: &quot;bas.b1f.ev01.power&quot;,
+    &quot;map.energy.tag&quot;: &quot;bas.b1f.ev01.energy&quot;,
+    &quot;map.energy.unit&quot;: &quot;kWh&quot;,
+    &quot;cmd.energy.tag&quot;: &quot;bas.b1f.ev01.energy&quot;,
+    &quot;map.fault.tag&quot;: &quot;bas.b1f.ev01.fault&quot;,
+    &quot;map.fault.type&quot;: &quot;DI&quot;,
+    &quot;cmd.fault.tag&quot;: &quot;bas.b1f.ev01.fault&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 電動車充電樁&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;EV01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（充電，5點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_37"> <strong>#37 [B1F] B1F集水坑</strong> <span class="badge">SP01</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：排水 ｜ 類別：<code>ENVIRONMENT_SENSOR</code> (🌿 環境感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_37', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_37')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.sp01.level</code></div>
+      <div id="wrap_37" class="json-wrap" style="display:none;">
+        <pre id="json_37">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_SP01&quot;,
+  &quot;categoryId&quot;: &quot;ENVIRONMENT_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_SP01&quot;,
+  &quot;displayName&quot;: &quot;B1F B1F集水坑 (SP01)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.level.tag&quot;: &quot;bas.b1f.sp01.level&quot;,
+    &quot;map.level.unit&quot;: &quot;%&quot;,
+    &quot;cmd.level.tag&quot;: &quot;bas.b1f.sp01.level&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - B1F集水坑&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;SP01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（排水，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B1F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_38"> <strong>#38 [B1F] B1F集水坑排水泵</strong> <span class="badge">SP01P</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：排水 ｜ 類別：<code>FAN_ACTUATOR</code> (🌀 風扇致動器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：5</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_38', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_38')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.sp01p.command</code>, <code>bas.b1f.sp01p.running</code>, <code>bas.b1f.sp01p.mode</code>, <code>bas.b1f.sp01p.fault</code>, <code>bas.b1f.sp01p.runtime</code></div>
+      <div id="wrap_38" class="json-wrap" style="display:none;">
+        <pre id="json_38">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_SP01P&quot;,
+  &quot;categoryId&quot;: &quot;FAN_ACTUATOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_SP01P&quot;,
+  &quot;displayName&quot;: &quot;B1F B1F集水坑排水泵 (SP01P)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.command.tag&quot;: &quot;bas.b1f.sp01p.command&quot;,
+    &quot;map.command.type&quot;: &quot;DI&quot;,
+    &quot;cmd.command.tag&quot;: &quot;bas.b1f.sp01p.command&quot;,
+    &quot;map.running.tag&quot;: &quot;bas.b1f.sp01p.running&quot;,
+    &quot;map.running.type&quot;: &quot;DI&quot;,
+    &quot;cmd.running.tag&quot;: &quot;bas.b1f.sp01p.running&quot;,
+    &quot;map.mode.tag&quot;: &quot;bas.b1f.sp01p.mode&quot;,
+    &quot;cmd.mode.tag&quot;: &quot;bas.b1f.sp01p.mode&quot;,
+    &quot;map.fault.tag&quot;: &quot;bas.b1f.sp01p.fault&quot;,
+    &quot;map.fault.type&quot;: &quot;DI&quot;,
+    &quot;cmd.fault.tag&quot;: &quot;bas.b1f.sp01p.fault&quot;,
+    &quot;map.runtime.tag&quot;: &quot;bas.b1f.sp01p.runtime&quot;,
+    &quot;map.runtime.unit&quot;: &quot;h&quot;,
+    &quot;cmd.runtime.tag&quot;: &quot;bas.b1f.sp01p.runtime&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - B1F集水坑排水泵&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;SP01P&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（排水，5點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-yellow" data-floor="B1F" data-color="yellow">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_39"> <strong>#39 [B1F] 停車區域電表</strong> <span class="badge">EM01</span></label> <span class="badge badge-yellow">🟨 黃底</span>
+          <div class="device-meta">系統：電力 ｜ 類別：<code>SMART_METER</code> (⚡ 智慧電表) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：5</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_39', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_39')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b1f.em01.voltage</code>, <code>bas.b1f.em01.current</code>, <code>bas.b1f.em01.power</code>, <code>bas.b1f.em01.pf</code>, <code>bas.b1f.em01.energy</code></div>
+      <div id="wrap_39" class="json-wrap" style="display:none;">
+        <pre id="json_39">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B1F_EM01&quot;,
+  &quot;categoryId&quot;: &quot;SMART_METER&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B1F_EM01&quot;,
+  &quot;displayName&quot;: &quot;B1F 停車區域電表 (EM01)&quot;,
+  &quot;locationId&quot;: &quot;C_B1_P01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.voltage.tag&quot;: &quot;bas.b1f.em01.voltage&quot;,
+    &quot;map.voltage.unit&quot;: &quot;V&quot;,
+    &quot;cmd.voltage.tag&quot;: &quot;bas.b1f.em01.voltage&quot;,
+    &quot;map.current.tag&quot;: &quot;bas.b1f.em01.current&quot;,
+    &quot;map.current.unit&quot;: &quot;A&quot;,
+    &quot;cmd.current.tag&quot;: &quot;bas.b1f.em01.current&quot;,
+    &quot;map.power.tag&quot;: &quot;bas.b1f.em01.power&quot;,
+    &quot;map.power.unit&quot;: &quot;kW&quot;,
+    &quot;cmd.power.tag&quot;: &quot;bas.b1f.em01.power&quot;,
+    &quot;map.pf.tag&quot;: &quot;bas.b1f.em01.pf&quot;,
+    &quot;cmd.pf.tag&quot;: &quot;bas.b1f.em01.pf&quot;,
+    &quot;map.energy.tag&quot;: &quot;bas.b1f.em01.energy&quot;,
+    &quot;map.energy.unit&quot;: &quot;kWh&quot;,
+    &quot;cmd.energy.tag&quot;: &quot;bas.b1f.em01.energy&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 停車區域電表&quot;,
+  &quot;environment&quot;: &quot;parking&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;EM01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（電力，5點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B2F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_40"> <strong>#40 [B2F] 生活用水水箱</strong> <span class="badge">TK01</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：給水 ｜ 類別：<code>ENVIRONMENT_SENSOR</code> (🌿 環境感測器) ｜ 位置：<code>C_B2_M01</code> (B2F 機房) ｜ 點位數：3</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_40', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_40')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b2f.tk01.level</code>, <code>bas.b2f.tk01.volume</code>, <code>bas.b2f.tk01.fill_valve</code></div>
+      <div id="wrap_40" class="json-wrap" style="display:none;">
+        <pre id="json_40">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B2F_TK01&quot;,
+  &quot;categoryId&quot;: &quot;ENVIRONMENT_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B2F_TK01&quot;,
+  &quot;displayName&quot;: &quot;B2F 生活用水水箱 (TK01)&quot;,
+  &quot;locationId&quot;: &quot;C_B2_M01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.level.tag&quot;: &quot;bas.b2f.tk01.level&quot;,
+    &quot;map.level.unit&quot;: &quot;%&quot;,
+    &quot;cmd.level.tag&quot;: &quot;bas.b2f.tk01.level&quot;,
+    &quot;map.volume.tag&quot;: &quot;bas.b2f.tk01.volume&quot;,
+    &quot;map.volume.unit&quot;: &quot;m³&quot;,
+    &quot;cmd.volume.tag&quot;: &quot;bas.b2f.tk01.volume&quot;,
+    &quot;map.fill_valve.tag&quot;: &quot;bas.b2f.tk01.fill_valve&quot;,
+    &quot;map.fill_valve.type&quot;: &quot;DI&quot;,
+    &quot;cmd.fill_valve.tag&quot;: &quot;bas.b2f.tk01.fill_valve&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - 生活用水水箱&quot;,
+  &quot;environment&quot;: &quot;mechanical&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;TK01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（給水，3點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-yellow" data-floor="B2F" data-color="yellow">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_41"> <strong>#41 [B2F] 給水泵A</strong> <span class="badge">WP01</span></label> <span class="badge badge-yellow">🟨 黃底</span>
+          <div class="device-meta">系統：給水 ｜ 類別：<code>FAN_ACTUATOR</code> (🌀 風扇致動器) ｜ 位置：<code>C_B2_M01</code> (B2F 機房) ｜ 點位數：7</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_41', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_41')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b2f.wp01.command</code>, <code>bas.b2f.wp01.running</code>, <code>bas.b2f.wp01.mode</code>, <code>bas.b2f.wp01.fault</code>, <code>bas.b2f.wp01.runtime</code>, <code>bas.b2f.wp01.frequency</code>, <code>bas.b2f.wp01.power</code></div>
+      <div id="wrap_41" class="json-wrap" style="display:none;">
+        <pre id="json_41">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B2F_WP01&quot;,
+  &quot;categoryId&quot;: &quot;FAN_ACTUATOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B2F_WP01&quot;,
+  &quot;displayName&quot;: &quot;B2F 給水泵A (WP01)&quot;,
+  &quot;locationId&quot;: &quot;C_B2_M01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.command.tag&quot;: &quot;bas.b2f.wp01.command&quot;,
+    &quot;map.command.type&quot;: &quot;DI&quot;,
+    &quot;cmd.command.tag&quot;: &quot;bas.b2f.wp01.command&quot;,
+    &quot;map.running.tag&quot;: &quot;bas.b2f.wp01.running&quot;,
+    &quot;map.running.type&quot;: &quot;DI&quot;,
+    &quot;cmd.running.tag&quot;: &quot;bas.b2f.wp01.running&quot;,
+    &quot;map.mode.tag&quot;: &quot;bas.b2f.wp01.mode&quot;,
+    &quot;cmd.mode.tag&quot;: &quot;bas.b2f.wp01.mode&quot;,
+    &quot;map.fault.tag&quot;: &quot;bas.b2f.wp01.fault&quot;,
+    &quot;map.fault.type&quot;: &quot;DI&quot;,
+    &quot;cmd.fault.tag&quot;: &quot;bas.b2f.wp01.fault&quot;,
+    &quot;map.runtime.tag&quot;: &quot;bas.b2f.wp01.runtime&quot;,
+    &quot;map.runtime.unit&quot;: &quot;h&quot;,
+    &quot;cmd.runtime.tag&quot;: &quot;bas.b2f.wp01.runtime&quot;,
+    &quot;map.frequency.tag&quot;: &quot;bas.b2f.wp01.frequency&quot;,
+    &quot;map.frequency.unit&quot;: &quot;Hz&quot;,
+    &quot;cmd.frequency.tag&quot;: &quot;bas.b2f.wp01.frequency&quot;,
+    &quot;map.power.tag&quot;: &quot;bas.b2f.wp01.power&quot;,
+    &quot;map.power.unit&quot;: &quot;kW&quot;,
+    &quot;cmd.power.tag&quot;: &quot;bas.b2f.wp01.power&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - 給水泵A&quot;,
+  &quot;environment&quot;: &quot;mechanical&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;WP01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（給水，7點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-blue" data-floor="B2F" data-color="blue">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_42"> <strong>#42 [B2F] 給水泵B</strong> <span class="badge">WP02</span></label> <span class="badge badge-blue">🟦 藍底</span>
+          <div class="device-meta">系統：給水 ｜ 類別：<code>FAN_ACTUATOR</code> (🌀 風扇致動器) ｜ 位置：<code>C_B2_M01</code> (B2F 機房) ｜ 點位數：7</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_42', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_42')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b2f.wp02.command</code>, <code>bas.b2f.wp02.running</code>, <code>bas.b2f.wp02.mode</code>, <code>bas.b2f.wp02.fault</code>, <code>bas.b2f.wp02.runtime</code>, <code>bas.b2f.wp02.frequency</code>, <code>bas.b2f.wp02.power</code></div>
+      <div id="wrap_42" class="json-wrap" style="display:none;">
+        <pre id="json_42">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B2F_WP02&quot;,
+  &quot;categoryId&quot;: &quot;FAN_ACTUATOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B2F_WP02&quot;,
+  &quot;displayName&quot;: &quot;B2F 給水泵B (WP02)&quot;,
+  &quot;locationId&quot;: &quot;C_B2_M01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.command.tag&quot;: &quot;bas.b2f.wp02.command&quot;,
+    &quot;map.command.type&quot;: &quot;DI&quot;,
+    &quot;cmd.command.tag&quot;: &quot;bas.b2f.wp02.command&quot;,
+    &quot;map.running.tag&quot;: &quot;bas.b2f.wp02.running&quot;,
+    &quot;map.running.type&quot;: &quot;DI&quot;,
+    &quot;cmd.running.tag&quot;: &quot;bas.b2f.wp02.running&quot;,
+    &quot;map.mode.tag&quot;: &quot;bas.b2f.wp02.mode&quot;,
+    &quot;cmd.mode.tag&quot;: &quot;bas.b2f.wp02.mode&quot;,
+    &quot;map.fault.tag&quot;: &quot;bas.b2f.wp02.fault&quot;,
+    &quot;map.fault.type&quot;: &quot;DI&quot;,
+    &quot;cmd.fault.tag&quot;: &quot;bas.b2f.wp02.fault&quot;,
+    &quot;map.runtime.tag&quot;: &quot;bas.b2f.wp02.runtime&quot;,
+    &quot;map.runtime.unit&quot;: &quot;h&quot;,
+    &quot;cmd.runtime.tag&quot;: &quot;bas.b2f.wp02.runtime&quot;,
+    &quot;map.frequency.tag&quot;: &quot;bas.b2f.wp02.frequency&quot;,
+    &quot;map.frequency.unit&quot;: &quot;Hz&quot;,
+    &quot;cmd.frequency.tag&quot;: &quot;bas.b2f.wp02.frequency&quot;,
+    &quot;map.power.tag&quot;: &quot;bas.b2f.wp02.power&quot;,
+    &quot;map.power.unit&quot;: &quot;kW&quot;,
+    &quot;cmd.power.tag&quot;: &quot;bas.b2f.wp02.power&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - 給水泵B&quot;,
+  &quot;environment&quot;: &quot;mechanical&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;WP02&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（給水，7點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B2F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_43"> <strong>#43 [B2F] 給水管路壓力</strong> <span class="badge">PT01</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：給水 ｜ 類別：<code>ENVIRONMENT_SENSOR</code> (🌿 環境感測器) ｜ 位置：<code>C_B2_M01</code> (B2F 機房) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_43', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_43')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b2f.pt01.pressure</code></div>
+      <div id="wrap_43" class="json-wrap" style="display:none;">
+        <pre id="json_43">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B2F_PT01&quot;,
+  &quot;categoryId&quot;: &quot;ENVIRONMENT_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B2F_PT01&quot;,
+  &quot;displayName&quot;: &quot;B2F 給水管路壓力 (PT01)&quot;,
+  &quot;locationId&quot;: &quot;C_B2_M01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.pressure.tag&quot;: &quot;bas.b2f.pt01.pressure&quot;,
+    &quot;map.pressure.unit&quot;: &quot;bar&quot;,
+    &quot;cmd.pressure.tag&quot;: &quot;bas.b2f.pt01.pressure&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - 給水管路壓力&quot;,
+  &quot;environment&quot;: &quot;mechanical&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;PT01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（給水，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B2F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_44"> <strong>#44 [B2F] 生活用水總表</strong> <span class="badge">WM01</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：給水 ｜ 類別：<code>ENVIRONMENT_SENSOR</code> (🌿 環境感測器) ｜ 位置：<code>C_B2_M01</code> (B2F 機房) ｜ 點位數：2</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_44', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_44')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b2f.wm01.flow</code>, <code>bas.b2f.wm01.volume</code></div>
+      <div id="wrap_44" class="json-wrap" style="display:none;">
+        <pre id="json_44">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B2F_WM01&quot;,
+  &quot;categoryId&quot;: &quot;ENVIRONMENT_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B2F_WM01&quot;,
+  &quot;displayName&quot;: &quot;B2F 生活用水總表 (WM01)&quot;,
+  &quot;locationId&quot;: &quot;C_B2_M01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.flow.tag&quot;: &quot;bas.b2f.wm01.flow&quot;,
+    &quot;map.flow.unit&quot;: &quot;m³/h&quot;,
+    &quot;cmd.flow.tag&quot;: &quot;bas.b2f.wm01.flow&quot;,
+    &quot;map.volume.tag&quot;: &quot;bas.b2f.wm01.volume&quot;,
+    &quot;map.volume.unit&quot;: &quot;m³&quot;,
+    &quot;cmd.volume.tag&quot;: &quot;bas.b2f.wm01.volume&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - 生活用水總表&quot;,
+  &quot;environment&quot;: &quot;mechanical&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;WM01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（給水，2點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B2F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_45"> <strong>#45 [B2F] B2F污水坑</strong> <span class="badge">SP01</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：排水 ｜ 類別：<code>ENVIRONMENT_SENSOR</code> (🌿 環境感測器) ｜ 位置：<code>C_B2_M01</code> (B2F 機房) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_45', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_45')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b2f.sp01.level</code></div>
+      <div id="wrap_45" class="json-wrap" style="display:none;">
+        <pre id="json_45">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B2F_SP01&quot;,
+  &quot;categoryId&quot;: &quot;ENVIRONMENT_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B2F_SP01&quot;,
+  &quot;displayName&quot;: &quot;B2F B2F污水坑 (SP01)&quot;,
+  &quot;locationId&quot;: &quot;C_B2_M01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.level.tag&quot;: &quot;bas.b2f.sp01.level&quot;,
+    &quot;map.level.unit&quot;: &quot;%&quot;,
+    &quot;cmd.level.tag&quot;: &quot;bas.b2f.sp01.level&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - B2F污水坑&quot;,
+  &quot;environment&quot;: &quot;mechanical&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;SP01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（排水，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B2F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_46"> <strong>#46 [B2F] B2F污水坑排水泵</strong> <span class="badge">SP01P</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：排水 ｜ 類別：<code>FAN_ACTUATOR</code> (🌀 風扇致動器) ｜ 位置：<code>C_B2_M01</code> (B2F 機房) ｜ 點位數：5</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_46', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_46')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b2f.sp01p.command</code>, <code>bas.b2f.sp01p.running</code>, <code>bas.b2f.sp01p.mode</code>, <code>bas.b2f.sp01p.fault</code>, <code>bas.b2f.sp01p.runtime</code></div>
+      <div id="wrap_46" class="json-wrap" style="display:none;">
+        <pre id="json_46">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B2F_SP01P&quot;,
+  &quot;categoryId&quot;: &quot;FAN_ACTUATOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B2F_SP01P&quot;,
+  &quot;displayName&quot;: &quot;B2F B2F污水坑排水泵 (SP01P)&quot;,
+  &quot;locationId&quot;: &quot;C_B2_M01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.command.tag&quot;: &quot;bas.b2f.sp01p.command&quot;,
+    &quot;map.command.type&quot;: &quot;DI&quot;,
+    &quot;cmd.command.tag&quot;: &quot;bas.b2f.sp01p.command&quot;,
+    &quot;map.running.tag&quot;: &quot;bas.b2f.sp01p.running&quot;,
+    &quot;map.running.type&quot;: &quot;DI&quot;,
+    &quot;cmd.running.tag&quot;: &quot;bas.b2f.sp01p.running&quot;,
+    &quot;map.mode.tag&quot;: &quot;bas.b2f.sp01p.mode&quot;,
+    &quot;cmd.mode.tag&quot;: &quot;bas.b2f.sp01p.mode&quot;,
+    &quot;map.fault.tag&quot;: &quot;bas.b2f.sp01p.fault&quot;,
+    &quot;map.fault.type&quot;: &quot;DI&quot;,
+    &quot;cmd.fault.tag&quot;: &quot;bas.b2f.sp01p.fault&quot;,
+    &quot;map.runtime.tag&quot;: &quot;bas.b2f.sp01p.runtime&quot;,
+    &quot;map.runtime.unit&quot;: &quot;h&quot;,
+    &quot;cmd.runtime.tag&quot;: &quot;bas.b2f.sp01p.runtime&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - B2F污水坑排水泵&quot;,
+  &quot;environment&quot;: &quot;mechanical&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;SP01P&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（排水，5點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B2F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_47"> <strong>#47 [B2F] 機房排風機</strong> <span class="badge">EF01</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：通風 ｜ 類別：<code>FAN_ACTUATOR</code> (🌀 風扇致動器) ｜ 位置：<code>C_B2_M01</code> (B2F 機房) ｜ 點位數：5</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_47', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_47')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b2f.ef01.command</code>, <code>bas.b2f.ef01.running</code>, <code>bas.b2f.ef01.mode</code>, <code>bas.b2f.ef01.fault</code>, <code>bas.b2f.ef01.runtime</code></div>
+      <div id="wrap_47" class="json-wrap" style="display:none;">
+        <pre id="json_47">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B2F_EF01&quot;,
+  &quot;categoryId&quot;: &quot;FAN_ACTUATOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B2F_EF01&quot;,
+  &quot;displayName&quot;: &quot;B2F 機房排風機 (EF01)&quot;,
+  &quot;locationId&quot;: &quot;C_B2_M01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.command.tag&quot;: &quot;bas.b2f.ef01.command&quot;,
+    &quot;map.command.type&quot;: &quot;DI&quot;,
+    &quot;cmd.command.tag&quot;: &quot;bas.b2f.ef01.command&quot;,
+    &quot;map.running.tag&quot;: &quot;bas.b2f.ef01.running&quot;,
+    &quot;map.running.type&quot;: &quot;DI&quot;,
+    &quot;cmd.running.tag&quot;: &quot;bas.b2f.ef01.running&quot;,
+    &quot;map.mode.tag&quot;: &quot;bas.b2f.ef01.mode&quot;,
+    &quot;cmd.mode.tag&quot;: &quot;bas.b2f.ef01.mode&quot;,
+    &quot;map.fault.tag&quot;: &quot;bas.b2f.ef01.fault&quot;,
+    &quot;map.fault.type&quot;: &quot;DI&quot;,
+    &quot;cmd.fault.tag&quot;: &quot;bas.b2f.ef01.fault&quot;,
+    &quot;map.runtime.tag&quot;: &quot;bas.b2f.ef01.runtime&quot;,
+    &quot;map.runtime.unit&quot;: &quot;h&quot;,
+    &quot;cmd.runtime.tag&quot;: &quot;bas.b2f.ef01.runtime&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - 機房排風機&quot;,
+  &quot;environment&quot;: &quot;mechanical&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;EF01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（通風，5點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-yellow" data-floor="B2F" data-color="yellow">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_48"> <strong>#48 [B2F] 機房環境</strong> <span class="badge">ENV01</span></label> <span class="badge badge-yellow">🟨 黃底</span>
+          <div class="device-meta">系統：環境 ｜ 類別：<code>ENVIRONMENT_SENSOR</code> (🌿 環境感測器) ｜ 位置：<code>C_B2_M01</code> (B2F 機房) ｜ 點位數：3</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_48', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_48')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b2f.env01.temperature</code>, <code>bas.b2f.env01.humidity</code>, <code>bas.b2f.env01.leak</code></div>
+      <div id="wrap_48" class="json-wrap" style="display:none;">
+        <pre id="json_48">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B2F_ENV01&quot;,
+  &quot;categoryId&quot;: &quot;ENVIRONMENT_SENSOR&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B2F_ENV01&quot;,
+  &quot;displayName&quot;: &quot;B2F 機房環境 (ENV01)&quot;,
+  &quot;locationId&quot;: &quot;C_B2_M01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.temperature.tag&quot;: &quot;bas.b2f.env01.temperature&quot;,
+    &quot;map.temperature.unit&quot;: &quot;°C&quot;,
+    &quot;cmd.temperature.tag&quot;: &quot;bas.b2f.env01.temperature&quot;,
+    &quot;map.humidity.tag&quot;: &quot;bas.b2f.env01.humidity&quot;,
+    &quot;map.humidity.unit&quot;: &quot;%&quot;,
+    &quot;cmd.humidity.tag&quot;: &quot;bas.b2f.env01.humidity&quot;,
+    &quot;map.leak.tag&quot;: &quot;bas.b2f.env01.leak&quot;,
+    &quot;map.leak.type&quot;: &quot;DI&quot;,
+    &quot;cmd.leak.tag&quot;: &quot;bas.b2f.env01.leak&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - 機房環境&quot;,
+  &quot;environment&quot;: &quot;mechanical&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;ENV01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（環境，3點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-blue" data-floor="B2F" data-color="blue">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_49"> <strong>#49 [B2F] 全棟總電表</strong> <span class="badge">EM01</span></label> <span class="badge badge-blue">🟦 藍底</span>
+          <div class="device-meta">系統：電力 ｜ 類別：<code>SMART_METER</code> (⚡ 智慧電表) ｜ 位置：<code>C_B2_M01</code> (B2F 機房) ｜ 點位數：5</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_49', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_49')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b2f.em01.voltage</code>, <code>bas.b2f.em01.current</code>, <code>bas.b2f.em01.power</code>, <code>bas.b2f.em01.pf</code>, <code>bas.b2f.em01.energy</code></div>
+      <div id="wrap_49" class="json-wrap" style="display:none;">
+        <pre id="json_49">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B2F_EM01&quot;,
+  &quot;categoryId&quot;: &quot;SMART_METER&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B2F_EM01&quot;,
+  &quot;displayName&quot;: &quot;B2F 全棟總電表 (EM01)&quot;,
+  &quot;locationId&quot;: &quot;C_B2_M01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.voltage.tag&quot;: &quot;bas.b2f.em01.voltage&quot;,
+    &quot;map.voltage.unit&quot;: &quot;V&quot;,
+    &quot;cmd.voltage.tag&quot;: &quot;bas.b2f.em01.voltage&quot;,
+    &quot;map.current.tag&quot;: &quot;bas.b2f.em01.current&quot;,
+    &quot;map.current.unit&quot;: &quot;A&quot;,
+    &quot;cmd.current.tag&quot;: &quot;bas.b2f.em01.current&quot;,
+    &quot;map.power.tag&quot;: &quot;bas.b2f.em01.power&quot;,
+    &quot;map.power.unit&quot;: &quot;kW&quot;,
+    &quot;cmd.power.tag&quot;: &quot;bas.b2f.em01.power&quot;,
+    &quot;map.pf.tag&quot;: &quot;bas.b2f.em01.pf&quot;,
+    &quot;cmd.pf.tag&quot;: &quot;bas.b2f.em01.pf&quot;,
+    &quot;map.energy.tag&quot;: &quot;bas.b2f.em01.energy&quot;,
+    &quot;map.energy.unit&quot;: &quot;kWh&quot;,
+    &quot;cmd.energy.tag&quot;: &quot;bas.b2f.em01.energy&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - 全棟總電表&quot;,
+  &quot;environment&quot;: &quot;mechanical&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;EM01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（電力，5點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-yellow" data-floor="B2F" data-color="yellow">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_50"> <strong>#50 [B2F] 緊急發電機</strong> <span class="badge">GEN01</span></label> <span class="badge badge-yellow">🟨 黃底</span>
+          <div class="device-meta">系統：備援電力 ｜ 類別：<code>SMART_METER</code> (⚡ 智慧電表) ｜ 位置：<code>C_B2_M01</code> (B2F 機房) ｜ 點位數：5</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_50', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_50')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b2f.gen01.state</code>, <code>bas.b2f.gen01.fuel</code>, <code>bas.b2f.gen01.voltage</code>, <code>bas.b2f.gen01.frequency</code>, <code>bas.b2f.gen01.fault</code></div>
+      <div id="wrap_50" class="json-wrap" style="display:none;">
+        <pre id="json_50">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B2F_GEN01&quot;,
+  &quot;categoryId&quot;: &quot;SMART_METER&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B2F_GEN01&quot;,
+  &quot;displayName&quot;: &quot;B2F 緊急發電機 (GEN01)&quot;,
+  &quot;locationId&quot;: &quot;C_B2_M01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.state.tag&quot;: &quot;bas.b2f.gen01.state&quot;,
+    &quot;cmd.state.tag&quot;: &quot;bas.b2f.gen01.state&quot;,
+    &quot;map.fuel.tag&quot;: &quot;bas.b2f.gen01.fuel&quot;,
+    &quot;map.fuel.unit&quot;: &quot;%&quot;,
+    &quot;cmd.fuel.tag&quot;: &quot;bas.b2f.gen01.fuel&quot;,
+    &quot;map.voltage.tag&quot;: &quot;bas.b2f.gen01.voltage&quot;,
+    &quot;map.voltage.unit&quot;: &quot;V&quot;,
+    &quot;cmd.voltage.tag&quot;: &quot;bas.b2f.gen01.voltage&quot;,
+    &quot;map.frequency.tag&quot;: &quot;bas.b2f.gen01.frequency&quot;,
+    &quot;map.frequency.unit&quot;: &quot;Hz&quot;,
+    &quot;cmd.frequency.tag&quot;: &quot;bas.b2f.gen01.frequency&quot;,
+    &quot;map.fault.tag&quot;: &quot;bas.b2f.gen01.fault&quot;,
+    &quot;map.fault.type&quot;: &quot;DI&quot;,
+    &quot;cmd.fault.tag&quot;: &quot;bas.b2f.gen01.fault&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - 緊急發電機&quot;,
+  &quot;environment&quot;: &quot;mechanical&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;GEN01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（備援電力，5點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-white" data-floor="B2F" data-color="white">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_51"> <strong>#51 [B2F] ATS切換盤</strong> <span class="badge">ATS01</span></label> <span class="badge badge-white">⬜ 白底</span>
+          <div class="device-meta">系統：備援電力 ｜ 類別：<code>SMART_METER</code> (⚡ 智慧電表) ｜ 位置：<code>C_B2_M01</code> (B2F 機房) ｜ 點位數：3</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_51', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_51')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b2f.ats01.mains_ok</code>, <code>bas.b2f.ats01.generator_ok</code>, <code>bas.b2f.ats01.source</code></div>
+      <div id="wrap_51" class="json-wrap" style="display:none;">
+        <pre id="json_51">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B2F_ATS01&quot;,
+  &quot;categoryId&quot;: &quot;SMART_METER&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B2F_ATS01&quot;,
+  &quot;displayName&quot;: &quot;B2F ATS切換盤 (ATS01)&quot;,
+  &quot;locationId&quot;: &quot;C_B2_M01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.mains_ok.tag&quot;: &quot;bas.b2f.ats01.mains_ok&quot;,
+    &quot;map.mains_ok.type&quot;: &quot;DI&quot;,
+    &quot;cmd.mains_ok.tag&quot;: &quot;bas.b2f.ats01.mains_ok&quot;,
+    &quot;map.generator_ok.tag&quot;: &quot;bas.b2f.ats01.generator_ok&quot;,
+    &quot;map.generator_ok.type&quot;: &quot;DI&quot;,
+    &quot;cmd.generator_ok.tag&quot;: &quot;bas.b2f.ats01.generator_ok&quot;,
+    &quot;map.source.tag&quot;: &quot;bas.b2f.ats01.source&quot;,
+    &quot;cmd.source.tag&quot;: &quot;bas.b2f.ats01.source&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - ATS切換盤&quot;,
+  &quot;environment&quot;: &quot;mechanical&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;ATS01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（備援電力，3點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-yellow" data-floor="B2F" data-color="yellow">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_52"> <strong>#52 [B2F] 消防水箱</strong> <span class="badge">FT01</span></label> <span class="badge badge-yellow">🟨 黃底</span>
+          <div class="device-meta">系統：消防 ｜ 類別：<code>ACCESS_CONTROL</code> (🚪 門禁控制盤) ｜ 位置：<code>C_B2_M01</code> (B2F 機房) ｜ 點位數：1</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_52', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_52')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b2f.ft01.level</code></div>
+      <div id="wrap_52" class="json-wrap" style="display:none;">
+        <pre id="json_52">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B2F_FT01&quot;,
+  &quot;categoryId&quot;: &quot;ACCESS_CONTROL&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B2F_FT01&quot;,
+  &quot;displayName&quot;: &quot;B2F 消防水箱 (FT01)&quot;,
+  &quot;locationId&quot;: &quot;C_B2_M01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.level.tag&quot;: &quot;bas.b2f.ft01.level&quot;,
+    &quot;map.level.unit&quot;: &quot;%&quot;,
+    &quot;cmd.level.tag&quot;: &quot;bas.b2f.ft01.level&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - 消防水箱&quot;,
+  &quot;environment&quot;: &quot;mechanical&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;FT01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（消防，1點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+    <div class="device-card color-yellow" data-floor="B2F" data-color="yellow">
+      <div class="device-header">
+        <div>
+          <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_53"> <strong>#53 [B2F] 消防泵監視</strong> <span class="badge">FP01</span></label> <span class="badge badge-yellow">🟨 黃底</span>
+          <div class="device-meta">系統：消防 ｜ 類別：<code>ACCESS_CONTROL</code> (🚪 門禁控制盤) ｜ 位置：<code>C_B2_M01</code> (B2F 機房) ｜ 點位數：3</div>
+        </div>
+        <div class="device-actions">
+          <button class="btn btn-sm" onclick="copyJson('json_53', this)">複製 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleJson('wrap_53')">展開 / 收合</button>
+        </div>
+      </div>
+      <div class="points-list">點位：<code>bas.b2f.fp01.running</code>, <code>bas.b2f.fp01.fault</code>, <code>bas.b2f.fp01.power_ok</code></div>
+      <div id="wrap_53" class="json-wrap" style="display:none;">
+        <pre id="json_53">{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B2F_FP01&quot;,
+  &quot;categoryId&quot;: &quot;ACCESS_CONTROL&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B2F_FP01&quot;,
+  &quot;displayName&quot;: &quot;B2F 消防泵監視 (FP01)&quot;,
+  &quot;locationId&quot;: &quot;C_B2_M01&quot;,
+  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.running.tag&quot;: &quot;bas.b2f.fp01.running&quot;,
+    &quot;map.running.type&quot;: &quot;DI&quot;,
+    &quot;cmd.running.tag&quot;: &quot;bas.b2f.fp01.running&quot;,
+    &quot;map.fault.tag&quot;: &quot;bas.b2f.fp01.fault&quot;,
+    &quot;map.fault.type&quot;: &quot;DI&quot;,
+    &quot;cmd.fault.tag&quot;: &quot;bas.b2f.fp01.fault&quot;,
+    &quot;map.power_ok.tag&quot;: &quot;bas.b2f.fp01.power_ok&quot;,
+    &quot;map.power_ok.type&quot;: &quot;DI&quot;,
+    &quot;cmd.power_ok.tag&quot;: &quot;bas.b2f.fp01.power_ok&quot;
+  },
+  &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - 消防泵監視&quot;,
+  &quot;environment&quot;: &quot;mechanical&quot;,
+  &quot;mountType&quot;: null,
+  &quot;installedBy&quot;: null,
+  &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+  &quot;model&quot;: &quot;FP01&quot;,
+  &quot;serialNumber&quot;: null,
+  &quot;firmwareVersion&quot;: null,
+  &quot;installedAt&quot;: null,
+  &quot;warrantyExpiresAt&quot;: null,
+  &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+  &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+  &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+  &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+  &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+  &quot;slaResponseHours&quot;: 8,
+  &quot;maintenanceNotes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（消防，3點）&quot;
+}</pre>
+      </div>
+    </div>
+    
+  </section>
+
+  <!-- Step 5 -->
+  <section class="step-section">
+    <h2 class="step-title"><span class="step-num">步驟 5</span> 上線驗證與 Webhook 檢查</h2>
+    <ul>
+      <li><label class="chk-label"><input type="checkbox" class="step-chk" data-key="s5_dash"> 前往「儀表板」（<a href="http://aipc.serma.tw/iots/" target="_blank">http://aipc.serma.tw/iots/</a>）確認 <strong>C 棟</strong> 顯示 3 個位置、53 台設備。</label></li>
+      <li><label class="chk-label"><input type="checkbox" class="step-chk" data-key="s5_poll"> 確認網路可連通 <code>http://10.1.7.139:8080/api/external/v1/points</code>，並觀察點位是否持續更新（每 5 秒輪詢，不可超出每秒 20 次讀取／5 次寫入限制）。</label></li>
+      <li><label class="chk-label"><input type="checkbox" class="step-chk" data-key="s5_hook"> 若未來要讓外部主動推播（Webhook），需在後端 <code>appsettings.Development.json</code> 補上 <code>PublicBaseUrl</code>（於「🏠 總覽」頁可確認狀態）。</label></li>
+    </ul>
+  </section>
+</div>
+
+<script>
+function toggleJson(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'none') ? 'block' : 'none';
+}
+function copyJson(id, btn) {
+  const text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const old = btn.innerText;
+    btn.innerText = '已複製 ✓';
+    setTimeout(() => btn.innerText = old, 1500);
+  });
+}
+let curFloor = 'ALL';
+let curColor = 'ALL';
+function applyFilters() {
+  document.querySelectorAll('.device-card').forEach(c => {
+    const okF = (curFloor === 'ALL' || c.dataset.floor === curFloor);
+    const okC = (curColor === 'ALL' || c.dataset.color === curColor);
+    c.style.display = (okF && okC) ? 'block' : 'none';
+  });
+}
+function filterFloor(fl) {
+  curFloor = fl;
+  applyFilters();
+}
+function filterColor(cl) {
+  curColor = cl;
+  applyFilters();
+}
+// Save checklist progress in localStorage
+function updateProgress() {
+  const devChks = document.querySelectorAll('.device-card .step-chk');
+  const done = Array.from(devChks).filter(c => c.checked).length;
+  document.getElementById('progressText').innerText = `已完成：${done} / ${devChks.length} 台`;
+}
+document.querySelectorAll('.step-chk').forEach(chk => {
+  const key = 'bas_1202_' + chk.dataset.key;
+  chk.checked = localStorage.getItem(key) === '1';
+  chk.addEventListener('change', () => {
+    localStorage.setItem(key, chk.checked ? '1' : '0');
+    updateProgress();
+  });
+});
+updateProgress();
+
+// Pure-JS minimal ZIP builder (Store / method 0, UTF-8 filenames) - works offline on file://
+function crc32(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) {
+    c ^= bytes[i];
+    for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (c & 1 ? 0xEDB88320 : 0);
+  }
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function buildZip(entries) {
+  const enc = new TextEncoder();
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+  for (const { name, content } of entries) {
+    const nameBytes = enc.encode(name);
+    const dataBytes = enc.encode(content);
+    const crc = crc32(dataBytes);
+    const lh = new Uint8Array(30 + nameBytes.length);
+    const lv = new DataView(lh.buffer);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true); // UTF-8
+    lv.setUint16(8, 0, true);      // Store
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, dataBytes.length, true);
+    lv.setUint32(22, dataBytes.length, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lh.set(nameBytes, 30);
+    localParts.push(lh, dataBytes);
+
+    const ch = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, dataBytes.length, true);
+    cv.setUint32(24, dataBytes.length, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint32(42, offset, true);
+    ch.set(nameBytes, 46);
+    centralParts.push(ch);
+
+    offset += lh.length + dataBytes.length;
+  }
+  const centralSize = centralParts.reduce((s, a) => s + a.length, 0);
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, centralSize, true);
+  ev.setUint32(16, offset, true);
+  return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+}
+function exportAllZip() {
+  const folderMap = { yellow: '黃底', blue: '藍底', white: '白底' };
+  const entries = [];
+  document.querySelectorAll('.device-card').forEach(card => {
+    const color = card.dataset.color || 'white';
+    const pre = card.querySelector('pre');
+    if (!pre) return;
+    const obj = JSON.parse(pre.innerText);
+    const fname = `${folderMap[color] || '白底'}/${obj.deviceId}.json`;
+    entries.push({ name: fname, content: JSON.stringify(obj, null, 2) + '\n' });
+  });
+  const blob = buildZip(entries);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '住宅BAS_1202_設備JSON_依底色分資料夾.zip';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+</script>
+</body>
+</html>
