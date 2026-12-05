@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>07 附錄：排錯與範例 — AI_House 技術文件</title>
+<style>
+  :root {
+    --bg: #f8fafc; --sidebar: #0f172a; --card: #ffffff; --text: #1e293b;
+    --muted: #64748b; --primary: #2563eb; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+  aside { width: 270px; background: var(--sidebar); color: #e2e8f0; padding: 20px 14px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .brand { font-size: 18px; font-weight: 700; color: #fff; padding: 4px 10px 16px; border-bottom: 1px solid #1e293b; margin-bottom: 14px; }
+  .brand span { font-size: 12px; color: #94a3b8; display: block; font-weight: 400; margin-top: 2px; }
+  .nav-group { margin-bottom: 16px; }
+  .nav-cat { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; padding: 4px 10px; font-weight: 600; }
+  .nav-link { display: block; color: #cbd5e1; text-decoration: none; padding: 7px 10px; border-radius: 6px; font-size: 13.5px; margin: 2px 0; }
+  .nav-link:hover { background: #1e293b; color: #fff; }
+  .nav-link.active { background: var(--primary); color: #fff; font-weight: 600; }
+  main { flex: 1; padding: 32px 40px; max-width: 1060px; margin: 0 auto; background: var(--card); min-height: 100vh; box-shadow: 0 0 24px rgba(15,23,42,0.04); }
+  h1 { font-size: 26px; border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-top: 0; }
+  h2 { font-size: 20px; margin-top: 28px; color: #0f172a; border-left: 4px solid var(--primary); padding-left: 10px; }
+  h3 { font-size: 16px; margin-top: 20px; color: #334155; }
+  p, li { line-height: 1.7; font-size: 15px; }
+  blockquote { margin: 14px 0; padding: 12px 16px; background: #eff6ff; border-left: 4px solid var(--primary); border-radius: 6px; color: #1e3a8a; font-size: 14px; }
+  code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; color: #0f172a; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 600; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  a { color: var(--primary); }
+  .mermaid { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 16px 0; text-align: center; overflow-x: auto; }
+  figure.shot { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
+  figure.shot img { max-width: 100%; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); cursor: zoom-in; }
+  figure.shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .lightbox { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.88); z-index: 999; align-items: center; justify-content: center; flex-direction: column; padding: 24px; cursor: zoom-out; }
+  .lightbox img { max-width: 95%; max-height: 88vh; border-radius: 8px; }
+  .lightbox p { color: #e2e8f0; margin-top: 10px; font-size: 14px; }
+  
+  @media (max-width: 860px) {
+    body { flex-direction: column; }
+    aside { width: 100%; height: auto; position: static; }
+    main { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">AI_House 文件庫<span>架構 · 操作 · 實作指南</span></div>
+  <div class="nav-group"><div class="nav-cat">入口總覽</div>
+<a class="nav-link" href="index.html">00 總導讀與快速上手</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第一類：系統架構與使用</div>
+<a class="nav-link" href="01_系統_ModularIoTHub.html">01 ModularIoTHub</a>
+<a class="nav-link" href="02_系統_EventDrivenDSS.html">02 EventDrivenDSS</a>
+<a class="nav-link" href="03_系統_AiHouse.Platform.html">03 AiHouse.Platform</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第二類：專案實作（住宅 BAS）</div>
+<a class="nav-link" href="04_實作_住宅BAS.html">04 住宅 BAS 對接方案</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第三類：演進規劃</div>
+<a class="nav-link" href="05_規劃_模組收斂分析.html">05 模組收斂分析</a>
+<a class="nav-link" href="06_規劃_Copilot實現規劃.html">06 Copilot 實現規劃</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第四類：實戰附錄</div>
+<a class="nav-link active" href="07_附錄_排錯與範例.html">07 附錄：排錯與範例</a>
+</div>
+</aside>
+<main>
+  <h1>附錄：真實設備串接範例與常見問題排錯</h1>
+<blockquote>本附錄收錄開發與上線時才會用到的參考資料：從 <code>Simulator</code> 切換真實設備（<code>Real</code>）的設定範例，以及專案啟動與跨系統串接的常見排錯。</blockquote>
+<hr>
+<h2>一、真實設備（<code>Real</code>）設定範例</h2>
+<p>在 <code>ModularIoTHub</code>（<code>/admin/devices.html</code> 或 <code>config/devices/*.json</code>）建立或修改設備時，只需更改設定檔即可切換真實硬體：</p>
+<h3>1. MQTT 真實設備</h3>
+<pre><code class="lang-json">{
+  &quot;deviceId&quot;: &quot;DEV_02_CO2&quot;,
+  &quot;categoryId&quot;: &quot;CO2_SENSOR&quot;,
+  &quot;protocol&quot;: &quot;MQTT&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
+  &quot;connection&quot;: {
+    &quot;broker&quot;: &quot;192.168.1.50&quot;,
+    &quot;port&quot;: &quot;1883&quot;,
+    &quot;topic&quot;: &quot;devices/02/co2/telemetry&quot;
+  }
+}</code></pre>
+<blockquote>註：需確認 <code>ModularIoTHub.Telemetry</code> 的 <code>Mqtt__Enabled</code> 為 <code>true</code> 且連得到對應 Broker。</blockquote>
+<h3>2. HTTP BA Gateway（現有 TAG API 格式）</h3>
+<pre><code class="lang-json">{
+  &quot;deviceId&quot;: &quot;DEV_TAG_FCU1&quot;,
+  &quot;categoryId&quot;: &quot;TEMPERATURE_SENSOR&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://192.168.200.3:8880&quot;,
+    &quot;dataSource&quot;: &quot;webhook&quot;,
+    &quot;map.temperature.tag&quot;: &quot;FCU_1.室內溫度&quot;,
+    &quot;map.temperature.formula&quot;: &quot;x*0.1&quot;,
+    &quot;map.temperature.unit&quot;: &quot;C&quot;,
+    &quot;cmd.setpoint.tag&quot;: &quot;FCU_1.設定溫度&quot;,
+    &quot;cmd.setpoint.writeFormula&quot;: &quot;x*10&quot;
+  }
+}</code></pre>
+<blockquote>提醒：內建 <code>TagApiClient.cs</code> 僅支援 <code>/tag/health</code>、<code>/tag/get_tag_values</code>、<code>/tag/set_tag_value/{tagName}</code>；其他 API 格式請參考 <a href="04_實作_住宅BAS.html">04_實作_住宅BAS_現場對接方案.md</a>。</blockquote>
+<hr>
+<h2>二、專案啟動與跨系統常見問題排錯</h2>
+<div class="table-wrap"><table><thead><tr><th>問題現象</th><th>可能原因</th><th>解決方式</th></tr></thead><tbody>
+<tr><td>VS 2026 報 <code>找不到中繼資料檔 ...\I18N.Api.dll</code> 或「找不到專案資訊」</td><td><code>AI_House.slnx</code> 初次載入尚未完整還原／編譯子專案</td><td>在 PowerShell 進到專案根目錄對 3 個子 <code>.slnx</code> 執行一次 <code>dotnet build</code>，再回 VS 重新載入或執行。</td></tr>
+<tr><td>VS 2022 編譯報 <code>NETSDK1233</code></td><td>專案目標框架為 <code>net10.0</code>，VS 2022 官方最高只支援到 <code>.NET 9</code></td><td>改用 <strong>Visual Studio 2026</strong>，或用 VS Code ＋ 終端機 <code>dotnet run</code>。</td></tr>
+<tr><td><code>AiHouse.Platform</code> 連不到 <code>8100</code>/<code>8101</code>/<code>8102</code></td><td>VS 啟動 Profile 誤選成 <code>https</code>（<code>7112</code>/<code>7008</code>/<code>7183</code>）</td><td>將 <code>Platform.Host</code>、<code>Exchange.Host</code>、<code>Platform.Frontend</code> 的啟動設定檔全改選 **<code>http</code>**。</td></tr>
+<tr><td><code>EventDrivenDSS</code> 看不到設備</td><td><code>ModularIoTHub.Api (:8989)</code> 尚未啟動</td><td>先啟動 <code>ModularIoTHub</code>，再重整 EDDSS 的 <code>Devices</code> 頁面。</td></tr>
+<tr><td><code>Platform</code> 看不到 Hub 剛建好的設備</td><td><code>HubCatalog</code> 背景同步週期為 <strong>30 秒</strong></td><td>等待 30 秒後重新整理 <code>/bldg</code> 或 <code>/devc</code> 頁面即可。</td></tr>
+<tr><td>線上或 Proxy 環境 SSE 即時更新常斷線</td><td>反向代理預設 HTTP 逾時（通常 60 秒）與緩衝未關</td><td>確認 Nginx <code>/iots/api/telemetry/stream</code> 已關閉 <code>proxy_buffering</code> 並拉長 <code>proxy_read_timeout</code>。</td></tr>
+</tbody></table></div>
+<hr>
+<h2>三、三系統串通驗收檢查表（Checklist）</h2>
+<ul>
+<li>&lt;input type=&quot;checkbox&quot; disabled&gt; **Hub (<code>:8989</code>)**：前台看得到設備卡片數值跳動。</li>
+<li>&lt;input type=&quot;checkbox&quot; disabled&gt; **EDDSS (<code>:8091</code>)**：<code>Devices</code> 有同步到設備、<code>Designer</code> 發布工作流後觸發異常會在 <code>Monitor</code> 看到紀錄或 HITL 待審。</li>
+<li>&lt;input type=&quot;checkbox&quot; disabled&gt; **Platform (<code>:8102</code>)**：<code>/deci</code> 看得到決策歷程、<code>/lake</code> 看得到遙測入湖。</li>
+</ul>
+</main>
+<div class="lightbox" id="lb" onclick="this.style.display='none'">
+  <img id="lb-img" src="">
+  <p id="lb-cap"></p>
+</div>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'default' });
+</script>
+<script>
+  function openLightbox(src, alt) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb-cap').textContent = alt;
+    document.getElementById('lb').style.display = 'flex';
+  }
+</script>
+
+</body>
+</html>

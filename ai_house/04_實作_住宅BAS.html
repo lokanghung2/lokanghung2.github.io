@@ -3,30 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>住宅 BAS 示範選擇 1202 — aipc.serma.tw 實作建置手冊</title>
+<title>04 住宅 BAS 對接方案 — AI_House 技術文件</title>
 <style>
   :root {
-    --bg: #f6f8fa; --card: #ffffff; --text: #1f2937; --muted: #6b7280;
-    --primary: #2563eb; --primary-bg: #eff6ff; --border: #e5e7eb;
-    --warn-bg: #fffbeb; --warn-border: #f59e0b; --ok-bg: #ecfdf5; --ok-border: #10b981;
+    --bg: #f8fafc; --sidebar: #0f172a; --card: #ffffff; --text: #1e293b;
+    --muted: #64748b; --primary: #2563eb; --border: #e2e8f0;
   }
   * { box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; margin: 0; padding: 24px; }
-  .container { max-width: 1100px; margin: 0 auto; }
-  header { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-  h1 { margin: 0 0 8px 0; font-size: 24px; }
-  .subtitle { color: var(--muted); font-size: 14px; }
-  .callout { border-left: 4px solid var(--warn-border); background: var(--warn-bg); padding: 14px 18px; border-radius: 8px; margin: 16px 0; font-size: 14px; }
-  .callout.info { border-left-color: var(--primary); background: var(--primary-bg); }
-  .callout.ok { border-left-color: var(--ok-border); background: var(--ok-bg); }
-  .step-section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; margin-bottom: 20px; }
-  .step-title { display: flex; align-items: center; gap: 10px; margin: 0 0 12px 0; font-size: 19px; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+  aside { width: 270px; background: var(--sidebar); color: #e2e8f0; padding: 20px 14px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .brand { font-size: 18px; font-weight: 700; color: #fff; padding: 4px 10px 16px; border-bottom: 1px solid #1e293b; margin-bottom: 14px; }
+  .brand span { font-size: 12px; color: #94a3b8; display: block; font-weight: 400; margin-top: 2px; }
+  .nav-group { margin-bottom: 16px; }
+  .nav-cat { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; padding: 4px 10px; font-weight: 600; }
+  .nav-link { display: block; color: #cbd5e1; text-decoration: none; padding: 7px 10px; border-radius: 6px; font-size: 13.5px; margin: 2px 0; }
+  .nav-link:hover { background: #1e293b; color: #fff; }
+  .nav-link.active { background: var(--primary); color: #fff; font-weight: 600; }
+  main { flex: 1; padding: 32px 40px; max-width: 1060px; margin: 0 auto; background: var(--card); min-height: 100vh; box-shadow: 0 0 24px rgba(15,23,42,0.04); }
+  h1 { font-size: 26px; border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-top: 0; }
+  h2 { font-size: 20px; margin-top: 28px; color: #0f172a; border-left: 4px solid var(--primary); padding-left: 10px; }
+  h3 { font-size: 16px; margin-top: 20px; color: #334155; }
+  p, li { line-height: 1.7; font-size: 15px; }
+  blockquote { margin: 14px 0; padding: 12px 16px; background: #eff6ff; border-left: 4px solid var(--primary); border-radius: 6px; color: #1e3a8a; font-size: 14px; }
+  code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; color: #0f172a; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 600; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  a { color: var(--primary); }
+  .mermaid { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 16px 0; text-align: center; overflow-x: auto; }
+  figure.shot { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
+  figure.shot img { max-width: 100%; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); cursor: zoom-in; }
+  figure.shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .lightbox { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.88); z-index: 999; align-items: center; justify-content: center; flex-direction: column; padding: 24px; cursor: zoom-out; }
+  .lightbox img { max-width: 95%; max-height: 88vh; border-radius: 8px; }
+  .lightbox p { color: #e2e8f0; margin-top: 10px; font-size: 14px; }
+  
+  .callout { border-left: 4px solid #f59e0b; background: #fffbeb; padding: 14px 18px; border-radius: 8px; margin: 16px 0; font-size: 14px; }
+  .callout.info { border-left-color: #2563eb; background: #eff6ff; }
+  .step-section { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin: 20px 0; }
+  .step-title { display: flex; align-items: center; gap: 10px; margin: 0 0 12px 0; font-size: 18px; border-left: none; padding-left: 0; }
   .step-num { background: var(--primary); color: #fff; font-weight: 700; font-size: 13px; padding: 3px 10px; border-radius: 999px; }
-  .url-box { background: #f3f4f6; padding: 8px 12px; border-radius: 6px; font-family: monospace; font-size: 13px; display: inline-block; margin: 4px 0 12px 0; }
-  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
-  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
-  th { background: #f9fafb; font-weight: 600; }
-  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; }
+  .url-box { background: #f3f4f6; padding: 6px 10px; border-radius: 6px; font-family: monospace; font-size: 13px; display: inline-block; margin: 4px 0 10px 0; }
   .btn { background: var(--primary); color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }
   .btn:hover { opacity: 0.9; }
   .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
@@ -38,87 +59,129 @@
   .points-list { font-size: 12px; color: #374151; margin-top: 6px; word-break: break-all; }
   .badge { background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 4px; font-size: 12px; font-weight: 600; }
   .json-wrap { margin-top: 10px; background: #111827; color: #e5e7eb; padding: 12px; border-radius: 8px; overflow-x: auto; }
-  pre { margin: 0; font-size: 12px; line-height: 1.45; font-family: Consolas, monospace; }
   .chk-label { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-  ol, ul { padding-left: 20px; }
   .device-card.color-yellow { border-left: 6px solid #eab308; background: #fefce8; }
   .device-card.color-blue { border-left: 6px solid #0284c7; background: #f0f9ff; }
   .device-card.color-white { border-left: 6px solid #cbd5e1; background: #ffffff; }
   .badge-yellow { background: #fef08a; color: #854d0e; }
   .badge-blue { background: #bae6fd; color: #075985; }
   .badge-white { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+  @media (max-width: 860px) {
+    body { flex-direction: column; }
+    aside { width: 100%; height: auto; position: static; }
+    main { padding: 20px; }
+  }
 </style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <h1>住宅 BAS 示範選擇 1202 — aipc.serma.tw 實作建置手冊</h1>
-    <div class="subtitle">資料來源：<code>住宅BAS_已部署點位與API_示範選擇1202.xlsx</code>（共 <strong>53 台／組設備</strong>、<strong>159 個 RW 點位</strong>）｜ 目標平台：<a href="http://aipc.serma.tw/iots/admin/" target="_blank">http://aipc.serma.tw/iots/admin/</a></div>
-    <div class="callout">
-      <strong>建置前必讀（3 個重點）：</strong>
-      <ol style="margin:6px 0 0 0;">
-        <li><strong>檔案區分</strong>：<code>住宅BAS_已部署點位與API_示範選擇1202.json</code> 是整本 Excel 的「原始資料總表」，<strong>不能直接貼進網站</strong>；真正要貼進網站表單的，是下方「步驟 4」幫您拆好的 <strong>53 份單機版設備 JSON</strong>。</li>
-        <li><strong>C 棟位置設計</strong>：經核對 JSON，B2F 僅標示樓層 <code>B2F</code>、未再細分水泵房，因此 C 棟統一建 <strong>3 個位置</strong>（<code>1F 大廳</code>、<code>B1F 停車場</code>、<code>B2F 機房</code>）即可，乾淨好管理。</li>
-        <li><strong>HTTP 協定提醒</strong>：本案外部 API 為 <code>http://10.1.7.139:8080/api/external/v1/points</code>，請先完成下方「步驟 0」工作事項確認後端支援度，再進行批次建置。</li>
-      </ol>
-    </div>
-  </header>
-
-  <!-- Step 0 -->
-  <section class="step-section">
-    <h2 class="step-title"><span class="step-num" style="background:#0f766e;">步驟 0</span> 原理教學與開發人員確認清單（動手前必看）</h2>
-
-    <div class="callout info">
-      <strong>0-1 白話教學：為什麼在裝置表單和 JSON 裡，看不到 <code>/api/external/v1/points/.../value</code> 這段 API？</strong>
-      <p style="margin:6px 0 0 0;">
-        在 <code>aipc.serma.tw</code> 的架構裡，「<strong>填資料（前端表單）</strong>」跟「<strong>拼網址去抓資料（後端程式）</strong>」是分開的：
-      </p>
-      <ul style="margin:6px 0 0 0;">
-        <li><strong>設備 JSON／表單只負責填兩件事</strong>：對方的門牌 <code>baseUrl</code>（<code>http://10.1.7.139:8080</code>），以及點位代號 <code>tag</code>（例如 <code>bas.1f.lt01.command</code>）。表單上<strong>沒有欄位</strong>讓你寫死每一個點位的完整網址路徑。</li>
-        <li><strong>後端程式才負責「拼網址」與「拆回傳值」</strong>：<code>aipc.serma.tw</code> 的後端伺服器（<code>BA_Gateway</code> 驅動程式）會自己拿 <code>baseUrl</code> + <code>tag</code> 去拼出完整的 HTTP 請求。</li>
-        <li><strong>這代表什麼？</strong> 把 53 份設備 JSON 貼進網站「建檔儲存」一定沒問題；但建完之後「能不能真的抓到 <code>10.1.7.139:8080</code> 的即時數字」，取決於 <strong><code>aipc.serma.tw</code> 後端程式有沒有支援 <code>/api/external/v1/points</code> 這套格式</strong>。</li>
-      </ul>
-    </div>
-
-    <p><strong>0-2 跟系統開發人員確認的 3 個問題（可複製發問）：</strong></p>
-    <div class="json-wrap" style="background:#1e293b;margin-bottom:12px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <span style="font-size:12px;color:#94a3b8;">給 aipc.serma.tw 開發工程師的確認訊息範本</span>
-        <button class="btn btn-sm" onclick="copyJson('dev_ask_tpl', this)">複製提問範本</button>
-      </div>
-      <pre id="dev_ask_tpl" style="white-space:pre-wrap;">我們要將住宅 BAS（10.1.7.139:8080）的 53 台設備建進 aipc.serma.tw，想先確認三件事：
-1. 【HTTP API 相容性】目前 aipc.serma.tw 後端的 BA_Gateway（Http）已經改好支援讀取 10.1.7.139:8080 的 /api/external/v1/points 格式了嗎？還是目前只支援舊版 192.168.200.3:8880 的 TAG API？
-2. 【運作模式 mode】在 devices.html 新增 BA Gateway (Http) 設備時，mode 應該選「Simulator」還是「真實設備」，後端才會真的定時去 poll baseUrl 的資料？
-3. 【14 種類別限制】目前網站只有 14 種固定類別（無照明/水泵/充電樁/車位），我們暫時借用光感測(LIGHT_SENSOR)、風扇(FAN_ACTUATOR)、智慧電表(SMART_METER)、人體雷達(RADAR_SENSOR)等類別，這些類別在步驟 3 都選得到 BA Gateway (Http) 嗎？儀表板顯示會有問題嗎？
-4. 【網路連通性】aipc.serma.tw 主機本身連得到內網 IP http://10.1.7.139:8080 嗎？（若連不到，就需改由內網中繼腳本往外推給 aipc.serma.tw）</pre>
-    </div>
-
-    <p><strong>0-3 問完開發人員後，依結果走哪一條路（重要提醒）：</strong></p>
-    <div class="callout ok">
-      <strong>情境 A｜如果後端「已支援」<code>10.1.7.139:8080</code>：</strong>
-      <ul style="margin:6px 0 0 0;">
-        <li><strong>運作模式 <code>mode</code></strong>：若需改設「真實設備」（而非 <code>Simulator</code>），請確認表單選「真實設備」時對應的 JSON 值，並告訴 AI 一聲，即可批次把 53 台 JSON 的 <code>mode</code> 一次換掉。</li>
-        <li><strong>廠商識別 <code>vendor</code></strong>：確認 <code>connection.vendor</code> 是維持填 <code>BA_Gateway</code>，還是後端有指定新的名稱（例如 <code>Residential_BAS</code>）。</li>
-        <li><strong>類別選法 <code>categoryId</code></strong>：確認目前借用的現有類別（<code>LIGHT_SENSOR</code>、<code>FAN_ACTUATOR</code>、<code>SMART_METER</code>、<code>RADAR_SENSOR</code> 等）是否都能正常選 <code>BA Gateway (Http)</code> 與顯示，若有需調整的對應關係也可一次批次替換。</li>
-      </ul>
-    </div>
-    <div class="callout">
-      <strong>情境 B｜如果後端「還沒支援」（只吃舊版 TAG API 或 MQTT）：</strong>
-      <ul style="margin:6px 0 0 0;">
-        <li><strong>做法 1</strong>：請系統開發人員修改 <code>aipc.serma.tw</code> 後端，新增對 <code>/api/external/v1/points</code> 的輪詢解析。</li>
-        <li><strong>做法 2</strong>：不改網站後端，改寫一支「<strong>中繼轉接腳本</strong>」（定時從 <code>http://10.1.7.139:8080/api/external/v1/points</code> 抓資料，轉成網站原本就吃得進去的 MQTT 或舊版 TAG 格式送進來）。</li>
-      </ul>
-    </div>
-
-    <p><strong>0-4 前置工作事項（確認完再勾選）：</strong></p>
-    <ul style="list-style:none;padding-left:4px;">
-      <li><label class="chk-label"><input type="checkbox" class="step-chk" data-key="s0_api_support"> <strong>[待確認]</strong> 已向開發人員確認 <code>aipc.serma.tw</code> 後端是否已支援 <code>10.1.7.139:8080</code> 的 <code>/api/external/v1/points</code> API（情境 A 或 情境 B）。</label></li>
-      <li><label class="chk-label"><input type="checkbox" class="step-chk" data-key="s0_mode_cat"> <strong>[待確認]</strong> 若走情境 A，已確認 <code>mode</code>（是否改「真實設備」）、<code>vendor</code> 名稱與 14 類別借用選法，並通知更新 53 台 JSON。</label></li>
-      <li><label class="chk-label"><input type="checkbox" class="step-chk" data-key="s0_net"> <strong>[待確認]</strong> 已確認 <code>aipc.serma.tw</code> 主機連得到內網 <code>http://10.1.7.139:8080</code>（若主機在外部雲端連不到，則需走情境 B 的內網轉接腳本）。</label></li>
-    </ul>
-  </section>
-
-  <!-- Step 1 -->
+<aside>
+  <div class="brand">AI_House 文件庫<span>架構 · 操作 · 實作指南</span></div>
+  <div class="nav-group"><div class="nav-cat">入口總覽</div>
+<a class="nav-link" href="index.html">00 總導讀與快速上手</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第一類：系統架構與使用</div>
+<a class="nav-link" href="01_系統_ModularIoTHub.html">01 ModularIoTHub</a>
+<a class="nav-link" href="02_系統_EventDrivenDSS.html">02 EventDrivenDSS</a>
+<a class="nav-link" href="03_系統_AiHouse.Platform.html">03 AiHouse.Platform</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第二類：專案實作（住宅 BAS）</div>
+<a class="nav-link active" href="04_實作_住宅BAS.html">04 住宅 BAS 對接方案</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第三類：演進規劃</div>
+<a class="nav-link" href="05_規劃_模組收斂分析.html">05 模組收斂分析</a>
+<a class="nav-link" href="06_規劃_Copilot實現規劃.html">06 Copilot 實現規劃</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第四類：實戰附錄</div>
+<a class="nav-link" href="07_附錄_排錯與範例.html">07 附錄：排錯與範例</a>
+</div>
+</aside>
+<main>
+  <h1>[TBD] 住宅 BAS 現場對接技術決策（<code>temp/ai_building_test</code>）</h1>
+<blockquote><strong>狀態</strong>：TBD（已於 <a href="./ai_building_test/住宅BAS_aipc實作手冊.html">住宅BAS_aipc實作手冊.html</a> 標註比對異常，待與同仁確認後執行）<br><strong>來源</strong>：<code>住宅BAS_已部署點位與API_示範選擇1202.xlsx</code>（C 棟共 <strong>53 台／組設備</strong>、<strong>159 個 RW 點位</strong>，來源 API <code>http://10.1.7.139:8080/api/external/v1/points</code>）</blockquote>
+<hr>
+<h2>一、已盤點的 5 項待解決落差</h2>
+<ol>
+<li>**<code>categoryId</code> 命名錯誤**：</li>
+</ol>
+<ul>
+<li><code>RADAR_SENSOR</code>（43 處）→ 須改為系統實際 ID <code>HUMAN_RADAR_SENSOR</code>。</li>
+<li><code>ELEVATOR_PANEL</code>（3 處）→ 須改為系統實際 ID <code>ELEVATOR_CONTROL</code>。</li>
+</ul>
+<ol>
+<li>**部分借用類別不支援 <code>Http</code> 協定**：</li>
+</ol>
+<ul>
+<li><code>ModularIoTHub/config/categories.json</code> 中，<code>LIGHT_SENSOR</code>、<code>FAN_ACTUATOR</code>、<code>HUMAN_RADAR_SENSOR</code> 的 <code>supportedProtocols</code> 目前僅有 <code>[&quot;MQTT&quot;]</code>。</li>
+</ul>
+<ol>
+<li><strong>後端 HTTP API 格式不相容</strong>：</li>
+</ol>
+<ul>
+<li><code>ModularIoTHub.Api/BaGateway/TagApiClient.cs</code> 目前僅支援舊版 TAG API（<code>/tag/health</code>、<code>/tag/get_tag_values</code>、<code>/tag/set_tag_value/{tagName}</code>），**尚不支援 <code>10.1.7.139:8080</code> 的 <code>/api/external/v1/points</code>**。</li>
+</ul>
+<ol>
+<li>**<code>mode</code> 設定**：</li>
+</ol>
+<ul>
+<li>手冊產出的 53 份 JSON 目前皆為 <code>&quot;mode&quot;: &quot;Simulator&quot;</code>，實際對接須改為 <code>&quot;Real&quot;</code>。</li>
+</ul>
+<ol>
+<li><strong>點位映射與叫修欄位清理</strong>：</li>
+</ol>
+<ul>
+<li>唯讀點位（<code>fault</code>、<code>power</code>、<code>energy</code>）誤配了 <code>cmd.*</code>；<code>vendorPhone</code> / <code>vendorEmail</code> 全為 <code>null</code>（儲存時每台會跳確認窗）。</li>
+</ul>
+<hr>
+<h2>二、技術方案選項比較（待定案）</h2>
+<h3>方案 1：修改 <code>ModularIoTHub</code> 後端直接支援新 API</h3>
+<ul>
+<li><strong>做法</strong>：</li>
+<li>在 <code>TagApiClient.cs</code> 新增對 <code>vendor: &quot;Residential_BAS&quot;</code>（或依 <code>apiStyle</code>）的 <code>/api/external/v1/points</code> 輪詢與寫入支援。</li>
+<li>在 <code>categories.json</code> 替 <code>LIGHT_SENSOR</code>、<code>FAN_ACTUATOR</code>、<code>HUMAN_RADAR_SENSOR</code> 補上 <code>&quot;Http&quot;</code>。</li>
+<li><strong>前提</strong>：<code>aipc.serma.tw</code>（或本機測試主機）網路必須能直接連通 <code>10.1.7.139:8080</code>。</li>
+</ul>
+<h3>方案 2：不改 Hub 程式碼，在內網跑「中繼轉接腳本」</h3>
+<ul>
+<li><strong>做法</strong>：</li>
+<li>在連得到 <code>10.1.7.139:8080</code> 的內網機器跑一支輕量 Python/Node 腳本：</li>
+<li><strong>轉成 MQTT（推薦）</strong>：定時抓 <code>/api/external/v1/points</code> 發成 MQTT 進 Hub，如此 <code>LIGHT_SENSOR</code>、<code>FAN_ACTUATOR</code>、<code>HUMAN_RADAR_SENSOR</code> 都不用改 <code>categories.json</code>，也同時解決雲端連不到內網 <code>10.1.7.139</code> 的問題。</li>
+<li><strong>或模擬舊版 TAG API</strong>：對外暴露 <code>/tag/get_tag_values</code> 與 <code>/tag/set_tag_value</code> 讓 Hub 直接無痛對接。</li>
+</ul>
+<hr>
+<h2>三、全新系統淨空（Clean Slate）前置步驟</h2>
+<p>若要從一套全新的 <code>AI_House</code> 環境開始架設本案（移除原本 A 棟、B 棟展示資料，僅保留 <code>admin</code> 帳號與系統基底），請先執行以下清理：</p>
+<ol>
+<li>**<code>ModularIoTHub/config/</code>**：</li>
+</ol>
+<ul>
+<li><strong>保留</strong>：<code>categories.json</code>（並確認 <code>LIGHT_SENSOR</code>、<code>FAN_ACTUATOR</code>、<code>HUMAN_RADAR_SENSOR</code> 已加上 <code>&quot;Http&quot;</code>）。</li>
+<li><strong>清空</strong>：刪除 <code>devices/*.json</code> 中的舊展示設備、清空 <code>floor-plans/</code> 與 <code>service-requests/requests.json</code>。</li>
+<li><strong>重寫</strong>：<code>property/property.json</code> 與 <code>property/locations.json</code> 改為只保留 <strong>C 棟</strong>（<code>1F</code>、<code>B1F</code>、<code>B2F</code>）與 3 個位置（<code>C_1F_P01</code>、<code>C_B1_P01</code>、<code>C_B2_M01</code>）。</li>
+</ul>
+<ol>
+<li>**<code>EventDrivenDSS/src/EventDrivenDSS.Api/data/</code>**：</li>
+</ol>
+<ul>
+<li><strong>保留</strong>：AI 三層設定（<code>llm-modules.json</code>、<code>ai-providers.json</code>、<code>mcp-settings.json</code>）。</li>
+<li><strong>清空</strong>：刪除 <code>workflows.json</code>、<code>bindings.json</code>、<code>decisions.json</code>、<code>executions.json</code>、<code>senml.json</code>、<code>features.json</code>、<code>latch-states.json</code>。</li>
+</ul>
+<ol>
+<li>**<code>AiHouse.Platform</code>**：</li>
+</ol>
+<ul>
+<li>**直接刪除 <code>platform.db</code>**：重啟時 <code>PlatformDbSeeder</code> 會自動重建乾淨空表，並自動建立預設 <code>admin</code> / <code>admin</code> 帳號與系統必要字典。</li>
+</ul>
+<hr>
+<h2>四、定案後待辦清單</h2>
+<ul>
+<li>&lt;input type=&quot;checkbox&quot; disabled&gt; 確認網路拓撲（<code>aipc.serma.tw</code> 是否連得到 <code>10.1.7.139:8080</code>）。</li>
+<li>&lt;input type=&quot;checkbox&quot; disabled&gt; 決定採用 <strong>方案 1（改後端）</strong> 或 <strong>方案 2（中繼轉接腳本）</strong>。</li>
+<li>&lt;input type=&quot;checkbox&quot; disabled&gt; 批次修正 53 份設備 JSON（<code>categoryId</code>、<code>mode</code>、移除唯讀點位的 <code>cmd.*</code>、視需要補預設維護商聯絡資訊）並匯入 <code>ModularIoTHub/config/devices/</code>。</li>
+</ul>
+<hr>
+<h2>五、C 棟實作建置步驟與 53 台設備 JSON 工具</h2>
+<!-- Step 1 -->
   <section class="step-section">
     <h2 class="step-title"><span class="step-num">步驟 1</span> 建立「C 棟」與 3 個樓層</h2>
     <div>前往「🏢 物業與樓層」：<span class="url-box"><a href="http://aipc.serma.tw/iots/admin/property.html" target="_blank">http://aipc.serma.tw/iots/admin/property.html</a></span></div>
@@ -165,8 +228,8 @@
       <tr><td>通風 (排/送風/新風)、給水泵/排水泵</td><td><code>FAN_ACTUATOR</code></td><td>🌀 風扇致動器</td></tr>
       <tr><td>電力、備援電力 (GEN/ATS)、充電樁 (EV)</td><td><code>SMART_METER</code></td><td>⚡ 智慧電表</td></tr>
       <tr><td>門禁、消防 (FACP/FT/FP)、車道柵欄機</td><td><code>ACCESS_CONTROL</code></td><td>🚪 門禁控制盤</td></tr>
-      <tr><td>停車位 (PK01, PS01~PS20)</td><td><code>RADAR_SENSOR</code></td><td>📡 人體雷達感測器</td></tr>
-      <tr><td>電梯</td><td><code>ELEVATOR_PANEL</code></td><td>🛗 電梯控制盤</td></tr>
+      <tr><td>停車位 (PK01, PS01~PS20)</td><td><code>HUMAN_RADAR_SENSOR</code></td><td>📡 人體雷達感測器</td></tr>
+      <tr><td>電梯</td><td><code>ELEVATOR_CONTROL</code></td><td>🛗 電梯控制盤</td></tr>
     </table>
   </section>
 
@@ -212,7 +275,7 @@
   &quot;catalogId&quot;: &quot;BAS_1F_LT01&quot;,
   &quot;displayName&quot;: &quot;1F 大廳照明 (LT01)&quot;,
   &quot;locationId&quot;: &quot;C_1F_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -223,21 +286,17 @@
     &quot;cmd.command.tag&quot;: &quot;bas.1f.lt01.command&quot;,
     &quot;map.running.tag&quot;: &quot;bas.1f.lt01.running&quot;,
     &quot;map.running.type&quot;: &quot;DI&quot;,
-    &quot;cmd.running.tag&quot;: &quot;bas.1f.lt01.running&quot;,
     &quot;map.mode.tag&quot;: &quot;bas.1f.lt01.mode&quot;,
     &quot;cmd.mode.tag&quot;: &quot;bas.1f.lt01.mode&quot;,
     &quot;map.fault.tag&quot;: &quot;bas.1f.lt01.fault&quot;,
     &quot;map.fault.type&quot;: &quot;DI&quot;,
-    &quot;cmd.fault.tag&quot;: &quot;bas.1f.lt01.fault&quot;,
     &quot;map.brightness.tag&quot;: &quot;bas.1f.lt01.brightness&quot;,
     &quot;map.brightness.unit&quot;: &quot;%&quot;,
     &quot;cmd.brightness.tag&quot;: &quot;bas.1f.lt01.brightness&quot;,
     &quot;map.power.tag&quot;: &quot;bas.1f.lt01.power&quot;,
     &quot;map.power.unit&quot;: &quot;kW&quot;,
-    &quot;cmd.power.tag&quot;: &quot;bas.1f.lt01.power&quot;,
     &quot;map.energy.tag&quot;: &quot;bas.1f.lt01.energy&quot;,
-    &quot;map.energy.unit&quot;: &quot;kWh&quot;,
-    &quot;cmd.energy.tag&quot;: &quot;bas.1f.lt01.energy&quot;
+    &quot;map.energy.unit&quot;: &quot;kWh&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 1F 大廳 - 大廳照明&quot;,
   &quot;environment&quot;: &quot;indoor&quot;,
@@ -279,15 +338,14 @@
   &quot;catalogId&quot;: &quot;BAS_1F_LUX01&quot;,
   &quot;displayName&quot;: &quot;1F 戶外照度 (LUX01)&quot;,
   &quot;locationId&quot;: &quot;C_1F_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.lux.tag&quot;: &quot;bas.1f.lux01.lux&quot;,
-    &quot;map.lux.unit&quot;: &quot;lux&quot;,
-    &quot;cmd.lux.tag&quot;: &quot;bas.1f.lux01.lux&quot;
+    &quot;map.lux.unit&quot;: &quot;lux&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 1F 大廳 - 戶外照度&quot;,
   &quot;environment&quot;: &quot;indoor&quot;,
@@ -329,7 +387,7 @@
   &quot;catalogId&quot;: &quot;BAS_1F_AC01&quot;,
   &quot;displayName&quot;: &quot;1F 大廳空調 (AC01)&quot;,
   &quot;locationId&quot;: &quot;C_1F_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -340,26 +398,21 @@
     &quot;cmd.command.tag&quot;: &quot;bas.1f.ac01.command&quot;,
     &quot;map.running.tag&quot;: &quot;bas.1f.ac01.running&quot;,
     &quot;map.running.type&quot;: &quot;DI&quot;,
-    &quot;cmd.running.tag&quot;: &quot;bas.1f.ac01.running&quot;,
     &quot;map.mode.tag&quot;: &quot;bas.1f.ac01.mode&quot;,
     &quot;cmd.mode.tag&quot;: &quot;bas.1f.ac01.mode&quot;,
     &quot;map.fault.tag&quot;: &quot;bas.1f.ac01.fault&quot;,
     &quot;map.fault.type&quot;: &quot;DI&quot;,
-    &quot;cmd.fault.tag&quot;: &quot;bas.1f.ac01.fault&quot;,
     &quot;map.runtime.tag&quot;: &quot;bas.1f.ac01.runtime&quot;,
     &quot;map.runtime.unit&quot;: &quot;h&quot;,
-    &quot;cmd.runtime.tag&quot;: &quot;bas.1f.ac01.runtime&quot;,
     &quot;map.setpoint.tag&quot;: &quot;bas.1f.ac01.setpoint&quot;,
     &quot;map.setpoint.unit&quot;: &quot;°C&quot;,
     &quot;cmd.setpoint.tag&quot;: &quot;bas.1f.ac01.setpoint&quot;,
     &quot;map.temperature.tag&quot;: &quot;bas.1f.ac01.temperature&quot;,
     &quot;map.temperature.unit&quot;: &quot;°C&quot;,
-    &quot;cmd.temperature.tag&quot;: &quot;bas.1f.ac01.temperature&quot;,
     &quot;map.fan_speed.tag&quot;: &quot;bas.1f.ac01.fan_speed&quot;,
     &quot;cmd.fan_speed.tag&quot;: &quot;bas.1f.ac01.fan_speed&quot;,
     &quot;map.power.tag&quot;: &quot;bas.1f.ac01.power&quot;,
-    &quot;map.power.unit&quot;: &quot;kW&quot;,
-    &quot;cmd.power.tag&quot;: &quot;bas.1f.ac01.power&quot;
+    &quot;map.power.unit&quot;: &quot;kW&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 1F 大廳 - 大廳空調&quot;,
   &quot;environment&quot;: &quot;indoor&quot;,
@@ -401,7 +454,7 @@
   &quot;catalogId&quot;: &quot;BAS_1F_FA01&quot;,
   &quot;displayName&quot;: &quot;1F 大廳新風機 (FA01)&quot;,
   &quot;locationId&quot;: &quot;C_1F_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -412,15 +465,12 @@
     &quot;cmd.command.tag&quot;: &quot;bas.1f.fa01.command&quot;,
     &quot;map.running.tag&quot;: &quot;bas.1f.fa01.running&quot;,
     &quot;map.running.type&quot;: &quot;DI&quot;,
-    &quot;cmd.running.tag&quot;: &quot;bas.1f.fa01.running&quot;,
     &quot;map.mode.tag&quot;: &quot;bas.1f.fa01.mode&quot;,
     &quot;cmd.mode.tag&quot;: &quot;bas.1f.fa01.mode&quot;,
     &quot;map.fault.tag&quot;: &quot;bas.1f.fa01.fault&quot;,
     &quot;map.fault.type&quot;: &quot;DI&quot;,
-    &quot;cmd.fault.tag&quot;: &quot;bas.1f.fa01.fault&quot;,
     &quot;map.runtime.tag&quot;: &quot;bas.1f.fa01.runtime&quot;,
-    &quot;map.runtime.unit&quot;: &quot;h&quot;,
-    &quot;cmd.runtime.tag&quot;: &quot;bas.1f.fa01.runtime&quot;
+    &quot;map.runtime.unit&quot;: &quot;h&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 1F 大廳 - 大廳新風機&quot;,
   &quot;environment&quot;: &quot;indoor&quot;,
@@ -462,7 +512,7 @@
   &quot;catalogId&quot;: &quot;BAS_1F_EM01&quot;,
   &quot;displayName&quot;: &quot;1F 公共區域電表 (EM01)&quot;,
   &quot;locationId&quot;: &quot;C_1F_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -470,18 +520,13 @@
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.voltage.tag&quot;: &quot;bas.1f.em01.voltage&quot;,
     &quot;map.voltage.unit&quot;: &quot;V&quot;,
-    &quot;cmd.voltage.tag&quot;: &quot;bas.1f.em01.voltage&quot;,
     &quot;map.current.tag&quot;: &quot;bas.1f.em01.current&quot;,
     &quot;map.current.unit&quot;: &quot;A&quot;,
-    &quot;cmd.current.tag&quot;: &quot;bas.1f.em01.current&quot;,
     &quot;map.power.tag&quot;: &quot;bas.1f.em01.power&quot;,
     &quot;map.power.unit&quot;: &quot;kW&quot;,
-    &quot;cmd.power.tag&quot;: &quot;bas.1f.em01.power&quot;,
     &quot;map.pf.tag&quot;: &quot;bas.1f.em01.pf&quot;,
-    &quot;cmd.pf.tag&quot;: &quot;bas.1f.em01.pf&quot;,
     &quot;map.energy.tag&quot;: &quot;bas.1f.em01.energy&quot;,
-    &quot;map.energy.unit&quot;: &quot;kWh&quot;,
-    &quot;cmd.energy.tag&quot;: &quot;bas.1f.em01.energy&quot;
+    &quot;map.energy.unit&quot;: &quot;kWh&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 1F 大廳 - 公共區域電表&quot;,
   &quot;environment&quot;: &quot;indoor&quot;,
@@ -523,7 +568,7 @@
   &quot;catalogId&quot;: &quot;BAS_1F_DR01&quot;,
   &quot;displayName&quot;: &quot;1F 大廳大門 (DR01)&quot;,
   &quot;locationId&quot;: &quot;C_1F_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -533,8 +578,7 @@
     &quot;map.open.type&quot;: &quot;DI&quot;,
     &quot;cmd.open.tag&quot;: &quot;bas.1f.dr01.open&quot;,
     &quot;map.online.tag&quot;: &quot;bas.1f.dr01.online&quot;,
-    &quot;map.online.type&quot;: &quot;DI&quot;,
-    &quot;cmd.online.tag&quot;: &quot;bas.1f.dr01.online&quot;
+    &quot;map.online.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 1F 大廳 - 大廳大門&quot;,
   &quot;environment&quot;: &quot;indoor&quot;,
@@ -561,7 +605,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_7"> <strong>#07 [1F] 共用電梯（跨三層）</strong> <span class="badge">EL01</span></label> <span class="badge badge-yellow">🟨 黃底</span>
-          <div class="device-meta">系統：電梯 ｜ 類別：<code>ELEVATOR_PANEL</code> (🛗 電梯控制盤) ｜ 位置：<code>C_1F_P01</code> (1F 大廳) ｜ 點位數：5</div>
+          <div class="device-meta">系統：電梯 ｜ 類別：<code>ELEVATOR_CONTROL</code> (🛗 電梯控制盤) ｜ 位置：<code>C_1F_P01</code> (1F 大廳) ｜ 點位數：5</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_7', this)">複製 JSON</button>
@@ -572,11 +616,11 @@
       <div id="wrap_7" class="json-wrap" style="display:none;">
         <pre id="json_7">{
   &quot;deviceId&quot;: &quot;DEV_BAS_1F_EL01&quot;,
-  &quot;categoryId&quot;: &quot;ELEVATOR_PANEL&quot;,
+  &quot;categoryId&quot;: &quot;ELEVATOR_CONTROL&quot;,
   &quot;catalogId&quot;: &quot;BAS_1F_EL01&quot;,
   &quot;displayName&quot;: &quot;1F 共用電梯（跨三層） (EL01)&quot;,
   &quot;locationId&quot;: &quot;C_1F_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -585,15 +629,11 @@
     &quot;map.floor.tag&quot;: &quot;bas.1f.el01.floor&quot;,
     &quot;cmd.floor.tag&quot;: &quot;bas.1f.el01.floor&quot;,
     &quot;map.direction.tag&quot;: &quot;bas.1f.el01.direction&quot;,
-    &quot;cmd.direction.tag&quot;: &quot;bas.1f.el01.direction&quot;,
     &quot;map.door.tag&quot;: &quot;bas.1f.el01.door&quot;,
-    &quot;cmd.door.tag&quot;: &quot;bas.1f.el01.door&quot;,
     &quot;map.moving.tag&quot;: &quot;bas.1f.el01.moving&quot;,
     &quot;map.moving.type&quot;: &quot;DI&quot;,
-    &quot;cmd.moving.tag&quot;: &quot;bas.1f.el01.moving&quot;,
     &quot;map.fault.tag&quot;: &quot;bas.1f.el01.fault&quot;,
-    &quot;map.fault.type&quot;: &quot;DI&quot;,
-    &quot;cmd.fault.tag&quot;: &quot;bas.1f.el01.fault&quot;
+    &quot;map.fault.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 1F 大廳 - 共用電梯（跨三層）&quot;,
   &quot;environment&quot;: &quot;indoor&quot;,
@@ -635,7 +675,7 @@
   &quot;catalogId&quot;: &quot;BAS_1F_FACP01&quot;,
   &quot;displayName&quot;: &quot;1F 消防受信狀態 (FACP01)&quot;,
   &quot;locationId&quot;: &quot;C_1F_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -643,13 +683,10 @@
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.fire.tag&quot;: &quot;bas.1f.facp01.fire&quot;,
     &quot;map.fire.type&quot;: &quot;DI&quot;,
-    &quot;cmd.fire.tag&quot;: &quot;bas.1f.facp01.fire&quot;,
     &quot;map.fault.tag&quot;: &quot;bas.1f.facp01.fault&quot;,
     &quot;map.fault.type&quot;: &quot;DI&quot;,
-    &quot;cmd.fault.tag&quot;: &quot;bas.1f.facp01.fault&quot;,
     &quot;map.online.tag&quot;: &quot;bas.1f.facp01.online&quot;,
-    &quot;map.online.type&quot;: &quot;DI&quot;,
-    &quot;cmd.online.tag&quot;: &quot;bas.1f.facp01.online&quot;
+    &quot;map.online.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 1F 大廳 - 消防受信狀態&quot;,
   &quot;environment&quot;: &quot;indoor&quot;,
@@ -691,7 +728,7 @@
   &quot;catalogId&quot;: &quot;BAS_B1F_LT01&quot;,
   &quot;displayName&quot;: &quot;B1F 停車場照明 (LT01)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -702,21 +739,17 @@
     &quot;cmd.command.tag&quot;: &quot;bas.b1f.lt01.command&quot;,
     &quot;map.running.tag&quot;: &quot;bas.b1f.lt01.running&quot;,
     &quot;map.running.type&quot;: &quot;DI&quot;,
-    &quot;cmd.running.tag&quot;: &quot;bas.b1f.lt01.running&quot;,
     &quot;map.mode.tag&quot;: &quot;bas.b1f.lt01.mode&quot;,
     &quot;cmd.mode.tag&quot;: &quot;bas.b1f.lt01.mode&quot;,
     &quot;map.fault.tag&quot;: &quot;bas.b1f.lt01.fault&quot;,
     &quot;map.fault.type&quot;: &quot;DI&quot;,
-    &quot;cmd.fault.tag&quot;: &quot;bas.b1f.lt01.fault&quot;,
     &quot;map.brightness.tag&quot;: &quot;bas.b1f.lt01.brightness&quot;,
     &quot;map.brightness.unit&quot;: &quot;%&quot;,
     &quot;cmd.brightness.tag&quot;: &quot;bas.b1f.lt01.brightness&quot;,
     &quot;map.power.tag&quot;: &quot;bas.b1f.lt01.power&quot;,
     &quot;map.power.unit&quot;: &quot;kW&quot;,
-    &quot;cmd.power.tag&quot;: &quot;bas.b1f.lt01.power&quot;,
     &quot;map.energy.tag&quot;: &quot;bas.b1f.lt01.energy&quot;,
-    &quot;map.energy.unit&quot;: &quot;kWh&quot;,
-    &quot;cmd.energy.tag&quot;: &quot;bas.b1f.lt01.energy&quot;
+    &quot;map.energy.unit&quot;: &quot;kWh&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 停車場照明&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -758,7 +791,7 @@
   &quot;catalogId&quot;: &quot;BAS_B1F_LT02&quot;,
   &quot;displayName&quot;: &quot;B1F 車道照明 (LT02)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -769,21 +802,17 @@
     &quot;cmd.command.tag&quot;: &quot;bas.b1f.lt02.command&quot;,
     &quot;map.running.tag&quot;: &quot;bas.b1f.lt02.running&quot;,
     &quot;map.running.type&quot;: &quot;DI&quot;,
-    &quot;cmd.running.tag&quot;: &quot;bas.b1f.lt02.running&quot;,
     &quot;map.mode.tag&quot;: &quot;bas.b1f.lt02.mode&quot;,
     &quot;cmd.mode.tag&quot;: &quot;bas.b1f.lt02.mode&quot;,
     &quot;map.fault.tag&quot;: &quot;bas.b1f.lt02.fault&quot;,
     &quot;map.fault.type&quot;: &quot;DI&quot;,
-    &quot;cmd.fault.tag&quot;: &quot;bas.b1f.lt02.fault&quot;,
     &quot;map.brightness.tag&quot;: &quot;bas.b1f.lt02.brightness&quot;,
     &quot;map.brightness.unit&quot;: &quot;%&quot;,
     &quot;cmd.brightness.tag&quot;: &quot;bas.b1f.lt02.brightness&quot;,
     &quot;map.power.tag&quot;: &quot;bas.b1f.lt02.power&quot;,
     &quot;map.power.unit&quot;: &quot;kW&quot;,
-    &quot;cmd.power.tag&quot;: &quot;bas.b1f.lt02.power&quot;,
     &quot;map.energy.tag&quot;: &quot;bas.b1f.lt02.energy&quot;,
-    &quot;map.energy.unit&quot;: &quot;kWh&quot;,
-    &quot;cmd.energy.tag&quot;: &quot;bas.b1f.lt02.energy&quot;
+    &quot;map.energy.unit&quot;: &quot;kWh&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車道照明&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -825,7 +854,7 @@
   &quot;catalogId&quot;: &quot;BAS_B1F_CO01&quot;,
   &quot;displayName&quot;: &quot;B1F 停車場CO感測器 (CO01)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -833,10 +862,8 @@
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.co.tag&quot;: &quot;bas.b1f.co01.co&quot;,
     &quot;map.co.unit&quot;: &quot;ppm&quot;,
-    &quot;cmd.co.tag&quot;: &quot;bas.b1f.co01.co&quot;,
     &quot;map.fault.tag&quot;: &quot;bas.b1f.co01.fault&quot;,
-    &quot;map.fault.type&quot;: &quot;DI&quot;,
-    &quot;cmd.fault.tag&quot;: &quot;bas.b1f.co01.fault&quot;
+    &quot;map.fault.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 停車場CO感測器&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -878,7 +905,7 @@
   &quot;catalogId&quot;: &quot;BAS_B1F_EF01&quot;,
   &quot;displayName&quot;: &quot;B1F 停車場排風機 (EF01)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -889,21 +916,16 @@
     &quot;cmd.command.tag&quot;: &quot;bas.b1f.ef01.command&quot;,
     &quot;map.running.tag&quot;: &quot;bas.b1f.ef01.running&quot;,
     &quot;map.running.type&quot;: &quot;DI&quot;,
-    &quot;cmd.running.tag&quot;: &quot;bas.b1f.ef01.running&quot;,
     &quot;map.mode.tag&quot;: &quot;bas.b1f.ef01.mode&quot;,
     &quot;cmd.mode.tag&quot;: &quot;bas.b1f.ef01.mode&quot;,
     &quot;map.fault.tag&quot;: &quot;bas.b1f.ef01.fault&quot;,
     &quot;map.fault.type&quot;: &quot;DI&quot;,
-    &quot;cmd.fault.tag&quot;: &quot;bas.b1f.ef01.fault&quot;,
     &quot;map.runtime.tag&quot;: &quot;bas.b1f.ef01.runtime&quot;,
     &quot;map.runtime.unit&quot;: &quot;h&quot;,
-    &quot;cmd.runtime.tag&quot;: &quot;bas.b1f.ef01.runtime&quot;,
     &quot;map.frequency.tag&quot;: &quot;bas.b1f.ef01.frequency&quot;,
     &quot;map.frequency.unit&quot;: &quot;Hz&quot;,
-    &quot;cmd.frequency.tag&quot;: &quot;bas.b1f.ef01.frequency&quot;,
     &quot;map.power.tag&quot;: &quot;bas.b1f.ef01.power&quot;,
-    &quot;map.power.unit&quot;: &quot;kW&quot;,
-    &quot;cmd.power.tag&quot;: &quot;bas.b1f.ef01.power&quot;
+    &quot;map.power.unit&quot;: &quot;kW&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 停車場排風機&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -945,7 +967,7 @@
   &quot;catalogId&quot;: &quot;BAS_B1F_SF01&quot;,
   &quot;displayName&quot;: &quot;B1F 停車場送風機 (SF01)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -956,15 +978,12 @@
     &quot;cmd.command.tag&quot;: &quot;bas.b1f.sf01.command&quot;,
     &quot;map.running.tag&quot;: &quot;bas.b1f.sf01.running&quot;,
     &quot;map.running.type&quot;: &quot;DI&quot;,
-    &quot;cmd.running.tag&quot;: &quot;bas.b1f.sf01.running&quot;,
     &quot;map.mode.tag&quot;: &quot;bas.b1f.sf01.mode&quot;,
     &quot;cmd.mode.tag&quot;: &quot;bas.b1f.sf01.mode&quot;,
     &quot;map.fault.tag&quot;: &quot;bas.b1f.sf01.fault&quot;,
     &quot;map.fault.type&quot;: &quot;DI&quot;,
-    &quot;cmd.fault.tag&quot;: &quot;bas.b1f.sf01.fault&quot;,
     &quot;map.runtime.tag&quot;: &quot;bas.b1f.sf01.runtime&quot;,
-    &quot;map.runtime.unit&quot;: &quot;h&quot;,
-    &quot;cmd.runtime.tag&quot;: &quot;bas.b1f.sf01.runtime&quot;
+    &quot;map.runtime.unit&quot;: &quot;h&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 停車場送風機&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -991,7 +1010,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_14"> <strong>#14 [B1F] 停車位統計</strong> <span class="badge">PK01</span></label> <span class="badge badge-white">⬜ 白底</span>
-          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：4</div>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>HUMAN_RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：4</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_14', this)">複製 JSON</button>
@@ -1002,11 +1021,11 @@
       <div id="wrap_14" class="json-wrap" style="display:none;">
         <pre id="json_14">{
   &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PK01&quot;,
-  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;categoryId&quot;: &quot;HUMAN_RADAR_SENSOR&quot;,
   &quot;catalogId&quot;: &quot;BAS_B1F_PK01&quot;,
   &quot;displayName&quot;: &quot;B1F 停車位統計 (PK01)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -1014,16 +1033,12 @@
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.capacity.tag&quot;: &quot;bas.b1f.pk01.capacity&quot;,
     &quot;map.capacity.unit&quot;: &quot;位&quot;,
-    &quot;cmd.capacity.tag&quot;: &quot;bas.b1f.pk01.capacity&quot;,
     &quot;map.occupied.tag&quot;: &quot;bas.b1f.pk01.occupied&quot;,
     &quot;map.occupied.unit&quot;: &quot;位&quot;,
-    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.pk01.occupied&quot;,
     &quot;map.available.tag&quot;: &quot;bas.b1f.pk01.available&quot;,
     &quot;map.available.unit&quot;: &quot;位&quot;,
-    &quot;cmd.available.tag&quot;: &quot;bas.b1f.pk01.available&quot;,
     &quot;map.occupancy.tag&quot;: &quot;bas.b1f.pk01.occupancy&quot;,
-    &quot;map.occupancy.unit&quot;: &quot;%&quot;,
-    &quot;cmd.occupancy.tag&quot;: &quot;bas.b1f.pk01.occupancy&quot;
+    &quot;map.occupancy.unit&quot;: &quot;%&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 停車位統計&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -1050,7 +1065,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_15"> <strong>#15 [B1F] 車位01</strong> <span class="badge">PS01</span></label> <span class="badge badge-white">⬜ 白底</span>
-          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>HUMAN_RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_15', this)">複製 JSON</button>
@@ -1061,19 +1076,18 @@
       <div id="wrap_15" class="json-wrap" style="display:none;">
         <pre id="json_15">{
   &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS01&quot;,
-  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;categoryId&quot;: &quot;HUMAN_RADAR_SENSOR&quot;,
   &quot;catalogId&quot;: &quot;BAS_B1F_PS01&quot;,
   &quot;displayName&quot;: &quot;B1F 車位01 (PS01)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps01.occupied&quot;,
-    &quot;map.occupied.type&quot;: &quot;DI&quot;,
-    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps01.occupied&quot;
+    &quot;map.occupied.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位01&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -1100,7 +1114,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_16"> <strong>#16 [B1F] 車位02</strong> <span class="badge">PS02</span></label> <span class="badge badge-white">⬜ 白底</span>
-          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>HUMAN_RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_16', this)">複製 JSON</button>
@@ -1111,19 +1125,18 @@
       <div id="wrap_16" class="json-wrap" style="display:none;">
         <pre id="json_16">{
   &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS02&quot;,
-  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;categoryId&quot;: &quot;HUMAN_RADAR_SENSOR&quot;,
   &quot;catalogId&quot;: &quot;BAS_B1F_PS02&quot;,
   &quot;displayName&quot;: &quot;B1F 車位02 (PS02)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps02.occupied&quot;,
-    &quot;map.occupied.type&quot;: &quot;DI&quot;,
-    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps02.occupied&quot;
+    &quot;map.occupied.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位02&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -1150,7 +1163,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_17"> <strong>#17 [B1F] 車位03</strong> <span class="badge">PS03</span></label> <span class="badge badge-white">⬜ 白底</span>
-          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>HUMAN_RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_17', this)">複製 JSON</button>
@@ -1161,19 +1174,18 @@
       <div id="wrap_17" class="json-wrap" style="display:none;">
         <pre id="json_17">{
   &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS03&quot;,
-  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;categoryId&quot;: &quot;HUMAN_RADAR_SENSOR&quot;,
   &quot;catalogId&quot;: &quot;BAS_B1F_PS03&quot;,
   &quot;displayName&quot;: &quot;B1F 車位03 (PS03)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps03.occupied&quot;,
-    &quot;map.occupied.type&quot;: &quot;DI&quot;,
-    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps03.occupied&quot;
+    &quot;map.occupied.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位03&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -1200,7 +1212,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_18"> <strong>#18 [B1F] 車位04</strong> <span class="badge">PS04</span></label> <span class="badge badge-white">⬜ 白底</span>
-          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>HUMAN_RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_18', this)">複製 JSON</button>
@@ -1211,19 +1223,18 @@
       <div id="wrap_18" class="json-wrap" style="display:none;">
         <pre id="json_18">{
   &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS04&quot;,
-  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;categoryId&quot;: &quot;HUMAN_RADAR_SENSOR&quot;,
   &quot;catalogId&quot;: &quot;BAS_B1F_PS04&quot;,
   &quot;displayName&quot;: &quot;B1F 車位04 (PS04)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps04.occupied&quot;,
-    &quot;map.occupied.type&quot;: &quot;DI&quot;,
-    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps04.occupied&quot;
+    &quot;map.occupied.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位04&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -1250,7 +1261,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_19"> <strong>#19 [B1F] 車位05</strong> <span class="badge">PS05</span></label> <span class="badge badge-white">⬜ 白底</span>
-          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>HUMAN_RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_19', this)">複製 JSON</button>
@@ -1261,19 +1272,18 @@
       <div id="wrap_19" class="json-wrap" style="display:none;">
         <pre id="json_19">{
   &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS05&quot;,
-  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;categoryId&quot;: &quot;HUMAN_RADAR_SENSOR&quot;,
   &quot;catalogId&quot;: &quot;BAS_B1F_PS05&quot;,
   &quot;displayName&quot;: &quot;B1F 車位05 (PS05)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps05.occupied&quot;,
-    &quot;map.occupied.type&quot;: &quot;DI&quot;,
-    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps05.occupied&quot;
+    &quot;map.occupied.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位05&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -1300,7 +1310,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_20"> <strong>#20 [B1F] 車位06</strong> <span class="badge">PS06</span></label> <span class="badge badge-white">⬜ 白底</span>
-          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>HUMAN_RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_20', this)">複製 JSON</button>
@@ -1311,19 +1321,18 @@
       <div id="wrap_20" class="json-wrap" style="display:none;">
         <pre id="json_20">{
   &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS06&quot;,
-  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;categoryId&quot;: &quot;HUMAN_RADAR_SENSOR&quot;,
   &quot;catalogId&quot;: &quot;BAS_B1F_PS06&quot;,
   &quot;displayName&quot;: &quot;B1F 車位06 (PS06)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps06.occupied&quot;,
-    &quot;map.occupied.type&quot;: &quot;DI&quot;,
-    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps06.occupied&quot;
+    &quot;map.occupied.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位06&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -1350,7 +1359,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_21"> <strong>#21 [B1F] 車位07</strong> <span class="badge">PS07</span></label> <span class="badge badge-white">⬜ 白底</span>
-          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>HUMAN_RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_21', this)">複製 JSON</button>
@@ -1361,19 +1370,18 @@
       <div id="wrap_21" class="json-wrap" style="display:none;">
         <pre id="json_21">{
   &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS07&quot;,
-  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;categoryId&quot;: &quot;HUMAN_RADAR_SENSOR&quot;,
   &quot;catalogId&quot;: &quot;BAS_B1F_PS07&quot;,
   &quot;displayName&quot;: &quot;B1F 車位07 (PS07)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps07.occupied&quot;,
-    &quot;map.occupied.type&quot;: &quot;DI&quot;,
-    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps07.occupied&quot;
+    &quot;map.occupied.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位07&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -1400,7 +1408,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_22"> <strong>#22 [B1F] 車位08</strong> <span class="badge">PS08</span></label> <span class="badge badge-white">⬜ 白底</span>
-          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>HUMAN_RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_22', this)">複製 JSON</button>
@@ -1411,19 +1419,18 @@
       <div id="wrap_22" class="json-wrap" style="display:none;">
         <pre id="json_22">{
   &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS08&quot;,
-  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;categoryId&quot;: &quot;HUMAN_RADAR_SENSOR&quot;,
   &quot;catalogId&quot;: &quot;BAS_B1F_PS08&quot;,
   &quot;displayName&quot;: &quot;B1F 車位08 (PS08)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps08.occupied&quot;,
-    &quot;map.occupied.type&quot;: &quot;DI&quot;,
-    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps08.occupied&quot;
+    &quot;map.occupied.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位08&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -1450,7 +1457,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_23"> <strong>#23 [B1F] 車位09</strong> <span class="badge">PS09</span></label> <span class="badge badge-white">⬜ 白底</span>
-          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>HUMAN_RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_23', this)">複製 JSON</button>
@@ -1461,19 +1468,18 @@
       <div id="wrap_23" class="json-wrap" style="display:none;">
         <pre id="json_23">{
   &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS09&quot;,
-  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;categoryId&quot;: &quot;HUMAN_RADAR_SENSOR&quot;,
   &quot;catalogId&quot;: &quot;BAS_B1F_PS09&quot;,
   &quot;displayName&quot;: &quot;B1F 車位09 (PS09)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps09.occupied&quot;,
-    &quot;map.occupied.type&quot;: &quot;DI&quot;,
-    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps09.occupied&quot;
+    &quot;map.occupied.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位09&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -1500,7 +1506,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_24"> <strong>#24 [B1F] 車位10</strong> <span class="badge">PS10</span></label> <span class="badge badge-white">⬜ 白底</span>
-          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>HUMAN_RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_24', this)">複製 JSON</button>
@@ -1511,19 +1517,18 @@
       <div id="wrap_24" class="json-wrap" style="display:none;">
         <pre id="json_24">{
   &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS10&quot;,
-  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;categoryId&quot;: &quot;HUMAN_RADAR_SENSOR&quot;,
   &quot;catalogId&quot;: &quot;BAS_B1F_PS10&quot;,
   &quot;displayName&quot;: &quot;B1F 車位10 (PS10)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps10.occupied&quot;,
-    &quot;map.occupied.type&quot;: &quot;DI&quot;,
-    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps10.occupied&quot;
+    &quot;map.occupied.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位10&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -1550,7 +1555,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_25"> <strong>#25 [B1F] 車位11</strong> <span class="badge">PS11</span></label> <span class="badge badge-white">⬜ 白底</span>
-          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>HUMAN_RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_25', this)">複製 JSON</button>
@@ -1561,19 +1566,18 @@
       <div id="wrap_25" class="json-wrap" style="display:none;">
         <pre id="json_25">{
   &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS11&quot;,
-  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;categoryId&quot;: &quot;HUMAN_RADAR_SENSOR&quot;,
   &quot;catalogId&quot;: &quot;BAS_B1F_PS11&quot;,
   &quot;displayName&quot;: &quot;B1F 車位11 (PS11)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps11.occupied&quot;,
-    &quot;map.occupied.type&quot;: &quot;DI&quot;,
-    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps11.occupied&quot;
+    &quot;map.occupied.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位11&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -1600,7 +1604,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_26"> <strong>#26 [B1F] 車位12</strong> <span class="badge">PS12</span></label> <span class="badge badge-white">⬜ 白底</span>
-          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>HUMAN_RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_26', this)">複製 JSON</button>
@@ -1611,19 +1615,18 @@
       <div id="wrap_26" class="json-wrap" style="display:none;">
         <pre id="json_26">{
   &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS12&quot;,
-  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;categoryId&quot;: &quot;HUMAN_RADAR_SENSOR&quot;,
   &quot;catalogId&quot;: &quot;BAS_B1F_PS12&quot;,
   &quot;displayName&quot;: &quot;B1F 車位12 (PS12)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps12.occupied&quot;,
-    &quot;map.occupied.type&quot;: &quot;DI&quot;,
-    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps12.occupied&quot;
+    &quot;map.occupied.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位12&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -1650,7 +1653,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_27"> <strong>#27 [B1F] 車位13</strong> <span class="badge">PS13</span></label> <span class="badge badge-white">⬜ 白底</span>
-          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>HUMAN_RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_27', this)">複製 JSON</button>
@@ -1661,19 +1664,18 @@
       <div id="wrap_27" class="json-wrap" style="display:none;">
         <pre id="json_27">{
   &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS13&quot;,
-  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;categoryId&quot;: &quot;HUMAN_RADAR_SENSOR&quot;,
   &quot;catalogId&quot;: &quot;BAS_B1F_PS13&quot;,
   &quot;displayName&quot;: &quot;B1F 車位13 (PS13)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps13.occupied&quot;,
-    &quot;map.occupied.type&quot;: &quot;DI&quot;,
-    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps13.occupied&quot;
+    &quot;map.occupied.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位13&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -1700,7 +1702,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_28"> <strong>#28 [B1F] 車位14</strong> <span class="badge">PS14</span></label> <span class="badge badge-white">⬜ 白底</span>
-          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>HUMAN_RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_28', this)">複製 JSON</button>
@@ -1711,19 +1713,18 @@
       <div id="wrap_28" class="json-wrap" style="display:none;">
         <pre id="json_28">{
   &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS14&quot;,
-  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;categoryId&quot;: &quot;HUMAN_RADAR_SENSOR&quot;,
   &quot;catalogId&quot;: &quot;BAS_B1F_PS14&quot;,
   &quot;displayName&quot;: &quot;B1F 車位14 (PS14)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps14.occupied&quot;,
-    &quot;map.occupied.type&quot;: &quot;DI&quot;,
-    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps14.occupied&quot;
+    &quot;map.occupied.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位14&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -1750,7 +1751,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_29"> <strong>#29 [B1F] 車位15</strong> <span class="badge">PS15</span></label> <span class="badge badge-white">⬜ 白底</span>
-          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>HUMAN_RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_29', this)">複製 JSON</button>
@@ -1761,19 +1762,18 @@
       <div id="wrap_29" class="json-wrap" style="display:none;">
         <pre id="json_29">{
   &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS15&quot;,
-  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;categoryId&quot;: &quot;HUMAN_RADAR_SENSOR&quot;,
   &quot;catalogId&quot;: &quot;BAS_B1F_PS15&quot;,
   &quot;displayName&quot;: &quot;B1F 車位15 (PS15)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps15.occupied&quot;,
-    &quot;map.occupied.type&quot;: &quot;DI&quot;,
-    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps15.occupied&quot;
+    &quot;map.occupied.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位15&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -1800,7 +1800,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_30"> <strong>#30 [B1F] 車位16</strong> <span class="badge">PS16</span></label> <span class="badge badge-white">⬜ 白底</span>
-          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>HUMAN_RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_30', this)">複製 JSON</button>
@@ -1811,19 +1811,18 @@
       <div id="wrap_30" class="json-wrap" style="display:none;">
         <pre id="json_30">{
   &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS16&quot;,
-  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;categoryId&quot;: &quot;HUMAN_RADAR_SENSOR&quot;,
   &quot;catalogId&quot;: &quot;BAS_B1F_PS16&quot;,
   &quot;displayName&quot;: &quot;B1F 車位16 (PS16)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps16.occupied&quot;,
-    &quot;map.occupied.type&quot;: &quot;DI&quot;,
-    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps16.occupied&quot;
+    &quot;map.occupied.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位16&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -1850,7 +1849,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_31"> <strong>#31 [B1F] 車位17</strong> <span class="badge">PS17</span></label> <span class="badge badge-white">⬜ 白底</span>
-          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>HUMAN_RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_31', this)">複製 JSON</button>
@@ -1861,19 +1860,18 @@
       <div id="wrap_31" class="json-wrap" style="display:none;">
         <pre id="json_31">{
   &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS17&quot;,
-  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;categoryId&quot;: &quot;HUMAN_RADAR_SENSOR&quot;,
   &quot;catalogId&quot;: &quot;BAS_B1F_PS17&quot;,
   &quot;displayName&quot;: &quot;B1F 車位17 (PS17)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps17.occupied&quot;,
-    &quot;map.occupied.type&quot;: &quot;DI&quot;,
-    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps17.occupied&quot;
+    &quot;map.occupied.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位17&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -1900,7 +1898,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_32"> <strong>#32 [B1F] 車位18</strong> <span class="badge">PS18</span></label> <span class="badge badge-white">⬜ 白底</span>
-          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>HUMAN_RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_32', this)">複製 JSON</button>
@@ -1911,19 +1909,18 @@
       <div id="wrap_32" class="json-wrap" style="display:none;">
         <pre id="json_32">{
   &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS18&quot;,
-  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;categoryId&quot;: &quot;HUMAN_RADAR_SENSOR&quot;,
   &quot;catalogId&quot;: &quot;BAS_B1F_PS18&quot;,
   &quot;displayName&quot;: &quot;B1F 車位18 (PS18)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps18.occupied&quot;,
-    &quot;map.occupied.type&quot;: &quot;DI&quot;,
-    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps18.occupied&quot;
+    &quot;map.occupied.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位18&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -1950,7 +1947,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_33"> <strong>#33 [B1F] 車位19</strong> <span class="badge">PS19</span></label> <span class="badge badge-white">⬜ 白底</span>
-          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>HUMAN_RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_33', this)">複製 JSON</button>
@@ -1961,19 +1958,18 @@
       <div id="wrap_33" class="json-wrap" style="display:none;">
         <pre id="json_33">{
   &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS19&quot;,
-  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;categoryId&quot;: &quot;HUMAN_RADAR_SENSOR&quot;,
   &quot;catalogId&quot;: &quot;BAS_B1F_PS19&quot;,
   &quot;displayName&quot;: &quot;B1F 車位19 (PS19)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps19.occupied&quot;,
-    &quot;map.occupied.type&quot;: &quot;DI&quot;,
-    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps19.occupied&quot;
+    &quot;map.occupied.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位19&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -2000,7 +1996,7 @@
       <div class="device-header">
         <div>
           <label class="chk-label"><input type="checkbox" class="step-chk" data-key="dev_34"> <strong>#34 [B1F] 車位20</strong> <span class="badge">PS20</span></label> <span class="badge badge-white">⬜ 白底</span>
-          <div class="device-meta">系統：停車 ｜ 類別：<code>RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
+          <div class="device-meta">系統：停車 ｜ 類別：<code>HUMAN_RADAR_SENSOR</code> (📡 人體雷達感測器) ｜ 位置：<code>C_B1_P01</code> (B1F 停車場) ｜ 點位數：1</div>
         </div>
         <div class="device-actions">
           <button class="btn btn-sm" onclick="copyJson('json_34', this)">複製 JSON</button>
@@ -2011,19 +2007,18 @@
       <div id="wrap_34" class="json-wrap" style="display:none;">
         <pre id="json_34">{
   &quot;deviceId&quot;: &quot;DEV_BAS_B1F_PS20&quot;,
-  &quot;categoryId&quot;: &quot;RADAR_SENSOR&quot;,
+  &quot;categoryId&quot;: &quot;HUMAN_RADAR_SENSOR&quot;,
   &quot;catalogId&quot;: &quot;BAS_B1F_PS20&quot;,
   &quot;displayName&quot;: &quot;B1F 車位20 (PS20)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.occupied.tag&quot;: &quot;bas.b1f.ps20.occupied&quot;,
-    &quot;map.occupied.type&quot;: &quot;DI&quot;,
-    &quot;cmd.occupied.tag&quot;: &quot;bas.b1f.ps20.occupied&quot;
+    &quot;map.occupied.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車位20&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -2065,7 +2060,7 @@
   &quot;catalogId&quot;: &quot;BAS_B1F_GT01&quot;,
   &quot;displayName&quot;: &quot;B1F 車道柵欄機 (GT01)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -2076,10 +2071,8 @@
     &quot;cmd.open.tag&quot;: &quot;bas.b1f.gt01.open&quot;,
     &quot;map.vehicle.tag&quot;: &quot;bas.b1f.gt01.vehicle&quot;,
     &quot;map.vehicle.type&quot;: &quot;DI&quot;,
-    &quot;cmd.vehicle.tag&quot;: &quot;bas.b1f.gt01.vehicle&quot;,
     &quot;map.fault.tag&quot;: &quot;bas.b1f.gt01.fault&quot;,
-    &quot;map.fault.type&quot;: &quot;DI&quot;,
-    &quot;cmd.fault.tag&quot;: &quot;bas.b1f.gt01.fault&quot;
+    &quot;map.fault.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 車道柵欄機&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -2121,26 +2114,22 @@
   &quot;catalogId&quot;: &quot;BAS_B1F_EV01&quot;,
   &quot;displayName&quot;: &quot;B1F 電動車充電樁 (EV01)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.state.tag&quot;: &quot;bas.b1f.ev01.state&quot;,
-    &quot;cmd.state.tag&quot;: &quot;bas.b1f.ev01.state&quot;,
     &quot;map.enable.tag&quot;: &quot;bas.b1f.ev01.enable&quot;,
     &quot;map.enable.type&quot;: &quot;DI&quot;,
     &quot;cmd.enable.tag&quot;: &quot;bas.b1f.ev01.enable&quot;,
     &quot;map.power.tag&quot;: &quot;bas.b1f.ev01.power&quot;,
     &quot;map.power.unit&quot;: &quot;kW&quot;,
-    &quot;cmd.power.tag&quot;: &quot;bas.b1f.ev01.power&quot;,
     &quot;map.energy.tag&quot;: &quot;bas.b1f.ev01.energy&quot;,
     &quot;map.energy.unit&quot;: &quot;kWh&quot;,
-    &quot;cmd.energy.tag&quot;: &quot;bas.b1f.ev01.energy&quot;,
     &quot;map.fault.tag&quot;: &quot;bas.b1f.ev01.fault&quot;,
-    &quot;map.fault.type&quot;: &quot;DI&quot;,
-    &quot;cmd.fault.tag&quot;: &quot;bas.b1f.ev01.fault&quot;
+    &quot;map.fault.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 電動車充電樁&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -2182,15 +2171,14 @@
   &quot;catalogId&quot;: &quot;BAS_B1F_SP01&quot;,
   &quot;displayName&quot;: &quot;B1F B1F集水坑 (SP01)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.level.tag&quot;: &quot;bas.b1f.sp01.level&quot;,
-    &quot;map.level.unit&quot;: &quot;%&quot;,
-    &quot;cmd.level.tag&quot;: &quot;bas.b1f.sp01.level&quot;
+    &quot;map.level.unit&quot;: &quot;%&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - B1F集水坑&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -2232,7 +2220,7 @@
   &quot;catalogId&quot;: &quot;BAS_B1F_SP01P&quot;,
   &quot;displayName&quot;: &quot;B1F B1F集水坑排水泵 (SP01P)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -2243,15 +2231,12 @@
     &quot;cmd.command.tag&quot;: &quot;bas.b1f.sp01p.command&quot;,
     &quot;map.running.tag&quot;: &quot;bas.b1f.sp01p.running&quot;,
     &quot;map.running.type&quot;: &quot;DI&quot;,
-    &quot;cmd.running.tag&quot;: &quot;bas.b1f.sp01p.running&quot;,
     &quot;map.mode.tag&quot;: &quot;bas.b1f.sp01p.mode&quot;,
     &quot;cmd.mode.tag&quot;: &quot;bas.b1f.sp01p.mode&quot;,
     &quot;map.fault.tag&quot;: &quot;bas.b1f.sp01p.fault&quot;,
     &quot;map.fault.type&quot;: &quot;DI&quot;,
-    &quot;cmd.fault.tag&quot;: &quot;bas.b1f.sp01p.fault&quot;,
     &quot;map.runtime.tag&quot;: &quot;bas.b1f.sp01p.runtime&quot;,
-    &quot;map.runtime.unit&quot;: &quot;h&quot;,
-    &quot;cmd.runtime.tag&quot;: &quot;bas.b1f.sp01p.runtime&quot;
+    &quot;map.runtime.unit&quot;: &quot;h&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - B1F集水坑排水泵&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -2293,7 +2278,7 @@
   &quot;catalogId&quot;: &quot;BAS_B1F_EM01&quot;,
   &quot;displayName&quot;: &quot;B1F 停車區域電表 (EM01)&quot;,
   &quot;locationId&quot;: &quot;C_B1_P01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -2301,18 +2286,13 @@
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.voltage.tag&quot;: &quot;bas.b1f.em01.voltage&quot;,
     &quot;map.voltage.unit&quot;: &quot;V&quot;,
-    &quot;cmd.voltage.tag&quot;: &quot;bas.b1f.em01.voltage&quot;,
     &quot;map.current.tag&quot;: &quot;bas.b1f.em01.current&quot;,
     &quot;map.current.unit&quot;: &quot;A&quot;,
-    &quot;cmd.current.tag&quot;: &quot;bas.b1f.em01.current&quot;,
     &quot;map.power.tag&quot;: &quot;bas.b1f.em01.power&quot;,
     &quot;map.power.unit&quot;: &quot;kW&quot;,
-    &quot;cmd.power.tag&quot;: &quot;bas.b1f.em01.power&quot;,
     &quot;map.pf.tag&quot;: &quot;bas.b1f.em01.pf&quot;,
-    &quot;cmd.pf.tag&quot;: &quot;bas.b1f.em01.pf&quot;,
     &quot;map.energy.tag&quot;: &quot;bas.b1f.em01.energy&quot;,
-    &quot;map.energy.unit&quot;: &quot;kWh&quot;,
-    &quot;cmd.energy.tag&quot;: &quot;bas.b1f.em01.energy&quot;
+    &quot;map.energy.unit&quot;: &quot;kWh&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B1F 停車場 - 停車區域電表&quot;,
   &quot;environment&quot;: &quot;parking&quot;,
@@ -2354,7 +2334,7 @@
   &quot;catalogId&quot;: &quot;BAS_B2F_TK01&quot;,
   &quot;displayName&quot;: &quot;B2F 生活用水水箱 (TK01)&quot;,
   &quot;locationId&quot;: &quot;C_B2_M01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -2362,10 +2342,8 @@
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.level.tag&quot;: &quot;bas.b2f.tk01.level&quot;,
     &quot;map.level.unit&quot;: &quot;%&quot;,
-    &quot;cmd.level.tag&quot;: &quot;bas.b2f.tk01.level&quot;,
     &quot;map.volume.tag&quot;: &quot;bas.b2f.tk01.volume&quot;,
     &quot;map.volume.unit&quot;: &quot;m³&quot;,
-    &quot;cmd.volume.tag&quot;: &quot;bas.b2f.tk01.volume&quot;,
     &quot;map.fill_valve.tag&quot;: &quot;bas.b2f.tk01.fill_valve&quot;,
     &quot;map.fill_valve.type&quot;: &quot;DI&quot;,
     &quot;cmd.fill_valve.tag&quot;: &quot;bas.b2f.tk01.fill_valve&quot;
@@ -2410,7 +2388,7 @@
   &quot;catalogId&quot;: &quot;BAS_B2F_WP01&quot;,
   &quot;displayName&quot;: &quot;B2F 給水泵A (WP01)&quot;,
   &quot;locationId&quot;: &quot;C_B2_M01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -2421,21 +2399,16 @@
     &quot;cmd.command.tag&quot;: &quot;bas.b2f.wp01.command&quot;,
     &quot;map.running.tag&quot;: &quot;bas.b2f.wp01.running&quot;,
     &quot;map.running.type&quot;: &quot;DI&quot;,
-    &quot;cmd.running.tag&quot;: &quot;bas.b2f.wp01.running&quot;,
     &quot;map.mode.tag&quot;: &quot;bas.b2f.wp01.mode&quot;,
     &quot;cmd.mode.tag&quot;: &quot;bas.b2f.wp01.mode&quot;,
     &quot;map.fault.tag&quot;: &quot;bas.b2f.wp01.fault&quot;,
     &quot;map.fault.type&quot;: &quot;DI&quot;,
-    &quot;cmd.fault.tag&quot;: &quot;bas.b2f.wp01.fault&quot;,
     &quot;map.runtime.tag&quot;: &quot;bas.b2f.wp01.runtime&quot;,
     &quot;map.runtime.unit&quot;: &quot;h&quot;,
-    &quot;cmd.runtime.tag&quot;: &quot;bas.b2f.wp01.runtime&quot;,
     &quot;map.frequency.tag&quot;: &quot;bas.b2f.wp01.frequency&quot;,
     &quot;map.frequency.unit&quot;: &quot;Hz&quot;,
-    &quot;cmd.frequency.tag&quot;: &quot;bas.b2f.wp01.frequency&quot;,
     &quot;map.power.tag&quot;: &quot;bas.b2f.wp01.power&quot;,
-    &quot;map.power.unit&quot;: &quot;kW&quot;,
-    &quot;cmd.power.tag&quot;: &quot;bas.b2f.wp01.power&quot;
+    &quot;map.power.unit&quot;: &quot;kW&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - 給水泵A&quot;,
   &quot;environment&quot;: &quot;mechanical&quot;,
@@ -2477,7 +2450,7 @@
   &quot;catalogId&quot;: &quot;BAS_B2F_WP02&quot;,
   &quot;displayName&quot;: &quot;B2F 給水泵B (WP02)&quot;,
   &quot;locationId&quot;: &quot;C_B2_M01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -2488,21 +2461,16 @@
     &quot;cmd.command.tag&quot;: &quot;bas.b2f.wp02.command&quot;,
     &quot;map.running.tag&quot;: &quot;bas.b2f.wp02.running&quot;,
     &quot;map.running.type&quot;: &quot;DI&quot;,
-    &quot;cmd.running.tag&quot;: &quot;bas.b2f.wp02.running&quot;,
     &quot;map.mode.tag&quot;: &quot;bas.b2f.wp02.mode&quot;,
     &quot;cmd.mode.tag&quot;: &quot;bas.b2f.wp02.mode&quot;,
     &quot;map.fault.tag&quot;: &quot;bas.b2f.wp02.fault&quot;,
     &quot;map.fault.type&quot;: &quot;DI&quot;,
-    &quot;cmd.fault.tag&quot;: &quot;bas.b2f.wp02.fault&quot;,
     &quot;map.runtime.tag&quot;: &quot;bas.b2f.wp02.runtime&quot;,
     &quot;map.runtime.unit&quot;: &quot;h&quot;,
-    &quot;cmd.runtime.tag&quot;: &quot;bas.b2f.wp02.runtime&quot;,
     &quot;map.frequency.tag&quot;: &quot;bas.b2f.wp02.frequency&quot;,
     &quot;map.frequency.unit&quot;: &quot;Hz&quot;,
-    &quot;cmd.frequency.tag&quot;: &quot;bas.b2f.wp02.frequency&quot;,
     &quot;map.power.tag&quot;: &quot;bas.b2f.wp02.power&quot;,
-    &quot;map.power.unit&quot;: &quot;kW&quot;,
-    &quot;cmd.power.tag&quot;: &quot;bas.b2f.wp02.power&quot;
+    &quot;map.power.unit&quot;: &quot;kW&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - 給水泵B&quot;,
   &quot;environment&quot;: &quot;mechanical&quot;,
@@ -2544,15 +2512,14 @@
   &quot;catalogId&quot;: &quot;BAS_B2F_PT01&quot;,
   &quot;displayName&quot;: &quot;B2F 給水管路壓力 (PT01)&quot;,
   &quot;locationId&quot;: &quot;C_B2_M01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.pressure.tag&quot;: &quot;bas.b2f.pt01.pressure&quot;,
-    &quot;map.pressure.unit&quot;: &quot;bar&quot;,
-    &quot;cmd.pressure.tag&quot;: &quot;bas.b2f.pt01.pressure&quot;
+    &quot;map.pressure.unit&quot;: &quot;bar&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - 給水管路壓力&quot;,
   &quot;environment&quot;: &quot;mechanical&quot;,
@@ -2594,7 +2561,7 @@
   &quot;catalogId&quot;: &quot;BAS_B2F_WM01&quot;,
   &quot;displayName&quot;: &quot;B2F 生活用水總表 (WM01)&quot;,
   &quot;locationId&quot;: &quot;C_B2_M01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -2602,10 +2569,8 @@
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.flow.tag&quot;: &quot;bas.b2f.wm01.flow&quot;,
     &quot;map.flow.unit&quot;: &quot;m³/h&quot;,
-    &quot;cmd.flow.tag&quot;: &quot;bas.b2f.wm01.flow&quot;,
     &quot;map.volume.tag&quot;: &quot;bas.b2f.wm01.volume&quot;,
-    &quot;map.volume.unit&quot;: &quot;m³&quot;,
-    &quot;cmd.volume.tag&quot;: &quot;bas.b2f.wm01.volume&quot;
+    &quot;map.volume.unit&quot;: &quot;m³&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - 生活用水總表&quot;,
   &quot;environment&quot;: &quot;mechanical&quot;,
@@ -2647,15 +2612,14 @@
   &quot;catalogId&quot;: &quot;BAS_B2F_SP01&quot;,
   &quot;displayName&quot;: &quot;B2F B2F污水坑 (SP01)&quot;,
   &quot;locationId&quot;: &quot;C_B2_M01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.level.tag&quot;: &quot;bas.b2f.sp01.level&quot;,
-    &quot;map.level.unit&quot;: &quot;%&quot;,
-    &quot;cmd.level.tag&quot;: &quot;bas.b2f.sp01.level&quot;
+    &quot;map.level.unit&quot;: &quot;%&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - B2F污水坑&quot;,
   &quot;environment&quot;: &quot;mechanical&quot;,
@@ -2697,7 +2661,7 @@
   &quot;catalogId&quot;: &quot;BAS_B2F_SP01P&quot;,
   &quot;displayName&quot;: &quot;B2F B2F污水坑排水泵 (SP01P)&quot;,
   &quot;locationId&quot;: &quot;C_B2_M01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -2708,15 +2672,12 @@
     &quot;cmd.command.tag&quot;: &quot;bas.b2f.sp01p.command&quot;,
     &quot;map.running.tag&quot;: &quot;bas.b2f.sp01p.running&quot;,
     &quot;map.running.type&quot;: &quot;DI&quot;,
-    &quot;cmd.running.tag&quot;: &quot;bas.b2f.sp01p.running&quot;,
     &quot;map.mode.tag&quot;: &quot;bas.b2f.sp01p.mode&quot;,
     &quot;cmd.mode.tag&quot;: &quot;bas.b2f.sp01p.mode&quot;,
     &quot;map.fault.tag&quot;: &quot;bas.b2f.sp01p.fault&quot;,
     &quot;map.fault.type&quot;: &quot;DI&quot;,
-    &quot;cmd.fault.tag&quot;: &quot;bas.b2f.sp01p.fault&quot;,
     &quot;map.runtime.tag&quot;: &quot;bas.b2f.sp01p.runtime&quot;,
-    &quot;map.runtime.unit&quot;: &quot;h&quot;,
-    &quot;cmd.runtime.tag&quot;: &quot;bas.b2f.sp01p.runtime&quot;
+    &quot;map.runtime.unit&quot;: &quot;h&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - B2F污水坑排水泵&quot;,
   &quot;environment&quot;: &quot;mechanical&quot;,
@@ -2758,7 +2719,7 @@
   &quot;catalogId&quot;: &quot;BAS_B2F_EF01&quot;,
   &quot;displayName&quot;: &quot;B2F 機房排風機 (EF01)&quot;,
   &quot;locationId&quot;: &quot;C_B2_M01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -2769,15 +2730,12 @@
     &quot;cmd.command.tag&quot;: &quot;bas.b2f.ef01.command&quot;,
     &quot;map.running.tag&quot;: &quot;bas.b2f.ef01.running&quot;,
     &quot;map.running.type&quot;: &quot;DI&quot;,
-    &quot;cmd.running.tag&quot;: &quot;bas.b2f.ef01.running&quot;,
     &quot;map.mode.tag&quot;: &quot;bas.b2f.ef01.mode&quot;,
     &quot;cmd.mode.tag&quot;: &quot;bas.b2f.ef01.mode&quot;,
     &quot;map.fault.tag&quot;: &quot;bas.b2f.ef01.fault&quot;,
     &quot;map.fault.type&quot;: &quot;DI&quot;,
-    &quot;cmd.fault.tag&quot;: &quot;bas.b2f.ef01.fault&quot;,
     &quot;map.runtime.tag&quot;: &quot;bas.b2f.ef01.runtime&quot;,
-    &quot;map.runtime.unit&quot;: &quot;h&quot;,
-    &quot;cmd.runtime.tag&quot;: &quot;bas.b2f.ef01.runtime&quot;
+    &quot;map.runtime.unit&quot;: &quot;h&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - 機房排風機&quot;,
   &quot;environment&quot;: &quot;mechanical&quot;,
@@ -2819,7 +2777,7 @@
   &quot;catalogId&quot;: &quot;BAS_B2F_ENV01&quot;,
   &quot;displayName&quot;: &quot;B2F 機房環境 (ENV01)&quot;,
   &quot;locationId&quot;: &quot;C_B2_M01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -2827,13 +2785,10 @@
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.temperature.tag&quot;: &quot;bas.b2f.env01.temperature&quot;,
     &quot;map.temperature.unit&quot;: &quot;°C&quot;,
-    &quot;cmd.temperature.tag&quot;: &quot;bas.b2f.env01.temperature&quot;,
     &quot;map.humidity.tag&quot;: &quot;bas.b2f.env01.humidity&quot;,
     &quot;map.humidity.unit&quot;: &quot;%&quot;,
-    &quot;cmd.humidity.tag&quot;: &quot;bas.b2f.env01.humidity&quot;,
     &quot;map.leak.tag&quot;: &quot;bas.b2f.env01.leak&quot;,
-    &quot;map.leak.type&quot;: &quot;DI&quot;,
-    &quot;cmd.leak.tag&quot;: &quot;bas.b2f.env01.leak&quot;
+    &quot;map.leak.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - 機房環境&quot;,
   &quot;environment&quot;: &quot;mechanical&quot;,
@@ -2875,7 +2830,7 @@
   &quot;catalogId&quot;: &quot;BAS_B2F_EM01&quot;,
   &quot;displayName&quot;: &quot;B2F 全棟總電表 (EM01)&quot;,
   &quot;locationId&quot;: &quot;C_B2_M01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -2883,18 +2838,13 @@
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.voltage.tag&quot;: &quot;bas.b2f.em01.voltage&quot;,
     &quot;map.voltage.unit&quot;: &quot;V&quot;,
-    &quot;cmd.voltage.tag&quot;: &quot;bas.b2f.em01.voltage&quot;,
     &quot;map.current.tag&quot;: &quot;bas.b2f.em01.current&quot;,
     &quot;map.current.unit&quot;: &quot;A&quot;,
-    &quot;cmd.current.tag&quot;: &quot;bas.b2f.em01.current&quot;,
     &quot;map.power.tag&quot;: &quot;bas.b2f.em01.power&quot;,
     &quot;map.power.unit&quot;: &quot;kW&quot;,
-    &quot;cmd.power.tag&quot;: &quot;bas.b2f.em01.power&quot;,
     &quot;map.pf.tag&quot;: &quot;bas.b2f.em01.pf&quot;,
-    &quot;cmd.pf.tag&quot;: &quot;bas.b2f.em01.pf&quot;,
     &quot;map.energy.tag&quot;: &quot;bas.b2f.em01.energy&quot;,
-    &quot;map.energy.unit&quot;: &quot;kWh&quot;,
-    &quot;cmd.energy.tag&quot;: &quot;bas.b2f.em01.energy&quot;
+    &quot;map.energy.unit&quot;: &quot;kWh&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - 全棟總電表&quot;,
   &quot;environment&quot;: &quot;mechanical&quot;,
@@ -2936,26 +2886,21 @@
   &quot;catalogId&quot;: &quot;BAS_B2F_GEN01&quot;,
   &quot;displayName&quot;: &quot;B2F 緊急發電機 (GEN01)&quot;,
   &quot;locationId&quot;: &quot;C_B2_M01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.state.tag&quot;: &quot;bas.b2f.gen01.state&quot;,
-    &quot;cmd.state.tag&quot;: &quot;bas.b2f.gen01.state&quot;,
     &quot;map.fuel.tag&quot;: &quot;bas.b2f.gen01.fuel&quot;,
     &quot;map.fuel.unit&quot;: &quot;%&quot;,
-    &quot;cmd.fuel.tag&quot;: &quot;bas.b2f.gen01.fuel&quot;,
     &quot;map.voltage.tag&quot;: &quot;bas.b2f.gen01.voltage&quot;,
     &quot;map.voltage.unit&quot;: &quot;V&quot;,
-    &quot;cmd.voltage.tag&quot;: &quot;bas.b2f.gen01.voltage&quot;,
     &quot;map.frequency.tag&quot;: &quot;bas.b2f.gen01.frequency&quot;,
     &quot;map.frequency.unit&quot;: &quot;Hz&quot;,
-    &quot;cmd.frequency.tag&quot;: &quot;bas.b2f.gen01.frequency&quot;,
     &quot;map.fault.tag&quot;: &quot;bas.b2f.gen01.fault&quot;,
-    &quot;map.fault.type&quot;: &quot;DI&quot;,
-    &quot;cmd.fault.tag&quot;: &quot;bas.b2f.gen01.fault&quot;
+    &quot;map.fault.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - 緊急發電機&quot;,
   &quot;environment&quot;: &quot;mechanical&quot;,
@@ -2997,7 +2942,7 @@
   &quot;catalogId&quot;: &quot;BAS_B2F_ATS01&quot;,
   &quot;displayName&quot;: &quot;B2F ATS切換盤 (ATS01)&quot;,
   &quot;locationId&quot;: &quot;C_B2_M01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -3005,12 +2950,9 @@
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.mains_ok.tag&quot;: &quot;bas.b2f.ats01.mains_ok&quot;,
     &quot;map.mains_ok.type&quot;: &quot;DI&quot;,
-    &quot;cmd.mains_ok.tag&quot;: &quot;bas.b2f.ats01.mains_ok&quot;,
     &quot;map.generator_ok.tag&quot;: &quot;bas.b2f.ats01.generator_ok&quot;,
     &quot;map.generator_ok.type&quot;: &quot;DI&quot;,
-    &quot;cmd.generator_ok.tag&quot;: &quot;bas.b2f.ats01.generator_ok&quot;,
-    &quot;map.source.tag&quot;: &quot;bas.b2f.ats01.source&quot;,
-    &quot;cmd.source.tag&quot;: &quot;bas.b2f.ats01.source&quot;
+    &quot;map.source.tag&quot;: &quot;bas.b2f.ats01.source&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - ATS切換盤&quot;,
   &quot;environment&quot;: &quot;mechanical&quot;,
@@ -3052,15 +2994,14 @@
   &quot;catalogId&quot;: &quot;BAS_B2F_FT01&quot;,
   &quot;displayName&quot;: &quot;B2F 消防水箱 (FT01)&quot;,
   &quot;locationId&quot;: &quot;C_B2_M01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
     &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.level.tag&quot;: &quot;bas.b2f.ft01.level&quot;,
-    &quot;map.level.unit&quot;: &quot;%&quot;,
-    &quot;cmd.level.tag&quot;: &quot;bas.b2f.ft01.level&quot;
+    &quot;map.level.unit&quot;: &quot;%&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - 消防水箱&quot;,
   &quot;environment&quot;: &quot;mechanical&quot;,
@@ -3102,7 +3043,7 @@
   &quot;catalogId&quot;: &quot;BAS_B2F_FP01&quot;,
   &quot;displayName&quot;: &quot;B2F 消防泵監視 (FP01)&quot;,
   &quot;locationId&quot;: &quot;C_B2_M01&quot;,
-  &quot;mode&quot;: &quot;Simulator&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
   &quot;protocol&quot;: &quot;Http&quot;,
   &quot;connection&quot;: {
     &quot;vendor&quot;: &quot;BA_Gateway&quot;,
@@ -3110,13 +3051,10 @@
     &quot;dataSource&quot;: &quot;poll&quot;,
     &quot;map.running.tag&quot;: &quot;bas.b2f.fp01.running&quot;,
     &quot;map.running.type&quot;: &quot;DI&quot;,
-    &quot;cmd.running.tag&quot;: &quot;bas.b2f.fp01.running&quot;,
     &quot;map.fault.tag&quot;: &quot;bas.b2f.fp01.fault&quot;,
     &quot;map.fault.type&quot;: &quot;DI&quot;,
-    &quot;cmd.fault.tag&quot;: &quot;bas.b2f.fp01.fault&quot;,
     &quot;map.power_ok.tag&quot;: &quot;bas.b2f.fp01.power_ok&quot;,
-    &quot;map.power_ok.type&quot;: &quot;DI&quot;,
-    &quot;cmd.power_ok.tag&quot;: &quot;bas.b2f.fp01.power_ok&quot;
+    &quot;map.power_ok.type&quot;: &quot;DI&quot;
   },
   &quot;locationDescription&quot;: &quot;C 棟 B2F 機房 - 消防泵監視&quot;,
   &quot;environment&quot;: &quot;mechanical&quot;,
@@ -3150,8 +3088,22 @@
       <li><label class="chk-label"><input type="checkbox" class="step-chk" data-key="s5_hook"> 若未來要讓外部主動推播（Webhook），需在後端 <code>appsettings.Development.json</code> 補上 <code>PublicBaseUrl</code>（於「🏠 總覽」頁可確認狀態）。</label></li>
     </ul>
   </section>
+</main>
+<div class="lightbox" id="lb" onclick="this.style.display='none'">
+  <img id="lb-img" src="">
+  <p id="lb-cap"></p>
 </div>
-
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'default' });
+</script>
+<script>
+  function openLightbox(src, alt) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb-cap').textContent = alt;
+    document.getElementById('lb').style.display = 'flex';
+  }
+</script>
 <script>
 function toggleJson(id) {
   const el = document.getElementById(id);

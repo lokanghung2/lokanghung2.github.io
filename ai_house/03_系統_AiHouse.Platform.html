@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>03 AiHouse.Platform — AI_House 技術文件</title>
+<style>
+  :root {
+    --bg: #f8fafc; --sidebar: #0f172a; --card: #ffffff; --text: #1e293b;
+    --muted: #64748b; --primary: #2563eb; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+  aside { width: 270px; background: var(--sidebar); color: #e2e8f0; padding: 20px 14px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .brand { font-size: 18px; font-weight: 700; color: #fff; padding: 4px 10px 16px; border-bottom: 1px solid #1e293b; margin-bottom: 14px; }
+  .brand span { font-size: 12px; color: #94a3b8; display: block; font-weight: 400; margin-top: 2px; }
+  .nav-group { margin-bottom: 16px; }
+  .nav-cat { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; padding: 4px 10px; font-weight: 600; }
+  .nav-link { display: block; color: #cbd5e1; text-decoration: none; padding: 7px 10px; border-radius: 6px; font-size: 13.5px; margin: 2px 0; }
+  .nav-link:hover { background: #1e293b; color: #fff; }
+  .nav-link.active { background: var(--primary); color: #fff; font-weight: 600; }
+  main { flex: 1; padding: 32px 40px; max-width: 1060px; margin: 0 auto; background: var(--card); min-height: 100vh; box-shadow: 0 0 24px rgba(15,23,42,0.04); }
+  h1 { font-size: 26px; border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-top: 0; }
+  h2 { font-size: 20px; margin-top: 28px; color: #0f172a; border-left: 4px solid var(--primary); padding-left: 10px; }
+  h3 { font-size: 16px; margin-top: 20px; color: #334155; }
+  p, li { line-height: 1.7; font-size: 15px; }
+  blockquote { margin: 14px 0; padding: 12px 16px; background: #eff6ff; border-left: 4px solid var(--primary); border-radius: 6px; color: #1e3a8a; font-size: 14px; }
+  code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; color: #0f172a; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 600; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  a { color: var(--primary); }
+  .mermaid { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 16px 0; text-align: center; overflow-x: auto; }
+  figure.shot { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
+  figure.shot img { max-width: 100%; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); cursor: zoom-in; }
+  figure.shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .lightbox { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.88); z-index: 999; align-items: center; justify-content: center; flex-direction: column; padding: 24px; cursor: zoom-out; }
+  .lightbox img { max-width: 95%; max-height: 88vh; border-radius: 8px; }
+  .lightbox p { color: #e2e8f0; margin-top: 10px; font-size: 14px; }
+  
+  @media (max-width: 860px) {
+    body { flex-direction: column; }
+    aside { width: 100%; height: auto; position: static; }
+    main { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">AI_House 文件庫<span>架構 · 操作 · 實作指南</span></div>
+  <div class="nav-group"><div class="nav-cat">入口總覽</div>
+<a class="nav-link" href="index.html">00 總導讀與快速上手</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第一類：系統架構與使用</div>
+<a class="nav-link" href="01_系統_ModularIoTHub.html">01 ModularIoTHub</a>
+<a class="nav-link" href="02_系統_EventDrivenDSS.html">02 EventDrivenDSS</a>
+<a class="nav-link active" href="03_系統_AiHouse.Platform.html">03 AiHouse.Platform</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第二類：專案實作（住宅 BAS）</div>
+<a class="nav-link" href="04_實作_住宅BAS.html">04 住宅 BAS 對接方案</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第三類：演進規劃</div>
+<a class="nav-link" href="05_規劃_模組收斂分析.html">05 模組收斂分析</a>
+<a class="nav-link" href="06_規劃_Copilot實現規劃.html">06 Copilot 實現規劃</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第四類：實戰附錄</div>
+<a class="nav-link" href="07_附錄_排錯與範例.html">07 附錄：排錯與範例</a>
+</div>
+</aside>
+<main>
+  <h1>AiHouse.Platform（數據中台＋標準交換層）功能與運作說明</h1>
+<blockquote>本文件依據 <code>AiHouse.Platform</code> 原始碼與 <code>Docs/08-data-platform/</code>、<code>Docs/09-exchange/</code>、<code>Docs/10-modules/</code> 整理，說明數據中台與交換層的三環架構、網頁功能、操作流程與資料儲存方式。</blockquote>
+<hr>
+<h2>一、系統定位與三環運作架構</h2>
+<p><code>AiHouse.Platform</code> 是 <code>AI_House</code> 的<strong>數據中台、標準交換層與統一管理門戶</strong>。它<strong>不直接控制現場 OT 設備</strong>，而是扮演「收集、彙整、管理、服務」的單一事實來源（SoT），保存完整決策歷程與遙測歷史，並對外提供資料產品：</p>
+<div class="mermaid">
+flowchart LR
+    HUB[&quot;ModularIoTHub (:8989)&quot;] --&gt;|&quot;1. HubCatalog 每 30s 同步\n空間 (BLDG) + 設備 (DEVC)&quot;| HOST
+    HUB --&gt;|&quot;2. HubTelemetryLake SSE 長連線\n遙測寫入事件湖 (LAKE)&quot;| HOST
+    DSS[&quot;EventDrivenDSS (:8090)&quot;] --&gt;|&quot;3. Outbox 非同步送入\nPOST /xchg/v1/ingress&quot;| EX
+
+    subgraph PLAT[&quot;AiHouse.Platform（三環架構）&quot;]
+        EX[&quot;Exchange.Host (:8101)\n通道 B：國際標準交換層\n(Detect → Adapt → Map → CIM)&quot;]
+        HOST[&quot;Platform.Host (:8100)\n通道 A：CIM 數據中台\n(掛載 14 個業務模組)&quot;]
+        FE[&quot;Platform.Frontend (:8102)\nMudBlazor 統一門戶 (/)&quot;]
+        DB[(&quot;platform.db (SQLite)\n29 張資料表&quot;)]
+
+        EX --&gt;|&quot;驗證寫入 / 失敗進死信&quot;| DB
+        HOST &lt;--&gt;|&quot;EF Core 讀寫&quot;| DB
+        FE &lt;--&gt;|&quot;REST / JWT&quot;| HOST
+    end
+
+    EXT[&quot;第三方系統 / AI Agent&quot;] &lt;--&gt;|&quot;通道 A OpenAPI / 資料產品\n&amp; FHIR Egress 門面&quot;| HOST
+    EXT --&gt;|&quot;通道 B 標準報文 Ingress&quot;| EX
+</div>
+<hr>
+<h2>二、網頁功能模組一覽（對應 <code>Platform.Frontend :8102</code>）</h2>
+<p>左方側邊欄依功能分區，涵蓋平台門戶、數據中台、標準交換與系統管理：</p>
+<h3>1. 門戶與監控決策</h3>
+<div class="table-wrap"><table><thead><tr><th>選單 / 路徑</th><th>對應模組</th><th>功能與運作說明</th></tr></thead><tbody>
+<tr><td><strong>首頁</strong> (<code>/</code>)</td><td>Portal</td><td>整個 <code>AI_House</code> 的統一入口（<code>aipc.serma.tw/</code> 根路徑），提供快速跳轉至 <code>ModularIoTHub</code>、<code>EventDrivenDSS</code>、中台各模組與 API 文件。</td></tr>
+<tr><td><strong>決策歷程</strong> (<code>/deci</code>)</td><td><code>DECI</code></td><td>檢視已發布工作流卡片、狀態與完整監控決策歷程（SoT），支援查閱詳細事件與歸檔。</td></tr>
+</tbody></table></div>
+<p><figure class="shot"><img src="./images/03_platform_home.png" alt="AiHouse.Platform 平台入口首頁" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>AiHouse.Platform 平台入口首頁</figcaption></figure></p>
+<p><figure class="shot"><img src="./images/03_platform_deci.png" alt="決策歷程 (/deci)" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>決策歷程 (/deci)</figcaption></figure></p>
+<h3>2. 空間、設備與數據中台</h3>
+<div class="table-wrap"><table><thead><tr><th>選單 / 路徑</th><th>對應模組</th><th>功能與運作說明</th></tr></thead><tbody>
+<tr><td><strong>建築空間</strong> (<code>/bldg</code>)</td><td><code>BLDG</code></td><td><strong>唯讀投影</strong>：由 Hub 同步過來的「園區 → 建築 → 樓層 → 位置」階層鑽取，並可關聯查詢該位置下的設備與決策紀錄。</td></tr>
+<tr><td><strong>設備投影</strong> (<code>/devc</code>)</td><td><code>DEVC</code></td><td><strong>唯讀投影</strong>：檢視同步自 Hub 的設備清單，並可設定各設備在事件湖的資料保存天數（<code>RetentionDays</code>）。</td></tr>
+<tr><td><strong>事件湖</strong> (<code>/lake</code>)</td><td><code>LAKE</code></td><td>瀏覽從 Hub SSE 收集進來的即時／歷史遙測事件，管理自動清理（AutoPurge）保留天數設定。</td></tr>
+<tr><td><strong>模型定義</strong> (<code>/schm</code>)</td><td><code>SCHM</code></td><td>檢視與管理 Umbraco 式的動態實體類型（<code>EntityType</code>）與屬性定義（<code>PropertyDef</code>）。</td></tr>
+<tr><td><strong>實體目錄</strong> (<code>/enty</code>)</td><td><code>ENTY</code></td><td>瀏覽動態實體實例與版本快照（如工作流 Publish 投影）。</td></tr>
+<tr><td><strong>事件工作台</strong> (<code>/evnt</code>)</td><td><code>EVNT</code></td><td>管理中台對外事件 Webhook 訂閱與 Outbox 派送狀態。</td></tr>
+<tr><td><strong>資料產品目錄</strong> (<code>/catalog</code>)</td><td><code>QURY</code></td><td>瀏覽中台對外服務的資料產品（如 <code>decision-monitor-history</code>、<code>campus-space-directory</code>、<code>space-device-index</code>）與 API 契約。</td></tr>
+</tbody></table></div>
+<p><figure class="shot"><img src="./images/03_platform_bldg.png" alt="建築空間投影 (/bldg)" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>建築空間投影 (/bldg)</figcaption></figure></p>
+<h3>3. 標準交換與組織主檔</h3>
+<div class="table-wrap"><table><thead><tr><th>選單 / 路徑</th><th>對應模組</th><th>功能與運作說明</th></tr></thead><tbody>
+<tr><td><strong>標準交換管理</strong> (<code>/xchg</code>)</td><td><code>XCHG</code></td><td>檢視支援的國際標準註冊表（<code>SenML</code>、<code>W3C-WoT</code>、<code>HL7-FHIR-R4</code> 等）、映射規則（Mapping Profiles）與處理失敗的 <strong>死信佇列（Dead Letters）</strong>。</td></tr>
+<tr><td><strong>組織單位</strong> (<code>/org</code>)</td><td><code>ORG</code></td><td>管理多層級組織架構樹。</td></tr>
+<tr><td><strong>客戶主檔</strong> (<code>/cust</code>)</td><td><code>CUST</code></td><td>管理租戶／客戶基本資料。</td></tr>
+</tbody></table></div>
+<p><figure class="shot"><img src="./images/03_platform_xchg.png" alt="標準交換管理 (/xchg)" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>標準交換管理 (/xchg)</figcaption></figure></p>
+<h3>4. 平台管理中心（<code>/admin/*</code>）</h3>
+<div class="table-wrap"><table><thead><tr><th>選單 / 路徑</th><th>對應模組</th><th>功能與運作說明</th></tr></thead><tbody>
+<tr><td><strong>系統管理</strong> (<code>/admin</code> ～ <code>/admin/*</code>)</td><td><code>IAM</code> / <code>NOTC</code> / <code>I18N</code></td><td>帳號管理（預設 <code>admin</code>/<code>admin</code>）、頁面路由權限控管（<code>RequireLogin</code>）、門戶連結設定、登入頁公告編輯、多語系翻譯覆寫（支援接 Ollama AI 翻譯）與系統版本更新檢視。</td></tr>
+</tbody></table></div>
+<hr>
+<h2>三、網頁操作流程圖（在 <code>:8102</code> 怎麼查詢與管理）</h2>
+<div class="mermaid">
+flowchart TD
+    START([&quot;開啟 Platform.Frontend\nhttp://localhost:8102&quot;]) --&gt; LOGIN[&quot;1. 登入頁面 (/login)\n使用預設帳號 admin / admin 取得 JWT&quot;]
+    LOGIN --&gt; HOME[&quot;2. 平台入口首頁 (/)\n可跳轉 ModularIoTHub 或 EventDrivenDSS&quot;]
+
+    HOME --&gt; OPS{&quot;依使用目的選擇頁面&quot;}
+
+    OPS --&gt;|&quot;查空間與設備關聯&quot;| BLDG[&quot;3A. 建築空間 (/bldg) → 設備 (/devc)\n從棟別→樓層→位置鑽取\n(唯讀；需新增請回 Hub /admin/)&quot;]
+    OPS --&gt;|&quot;查決策與歷史遙測&quot;| DECI[&quot;3B. 決策歷程 (/deci) &amp; 事件湖 (/lake)\n追蹤完整決策原因與歷史遙測\n設定各設備資料保留天數&quot;]
+    OPS --&gt;|&quot;查對外資料服務&quot;| QURY[&quot;3C. 資料產品目錄 (/catalog)\n檢視通道 A API 契約供外部呼叫&quot;]
+    OPS --&gt;|&quot;排查交換失敗&quot;| XCHG[&quot;3D. 標準交換 (/xchg)\n檢視 Mapping Profiles 與死信明細 (DeadLetter)&quot;]
+    OPS --&gt;|&quot;帳號/權限/公告&quot;| ADMIN[&quot;3E. 管理中心 (/admin/users, access...)\n設定使用者、路由權限、多語系與門戶&quot;]
+</div>
+<hr>
+<h2>四、雙通道資料服務設計（通道 A 與通道 B）</h2>
+<ol>
+<li>**通道 A（自有 CIM OpenAPI — <code>Platform.Host :8100</code>）**：</li>
+</ol>
+<ul>
+<li>提供給前端 UI、外部系統或 AI Agent 查詢的標準化 REST API（<code>/scalar</code>），例如 <code>/api/v1/bldg/tree</code>、<code>/api/v1/deci/history/{workflowId}</code>、<code>/api/v1/qury/products</code>。</li>
+</ul>
+<ol>
+<li>**通道 B（國際標準交換層 — <code>Exchange.Host :8101</code>）**：</li>
+</ol>
+<ul>
+<li><strong>Ingress（收資料）</strong>：統一接收端點 <code>POST /xchg/v1/ingress</code>，支援 <code>AIHouse-MonitorHistory</code>、<code>SenML</code>、<code>GenericJson</code>、<code>W3C-WoT</code>、<code>HL7-FHIR-R4</code>；管線為 <code>Detect → Adapt → Map → Validate CIM → Load</code>，失敗留存原始報文並寫入死信。</li>
+<li><strong>Egress（FHIR 門面）</strong>：<code>Platform.Host</code> 提供 <code>GET /fhir/Device/{deviceId}</code> 與 <code>GET /fhir/Observation?workflowId=</code> 對外查詢。</li>
+</ul>
+<hr>
+<h2>五、資料持久化與系統相依</h2>
+<ul>
+<li>**SQLite 資料庫（<code>platform.db</code>）**：<code>Platform.Host</code> 與 <code>Exchange.Host</code> 共用同一個 SQLite 檔案（共 29 張資料表），啟動時由 <code>PlatformDbSeeder</code> 自動建表與寫入種子資料。</li>
+<li><strong>與其他系統的關係</strong>：</li>
+<li>主動依賴 <code>ModularIoTHub</code>（背景每 30 秒同步空間設備、長連線收 SSE 遙測）。</li>
+<li>被動接收 <code>EventDrivenDSS</code> 送來的決策歷程。</li>
+<li><strong>可被暫時忽略</strong>：若現階段只專注於設備接入與決策控制閉環，不啟動 <code>AiHouse.Platform</code> 也不會影響 <code>Hub + EDDSS</code> 的運作。</li>
+</ul>
+<hr>
+<h2>六、資料庫 Schema（<code>platform.db</code> — 29 張資料表）</h2>
+<blockquote>來源：<code>AiHouse.Platform/src/Platform.Infrastructure/Data/PlatformDbContext.cs</code> 與 <code>Entities/PlatformEntities.cs</code></blockquote>
+<h3>核心 ER 關聯圖</h3>
+<div class="mermaid">
+erDiagram
+    DpSiteProjection ||--o{ DpBuildingProjection : &quot;SiteId&quot;
+    DpBuildingProjection ||--o{ DpFloorProjection : &quot;BuildingId&quot;
+    DpFloorProjection ||--o{ DpLocationProjection : &quot;FloorId&quot;
+    DpLocationProjection ||--o{ DpDeviceProjection : &quot;LocationId&quot;
+    DpDeviceProjection ||--o{ DpEventLakeEntry : &quot;DeviceId&quot;
+
+    DpEntityType ||--o{ DpPropertyDef : &quot;EntityTypeId&quot;
+    DpEntityType ||--o{ DpEntity : &quot;EntityTypeId&quot;
+    DpEntity ||--o{ DpEntityVersion : &quot;EntityId&quot;
+    DpEntityVersion ||--o{ DpPropertyValue : &quot;VersionId&quot;
+    DpPropertyDef ||--o{ DpPropertyValue : &quot;PropertyDefId&quot;
+
+    DpEntity ||--o{ DpMonitorHistory : &quot;EntityId&quot;
+    DpMonitorState ||--o{ DpMonitorHistory : &quot;WorkflowId&quot;
+
+    XchgRawPayload ||--o{ XchgDeadLetter : &quot;RawId&quot;
+</div>
+<h3>1. 空間與設備投影（<code>BLDG</code> / <code>DEVC</code> — 由 Hub 每 30 秒同步）</h3>
+<div class="table-wrap"><table><thead><tr><th>資料表 (<code>DbSet</code>)</th><th>主鍵 / 索引</th><th>核心欄位與型別</th><th>用途說明</th></tr></thead><tbody>
+<tr><td>**<code>SiteProjections</code>** (<code>DpSiteProjection</code>)</td><td>PK: <code>SiteId</code></td><td><code>SiteId</code>, <code>Name</code>, <code>PayloadJson</code>, <code>UpdatedAt</code></td><td>園區 / 站點投影（唯讀）</td></tr>
+<tr><td>**<code>BuildingProjections</code>** (<code>DpBuildingProjection</code>)</td><td>PK: <code>BuildingId</code></td><td><code>BuildingId</code>, <code>SiteId</code>, <code>Name</code>, <code>PayloadJson</code>, <code>UpdatedAt</code></td><td>建築物投影（唯讀）</td></tr>
+<tr><td>**<code>FloorProjections</code>** (<code>DpFloorProjection</code>)</td><td>PK: <code>FloorId</code> / Idx: <code>BuildingId</code></td><td><code>FloorId</code>, <code>BuildingId</code>, <code>Code</code>, <code>Name</code>, <code>SortOrder</code>, <code>PayloadJson</code>, <code>UpdatedAt</code></td><td>樓層投影（唯讀）</td></tr>
+<tr><td>**<code>LocationProjections</code>** (<code>DpLocationProjection</code>)</td><td>PK: <code>LocationId</code> / Idx: <code>FloorId</code>, <code>BuildingId</code></td><td><code>LocationId</code>, <code>BuildingId</code>, <code>FloorId</code>, <code>Zone</code>, <code>Code</code>, <code>Name</code>, <code>Type</code>, <code>Description</code>, <code>PayloadJson</code>, <code>UpdatedAt</code></td><td>空間位置投影（唯讀）</td></tr>
+<tr><td>**<code>DeviceProjections</code>** (<code>DpDeviceProjection</code>)</td><td>PK: <code>DeviceId</code></td><td><code>DeviceId</code>, <code>Name</code>, <code>CategoryId</code>, <code>LocationId</code>, <code>BuildingId</code>, <code>FloorId</code>, <code>PayloadJson</code>, <code>RetentionDays</code>, <code>UpdatedAt</code></td><td>設備主檔投影（唯讀）</td></tr>
+</tbody></table></div>
+<h3>2. 決策監控與遙測湖（<code>DECI</code> / <code>LAKE</code> — 中台熱路徑）</h3>
+<div class="table-wrap"><table><thead><tr><th>資料表 (<code>DbSet</code>)</th><th>主鍵 / 索引</th><th>核心欄位與型別</th><th>用途說明</th></tr></thead><tbody>
+<tr><td>**<code>MonitorHistories</code>** (<code>DpMonitorHistory</code>)</td><td>PK: <code>Id</code> / Idx: <code>(WorkflowId, At)</code></td><td><code>WorkflowId</code>, <code>EntityId</code>, <code>At</code>, <code>Condition</code>, <code>IsTransition</code>, <code>Reason</code>, <code>DecisionId</code>, <code>HandlingOutcome</code>, <code>TelemetrySummary</code>, <code>ActionsJson</code>, <code>EnvelopeMsgIdsJson</code>, <code>ProvenanceJson</code>, <code>IngestedAt</code>, <code>IsArchived</code></td><td>決策與工作流監控完整歷程（SoT 專表）</td></tr>
+<tr><td>**<code>MonitorStates</code>** (<code>DpMonitorState</code>)</td><td>PK: <code>WorkflowId</code></td><td><code>WorkflowId</code>, <code>Condition</code>, <code>Reason</code>, <code>LastEvaluatedAt</code>, <code>LastDecisionId</code>, <code>LastHandlingOutcome</code>, <code>LastTelemetrySummary</code>, <code>ReceivingEnabled</code></td><td>每個工作流最新監控狀態快照</td></tr>
+<tr><td>**<code>EventLake</code>** (<code>DpEventLakeEntry</code>)</td><td>PK: <code>Id</code></td><td><code>MsgId</code>, <code>DeviceId</code>, <code>Property</code>, <code>ValueText</code>, <code>Timestamp</code>, <code>PayloadJson</code>, <code>IngestedAt</code></td><td>Hub SSE 遙測數據湖（依類別保留天數自動清理）</td></tr>
+</tbody></table></div>
+<h3>3. 動態模型與實體核心（<code>SCHM</code> / <code>ENTY</code> / <code>QURY</code> — Umbraco 式 EAV）</h3>
+<div class="table-wrap"><table><thead><tr><th>資料表 (<code>DbSet</code>)</th><th>主鍵 / 索引</th><th>核心欄位與型別</th><th>用途說明</th></tr></thead><tbody>
+<tr><td>**<code>DataTypes</code>** (<code>DpDataType</code>)</td><td>PK: <code>Id</code></td><td><code>Alias</code>, <code>StorageKind</code>, <code>EditorAlias</code>, <code>ConfigJson</code>, <code>CreatedAt</code></td><td>動態屬性資料型別定義</td></tr>
+<tr><td>**<code>EntityTypes</code>** (<code>DpEntityType</code>)</td><td>PK: <code>Id</code> / Uq: <code>Alias</code></td><td><code>Alias</code>, <code>Name</code>, <code>Kind</code>, <code>SchemaVersion</code>, <code>Status</code>, <code>SourceSystem</code>, <code>CreatedAt</code></td><td>動態實體類型</td></tr>
+<tr><td>**<code>PropertyDefs</code>** (<code>DpPropertyDef</code>)</td><td>PK: <code>Id</code> / FK: <code>EntityTypeId</code></td><td><code>EntityTypeId</code>, <code>Alias</code>, <code>Name</code>, <code>DataTypeId</code>, <code>StorageKind</code>, <code>Mandatory</code>, <code>SortOrder</code>, <code>Indexed</code></td><td>動態實體欄位定義</td></tr>
+<tr><td>**<code>Entities</code>** (<code>DpEntity</code>)</td><td>PK: <code>Id</code> / Uq: <code>ExternalKey</code></td><td><code>EntityTypeId</code>, <code>ExternalKey</code>, <code>ParentId</code>, <code>Status</code>, <code>CreatedAt</code>, <code>UpdatedAt</code></td><td>動態實體實例主檔</td></tr>
+<tr><td>**<code>EntityVersions</code>** (<code>DpEntityVersion</code>)</td><td>PK: <code>Id</code> / FK: <code>EntityId</code></td><td><code>EntityId</code>, <code>VersionNo</code>, <code>IsCurrent</code>, <code>PublishedAt</code>, <code>SnapshotHash</code></td><td>實體版本紀錄</td></tr>
+<tr><td>**<code>PropertyValues</code>** (<code>DpPropertyValue</code>)</td><td>PK: <code>Id</code> / FK: <code>VersionId</code>, <code>PropertyDefId</code></td><td><code>VersionId</code>, <code>PropertyDefId</code>, <code>VarcharValue</code>, <code>TextValue</code>, <code>IntValue</code>, <code>DecimalValue</code>, <code>DateValue</code>, <code>BoolValue</code>, <code>JsonValue</code></td><td>EAV 模型實際欄位值</td></tr>
+<tr><td>**<code>DataProducts</code>** (<code>DpDataProduct</code>)</td><td>PK: <code>Id</code> / Uq: <code>Alias</code></td><td><code>Alias</code>, <code>Name</code>, <code>Description</code>, <code>Owner</code>, <code>ContractRef</code>, <code>Channels</code>, <code>Sla</code>, <code>Status</code></td><td>對外資料產品目錄（如 <code>campus-space-directory</code>）</td></tr>
+</tbody></table></div>
+<h3>4. 標準交換層（<code>XCHG</code> — <code>Exchange.Host</code> 通道 B）</h3>
+<div class="table-wrap"><table><thead><tr><th>資料表 (<code>DbSet</code>)</th><th>主鍵 / 索引</th><th>核心欄位與型別</th><th>用途說明</th></tr></thead><tbody>
+<tr><td>**<code>RawPayloads</code>** (<code>XchgRawPayload</code>)</td><td>PK: <code>Id</code></td><td><code>ContentType</code>, <code>StandardAlias</code>, <code>ProfileAlias</code>, <code>Payload</code>, <code>PayloadHash</code>, <code>ReceivedAt</code></td><td>通道 B 原始報文留存</td></tr>
+<tr><td>**<code>MappingProfiles</code>** (<code>XchgMappingProfile</code>)</td><td>PK: <code>Id</code> / Uq: <code>Alias</code></td><td><code>Alias</code>, <code>SourceStandard</code>, <code>SourceVersion</code>, <code>TargetEntityTypeAlias</code>, <code>Engine</code>, <code>ExpressionOrRulesJson</code>, <code>Status</code>, <code>SchemaVersion</code></td><td>外部標準轉 CIM 映射規則</td></tr>
+<tr><td>**<code>DeadLetters</code>** (<code>XchgDeadLetter</code>)</td><td>PK: <code>Id</code></td><td><code>RawId</code>, <code>Reason</code>, <code>Payload</code>, <code>CreatedAt</code>, <code>Resolved</code></td><td>交換解析失敗死信佇列</td></tr>
+<tr><td>**<code>Standards</code>** (<code>XchgStandardRegistryEntry</code>)</td><td>PK: <code>Id</code> / Uq: <code>Alias</code></td><td><code>Alias</code>, <code>Family</code>, <code>DocUrl</code>, <code>AdapterStatus</code>, <code>Priority</code></td><td>國際標準註冊表（<code>SenML</code>/<code>W3C-WoT</code>/<code>HL7-FHIR-R4</code>）</td></tr>
+</tbody></table></div>
+<h3>5. 帳號權限與薄平台核（<code>IAM</code> / <code>ORG</code> / <code>CUST</code> / <code>EVNT</code>）</h3>
+<div class="table-wrap"><table><thead><tr><th>資料表 (<code>DbSet</code>)</th><th>主鍵 / 索引</th><th>核心欄位與型別</th><th>用途說明</th></tr></thead><tbody>
+<tr><td>**<code>Users</code>** (<code>IamUser</code>)</td><td>PK: <code>Id</code> / Uq: <code>UserName</code></td><td><code>UserName</code>, <code>PasswordHash</code>, <code>DisplayName</code>, <code>RolesCsv</code>, <code>IsActive</code>, <code>PreferredLanguage</code></td><td>平台登入帳號（預設 <code>admin</code>）</td></tr>
+<tr><td>**<code>ServiceClients</code>** (<code>IamServiceClient</code>)</td><td>PK: <code>Id</code> / Uq: <code>ClientId</code></td><td><code>ClientId</code>, <code>ClientSecretHash</code>, <code>ScopesCsv</code>, <code>IsActive</code></td><td>服務對服務帳號（如 <code>eddss</code>）</td></tr>
+<tr><td>**<code>PageAccessRules</code>** (<code>IamPageAccessRule</code>)</td><td>PK: <code>Id</code> / Uq: <code>RoutePattern</code></td><td><code>RoutePattern</code>, <code>RequireLogin</code>, <code>UpdatedAt</code></td><td>前端路由存取控管規則</td></tr>
+<tr><td>**<code>OrgUnits</code>** (<code>OrgUnit</code>)</td><td>PK: <code>Id</code> / Uq: <code>Code</code></td><td><code>Code</code>, <code>Name</code>, <code>ParentId</code></td><td>組織單位樹狀結構</td></tr>
+<tr><td>**<code>Customers</code>** (<code>CustCustomer</code>)</td><td>PK: <code>Id</code> / Uq: <code>Code</code></td><td><code>Code</code>, <code>Name</code>, <code>ContactEmail</code></td><td>客戶主檔</td></tr>
+<tr><td>**<code>EventSubscriptions</code>** (<code>EvntSubscription</code>)</td><td>PK: <code>Id</code></td><td><code>EventType</code>, <code>WebhookUrl</code>, <code>IsActive</code></td><td>對外事件 Webhook 訂閱</td></tr>
+<tr><td>**<code>EventOutbox</code>** (<code>EvntOutboxMessage</code>)</td><td>PK: <code>Id</code></td><td><code>EventType</code>, <code>PayloadJson</code>, <code>CreatedAt</code>, <code>DispatchedAt</code></td><td>對外事件派送 Outbox</td></tr>
+</tbody></table></div>
+<h3>6. 多語系與登入公告（<code>I18N</code> / <code>NOTC</code>）</h3>
+<div class="table-wrap"><table><thead><tr><th>資料表 (<code>DbSet</code>)</th><th>主鍵 / 索引</th><th>核心欄位與型別</th><th>用途說明</th></tr></thead><tbody>
+<tr><td>**<code>I18nCultures</code>** (<code>I18nCulture</code>)</td><td>PK: <code>Id</code> / Uq: <code>Code</code></td><td><code>Code</code>, <code>DisplayName</code>, <code>IsBuiltin</code>, <code>Enabled</code>, <code>CreatedAt</code></td><td>支援語系清單</td></tr>
+<tr><td>**<code>I18nOverrides</code>** (<code>I18nOverride</code>)</td><td>PK: <code>Id</code> / Uq: <code>(Source, Key, Culture)</code></td><td><code>Source</code>, <code>Key</code>, <code>Culture</code>, <code>Value</code>, <code>UpdatedAt</code>, <code>UpdatedBy</code></td><td>三系統 UI 翻譯覆寫表</td></tr>
+<tr><td>**<code>LoginNotices</code>** (<code>LoginNotice</code>)</td><td>PK: <code>Id</code> / Uq: <code>Culture</code></td><td><code>Culture</code>, <code>Title</code>, <code>BodyHtml</code>, <code>IsPublished</code>, <code>UpdatedAt</code>, <code>UpdatedBy</code></td><td>登入頁多語系公告</td></tr>
+</tbody></table></div>
+<h3>從資料庫倒推架構的 3 個關鍵觀察</h3>
+<ol>
+<li><strong>雙軌設計（EAV + 熱路徑專表）</strong>：動態模型走 EAV，但高頻監控與遙測獨立拉出 <code>MonitorHistories</code> 與 <code>EventLake</code> 兩張扁平專表兼顧效能。</li>
+<li><strong>「Projection」命名揭示主從</strong>：空間與設備表全以 <code>*Projection</code> 命名，證明權威在 <code>ModularIoTHub</code>。</li>
+<li><strong>Outbox 與 DeadLetter 確保容錯</strong>：非同步解耦設計讓任一子系統重啟不至於連鎖掉資料。</li>
+</ol>
+</main>
+<div class="lightbox" id="lb" onclick="this.style.display='none'">
+  <img id="lb-img" src="">
+  <p id="lb-cap"></p>
+</div>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'default' });
+</script>
+<script>
+  function openLightbox(src, alt) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb-cap').textContent = alt;
+    document.getElementById('lb').style.display = 'flex';
+  }
+</script>
+
+</body>
+</html>

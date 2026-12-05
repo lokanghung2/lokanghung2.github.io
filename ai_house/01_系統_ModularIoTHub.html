@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01 ModularIoTHub — AI_House 技術文件</title>
+<style>
+  :root {
+    --bg: #f8fafc; --sidebar: #0f172a; --card: #ffffff; --text: #1e293b;
+    --muted: #64748b; --primary: #2563eb; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+  aside { width: 270px; background: var(--sidebar); color: #e2e8f0; padding: 20px 14px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .brand { font-size: 18px; font-weight: 700; color: #fff; padding: 4px 10px 16px; border-bottom: 1px solid #1e293b; margin-bottom: 14px; }
+  .brand span { font-size: 12px; color: #94a3b8; display: block; font-weight: 400; margin-top: 2px; }
+  .nav-group { margin-bottom: 16px; }
+  .nav-cat { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; padding: 4px 10px; font-weight: 600; }
+  .nav-link { display: block; color: #cbd5e1; text-decoration: none; padding: 7px 10px; border-radius: 6px; font-size: 13.5px; margin: 2px 0; }
+  .nav-link:hover { background: #1e293b; color: #fff; }
+  .nav-link.active { background: var(--primary); color: #fff; font-weight: 600; }
+  main { flex: 1; padding: 32px 40px; max-width: 1060px; margin: 0 auto; background: var(--card); min-height: 100vh; box-shadow: 0 0 24px rgba(15,23,42,0.04); }
+  h1 { font-size: 26px; border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-top: 0; }
+  h2 { font-size: 20px; margin-top: 28px; color: #0f172a; border-left: 4px solid var(--primary); padding-left: 10px; }
+  h3 { font-size: 16px; margin-top: 20px; color: #334155; }
+  p, li { line-height: 1.7; font-size: 15px; }
+  blockquote { margin: 14px 0; padding: 12px 16px; background: #eff6ff; border-left: 4px solid var(--primary); border-radius: 6px; color: #1e3a8a; font-size: 14px; }
+  code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; color: #0f172a; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 600; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  a { color: var(--primary); }
+  .mermaid { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 16px 0; text-align: center; overflow-x: auto; }
+  figure.shot { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
+  figure.shot img { max-width: 100%; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); cursor: zoom-in; }
+  figure.shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .lightbox { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.88); z-index: 999; align-items: center; justify-content: center; flex-direction: column; padding: 24px; cursor: zoom-out; }
+  .lightbox img { max-width: 95%; max-height: 88vh; border-radius: 8px; }
+  .lightbox p { color: #e2e8f0; margin-top: 10px; font-size: 14px; }
+  
+  @media (max-width: 860px) {
+    body { flex-direction: column; }
+    aside { width: 100%; height: auto; position: static; }
+    main { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">AI_House 文件庫<span>架構 · 操作 · 實作指南</span></div>
+  <div class="nav-group"><div class="nav-cat">入口總覽</div>
+<a class="nav-link" href="index.html">00 總導讀與快速上手</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第一類：系統架構與使用</div>
+<a class="nav-link active" href="01_系統_ModularIoTHub.html">01 ModularIoTHub</a>
+<a class="nav-link" href="02_系統_EventDrivenDSS.html">02 EventDrivenDSS</a>
+<a class="nav-link" href="03_系統_AiHouse.Platform.html">03 AiHouse.Platform</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第二類：專案實作（住宅 BAS）</div>
+<a class="nav-link" href="04_實作_住宅BAS.html">04 住宅 BAS 對接方案</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第三類：演進規劃</div>
+<a class="nav-link" href="05_規劃_模組收斂分析.html">05 模組收斂分析</a>
+<a class="nav-link" href="06_規劃_Copilot實現規劃.html">06 Copilot 實現規劃</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第四類：實戰附錄</div>
+<a class="nav-link" href="07_附錄_排錯與範例.html">07 附錄：排錯與範例</a>
+</div>
+</aside>
+<main>
+  <h1>ModularIoTHub（設備接入與模擬系統）功能與運作說明</h1>
+<blockquote>本文件依據 <code>ModularIoTHub</code> 原始碼與 <code>Docs/03-hub/</code> 整理，說明系統的核心運作架構、網頁管理功能、操作流程、Simulator/Real 切換機制與資料儲存方式。</blockquote>
+<hr>
+<h2>一、系統定位與即時運作架構</h2>
+<p><code>ModularIoTHub</code> 是 <code>AI_House</code> 的<strong>設備與空間權威來源（SoT）</strong>，負責統一納管現場真實設備或內建模擬器，並將物業階層、即時遙測（REST / SSE）與控制指令開放給 <code>EventDrivenDSS</code> 與 <code>AiHouse.Platform</code> 使用：</p>
+<div class="mermaid">
+flowchart LR
+    subgraph SRC[&quot;現場 / 模擬來源&quot;]
+        SIM[&quot;內建模擬器 (10 類設備)&quot;]
+        MQTT[&quot;MQTT 設備 / EMQX (:1883)&quot;]
+        BA[&quot;HTTP BA Gateway (TAG API)&quot;]
+        RTSP[&quot;IP Camera / MediaMTX (:8554)&quot;]
+    end
+
+    subgraph HUB[&quot;ModularIoTHub 微服務&quot;]
+        TEL[&quot;ModularIoTHub.Telemetry (:5101)\n遙測採集與模擬&quot;]
+        STR[&quot;ModularIoTHub.Stream (:5102)\nRTSP 影像轉接&quot;]
+        API[&quot;ModularIoTHub.Api (:8989)\n對外閘道 · REST · SSE · 靜態網頁&quot;]
+        CFG[(&quot;config/*.json\n物業 / 設備 / 平面圖 / 工單&quot;)]
+        API &lt;--&gt;|&quot;gRPC 取遙測&quot;| TEL
+        API &lt;--&gt;|&quot;gRPC 取影像狀態&quot;| STR
+        API &lt;--&gt;|&quot;熱更新讀寫&quot;| CFG
+    end
+
+    SIM --&gt; TEL
+    MQTT --&gt; TEL
+    BA &lt;--&gt;|&quot;輪詢 / Webhook / set_tag_value&quot;| API
+    RTSP --&gt; STR
+
+    API --&gt;|&quot;SSE /api/telemetry/stream\n+ REST 設備目錄&quot;| DSS[&quot;EventDrivenDSS (:8090)&quot;]
+    DSS --&gt;|&quot;控制指令 POST /commands/{name}&quot;| API
+    API --&gt;|&quot;30s 同步 + SSE 入湖&quot;| PLAT[&quot;AiHouse.Platform (:8100)&quot;]
+</div>
+<hr>
+<h2>二、網頁功能模組一覽（對應 <code>ModularIoTHub.Api :8989</code>）</h2>
+<p>Hub 的網頁全部由 <code>ModularIoTHub.Api/wwwroot/</code> 靜態網頁提供，分為「<strong>前台儀表板</strong>」與「**後台設定管理（<code>/admin/</code>）**」：</p>
+<h3>前台頁面</h3>
+<div class="table-wrap"><table><thead><tr><th>頁面</th><th>路徑</th><th>功能與運作說明</th></tr></thead><tbody>
+<tr><td><strong>營運／訪客儀表板</strong></td><td><code>/</code></td><td>依「建築 → 樓層 → 位置」群組顯示所有設備的即時數值卡片、連線狀態、異常告警、平面圖檢視、手動下發設備指令與一鍵叫修。</td></tr>
+<tr><td><strong>API 互動文件</strong></td><td><code>/scalar</code></td><td>Scalar OpenAPI 測試介面，可直接測試所有 REST API 端點。</td></tr>
+</tbody></table></div>
+<p><figure class="shot"><img src="./images/01_hub_dashboard.png" alt="ModularIoTHub 前台儀表板" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>ModularIoTHub 前台儀表板</figcaption></figure></p>
+<h3>後台設定管理（<code>/admin/</code>）</h3>
+<div class="table-wrap"><table><thead><tr><th>頁面</th><th>路徑</th><th>功能與運作說明</th></tr></thead><tbody>
+<tr><td><strong>管理總覽</strong></td><td><code>/admin/</code> (<code>index.html</code>)</td><td>顯示設定健康狀態、JSON Schema 驗證結果、設定檔備份匯出。</td></tr>
+<tr><td><strong>物業與樓層</strong></td><td><code>/admin/property.html</code></td><td>新增／編輯園區（Site）、建築物（Building，如 A 棟、C 棟）與樓層（Floor）。</td></tr>
+<tr><td><strong>位置管理</strong></td><td><code>/admin/locations.html</code></td><td>在指定樓層下建立安裝位置（如 <code>1F 大廳</code>、<code>B1F 停車場</code>、<code>B2F 機房</code>），設定類型與位置 ID。</td></tr>
+<tr><td><strong>類別與門檻</strong></td><td><code>/admin/categories.html</code></td><td>檢視系統固定的 14 種設備類別、圖示、告警門檻與各類別支援的通訊協定（<code>MQTT</code>/<code>Http</code>/<code>RTSP</code>）。</td></tr>
+<tr><td><strong>設備管理</strong></td><td><code>/admin/devices.html</code></td><td>4 步驟精靈新增／編輯設備，支援 <strong>進階 JSON 貼上載入</strong>、設定 <code>Simulator</code> / <code>Real</code> 模式、協定連線參數與維護商資料（叫修必備）。</td></tr>
+<tr><td><strong>平面圖管理</strong></td><td><code>/admin/floor-plans.html</code></td><td>上傳各樓層平面圖底圖，並在圖上拖拉標記設備座標點位。</td></tr>
+<tr><td><strong>叫修工單</strong></td><td><code>/admin/service-requests.html</code></td><td>管理從儀表板觸發的設備異常叫修紀錄與處理狀態。</td></tr>
+</tbody></table></div>
+<p><figure class="shot"><img src="./images/01_hub_admin_property.png" alt="物業與樓層管理 (property.html)" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>物業與樓層管理 (property.html)</figcaption></figure></p>
+<p><figure class="shot"><img src="./images/01_hub_admin_devices.png" alt="設備管理 (devices.html)" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>設備管理 (devices.html)</figcaption></figure></p>
+<p><figure class="shot"><img src="./images/01_hub_admin_floorplans.png" alt="平面圖管理 (floor-plans.html)" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>平面圖管理 (floor-plans.html)</figcaption></figure></p>
+<hr>
+<h2>三、網頁操作流程圖（在 <code>:8989</code> 從零建置到監控）</h2>
+<div class="mermaid">
+flowchart TD
+    START([&quot;開啟 ModularIoTHub 後台\nhttp://localhost:8989/admin/&quot;]) --&gt; P1[&quot;1. 物業與樓層 (property.html)\n新增建築物 (如 C 棟) 與各樓層&quot;]
+    P1 --&gt; P2[&quot;2. 位置管理 (locations.html)\n在樓層下新增安裝位置 (如 C_1F_P01)&quot;]
+    P2 --&gt; P3[&quot;3. 類別與門檻 (categories.html)\n確認設備對應的系統類別與支援協定&quot;]
+    P3 --&gt; P4[&quot;4. 設備管理 (devices.html)\n點擊「＋ 新增設備」\n(可選 Step 4 展開進階 JSON 貼上載入)&quot;]
+
+    P4 --&gt; MODE{&quot;選擇運作模式\nmode？&quot;}
+    MODE --&gt;|&quot;Simulator（開發/展示）&quot;| SIM[&quot;儲存後立即產生模擬遙測數據&quot;]
+    MODE --&gt;|&quot;Real（接真實硬體）&quot;| REAL[&quot;設定 MQTT Broker/Topic\n或 Http BA Gateway baseUrl 與點位映射&quot;]
+
+    SIM --&gt; FP[&quot;5. 平面圖管理 (floor-plans.html)（可選）\n上傳平面圖並將設備釘選到座標上&quot;]
+    REAL --&gt; FP
+
+    FP --&gt; DASH[&quot;6. 回到前台儀表板 (/)\n查看即時數值卡片與 SSE 即時更新&quot;]
+    DASH --&gt; ACT{&quot;日常維運操作&quot;}
+    ACT --&gt;|&quot;測試控制&quot;| CMD[&quot;下發設備動作指令 / 模擬異常&quot;]
+    ACT --&gt;|&quot;設備故障&quot;| SR[&quot;一鍵建立叫修工單 (須有維護商聯絡)&quot;]
+</div>
+<hr>
+<h2>四、設備接入模式與 <code>Simulator</code> → <code>Real</code> 切換</h2>
+<p>目前系統預置 <code>dev-01</code>～<code>dev-10</code> 共 10 類展示設備（IP 攝影機、CO₂、人體雷達、溫度、智慧電表、震動、電梯、空調電流、冷媒壓力、光感），核心設計為<strong>只改設定檔、不改前端</strong>：</p>
+<ol>
+<li><strong>MQTT 設備</strong>：<code>protocol: &quot;MQTT&quot;</code>，設定 <code>broker</code>、<code>port</code>、<code>topic</code>。</li>
+<li><strong>HTTP BA Gateway</strong>：<code>protocol: &quot;Http&quot;</code>、<code>vendor: &quot;BA_Gateway&quot;</code>，設定 <code>baseUrl</code>、<code>dataSource</code>（<code>webhook</code> 或 <code>poll</code>）與 <code>map.&lt;屬性&gt;.tag</code> / <code>cmd.&lt;指令&gt;.tag</code>。</li>
+</ol>
+<ul>
+<li>⚠️ <strong>目前實作限制</strong>：<code>TagApiClient.cs</code> 僅支援舊版 TAG API（<code>/tag/health</code>、<code>/tag/get_tag_values</code>、<code>/tag/set_tag_value/{tagName}</code>）；若現場閘道器為其他格式（如 <code>/api/external/v1/points</code>），需擴充 <code>TagApiClient</code> 或撰寫中繼轉接腳本。</li>
+</ul>
+<ol>
+<li><strong>RTSP 影像</strong>：<code>protocol: &quot;RTSP&quot;</code>，由 <code>ModularIoTHub.Stream</code> 搭配 MediaMTX 轉接。</li>
+</ol>
+<h3>補充：HTTP BA Gateway 的「<code>map.*</code> / <code>cmd.*</code> 解析與呼叫」是由哪些程式負責？</h3>
+<p>許多人第一次看到設備 JSON 裡的 <code>map.&lt;屬性&gt;.tag</code> 與 <code>cmd.&lt;指令&gt;.tag</code> 會好奇背後怎麼跑起來——這套解析與 HTTP 呼叫鏈由以下 <strong>8 個 C# 程式檔案</strong> 分工完成：</p>
+<div class="table-wrap"><table><thead><tr><th>層級 / 檔案</th><th>所屬專案</th><th>負責工作</th></tr></thead><tbody>
+<tr><td>**<code>TagConnectionParser.cs</code>**</td><td><code>ModularIoTHub.Core/BaGateway/</code></td><td>解析設備 JSON <code>connection</code> 字典中的扁平鍵（<code>map.&lt;屬性&gt;.tag/.formula/.unit/.type</code> 與 <code>cmd.&lt;動作&gt;.tag/.writeFormula</code>）以及 <code>baseUrl</code>、<code>dataSource</code>。</td></tr>
+<tr><td>**<code>BaGatewayUrlResolver.cs</code>**</td><td><code>ModularIoTHub.Core/BaGateway/</code></td><td>決定內/外網 <code>baseUrl</code> 連線優先順序，並以 <code>baseUrl</code> 當作批次輪詢的分組鍵（<code>GetGroupKey</code>）。</td></tr>
+<tr><td>**<code>TagFormulaEvaluator.cs</code>**</td><td><code>ModularIoTHub.Core/BaGateway/</code></td><td>執行讀值公式（<code>.formula</code>，如 <code>x*0.1</code>）與寫入反向公式（<code>.writeFormula</code>）換算。</td></tr>
+<tr><td>**<code>TagApiClient.cs</code>**</td><td><code>ModularIoTHub.Api/BaGateway/</code></td><td>實際發送 HTTP 請求的客戶端，<strong>寫死呼叫固定路徑</strong>：<code>GET {baseUrl}/tag/health</code>、<code>GET {baseUrl}/tag/get_tag_values</code>、<code>POST {baseUrl}/tag/set_tag_value/{tag}</code>。</td></tr>
+<tr><td>**<code>BaGatewayPollingBackgroundService.cs</code>**</td><td><code>ModularIoTHub.Api/Services/</code></td><td>當 <code>dataSource: &quot;poll&quot;</code> 時，背景依 <code>baseUrl</code> 分組打 <code>get_tag_values</code> 一次取回全部點位，再依 <code>map.*.tag</code> 對表更新各設備。</td></tr>
+<tr><td>**<code>BaGatewayEndpoints.cs</code> ＋ <code>BaGatewayWebhookService.cs</code>**</td><td><code>ModularIoTHub.Api/Endpoints/</code> &amp; <code>Services/</code></td><td>當 <code>dataSource: &quot;webhook&quot;</code> 時，接收外部推送至 <code>/api/ba-gateway/points</code> 的報文並依 <code>map.*.tag</code> 對表更新。</td></tr>
+<tr><td>**<code>BaGatewayCommandService.cs</code>**</td><td><code>ModularIoTHub.Api/Services/</code></td><td>收到儀表板或 EDDSS 的控制請求後，查找 <code>cmd.&lt;動作&gt;.tag</code> 並透過 <code>TagApiClient.SetTagValueAsync</code> 寫回設備。</td></tr>
+<tr><td>**<code>BaGatewaySnapshotStore.cs</code> ＋ <code>BaGatewaySnapshotBuilder.cs</code>**</td><td><code>ModularIoTHub.Api/Services/</code> &amp; <code>Core/</code></td><td>暫存即時讀值並組裝成統一的 <code>DeviceSnapshot</code> 供儀表板與 SSE 推播使用。</td></tr>
+</tbody></table></div>
+<hr>
+<h2>五、資料持久化與 JSON 運作機制</h2>
+<p><code>ModularIoTHub</code> <strong>完全沒有資料庫</strong>，所有靜態設定與業務主檔皆以 <strong>JSON 檔案</strong> 儲存於 <code>ModularIoTHub/config/</code>（支援熱更新）；在 <code>/admin/</code> 網頁的新增與修改，會直接寫回對應的 JSON 檔：</p>
+<div class="table-wrap"><table><thead><tr><th>檔案 / 目錄</th><th>對應資料內容</th></tr></thead><tbody>
+<tr><td><code>config/property/property.json</code></td><td>園區（Site）、建築（Building）、樓層（Floor）階層定義</td></tr>
+<tr><td><code>config/property/locations.json</code></td><td>安裝位置（Location / Zone / Type）清單</td></tr>
+<tr><td><code>config/categories.json</code></td><td>14 種固定設備類別、圖示、門檻預設與支援協定（<code>MQTT</code>/<code>Http</code>/<code>RTSP</code>）</td></tr>
+<tr><td><code>config/devices/*.json</code>（及 <code>devices.real/</code>、<code>devices.simulator/</code>）</td><td>各設備中繼資料（<code>deviceId</code>、<code>mode</code>、<code>protocol</code>、<code>connection</code>、資產與維護商）</td></tr>
+<tr><td><code>config/floor-plans/</code></td><td>各棟／樓層平面圖與點位座標</td></tr>
+<tr><td><code>config/service-requests/requests.json</code></td><td>設備叫修工單紀錄</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>即時遙測暫存於記憶體</strong>：<code>DeviceSnapshotStore</code> 僅保留最新快照，不寫回 JSON 檔，也不存長期歷史波形。</li>
+<li><strong>對外輸出</strong>：透過 REST API 與 SSE（<code>/api/telemetry/stream</code>）同時供 <code>EventDrivenDSS</code>（即時決策）與 <code>AiHouse.Platform</code>（空間投影與遙測入湖）消費，<strong>可完全獨立運作</strong>。</li>
+</ul>
+</main>
+<div class="lightbox" id="lb" onclick="this.style.display='none'">
+  <img id="lb-img" src="">
+  <p id="lb-cap"></p>
+</div>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'default' });
+</script>
+<script>
+  function openLightbox(src, alt) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb-cap').textContent = alt;
+    document.getElementById('lb').style.display = 'flex';
+  }
+</script>
+
+</body>
+</html>

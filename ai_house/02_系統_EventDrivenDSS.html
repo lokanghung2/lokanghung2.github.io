@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02 EventDrivenDSS — AI_House 技術文件</title>
+<style>
+  :root {
+    --bg: #f8fafc; --sidebar: #0f172a; --card: #ffffff; --text: #1e293b;
+    --muted: #64748b; --primary: #2563eb; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+  aside { width: 270px; background: var(--sidebar); color: #e2e8f0; padding: 20px 14px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .brand { font-size: 18px; font-weight: 700; color: #fff; padding: 4px 10px 16px; border-bottom: 1px solid #1e293b; margin-bottom: 14px; }
+  .brand span { font-size: 12px; color: #94a3b8; display: block; font-weight: 400; margin-top: 2px; }
+  .nav-group { margin-bottom: 16px; }
+  .nav-cat { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; padding: 4px 10px; font-weight: 600; }
+  .nav-link { display: block; color: #cbd5e1; text-decoration: none; padding: 7px 10px; border-radius: 6px; font-size: 13.5px; margin: 2px 0; }
+  .nav-link:hover { background: #1e293b; color: #fff; }
+  .nav-link.active { background: var(--primary); color: #fff; font-weight: 600; }
+  main { flex: 1; padding: 32px 40px; max-width: 1060px; margin: 0 auto; background: var(--card); min-height: 100vh; box-shadow: 0 0 24px rgba(15,23,42,0.04); }
+  h1 { font-size: 26px; border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-top: 0; }
+  h2 { font-size: 20px; margin-top: 28px; color: #0f172a; border-left: 4px solid var(--primary); padding-left: 10px; }
+  h3 { font-size: 16px; margin-top: 20px; color: #334155; }
+  p, li { line-height: 1.7; font-size: 15px; }
+  blockquote { margin: 14px 0; padding: 12px 16px; background: #eff6ff; border-left: 4px solid var(--primary); border-radius: 6px; color: #1e3a8a; font-size: 14px; }
+  code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; color: #0f172a; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 600; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  a { color: var(--primary); }
+  .mermaid { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 16px 0; text-align: center; overflow-x: auto; }
+  figure.shot { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
+  figure.shot img { max-width: 100%; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); cursor: zoom-in; }
+  figure.shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .lightbox { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.88); z-index: 999; align-items: center; justify-content: center; flex-direction: column; padding: 24px; cursor: zoom-out; }
+  .lightbox img { max-width: 95%; max-height: 88vh; border-radius: 8px; }
+  .lightbox p { color: #e2e8f0; margin-top: 10px; font-size: 14px; }
+  
+  @media (max-width: 860px) {
+    body { flex-direction: column; }
+    aside { width: 100%; height: auto; position: static; }
+    main { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">AI_House 文件庫<span>架構 · 操作 · 實作指南</span></div>
+  <div class="nav-group"><div class="nav-cat">入口總覽</div>
+<a class="nav-link" href="index.html">00 總導讀與快速上手</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第一類：系統架構與使用</div>
+<a class="nav-link" href="01_系統_ModularIoTHub.html">01 ModularIoTHub</a>
+<a class="nav-link active" href="02_系統_EventDrivenDSS.html">02 EventDrivenDSS</a>
+<a class="nav-link" href="03_系統_AiHouse.Platform.html">03 AiHouse.Platform</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第二類：專案實作（住宅 BAS）</div>
+<a class="nav-link" href="04_實作_住宅BAS.html">04 住宅 BAS 對接方案</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第三類：演進規劃</div>
+<a class="nav-link" href="05_規劃_模組收斂分析.html">05 模組收斂分析</a>
+<a class="nav-link" href="06_規劃_Copilot實現規劃.html">06 Copilot 實現規劃</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第四類：實戰附錄</div>
+<a class="nav-link" href="07_附錄_排錯與範例.html">07 附錄：排錯與範例</a>
+</div>
+</aside>
+<main>
+  <h1>EventDrivenDSS（事件導向決策支援系統）功能與運作說明</h1>
+<blockquote>本文件依據 <code>EventDrivenDSS</code> 原始碼與 <code>Docs/04-eddss/</code> 整理，說明系統的核心運作閉環、各大功能模組、外掛 AI 機制，以及「系統 Copilot 助手」的目前完成度。</blockquote>
+<hr>
+<h2>一、系統定位與即時運作閉環</h2>
+<p><code>EventDrivenDSS</code> 是 <code>AI_House</code> 的<strong>決策大腦</strong>，直接與 <code>ModularIoTHub</code>（<code>:8989</code>）串接，負責將設備遙測轉為國際標準語意、執行規則與 AI 判斷，並在安全把關後下發控制指令：</p>
+<div class="mermaid">
+flowchart LR
+    HUB[&quot;ModularIoTHub (:8989)&quot;] --&gt;|&quot;1. SSE 推送 / 輪詢備援&quot;| INGEST[&quot;遙測接收 &amp; SenML 轉換&quot;]
+    INGEST --&gt;|&quot;2. 寫入特徵時序&quot;| EVAL[&quot;MAPE-K / CEP / AI 工作流評估&quot;]
+    EVAL --&gt;|&quot;3. CBA 風險與成本分析&quot;| GATE{&quot;自動核准 or HITL?&quot;}
+    GATE --&gt;|&quot;低風險 (Auto)&quot;| CMD[&quot;協定適配器 / Hub Commands&quot;]
+    GATE --&gt;|&quot;高風險 (HITL)&quot;| HUMAN[&quot;人工審核佇列 (Monitor)&quot;]
+    HUMAN --&gt;|&quot;核准通過&quot;| CMD
+    CMD --&gt;|&quot;4. POST /commands/{name}&quot;| HUB
+    EVAL -.-&gt;|&quot;Outbox 歸檔歷程&quot;| XCHG[&quot;AiHouse.Platform (:8101)&quot;]
+</div>
+<ol>
+<li><strong>資料擷取（Ingest）</strong>：背景服務 <code>HubTelemetrySseHostedService</code> 長連線訂閱 Hub 的 <code>/api/telemetry/stream</code>（SSE 為主、Polling 為備援），收到數據後轉為 <strong>IETF SenML</strong> 與統一 <strong>Event Envelope</strong>。</li>
+<li><strong>語意對齊（Semantic Binding）</strong>：將 Hub 設備投影成 <strong>W3C WoT Thing Description（TD）</strong> 與 <strong>LwM2M / IPSO</strong> 路徑，讓工作流設計不用寫死硬體協定。</li>
+<li><strong>事件決策（Evaluate）</strong>：對所有已發布（Published）的工作流進行 <strong>CEP（複雜事件處理）</strong>、<strong>MAPE-K 自主迴圈</strong>、以及可選的 <strong>AI Model / AI Agent</strong> 推論。</li>
+<li><strong>風險把關與回饋（CBA + HITL）</strong>：依風險等級與成本效益分析（CBA），決定<strong>自動執行（Auto）</strong>或進入 <strong>HITL（Human-in-the-Loop）人工審核</strong>；核准後透過 Hub <code>/api/devices/{id}/commands/{name}</code> 或協定適配器（WoT/LwM2M/oneM2M/OCF）下發設備指令。</li>
+</ol>
+<hr>
+<h2>二、網頁功能模組一覽（對應 <code>EventDrivenDSS.Web :8091</code>）</h2>
+<h3>主選單功能</h3>
+<div class="table-wrap"><table><thead><tr><th>選單</th><th>頁面</th><th>功能與運作說明</th></tr></thead><tbody>
+<tr><td><strong>首頁</strong></td><td><code>Home</code></td><td>系統總覽與狀態摘要。</td></tr>
+<tr><td><strong>工作流設計器</strong></td><td><code>Designer</code></td><td>基於 <code>Z.Blazor.Diagrams</code> 的低代碼拖拉畫布，支援觸發器、邏輯運算、JavaScript/C# 表達式、AI 節點、HITL 節點與 <code>iot-action</code> 致動節點；設計完成後可按 <strong>Publish</strong> 上線執行。</td></tr>
+<tr><td><strong>監控與審核</strong></td><td><code>Monitor</code> / <code>MonitorLogs</code> / <code>Hitl</code></td><td>即時檢視工作流執行狀態、事件觸發日誌，以及處理待人工核准的 <strong>HITL 佇列</strong>（導覽列會顯示待審核數量徽章）。</td></tr>
+<tr><td><strong>系統設定</strong></td><td><code>Settings</code></td><td>管理三層 AI 外掛元件：<strong>LLM 模組</strong>、<strong>AI Provider</strong>、<strong>Agent / MCP 服務源</strong>，以及系統連線參數。</td></tr>
+</tbody></table></div>
+<p><figure class="shot"><img src="./images/02_eddss_designer.png" alt="EDDSS 工作流設計器 (Designer)" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>EDDSS 工作流設計器 (Designer)</figcaption></figure></p>
+<p><figure class="shot"><img src="./images/02_eddss_monitor.png" alt="EDDSS 執行監控 (Monitor)" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>EDDSS 執行監控 (Monitor)</figcaption></figure></p>
+<p><figure class="shot"><img src="./images/02_eddss_settings.png" alt="EDDSS 系統設定 (Settings)" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>EDDSS 系統設定 (Settings)</figcaption></figure></p>
+<h3>進階選單功能</h3>
+<div class="table-wrap"><table><thead><tr><th>選單</th><th>頁面</th><th>功能與運作說明</th></tr></thead><tbody>
+<tr><td><strong>元件庫</strong></td><td><code>Components</code> / <code>ComponentEditor</code> / <code>ComponentPlugins</code></td><td>查看與編輯工作流元件定義、自訂函式（JavaScript / C#）以及外部插件（Plugin）擴充。</td></tr>
+<tr><td><strong>設備語意綁定</strong></td><td><code>Devices</code></td><td>檢視從 <code>ModularIoTHub</code> 同步過來的設備，以及投影出的 WoT TD / IPSO 屬性與動作綁定。</td></tr>
+<tr><td><strong>實驗室</strong></td><td><code>Lab</code></td><td>提供 <strong>What-if 模擬</strong>、<strong>歷史事件重放（Replay，不實際下發設備指令）</strong>、情境驗證包，以及 <strong>Copilot 助手</strong>。</td></tr>
+<tr><td><strong>名詞對照</strong></td><td><code>Glossary</code></td><td>系統專有名詞與標準說明。</td></tr>
+</tbody></table></div>
+<hr>
+<h2>三、網頁操作流程圖（在 <code>:8091</code> 從零到上線怎麼操作）</h2>
+<div class="mermaid">
+flowchart TD
+    START([&quot;開啟 EventDrivenDSS.Web\nhttp://localhost:8091&quot;]) --&gt; CHK_DEV[&quot;1. 進階 → Devices\n確認已同步 ModularIoTHub 設備與 WoT TD&quot;]
+    CHK_DEV --&gt; NEED_AI{&quot;工作流是否\n要用到 AI？&quot;}
+
+    NEED_AI --&gt;|&quot;要（Model / Agent）&quot;| SET_AI[&quot;2. Settings 設定三層元件\n① LLM 模組 (Ollama/OpenAI) → 測試連線\n② AI Provider (選情境/改 Prompt)\n③ Agent / MCP (設定工具權限)&quot;]
+    NEED_AI --&gt;|&quot;不要（純規則 CEP）&quot;| DESIGN
+
+    SET_AI --&gt; DESIGN[&quot;3. 主選單 → Designer（工作流設計器）\n• 載入內建範本 或 拖拉節點（觸發 → 判斷/AI → HITL/致動）\n• 綁定設備屬性與動作\n• 若有 AI 節點，可先按 Dry-Run 試推論&quot;]
+
+    DESIGN --&gt; TEST_LAB{&quot;是否先在\nLab 模擬驗證？&quot;}
+    TEST_LAB --&gt;|&quot;要（安全測試）&quot;| LAB[&quot;4. 進階 → Lab（實驗室）\n• Replay 重放歷史數據（不控真實設備）\n• What-if 模擬曲線 / Copilot 產草稿&quot;]
+    LAB --&gt;|&quot;調整完成&quot;| PUB
+    TEST_LAB --&gt;|&quot;直接上線&quot;| PUB[&quot;5. 回 Designer 按 Publish（發布）\n系統自動開始接收 Hub SSE 遙測並持續評估&quot;]
+
+    PUB --&gt; RUN[&quot;6. 主選單 → Monitor / MonitorLogs\n即時監控觸發狀態與執行歷程&quot;]
+    RUN --&gt; HITL_CHK{&quot;是否觸發\nHITL 人工審核？&quot;}
+    HITL_CHK --&gt;|&quot;否（自動核准）&quot;| AUTO[&quot;系統自動下發控制指令給 Hub&quot;]
+    HITL_CHK --&gt;|&quot;是（導覽列亮待審徽章）&quot;| HITL[&quot;7. 進入 Monitor / HITL 佇列\n人員點選「核准」或「拒絕」&quot;]
+    HITL --&gt;|&quot;核准&quot;| AUTO
+    HITL --&gt;|&quot;拒絕&quot;| LOG_END[&quot;記錄結束，不下發指令&quot;]
+</div>
+<hr>
+<h2>四、外掛 AI Model 與 Agent 的設計機制</h2>
+<p>EDDSS 的 AI 能力採用<strong>三層元件化</strong>與<strong>嚴格安全邊界</strong>：</p>
+<ol>
+<li><strong>第 1 層 — LLM 模組（連線引擎）</strong>：可同時設定多組大模型連線（本機 Ollama、OpenAI 或任何 OpenAI 相容端點），存於 <code>llm-modules.json</code>。</li>
+<li>**第 2 層 — AI Provider（單步推論應用，畫布上稱為 <code>AI Model</code> 節點）**：綁定一個 LLM 模組＋System Prompt＋輸入/輸出格式（<code>branch</code> / <code>score</code> / <code>text</code> / <code>structured</code>），系統預置 15 種情境（如 <code>thermal-branch</code>、<code>iaq-co2</code>、<code>energy-anomaly</code>），存於 <code>ai-providers.json</code>。</li>
+<li>**第 3 層 — Agent 服務源（工具型分析，畫布上稱為 <code>AI Agent</code> 節點）**：結合內建查詢工具（如 <code>builtin.feature.query</code>）與外部 <strong>MCP Server</strong>，<strong>直接選用第 1 層 LLM 模組</strong>（不經過 AI Provider）。</li>
+</ol>
+<blockquote><strong>安全與效能護欄</strong>：<br>- <strong>唯讀限制</strong>：<code>AI Agent</code> 受限於 <code>AllowedTools ∩ 唯讀政策閘</code>，只能查資料與分析，<strong>不能直接控制設備</strong>；控制必須經下游 <code>iot-action</code> + HITL。<br>- **非同步推論（預設 <code>async</code>）**：避免慢速 LLM 卡住即時 IoT 控制迴圈，評估時優先讀快取（<code>IAiResultStore</code>），特徵指紋變更才排入背景呼叫 LLM。</blockquote>
+<hr>
+<h2>五、系統的 Copilot 助手（⚠️ 未完成 / 原型功能）</h2>
+<ul>
+<li><strong>位置</strong>：位於「實驗室（<code>Lab</code>）」頁面，後端實作於 <code>WorkflowCopilotService</code>（<code>TwinWhatIfAndCopilot.cs</code>）。</li>
+<li><strong>目前實際功能</strong>：</li>
+</ul>
+<ol>
+<li>讀取 Hub 設備清單，並根據使用者輸入的自然語言進行<strong>關鍵字比對</strong>（例如溫度、風扇、AI Model、AI Agent、空氣品質）。</li>
+<li>對應並複製系統內建的<strong>受控工作流範本</strong>，產出一份工作流草稿（Draft）。</li>
+<li>若 Settings 中有啟用標記為 <code>UseForCopilot</code> 的 <strong>LLM 模組</strong>，會呼叫 LLM（限時 8 秒）潤飾回覆文字；若無 LLM 或逾時，則直接回傳靜態範本說明。</li>
+</ol>
+<ul>
+<li><strong>尚未完成的部分（現況限制）</strong>：</li>
+<li><strong>無法自由生成任意工作流</strong>：目前僅能從寫死的幾套關鍵字範本中挑選複製，若輸入的需求不在關鍵字規則內，會反問使用者並無法產出草稿。</li>
+<li>尚未達到「多輪對話直接修改畫布節點、自動連線與動態生成複雜邏輯」的完整 Copilot 體驗（於 SRS 追蹤表中標記為 <code>Partial / Draft</code>）。</li>
+</ul>
+<p><figure class="shot"><img src="./images/02_eddss_lab.png" alt="EDDSS 實驗室與 Copilot (Lab)" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>EDDSS 實驗室與 Copilot (Lab)</figcaption></figure></p>
+<hr>
+<h2>六、資料持久化與 JSON 運作機制</h2>
+<p><code>EventDrivenDSS</code> <strong>預設沒有關聯式資料庫</strong>，畫布上設計的工作流、設備語意綁定、決策紀錄與 AI 外掛設定，全部由 <code>FileStores.cs</code> 以 <strong>JSON 檔案</strong> 讀寫於 <code>EventDrivenDSS.Api/data/</code>：</p>
+<div class="table-wrap"><table><thead><tr><th>JSON 檔</th><th>對應模型 / 上限</th><th>說明</th></tr></thead><tbody>
+<tr><td><code>workflows.json</code></td><td><code>List&lt;WorkflowDefinition&gt;</code></td><td>低代碼工作流節點與連線定義</td></tr>
+<tr><td><code>bindings.json</code></td><td><code>List&lt;DeviceBinding&gt;</code></td><td>Hub 設備與 WoT TD / LwM2M 語意綁定</td></tr>
+<tr><td><code>decisions.json</code></td><td><code>List&lt;DecisionRecord&gt;</code>（最新 2000 筆）</td><td>決策評估結果與 HITL 審核紀錄</td></tr>
+<tr><td><code>executions.json</code></td><td><code>List&lt;WorkflowExecution&gt;</code>（最新 2000 筆）</td><td>工作流執行軌跡</td></tr>
+<tr><td><code>latch-states.json</code></td><td><code>Dictionary&lt;string, Dictionary&lt;string, bool&gt;&gt;</code></td><td>連鎖／門閂狀態</td></tr>
+<tr><td><code>senml.json</code></td><td><code>List&lt;SenmlRecord&gt;</code>（最新 5000 筆）</td><td>IETF SenML 遙測快取</td></tr>
+<tr><td><code>features.json</code></td><td><code>List&lt;FeatureSample&gt;</code></td><td>本機特徵時序檔（預設 <code>FeatureStore:Provider=file</code>）</td></tr>
+<tr><td><code>llm-modules.json</code> / <code>ai-providers.json</code> / <code>mcp-settings.json</code></td><td>AI 三層設定檔</td><td>LLM 模組連線、AI Provider 與 Agent/MCP 設定</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>可選擴充</strong>：</li>
+<li><code>FeatureStore:Provider=timescale</code>：特徵時序可改存 PostgreSQL / TimescaleDB（自動建立 <code>feature_samples</code> 時序表：<code>device_id</code>, <code>property</code>, <code>value</code>, <code>ts</code>, <code>unit</code>, <code>envelope_msg_id</code>）。</li>
+<li><code>DataPlatform:Enabled=true</code>：Publish 定義與監控歷程會透過 Outbox 送往 <code>AiHouse.Platform</code>（<code>Exchange.Host :8101</code>）做長期保存；<strong>就算中台未啟動，EDDSS 仍可獨立運作完整閉環</strong>。</li>
+</ul>
+</main>
+<div class="lightbox" id="lb" onclick="this.style.display='none'">
+  <img id="lb-img" src="">
+  <p id="lb-cap"></p>
+</div>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'default' });
+</script>
+<script>
+  function openLightbox(src, alt) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb-cap').textContent = alt;
+    document.getElementById('lb').style.display = 'flex';
+  }
+</script>
+
+</body>
+</html>

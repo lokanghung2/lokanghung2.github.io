@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>06 Copilot 實現規劃 — AI_House 技術文件</title>
+<style>
+  :root {
+    --bg: #f8fafc; --sidebar: #0f172a; --card: #ffffff; --text: #1e293b;
+    --muted: #64748b; --primary: #2563eb; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+  aside { width: 270px; background: var(--sidebar); color: #e2e8f0; padding: 20px 14px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .brand { font-size: 18px; font-weight: 700; color: #fff; padding: 4px 10px 16px; border-bottom: 1px solid #1e293b; margin-bottom: 14px; }
+  .brand span { font-size: 12px; color: #94a3b8; display: block; font-weight: 400; margin-top: 2px; }
+  .nav-group { margin-bottom: 16px; }
+  .nav-cat { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; padding: 4px 10px; font-weight: 600; }
+  .nav-link { display: block; color: #cbd5e1; text-decoration: none; padding: 7px 10px; border-radius: 6px; font-size: 13.5px; margin: 2px 0; }
+  .nav-link:hover { background: #1e293b; color: #fff; }
+  .nav-link.active { background: var(--primary); color: #fff; font-weight: 600; }
+  main { flex: 1; padding: 32px 40px; max-width: 1060px; margin: 0 auto; background: var(--card); min-height: 100vh; box-shadow: 0 0 24px rgba(15,23,42,0.04); }
+  h1 { font-size: 26px; border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-top: 0; }
+  h2 { font-size: 20px; margin-top: 28px; color: #0f172a; border-left: 4px solid var(--primary); padding-left: 10px; }
+  h3 { font-size: 16px; margin-top: 20px; color: #334155; }
+  p, li { line-height: 1.7; font-size: 15px; }
+  blockquote { margin: 14px 0; padding: 12px 16px; background: #eff6ff; border-left: 4px solid var(--primary); border-radius: 6px; color: #1e3a8a; font-size: 14px; }
+  code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; color: #0f172a; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 600; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  a { color: var(--primary); }
+  .mermaid { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 16px 0; text-align: center; overflow-x: auto; }
+  figure.shot { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
+  figure.shot img { max-width: 100%; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); cursor: zoom-in; }
+  figure.shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .lightbox { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.88); z-index: 999; align-items: center; justify-content: center; flex-direction: column; padding: 24px; cursor: zoom-out; }
+  .lightbox img { max-width: 95%; max-height: 88vh; border-radius: 8px; }
+  .lightbox p { color: #e2e8f0; margin-top: 10px; font-size: 14px; }
+  
+  @media (max-width: 860px) {
+    body { flex-direction: column; }
+    aside { width: 100%; height: auto; position: static; }
+    main { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">AI_House 文件庫<span>架構 · 操作 · 實作指南</span></div>
+  <div class="nav-group"><div class="nav-cat">入口總覽</div>
+<a class="nav-link" href="index.html">00 總導讀與快速上手</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第一類：系統架構與使用</div>
+<a class="nav-link" href="01_系統_ModularIoTHub.html">01 ModularIoTHub</a>
+<a class="nav-link" href="02_系統_EventDrivenDSS.html">02 EventDrivenDSS</a>
+<a class="nav-link" href="03_系統_AiHouse.Platform.html">03 AiHouse.Platform</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第二類：專案實作（住宅 BAS）</div>
+<a class="nav-link" href="04_實作_住宅BAS.html">04 住宅 BAS 對接方案</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第三類：演進規劃</div>
+<a class="nav-link" href="05_規劃_模組收斂分析.html">05 模組收斂分析</a>
+<a class="nav-link active" href="06_規劃_Copilot實現規劃.html">06 Copilot 實現規劃</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第四類：實戰附錄</div>
+<a class="nav-link" href="07_附錄_排錯與範例.html">07 附錄：排錯與範例</a>
+</div>
+</aside>
+<main>
+  <h1>[TBD] EventDrivenDSS Copilot 完整實現規劃</h1>
+<blockquote><strong>狀態</strong>：TBD（現階段 <code>WorkflowCopilotService</code> 僅為關鍵字比對範本的 Draft 原型，SRS 標記為 <code>REQ-AI-AGENT-001: Partial</code>）<br><strong>目標</strong>：將設計期 Copilot 升級為「支援多輪對話、理解 Hub 設備語意（WoT TD）、可動態生成與修改工作流圖形、並具備 Schema 安全檢核」的真正設計助手。</blockquote>
+<hr>
+<h2>一、現況 vs 目標落差</h2>
+<div class="table-wrap"><table><thead><tr><th>面向</th><th>現況（<code>TwinWhatIfAndCopilot.cs</code>）</th><th>目標（完整實現）</th></tr></thead><tbody>
+<tr><td><strong>生成能力</strong></td><td>寫死 5 組關鍵字判斷（<code>LooksLikeThermal</code> 等），命中才複製固定範本。</td><td>透過 LLM Tool Calling <strong>動態組裝／增刪／修改節點與連線</strong>。</td></tr>
+<tr><td><strong>多輪對話</strong></td><td>單輪提示，若未命中關鍵字只回反問文字，無法接續上下文。</td><td>支援多輪對話記憶（Session），可逐步補充條件（例如「再加一個超時 5 分鐘通知」）。</td></tr>
+<tr><td><strong>畫布整合</strong></td><td>位於 <code>Lab</code> 頁面產出獨立 Draft 預覽。</td><td>直接內嵌於 **<code>Designer</code> 畫布側邊欄**，支援「套用前 Diff 預覽／一鍵回退」。</td></tr>
+<tr><td><strong>LLM 角色</strong></td><td>僅在最後潤飾文字（限時 8 秒）。</td><td>擔任核心意圖解析與圖形規劃器（Planner）。</td></tr>
+</tbody></table></div>
+<hr>
+<h2>二、建議架構與 Tool Calling 設計</h2>
+<p>維持 <strong>「Copilot 只產出草稿，不直接 Publish、不繞過 HITL」</strong> 的安全原則，透過結構化工具讓 LLM 與系統互動：</p>
+<div class="mermaid">
+flowchart LR
+    USER[&quot;使用者自然語言\n(Designer 側邊欄)&quot;] --&gt; COPILOT[&quot;Copilot Planner (LLM)\n綁定 UseForCopilot 模組&quot;]
+    COPILOT &lt;--&gt;|&quot;Tool 1: 查設備與 WoT TD&quot;| SYNC[&quot;IDeviceSyncService&quot;]
+    COPILOT &lt;--&gt;|&quot;Tool 2: 查可用元件庫&quot;| COMP[&quot;ComponentCatalog&quot;]
+    COPILOT &lt;--&gt;|&quot;Tool 3: 查目前畫布狀態&quot;| GRAPH[&quot;Current Workflow JSON&quot;]
+    COPILOT --&gt;|&quot;Tool 4: 產出/修改草稿&quot;| VALID{&quot;Schema &amp; 安全閘門\n(禁止繞過高風險 HITL)&quot;}
+    VALID --&gt;|&quot;驗證失敗 (自動修正重試)&quot;| COPILOT
+    VALID --&gt;|&quot;驗證通過&quot;| DIFF[&quot;Designer 畫布 Diff 預覽\n由人員點選「套用」&quot;]
+</div>
+<h3>核心 Tool 介面清單（建議實作）</h3>
+<ol>
+<li><code>list_devices(buildingId?, categoryId?)</code>：回傳 <code>ModularIoTHub</code> 同步過來的設備清單與 <code>deviceId</code>。</li>
+<li><code>get_device_affordances(deviceId)</code>：回傳該設備投影出的 WoT TD 屬性（Properties）與可執行動作（Actions）。</li>
+<li><code>list_component_types()</code>：回傳畫布支援的節點類型、輸入/輸出埠型別（<code>Float</code>/<code>Boolean</code>/<code>Text</code>）與必填欄位。</li>
+<li><code>propose_workflow_patch(operations[])</code>：支援 <code>add_node</code>、<code>update_node</code>、<code>connect_edge</code>、<code>remove_node</code>，而非每次整張覆寫。</li>
+<li><code>validate_workflow_draft(workflowJson)</code>：在套用前執行型別相容性檢查、迴圈偵測與高風險動作檢查。</li>
+</ol>
+<hr>
+<h2>三、安全與防呆護欄（Guardrails）</h2>
+<ol>
+<li><strong>強制高風險防線</strong>：若工作流包含寫入真實設備的 <code>iot-action</code>（特別是門禁、電力、消防、電梯），Validator 必須檢查上游是否經過 <strong>HITL 節點</strong>或明確的 <strong>Auto 風險白名單</strong>，否則禁止一鍵套用並提示使用者補上。</li>
+<li><strong>確定性優先</strong>：LLM 僅負責「組裝工作流」，實際執行期仍由 CEP / MAPE-K 引擎與既有的 <code>AI Model</code> / <code>AI Agent</code> 節點負責，確保行為可預期、可重放（Replay）。</li>
+<li><strong>無 LLM 降級機制</strong>：若未設定 <code>UseForCopilot</code> 模型，仍保留現有的關鍵字範本比對作為降級方案。</li>
+</ol>
+<hr>
+<h2>四、TBD 待確認與實作里程碑</h2>
+<ul>
+<li>&lt;input type=&quot;checkbox&quot; disabled&gt; <strong>M1</strong>：將 Copilot 對話框從 <code>Lab.razor</code> 整合進 <code>Designer.razor</code> 側邊欄。</li>
+<li>&lt;input type=&quot;checkbox&quot; disabled&gt; <strong>M2</strong>：實作 <code>ILlmChatClient</code> 的 Tool Calling（Function Calling）介面，對接 Ollama / OpenAI 相容格式。</li>
+<li>&lt;input type=&quot;checkbox&quot; disabled&gt; <strong>M3</strong>：實作 <code>WorkflowValidator</code>（埠型別比對＋HITL 安全檢查）與畫布「預覽套用 / Undo」機制。</li>
+<li>&lt;input type=&quot;checkbox&quot; disabled&gt; <strong>M4</strong>：補齊多輪對話 Session 持久化與單元測試。</li>
+</ul>
+</main>
+<div class="lightbox" id="lb" onclick="this.style.display='none'">
+  <img id="lb-img" src="">
+  <p id="lb-cap"></p>
+</div>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'default' });
+</script>
+<script>
+  function openLightbox(src, alt) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb-cap').textContent = alt;
+    document.getElementById('lb').style.display = 'flex';
+  }
+</script>
+
+</body>
+</html>

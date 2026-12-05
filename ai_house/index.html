@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>00 總導讀與快速上手 — AI_House 技術文件</title>
+<style>
+  :root {
+    --bg: #f8fafc; --sidebar: #0f172a; --card: #ffffff; --text: #1e293b;
+    --muted: #64748b; --primary: #2563eb; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+  aside { width: 270px; background: var(--sidebar); color: #e2e8f0; padding: 20px 14px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .brand { font-size: 18px; font-weight: 700; color: #fff; padding: 4px 10px 16px; border-bottom: 1px solid #1e293b; margin-bottom: 14px; }
+  .brand span { font-size: 12px; color: #94a3b8; display: block; font-weight: 400; margin-top: 2px; }
+  .nav-group { margin-bottom: 16px; }
+  .nav-cat { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; padding: 4px 10px; font-weight: 600; }
+  .nav-link { display: block; color: #cbd5e1; text-decoration: none; padding: 7px 10px; border-radius: 6px; font-size: 13.5px; margin: 2px 0; }
+  .nav-link:hover { background: #1e293b; color: #fff; }
+  .nav-link.active { background: var(--primary); color: #fff; font-weight: 600; }
+  main { flex: 1; padding: 32px 40px; max-width: 1060px; margin: 0 auto; background: var(--card); min-height: 100vh; box-shadow: 0 0 24px rgba(15,23,42,0.04); }
+  h1 { font-size: 26px; border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-top: 0; }
+  h2 { font-size: 20px; margin-top: 28px; color: #0f172a; border-left: 4px solid var(--primary); padding-left: 10px; }
+  h3 { font-size: 16px; margin-top: 20px; color: #334155; }
+  p, li { line-height: 1.7; font-size: 15px; }
+  blockquote { margin: 14px 0; padding: 12px 16px; background: #eff6ff; border-left: 4px solid var(--primary); border-radius: 6px; color: #1e3a8a; font-size: 14px; }
+  code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; color: #0f172a; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 600; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  a { color: var(--primary); }
+  .mermaid { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 16px 0; text-align: center; overflow-x: auto; }
+  figure.shot { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
+  figure.shot img { max-width: 100%; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); cursor: zoom-in; }
+  figure.shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .lightbox { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.88); z-index: 999; align-items: center; justify-content: center; flex-direction: column; padding: 24px; cursor: zoom-out; }
+  .lightbox img { max-width: 95%; max-height: 88vh; border-radius: 8px; }
+  .lightbox p { color: #e2e8f0; margin-top: 10px; font-size: 14px; }
+  
+  @media (max-width: 860px) {
+    body { flex-direction: column; }
+    aside { width: 100%; height: auto; position: static; }
+    main { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">AI_House 文件庫<span>架構 · 操作 · 實作指南</span></div>
+  <div class="nav-group"><div class="nav-cat">入口總覽</div>
+<a class="nav-link active" href="index.html">00 總導讀與快速上手</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第一類：系統架構與使用</div>
+<a class="nav-link" href="01_系統_ModularIoTHub.html">01 ModularIoTHub</a>
+<a class="nav-link" href="02_系統_EventDrivenDSS.html">02 EventDrivenDSS</a>
+<a class="nav-link" href="03_系統_AiHouse.Platform.html">03 AiHouse.Platform</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第二類：專案實作（住宅 BAS）</div>
+<a class="nav-link" href="04_實作_住宅BAS.html">04 住宅 BAS 對接方案</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第三類：演進規劃</div>
+<a class="nav-link" href="05_規劃_模組收斂分析.html">05 模組收斂分析</a>
+<a class="nav-link" href="06_規劃_Copilot實現規劃.html">06 Copilot 實現規劃</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第四類：實戰附錄</div>
+<a class="nav-link" href="07_附錄_排錯與範例.html">07 附錄：排錯與範例</a>
+</div>
+</aside>
+<main>
+  <h1>AI_House 系統文件總導讀與快速上手</h1>
+<blockquote>本文件為 <code>temp/</code> 技術文件系列的總入口，整理了系統閱讀順序、預設連線資訊、本機開發啟動步驟與常見問題排查。</blockquote>
+<hr>
+<h2>一、三系統總覽與文件導覽地圖</h2>
+<div class="mermaid">
+flowchart LR
+    HUB[&quot;ModularIoTHub (:8989)\n設備與空間 SoT&quot;] --&gt;|&quot;SSE / REST&quot;| DSS[&quot;EventDrivenDSS (:8090 / :8091)\n事件決策與 AI 工作流&quot;]
+    DSS --&gt;|&quot;控制指令&quot;| HUB
+    HUB --&gt;|&quot;30s 同步 + SSE 入湖&quot;| PLAT[&quot;AiHouse.Platform (:8100~8102)\n數據中台與標準交換&quot;]
+    DSS --&gt;|&quot;Outbox 歸檔歷程&quot;| PLAT
+</div>
+<blockquote><strong>入口總覽</strong>：<strong>00 本篇（總導讀與快速上手）</strong> — 三系統總覽、分類閱讀順序、服務埠位、帳密與本機啟動</blockquote>
+<h3>第一類：現有系統架構與使用說明</h3>
+<div class="table-wrap"><table><thead><tr><th>編號</th><th>文件名稱</th><th>適合對象</th><th>內容摘要</th></tr></thead><tbody>
+<tr><td><strong>01</strong></td><td><a href="01_系統_ModularIoTHub.html">01_系統_ModularIoTHub_功能與運作說明.md</a></td><td>設備 / 維運人員</td><td>Hub 儀表板、<code>/admin/</code> 建點位流程、<code>Simulator</code>/<code>Real</code> 與 <code>BaGateway</code> 程式解析</td></tr>
+<tr><td><strong>02</strong></td><td><a href="02_系統_EventDrivenDSS.html">02_系統_EventDrivenDSS_功能與運作說明.md</a></td><td>決策 / AI 開發</td><td>工作流畫布、HITL、三層 AI 外掛、操作流程圖與 Copilot 現況</td></tr>
+<tr><td><strong>03</strong></td><td><a href="03_系統_AiHouse.Platform.html">03_系統_AiHouse.Platform_功能與運作說明.md</a></td><td>平台 / 整合人員</td><td>數據中台、雙通道（CIM / FHIR）、死信排查與 <code>platform.db</code> 29 張表 Schema</td></tr>
+</tbody></table></div>
+<h3>第二類：當前專案實作（住宅 BAS）</h3>
+<div class="table-wrap"><table><thead><tr><th>編號</th><th>文件名稱</th><th>適合對象</th><th>內容摘要</th></tr></thead><tbody>
+<tr><td><strong>04</strong></td><td><a href="04_實作_住宅BAS.html">04_實作_住宅BAS_現場對接方案.md</a></td><td>住宅 BAS 專案</td><td><code>住宅BAS_aipc</code> 53 台設備對接決策與全新系統淨空步驟</td></tr>
+</tbody></table></div>
+<h3>第三類：未來架構與功能演進（規劃）</h3>
+<div class="table-wrap"><table><thead><tr><th>編號</th><th>文件名稱</th><th>適合對象</th><th>內容摘要</th></tr></thead><tbody>
+<tr><td><strong>05</strong></td><td><a href="05_規劃_模組收斂分析.html">05_規劃_AI_House_模組收斂分析.md</a></td><td>架構重構規劃</td><td>14 個中台模組、執行期行程收斂與簡化 Hub HTTP 接入方案</td></tr>
+<tr><td><strong>06</strong></td><td><a href="06_規劃_Copilot實現規劃.html">06_規劃_EDDSS_Copilot_完整實現規劃.md</a></td><td>AI 演進規劃</td><td>將 Copilot 從範本原型升級為動態生成工作流助手</td></tr>
+</tbody></table></div>
+<h3>第四類：實戰附錄與排錯</h3>
+<div class="table-wrap"><table><thead><tr><th>編號</th><th>文件名稱</th><th>適合對象</th><th>內容摘要</th></tr></thead><tbody>
+<tr><td><strong>07</strong></td><td><a href="07_附錄_排錯與範例.html">07_附錄_真實設備串接範例與常見問題排錯.md</a></td><td>實作 / 維運人員</td><td><code>Real</code> 設備設定範例、啟動與連線排錯表、三系統驗收清單</td></tr>
+</tbody></table></div>
+<hr>
+<h2>二、服務入口與預設帳密一覽</h2>
+<div class="table-wrap"><table><thead><tr><th>系統 / 元件</th><th>本機開發網址</th><th>線上演示路徑（<code>aipc.serma.tw</code>）</th><th>預設帳號 / 備註</th></tr></thead><tbody>
+<tr><td><strong>AiHouse.Platform 前端</strong></td><td><code>http://localhost:8102</code></td><td><code>/</code>（根路徑）</td><td><code>admin</code> / <code>admin</code></td></tr>
+<tr><td><strong>Platform.Host（通道 A API）</strong></td><td><code>http://localhost:8100/scalar</code></td><td><code>/platform-api/scalar</code></td><td>服務帳號 <code>eddss</code> / <code>eddss-secret</code></td></tr>
+<tr><td><strong>Exchange.Host（通道 B API）</strong></td><td><code>http://localhost:8101/scalar</code></td><td><code>/exchange/scalar</code></td><td>Ingress：<code>/xchg/v1/ingress</code></td></tr>
+<tr><td><strong>ModularIoTHub 儀表板</strong></td><td><code>http://localhost:8989</code></td><td><code>/iots/</code></td><td>無登入限制</td></tr>
+<tr><td><strong>ModularIoTHub 後台 Admin</strong></td><td><code>http://localhost:8989/admin/</code></td><td><code>/iots/admin/</code></td><td>建置建築、位置、設備、平面圖</td></tr>
+<tr><td><strong>EventDrivenDSS Web</strong></td><td><code>http://localhost:8091</code></td><td><code>/eddss/</code></td><td>Blazor 畫布、監控與 HITL</td></tr>
+<tr><td><strong>EventDrivenDSS API</strong></td><td><code>http://localhost:8090/scalar</code></td><td><code>/eddss-api/scalar</code></td><td>Decision API</td></tr>
+</tbody></table></div>
+<hr>
+<h2>三、本機開發啟動方式（Visual Studio 2026 / CLI）</h2>
+<h3>前置需求</h3>
+<ul>
+<li>**<code>.NET 10 SDK</code>**（含 Runtime 與 ASP.NET Core 10，如 <code>10.0.404</code>）。</li>
+<li><strong>IDE</strong>：若使用 Visual Studio，需 <strong>Visual Studio 2026</strong>（VS 2022 官方不支援 <code>net10.0</code>）；或使用 <strong>VS Code（C# Dev Kit）</strong>＋終端機。</li>
+<li><strong>資料庫</strong>：無需額外安裝 SQL Server / MySQL，預設採用 <strong>JSON 檔 + SQLite（自動建表）</strong>。</li>
+</ul>
+<h3>啟動步驟</h3>
+<ol>
+<li><strong>初次還原與編譯（建議在 PowerShell 執行一次）</strong>：</li>
+</ol>
+<pre><code class="lang-powershell">   cd C:\Users\kh\Desktop\AI_House
+   dotnet build ModularIoTHub/ModularIoTHub.slnx
+   dotnet build EventDrivenDSS/EventDrivenDSS.slnx
+   dotnet build AiHouse.Platform/AiHouse.Platform.slnx</code></pre>
+<ol>
+<li><strong>啟動服務</strong>：</li>
+</ol>
+<ul>
+<li><strong>僅跑 Hub + EDDSS（最常用）</strong>：開啟根目錄 <code>AI_House.slnx</code> → 啟動設定檔選 **<code>Park Demo (Hub + EDDSS)</code>** → 按 <code>Ctrl+F5</code>。</li>
+<li><strong>連同中台一起跑</strong>：在方案總管額外啟動 <code>Platform.Host</code>、<code>Exchange.Host</code>、<code>Platform.Frontend</code>（注意這三個專案的啟動 Profile 務必選 **<code>http</code>**，不要選 <code>https</code>）。</li>
+</ul>
+<hr>
+<h2>四、常見啟動問題排查（Troubleshooting）</h2>
+<div class="table-wrap"><table><thead><tr><th>問題現象</th><th>原因與解法</th></tr></thead><tbody>
+<tr><td><code>找不到中繼資料檔 ...\I18N.Api.dll</code> 或「找不到專案資訊」</td><td>在 PowerShell 對三個子 <code>.slnx</code> 執行一次 <code>dotnet build</code>，再回 VS 重新載入或執行。</td></tr>
+<tr><td><code>AiHouse.Platform</code> 連不到 <code>8100</code>/<code>8101</code>/<code>8102</code></td><td>檢查 VS 啟動 Profile 是否誤選 <code>https</code>（<code>7112</code>/<code>7008</code>/<code>7183</code>），請全部改選 **<code>http</code>**。</td></tr>
+<tr><td><code>EventDrivenDSS</code> 顯示找不到設備</td><td>確認 <code>ModularIoTHub.Api (:8989)</code> 已先啟動。</td></tr>
+<tr><td><code>Platform</code> 看不到 Hub 剛建好的設備</td><td><code>HubCatalog</code> 預設每 <strong>30 秒</strong>同步一次，稍等 30 秒後重新整理頁面即可。</td></tr>
+</tbody></table></div>
+</main>
+<div class="lightbox" id="lb" onclick="this.style.display='none'">
+  <img id="lb-img" src="">
+  <p id="lb-cap"></p>
+</div>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'default' });
+</script>
+<script>
+  function openLightbox(src, alt) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb-cap').textContent = alt;
+    document.getElementById('lb').style.display = 'flex';
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05 模組收斂分析 — AI_House 技術文件</title>
+<style>
+  :root {
+    --bg: #f8fafc; --sidebar: #0f172a; --card: #ffffff; --text: #1e293b;
+    --muted: #64748b; --primary: #2563eb; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+  aside { width: 270px; background: var(--sidebar); color: #e2e8f0; padding: 20px 14px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .brand { font-size: 18px; font-weight: 700; color: #fff; padding: 4px 10px 16px; border-bottom: 1px solid #1e293b; margin-bottom: 14px; }
+  .brand span { font-size: 12px; color: #94a3b8; display: block; font-weight: 400; margin-top: 2px; }
+  .nav-group { margin-bottom: 16px; }
+  .nav-cat { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; padding: 4px 10px; font-weight: 600; }
+  .nav-link { display: block; color: #cbd5e1; text-decoration: none; padding: 7px 10px; border-radius: 6px; font-size: 13.5px; margin: 2px 0; }
+  .nav-link:hover { background: #1e293b; color: #fff; }
+  .nav-link.active { background: var(--primary); color: #fff; font-weight: 600; }
+  main { flex: 1; padding: 32px 40px; max-width: 1060px; margin: 0 auto; background: var(--card); min-height: 100vh; box-shadow: 0 0 24px rgba(15,23,42,0.04); }
+  h1 { font-size: 26px; border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-top: 0; }
+  h2 { font-size: 20px; margin-top: 28px; color: #0f172a; border-left: 4px solid var(--primary); padding-left: 10px; }
+  h3 { font-size: 16px; margin-top: 20px; color: #334155; }
+  p, li { line-height: 1.7; font-size: 15px; }
+  blockquote { margin: 14px 0; padding: 12px 16px; background: #eff6ff; border-left: 4px solid var(--primary); border-radius: 6px; color: #1e3a8a; font-size: 14px; }
+  code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; color: #0f172a; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 600; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  a { color: var(--primary); }
+  .mermaid { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 16px 0; text-align: center; overflow-x: auto; }
+  figure.shot { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
+  figure.shot img { max-width: 100%; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); cursor: zoom-in; }
+  figure.shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .lightbox { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.88); z-index: 999; align-items: center; justify-content: center; flex-direction: column; padding: 24px; cursor: zoom-out; }
+  .lightbox img { max-width: 95%; max-height: 88vh; border-radius: 8px; }
+  .lightbox p { color: #e2e8f0; margin-top: 10px; font-size: 14px; }
+  
+  @media (max-width: 860px) {
+    body { flex-direction: column; }
+    aside { width: 100%; height: auto; position: static; }
+    main { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">AI_House 文件庫<span>架構 · 操作 · 實作指南</span></div>
+  <div class="nav-group"><div class="nav-cat">入口總覽</div>
+<a class="nav-link" href="index.html">00 總導讀與快速上手</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第一類：系統架構與使用</div>
+<a class="nav-link" href="01_系統_ModularIoTHub.html">01 ModularIoTHub</a>
+<a class="nav-link" href="02_系統_EventDrivenDSS.html">02 EventDrivenDSS</a>
+<a class="nav-link" href="03_系統_AiHouse.Platform.html">03 AiHouse.Platform</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第二類：專案實作（住宅 BAS）</div>
+<a class="nav-link" href="04_實作_住宅BAS.html">04 住宅 BAS 對接方案</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第三類：演進規劃</div>
+<a class="nav-link active" href="05_規劃_模組收斂分析.html">05 模組收斂分析</a>
+<a class="nav-link" href="06_規劃_Copilot實現規劃.html">06 Copilot 實現規劃</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第四類：實戰附錄</div>
+<a class="nav-link" href="07_附錄_排錯與範例.html">07 附錄：排錯與範例</a>
+</div>
+</aside>
+<main>
+  <h1>[TBD] AI_House 模組與專案收斂分析</h1>
+<blockquote><strong>狀態</strong>：TBD（待住宅 BAS 主線功能穩定後，再評估排程執行重構）<br><strong>目標</strong>：在不破壞三大系統（<code>ModularIoTHub</code> / <code>EventDrivenDSS</code> / <code>AiHouse.Platform</code>）解耦邊界的前提下，減少過多 <code>.csproj</code> 與執行期行程數量，降低維護與啟動複雜度。</blockquote>
+<hr>
+<h2>一、現況盤點</h2>
+<ul>
+<li><strong>編譯期</strong>：共 <strong>34 個專案</strong>（不含測試專案），其中光 <code>AiHouse.Platform</code> 的 <code>Modules/</code> 就佔了 14 個獨立 <code>.csproj</code>。</li>
+<li><strong>執行期</strong>：全套啟動需同時運行 <strong>8 個獨立行程</strong>（<code>5101</code>, <code>5102</code>, <code>8989</code>, <code>8090</code>, <code>8091</code>, <code>8100</code>, <code>8101</code>, <code>8102</code>）。</li>
+</ul>
+<hr>
+<h2>二、建議收斂項目（依優先順序）</h2>
+<h3>1. [P0 優先] <code>AiHouse.Platform</code>：14 個業務模組 <code>.csproj</code> 收斂為資料夾</h3>
+<ul>
+<li><strong>現況問題</strong>：</li>
+</ul>
+<p>  <code>BLDG</code>、<code>CUST</code>、<code>DECI</code>、<code>DEVC</code>、<code>ENTY</code>、<code>EVNT</code>、<code>I18N</code>、<code>IAM</code>、<code>LAKE</code>、<code>NOTC</code>、<code>ORG</code>、<code>QURY</code>、<code>SCHM</code>、<code>XCHG</code> 共 14 個模組各自獨立成 <code>.csproj</code>，多數僅含 1～2 支 <code>.cs</code> 檔，且在執行期仍全部掛在 <code>Platform.Host</code> 並共用同一個 <code>PlatformDbContext</code>。</p>
+<ul>
+<li><strong>收斂做法</strong>：</li>
+<li>合併為單一專案（例如 <code>Platform.Modules.csproj</code>），內部以資料夾與 <code>namespace</code> 區分 14 個模組（<code>Modules/BLDG/</code>、<code>Modules/DECI/</code>...）。</li>
+<li>保留 <code>IModule</code> 註冊機制與各模組獨立的 Endpoint 檔案，不影響業務邏輯與路由。</li>
+<li><strong>預期效益</strong>：直接減少 **13 個 <code>.csproj</code>**，大幅降低 Solution 載入與 NuGet 還原出錯機率，編譯速度明顯提升。</li>
+</ul>
+<hr>
+<h3>2. [P1 中優先] <code>EventDrivenDSS</code>：精簡過度分層的類別庫（5 層 → 2～3 層）</h3>
+<ul>
+<li><strong>現況問題</strong>：</li>
+</ul>
+<p>  底層拆成 <code>Shared</code>、<code>ComponentModel</code>、<code>Core</code>、<code>Protocol.Adapters</code>、<code>Infrastructure</code> 共 5 個類別庫。</p>
+<ul>
+<li><strong>收斂做法</strong>：</li>
+<li>將 <code>ComponentModel</code> 併入 <code>Core</code>（兩者皆為工作流定義與執行模型）。</li>
+<li>若無獨立發佈協定套件需求，可將 <code>Protocol.Adapters</code> 併入 <code>Infrastructure</code> 或 <code>Core</code>。</li>
+<li>收斂後僅保留 <code>Shared</code> + <code>Core</code> + <code>Infrastructure</code>（甚至 <code>Core</code> + <code>Infrastructure</code>）。</li>
+<li><strong>預期效益</strong>：減少 2～3 個 <code>.csproj</code>，降低跨專案介面跳轉與開發心智負擔。</li>
+</ul>
+<hr>
+<h3>3. [P2 視需求] 執行期行程整併（8 個行程 → 4～5 個）</h3>
+<div class="table-wrap"><table><thead><tr><th>可整併項目</th><th>做法</th><th>前提條件</th></tr></thead><tbody>
+<tr><td>**<code>Exchange.Host (:8101)</code> 併入 <code>Platform.Host (:8100)</code>**</td><td><code>Platform.Host</code> 本來就已引用 <code>Exchange.Core</code> 且共用 <code>platform.db</code>，直接將 <code>/xchg/v1/ingress</code> 端點掛進 <code>Platform.Host</code>（或由 Nginx 轉發 <code>/exchange/</code> 至 <code>8100</code>）。</td><td>案場不需要將對外交換層（通道 B）與內網中台（通道 A）做實體網路隔離。</td></tr>
+<tr><td>**<code>ModularIoTHub.Stream (:5102)</code> 停用或併入**</td><td>若案場無 RTSP 影像攝影機串流需求，啟動設定可預設不啟用此行程。</td><td>無 RTSP 攝影機接入需求。</td></tr>
+</tbody></table></div>
+<hr>
+<h3>4. [P1 簡化] <code>ModularIoTHub</code>：廢除繁瑣的 <code>map.*</code> / <code>cmd.*</code> 轉換，改為直覺式 HTTP 設備接入</h3>
+<ul>
+<li><strong>現況痛點</strong>：</li>
+</ul>
+<p>  目前 HTTP BA Gateway 採用扁平化的自創字典鍵（<code>map.&lt;屬性&gt;.tag</code> / <code>cmd.&lt;動作&gt;.tag</code>），且 <code>TagApiClient.cs</code> 寫死只支援 <code>/tag/get_tag_values</code>。每次對接新廠商 API（如 <code>/api/external/v1/points</code>）都要撰寫轉換腳本產出大量 JSON 與外部中繼器，難維護又不直覺。</p>
+<ul>
+<li><strong>建議重構方向（二擇一或並存）</strong>：</li>
+</ul>
+<ol>
+<li><strong>通用 Manifest 自動分組（最推薦）</strong>：在 <code>ModularIoTHub</code> 新增通用 Adapter，直接呼叫 <code>/api/external/v1/points</code> 取回全部點位清單，依 <code>point_code</code> 前綴（如 <code>bas.1f.fa01</code>）自動分組長出設備與讀寫屬性，<strong>徹底省去手動轉換與 53 份靜態 JSON</strong>。</li>
+<li><strong>結構化 URL 設定</strong>：將設備設定中的 <code>connection</code> 改為結構化點位陣列，直接填寫真實的 <code>readUrl</code>、<code>writeUrl</code> 與 <code>rw</code> 權限（與原始點位表 1:1 對應），不再使用點號隔開的扁平字串字典。</li>
+</ol>
+<ul>
+<li><strong>預期效益</strong>：消除「Excel → 轉換腳本 → 扁平 JSON → 中繼器」的多層翻譯損耗，新案場接線與維護成本大幅降低。</li>
+</ul>
+<hr>
+<h2>三、架構底線：不可合併的邊界</h2>
+<p>即使進行上述收斂，以下三大系統邊界<strong>必須維持獨立</strong>（不應在程式碼層級互相 <code>ProjectReference</code>）：</p>
+<ol>
+<li>**<code>ModularIoTHub</code>**：專責 OT 硬體協定（MQTT / HTTP BA Gateway / RTSP）與空間／設備權威主檔（SoT）。</li>
+<li>**<code>EventDrivenDSS</code>**：專責規則引擎、MAPE-K 決策、工作流畫布與 HITL。</li>
+<li>**<code>AiHouse.Platform</code>**：專責長期歷程保存、數據湖、資料產品與標準交換。</li>
+</ol>
+<hr>
+<h2>四、TBD 執行前需同步檢查的連動項目</h2>
+<p>若未來正式啟動收斂重構，需一併檢查並更新以下設定：</p>
+<ul>
+<li>&lt;input type=&quot;checkbox&quot; disabled&gt; Solution 檔：<code>AI_House.slnx</code>、<code>AiHouse.Platform/AiHouse.Platform.slnx</code>、<code>EventDrivenDSS/EventDrivenDSS.slnx</code></li>
+<li>&lt;input type=&quot;checkbox&quot; disabled&gt; 啟動與維運設定：<code>ai-project.json</code>、<code>Scripts/</code> 啟動腳本、<code>*.slnLaunch</code></li>
+<li>&lt;input type=&quot;checkbox&quot; disabled&gt; 容器與代理設定：<code>AiHouse.Platform/docker-compose*.yml</code>、<code>Dockerfile</code>、<code>infra/gcp/nginx.conf</code></li>
+<li>&lt;input type=&quot;checkbox&quot; disabled&gt; 測試專案：<code>tests/*.Tests.csproj</code> 的專案引用路徑</li>
+</ul>
+</main>
+<div class="lightbox" id="lb" onclick="this.style.display='none'">
+  <img id="lb-img" src="">
+  <p id="lb-cap"></p>
+</div>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'default' });
+</script>
+<script>
+  function openLightbox(src, alt) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb-cap').textContent = alt;
+    document.getElementById('lb').style.display = 'flex';
+  }
+</script>
+
+</body>
+</html>
