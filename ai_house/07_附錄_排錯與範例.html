@@ -111,9 +111,11 @@
 <hr>
 <h2>二、專案啟動與跨系統常見問題排錯</h2>
 <div class="table-wrap"><table><thead><tr><th>問題現象</th><th>可能原因</th><th>解決方式</th></tr></thead><tbody>
-<tr><td>VS 2026 報 <code>找不到中繼資料檔 ...\I18N.Api.dll</code> 或「找不到專案資訊」</td><td><code>AI_House.slnx</code> 初次載入尚未完整還原／編譯子專案</td><td>在 PowerShell 進到專案根目錄對 3 個子 <code>.slnx</code> 執行一次 <code>dotnet build</code>，再回 VS 重新載入或執行。</td></tr>
+<tr><td>VS 2026 開啟 <code>AI_House.slnx</code> 或 <code>AiHouse.Platform.slnx</code> 報「找不到專案資訊」（如 <code>I18N.Api</code>、<code>EventDrivenDSS.ComponentModel</code>）</td><td><code>AI_House.slnx</code> 未列出全部相依專案，或 <code>AiHouse.Platform.slnx</code> 漏列 <code>I18N.Api</code></td><td>請改開三個獨立 <code>.slnx</code>（<code>AiHouse.Platform.slnx</code> 已補入 <code>I18N.Api.csproj</code>），或先在命令列對三個子 <code>.slnx</code> 執行一次 <code>dotnet restore</code>。</td></tr>
+<tr><td><code>EventDrivenDSS.Web</code> 在 VS 2026 還原報 <code>NU1107</code>（<code>Microsoft.AspNetCore.Components</code> 衝突）</td><td><code>Z.Blazor.Diagrams 3.0.3 (&lt; 10)</code> 與 <code>BlazorMonaco 3.5.0 (&gt;= 10)</code> 版本區間互斥，VS IDE 還原不會像 CLI <code>.NET 10</code> 自動裁減</td><td>已於 <code>EventDrivenDSS.Web.csproj</code> 顯式加入 <code>Microsoft.AspNetCore.Components 10.0.0</code> 解決。</td></tr>
+<tr><td>Hub／EDDSS 設定檔匯入被整包拒絕</td><td>SHA-256 校驗不符、JSON Schema 驗證失敗、交叉參照缺失（如設備指到不存在的 <code>locationId</code>），或 EDDSS 包混入 <code>decisions.json</code> 等執行歷程檔</td><td>先使用「驗證檔案包」（<code>dryRun=true</code>）查看錯誤明細修正後再正式匯入；成功前都會自動備份，失敗不會動到現有設定。</td></tr>
 <tr><td>VS 2022 編譯報 <code>NETSDK1233</code></td><td>專案目標框架為 <code>net10.0</code>，VS 2022 官方最高只支援到 <code>.NET 9</code></td><td>改用 <strong>Visual Studio 2026</strong>，或用 VS Code ＋ 終端機 <code>dotnet run</code>。</td></tr>
-<tr><td><code>AiHouse.Platform</code> 連不到 <code>8100</code>/<code>8101</code>/<code>8102</code></td><td>VS 啟動 Profile 誤選成 <code>https</code>（<code>7112</code>/<code>7008</code>/<code>7183</code>）</td><td>將 <code>Platform.Host</code>、<code>Exchange.Host</code>、<code>Platform.Frontend</code> 的啟動設定檔全改選 **<code>http</code>**。</td></tr>
+<tr><td><code>AiHouse.Platform</code> 連不到 <code>8100</code>/<code>8101</code>/<code>8102</code></td><td>VS 啟動 Profile 誤選成 <code>https</code>（<code>7112</code>/<code>7008</code>/<code>7183</code>）</td><td>將 <code>Platform.Host</code>、<code>Exchange.Host</code>、<code>Platform.Frontend</code> 的啟動設定檔全改選 <strong><code>http</code></strong>。</td></tr>
 <tr><td><code>EventDrivenDSS</code> 看不到設備</td><td><code>ModularIoTHub.Api (:8989)</code> 尚未啟動</td><td>先啟動 <code>ModularIoTHub</code>，再重整 EDDSS 的 <code>Devices</code> 頁面。</td></tr>
 <tr><td><code>Platform</code> 看不到 Hub 剛建好的設備</td><td><code>HubCatalog</code> 背景同步週期為 <strong>30 秒</strong></td><td>等待 30 秒後重新整理 <code>/bldg</code> 或 <code>/devc</code> 頁面即可。</td></tr>
 <tr><td>線上或 Proxy 環境 SSE 即時更新常斷線</td><td>反向代理預設 HTTP 逾時（通常 60 秒）與緩衝未關</td><td>確認 Nginx <code>/iots/api/telemetry/stream</code> 已關閉 <code>proxy_buffering</code> 並拉長 <code>proxy_read_timeout</code>。</td></tr>
@@ -121,9 +123,9 @@
 <hr>
 <h2>三、三系統串通驗收檢查表（Checklist）</h2>
 <ul>
-<li>&lt;input type=&quot;checkbox&quot; disabled&gt; **Hub (<code>:8989</code>)**：前台看得到設備卡片數值跳動。</li>
-<li>&lt;input type=&quot;checkbox&quot; disabled&gt; **EDDSS (<code>:8091</code>)**：<code>Devices</code> 有同步到設備、<code>Designer</code> 發布工作流後觸發異常會在 <code>Monitor</code> 看到紀錄或 HITL 待審。</li>
-<li>&lt;input type=&quot;checkbox&quot; disabled&gt; **Platform (<code>:8102</code>)**：<code>/deci</code> 看得到決策歷程、<code>/lake</code> 看得到遙測入湖。</li>
+<li><input type="checkbox" disabled> <strong>Hub (<code>:8989</code>)</strong>：前台看得到設備卡片數值跳動，<code>/admin/</code> 可正常匯出與驗證設定檔案包。</li>
+<li><input type="checkbox" disabled> <strong>EDDSS (<code>:8091</code>)</strong>：<code>Devices</code> 有同步到設備、<code>Designer</code> 發布工作流後觸發異常會在 <code>Monitor</code> 看到紀錄或 HITL 待審，且支援單筆流程匯出入。</li>
+<li><input type="checkbox" disabled> <strong>Platform (<code>:8102</code>)</strong>：<code>/deci</code> 看得到決策歷程、<code>/lake</code> 看得到遙測入湖，且點選 EDDSS 連結可透過 SSO 免重登跳轉。</li>
 </ul>
 </main>
 <div class="lightbox" id="lb" onclick="this.style.display='none'">

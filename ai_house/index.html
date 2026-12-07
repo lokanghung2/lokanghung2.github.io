@@ -118,33 +118,66 @@ flowchart LR
 <h2>三、本機開發啟動方式（Visual Studio 2026 / CLI）</h2>
 <h3>前置需求</h3>
 <ul>
-<li>**<code>.NET 10 SDK</code>**（含 Runtime 與 ASP.NET Core 10，如 <code>10.0.404</code>）。</li>
+<li><strong><code>.NET 10 SDK</code></strong>（含 Runtime 與 ASP.NET Core 10，如 <code>10.0.404</code>）。</li>
 <li><strong>IDE</strong>：若使用 Visual Studio，需 <strong>Visual Studio 2026</strong>（VS 2022 官方不支援 <code>net10.0</code>）；或使用 <strong>VS Code（C# Dev Kit）</strong>＋終端機。</li>
 <li><strong>資料庫</strong>：無需額外安裝 SQL Server / MySQL，預設採用 <strong>JSON 檔 + SQLite（自動建表）</strong>。</li>
 </ul>
-<h3>啟動步驟</h3>
-<ol>
-<li><strong>初次還原與編譯（建議在 PowerShell 執行一次）</strong>：</li>
-</ol>
-<pre><code class="lang-powershell">   cd C:\Users\kh\Desktop\AI_House
-   dotnet build ModularIoTHub/ModularIoTHub.slnx
-   dotnet build EventDrivenDSS/EventDrivenDSS.slnx
-   dotnet build AiHouse.Platform/AiHouse.Platform.slnx</code></pre>
-<ol>
-<li><strong>啟動服務</strong>：</li>
-</ol>
-<ul>
-<li><strong>僅跑 Hub + EDDSS（最常用）</strong>：開啟根目錄 <code>AI_House.slnx</code> → 啟動設定檔選 **<code>Park Demo (Hub + EDDSS)</code>** → 按 <code>Ctrl+F5</code>。</li>
-<li><strong>連同中台一起跑</strong>：在方案總管額外啟動 <code>Platform.Host</code>、<code>Exchange.Host</code>、<code>Platform.Frontend</code>（注意這三個專案的啟動 Profile 務必選 **<code>http</code>**，不要選 <code>https</code>）。</li>
-</ul>
+<h3>VS 2026 環境已補齊的專案調整（v0.4.4 本機開發相容）</h3>
+<div class="table-wrap"><table><thead><tr><th>調整檔案</th><th>補充內容與原因</th></tr></thead><tbody>
+<tr><td><code>EventDrivenDSS/src/EventDrivenDSS.Web/EventDrivenDSS.Web.csproj</code></td><td>顯式加入 <code>&lt;PackageReference Include="Microsoft.AspNetCore.Components" Version="10.0.0" /&gt;</code>，解決 <code>Z.Blazor.Diagrams 3.0.3 (&lt; 10)</code> 與 <code>BlazorMonaco 3.5.0 (&gt;= 10)</code> 在 VS 2026 IDE 還原時的 <code>NU1107</code> 版本衝突。</td></tr>
+<tr><td><code>AiHouse.Platform/AiHouse.Platform.slnx</code></td><td>補入原本漏列的 <code>Modules/I18N/src/Api/I18N.Api.csproj</code>，避免 VS 還原 <code>Platform.Host</code> 時報「找不到專案資訊」。</td></tr>
+<tr><td><code>AiHouse.Platform/AiHouse.Platform.slnLaunch</code></td><td>新增多專案啟動設定檔，提供 <code>Platform Host + Frontend + Exchange</code> 與 <code>Platform Host + Frontend</code> 兩組一鍵啟動配置。</td></tr>
+</tbody></table></div>
+<h3>啟動步驟（建議分別開啟三個主方案）</h3>
+<p>根目錄 <code>AI_House.slnx</code> 僅為精簡總覽檔（未列出 17 個相依模組專案），<strong>請直接用 VS 2026 分別開啟三個獨立方案</strong>，或使用 CLI 一鍵啟動：</p>
+<div class="table-wrap"><table><thead><tr><th>順序</th><th>方案檔（<code>.slnx</code>）</th><th>啟動設定檔（<code>.slnLaunch</code>）</th><th>啟動服務</th></tr></thead><tbody>
+<tr><td><strong>1</strong></td><td><code>ModularIoTHub/ModularIoTHub.slnx</code></td><td><code>Hub Api + Telemetry + Stream</code></td><td><code>Telemetry</code> → <code>Stream</code> → <code>Api (:8989)</code></td></tr>
+<tr><td><strong>2</strong></td><td><code>AiHouse.Platform/AiHouse.Platform.slnx</code></td><td><code>Platform Host + Frontend + Exchange</code></td><td><code>Platform.Host (:8100)</code>、<code>Exchange.Host (:8101)</code>、<code>Platform.Frontend (:8102)</code>（Profile 請選 <strong><code>http</code></strong>）</td></tr>
+<tr><td><strong>3</strong></td><td><code>EventDrivenDSS/EventDrivenDSS.slnx</code></td><td><code>EDDSS Api + Web</code></td><td><code>Api (:8090)</code>、<code>Web (:8091)</code></td></tr>
+</tbody></table></div>
+<p><strong>或透過統一管理腳本（CLI 一鍵啟動全部 8 個服務）</strong>：</p>
+<pre><code class="lang-powershell">cd C:\Users\kh\Desktop\AI_House
+python Scripts/ai_house.py start all
+python Scripts/ai_house.py status</code></pre>
 <hr>
 <h2>四、常見啟動問題排查（Troubleshooting）</h2>
 <div class="table-wrap"><table><thead><tr><th>問題現象</th><th>原因與解法</th></tr></thead><tbody>
-<tr><td><code>找不到中繼資料檔 ...\I18N.Api.dll</code> 或「找不到專案資訊」</td><td>在 PowerShell 對三個子 <code>.slnx</code> 執行一次 <code>dotnet build</code>，再回 VS 重新載入或執行。</td></tr>
-<tr><td><code>AiHouse.Platform</code> 連不到 <code>8100</code>/<code>8101</code>/<code>8102</code></td><td>檢查 VS 啟動 Profile 是否誤選 <code>https</code>（<code>7112</code>/<code>7008</code>/<code>7183</code>），請全部改選 **<code>http</code>**。</td></tr>
+<tr><td>開啟根目錄 <code>AI_House.slnx</code> 出現「找不到 <code>EventDrivenDSS.ComponentModel</code> / <code>Modules/*.Api</code> 的專案資訊」</td><td>根目錄 <code>AI_House.slnx</code> 未收錄所有被參考專案，VS 內建還原器無法還原未列出的專案。請改開上述三個獨立 <code>.slnx</code>，或先在命令列對三個子 <code>.slnx</code> 執行 <code>dotnet restore</code>。</td></tr>
+<tr><td><code>EventDrivenDSS.Web</code> 還原報 <code>NU1107</code>（<code>Microsoft.AspNetCore.Components</code> 版本衝突）</td><td>確認 <code>EventDrivenDSS.Web.csproj</code> 已含 <code>Microsoft.AspNetCore.Components 10.0.0</code> 參考（CLI 靠 <code>.NET 10</code> Package Pruning 會略過，VS IDE 還原則需顯式指定）。</td></tr>
+<tr><td><code>AiHouse.Platform</code> 連不到 <code>8100</code>/<code>8101</code>/<code>8102</code></td><td>檢查 VS 啟動 Profile 是否誤選 <code>https</code>（<code>7112</code>/<code>7008</code>/<code>7183</code>），請全部改選 <strong><code>http</code></strong>。</td></tr>
 <tr><td><code>EventDrivenDSS</code> 顯示找不到設備</td><td>確認 <code>ModularIoTHub.Api (:8989)</code> 已先啟動。</td></tr>
 <tr><td><code>Platform</code> 看不到 Hub 剛建好的設備</td><td><code>HubCatalog</code> 預設每 <strong>30 秒</strong>同步一次，稍等 30 秒後重新整理頁面即可。</td></tr>
 </tbody></table></div>
+<hr>
+<h2>五、正式建置與部署流程（GitHub Actions CI/CD）</h2>
+<p>正式上線與客戶端交付以 <strong>CLI + <code>.NET 10.0.x</code> SDK</strong> 透過 GitHub Actions 自動打包為主（不依賴 VS IDE）：</p>
+<ol>
+<li><strong>觸發建置（<code>.github/workflows/release.yml</code>）</strong>：
+  <ul>
+    <li>推送統一版次 Tag（如 <code>v0.4.5</code>，或執行 <code>python Scripts/05_ops/cut_release.py 0.4.5 --push</code>）。</li>
+    <li>或於 GitHub Repo → <strong>Actions</strong> → <strong>GitHub Release</strong> → <strong>Run workflow</strong> 手動輸入既有 Tag。</li>
+    <li><em>註：若推送 <code>hub-v*</code> / <code>eddss-v*</code> / <code>platform-v*</code> 僅會產出單專案原始碼 zip，不會打包離線執行檔。</em></li>
+  </ul>
+</li>
+<li><strong>編譯產出物</strong>：Workflow 會呼叫 <code>Scripts/05_ops/pack_release.py</code> 與 <code>Scripts/05_ops/pack_offline.py</code>，對 8 個服務執行 <code>dotnet publish -c Release -r &lt;rid&gt; --self-contained true</code>，產出至 GitHub Releases：
+  <ul>
+    <li><code>AI_House-Offline-X.Y.Z-linux-arm64.zip</code>（NVIDIA GB10 / ARM64）</li>
+    <li><code>AI_House-Offline-X.Y.Z-linux-x64.zip</code>（Ubuntu x86_64）</li>
+    <li><em>若需 Windows 單機包，可於本機執行 <code>python Scripts/05_ops/pack_offline.py --runtime win-x64</code>。</em></li>
+  </ul>
+</li>
+<li><strong>目標機（Ubuntu 24.xx / GB10）安裝與啟停</strong>：
+<pre><code class="lang-bash">unzip AI_House-Offline-X.Y.Z-linux-x64.zip -d AI_House-Offline
+cd AI_House-Offline &amp;&amp; chmod +x AI_House-Offline-Installer-X.Y.Z-linux-x64.run
+sudo ./AI_House-Offline-Installer-X.Y.Z-linux-x64.run
+
+# 安裝後使用 ai-housectl 管理 8 個 systemd 服務與升級
+ai-housectl status
+ai-housectl restart
+ai-housectl update apply [包路徑]   # 只替換 /opt/ai-house/apps/，不動 /var/lib/ai-house/ 資料</code></pre>
+</li>
+<li><strong>GCP 演示機自動部署（<code>.github/workflows/deploy-gcp.yml</code>）</strong>：推送 <code>X.Y.Z</code> Tag 後會自動打包並部署至 GCP GCE 演示環境。</li>
+</ol>
 </main>
 <div class="lightbox" id="lb" onclick="this.style.display='none'">
   <img id="lb-img" src="">

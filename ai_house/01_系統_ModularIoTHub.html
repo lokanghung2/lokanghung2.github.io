@@ -116,7 +116,7 @@ flowchart LR
 <p><figure class="shot"><img src="./images/01_hub_dashboard.png" alt="ModularIoTHub 前台儀表板" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>ModularIoTHub 前台儀表板</figcaption></figure></p>
 <h3>後台設定管理（<code>/admin/</code>）</h3>
 <div class="table-wrap"><table><thead><tr><th>頁面</th><th>路徑</th><th>功能與運作說明</th></tr></thead><tbody>
-<tr><td><strong>管理總覽</strong></td><td><code>/admin/</code> (<code>index.html</code>)</td><td>顯示設定健康狀態、JSON Schema 驗證結果、設定檔備份匯出。</td></tr>
+<tr><td><strong>管理總覽</strong></td><td><code>/admin/</code> (<code>index.html</code>)</td><td>顯示設定健康狀態、JSON Schema 驗證、<strong>設定檔案包（匯出／匯入）</strong>與<strong>系統更新狀態（唯讀）</strong>。</td></tr>
 <tr><td><strong>物業與樓層</strong></td><td><code>/admin/property.html</code></td><td>新增／編輯園區（Site）、建築物（Building，如 A 棟、C 棟）與樓層（Floor）。</td></tr>
 <tr><td><strong>位置管理</strong></td><td><code>/admin/locations.html</code></td><td>在指定樓層下建立安裝位置（如 <code>1F 大廳</code>、<code>B1F 停車場</code>、<code>B2F 機房</code>），設定類型與位置 ID。</td></tr>
 <tr><td><strong>類別與門檻</strong></td><td><code>/admin/categories.html</code></td><td>檢視系統固定的 14 種設備類別、圖示、告警門檻與各類別支援的通訊協定（<code>MQTT</code>/<code>Http</code>/<code>RTSP</code>）。</td></tr>
@@ -124,6 +124,7 @@ flowchart LR
 <tr><td><strong>平面圖管理</strong></td><td><code>/admin/floor-plans.html</code></td><td>上傳各樓層平面圖底圖，並在圖上拖拉標記設備座標點位。</td></tr>
 <tr><td><strong>叫修工單</strong></td><td><code>/admin/service-requests.html</code></td><td>管理從儀表板觸發的設備異常叫修紀錄與處理狀態。</td></tr>
 </tbody></table></div>
+<p><figure class="shot"><img src="./images/01_hub_admin_overview.png" alt="Hub 管理總覽與設定檔案包匯出/匯入 (/admin/)" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>Hub 管理總覽與設定檔案包匯出/匯入 (/admin/)</figcaption></figure></p>
 <p><figure class="shot"><img src="./images/01_hub_admin_property.png" alt="物業與樓層管理 (property.html)" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>物業與樓層管理 (property.html)</figcaption></figure></p>
 <p><figure class="shot"><img src="./images/01_hub_admin_devices.png" alt="設備管理 (devices.html)" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>設備管理 (devices.html)</figcaption></figure></p>
 <p><figure class="shot"><img src="./images/01_hub_admin_floorplans.png" alt="平面圖管理 (floor-plans.html)" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>平面圖管理 (floor-plans.html)</figcaption></figure></p>
@@ -174,19 +175,30 @@ flowchart TD
 <tr><td>**<code>BaGatewaySnapshotStore.cs</code> ＋ <code>BaGatewaySnapshotBuilder.cs</code>**</td><td><code>ModularIoTHub.Api/Services/</code> &amp; <code>Core/</code></td><td>暫存即時讀值並組裝成統一的 <code>DeviceSnapshot</code> 供儀表板與 SSE 推播使用。</td></tr>
 </tbody></table></div>
 <hr>
-<h2>五、資料持久化與 JSON 運作機制</h2>
-<p><code>ModularIoTHub</code> <strong>完全沒有資料庫</strong>，所有靜態設定與業務主檔皆以 <strong>JSON 檔案</strong> 儲存於 <code>ModularIoTHub/config/</code>（支援熱更新）；在 <code>/admin/</code> 網頁的新增與修改，會直接寫回對應的 JSON 檔：</p>
-<div class="table-wrap"><table><thead><tr><th>檔案 / 目錄</th><th>對應資料內容</th></tr></thead><tbody>
-<tr><td><code>config/property/property.json</code></td><td>園區（Site）、建築（Building）、樓層（Floor）階層定義</td></tr>
-<tr><td><code>config/property/locations.json</code></td><td>安裝位置（Location / Zone / Type）清單</td></tr>
-<tr><td><code>config/categories.json</code></td><td>14 種固定設備類別、圖示、門檻預設與支援協定（<code>MQTT</code>/<code>Http</code>/<code>RTSP</code>）</td></tr>
-<tr><td><code>config/devices/*.json</code>（及 <code>devices.real/</code>、<code>devices.simulator/</code>）</td><td>各設備中繼資料（<code>deviceId</code>、<code>mode</code>、<code>protocol</code>、<code>connection</code>、資產與維護商）</td></tr>
-<tr><td><code>config/floor-plans/</code></td><td>各棟／樓層平面圖與點位座標</td></tr>
-<tr><td><code>config/service-requests/requests.json</code></td><td>設備叫修工單紀錄</td></tr>
+<h2>五、資料持久化、程式與設定分離及匯出入機制</h2>
+<p><code>ModularIoTHub</code> <strong>完全沒有資料庫</strong>，所有可編輯設定自 <code>v0.4.4</code> 起與程式目錄分離，統一存放於資料根（<code>AI_HOUSE_DATA_ROOT</code>）底下的 <code>hub/</code>（開發倉預設為 <code>.ai_house/data/hub/</code>、Linux 離線安裝為 <code>/var/lib/ai-house/hub/</code>、Windows 部署複本為 <code>%ProgramData%\AI_House\hub\</code>）：</p>
+<div class="table-wrap"><table><thead><tr><th>檔案 / 目錄（位於 <code>{DataRoot}/hub/</code>）</th><th>對應資料內容</th></tr></thead><tbody>
+<tr><td><code>property/property.json</code></td><td>園區（Site）、建築（Building）、樓層（Floor）階層定義</td></tr>
+<tr><td><code>property/locations.json</code></td><td>安裝位置（Location / Zone / Type）清單</td></tr>
+<tr><td><code>categories.json</code></td><td>14 種固定設備類別、圖示、門檻預設與支援協定（<code>MQTT</code>/<code>Http</code>/<code>RTSP</code>）</td></tr>
+<tr><td><code>devices.simulator/*.json</code> / <code>devices.real/*.json</code></td><td>各設備中繼資料（<code>deviceId</code>、<code>mode</code>、<code>protocol</code>、<code>connection</code>、資產與維護商）</td></tr>
+<tr><td><code>floor-plans/</code></td><td>各棟／樓層平面圖與點位座標</td></tr>
+<tr><td><code>service-requests/requests.json</code></td><td>設備叫修工單紀錄</td></tr>
 </tbody></table></div>
 <ul>
+<li><strong>更新不覆蓋機制（<code>AiHouseDataRoot.cs</code>）</strong>：程式目錄只攜帶預設種子（<code>seeds/hub/</code>）。服務啟動時<strong>僅補齊資料根缺少的頂層項目</strong>，已存在的設定檔（即使使用者刪光或清空）絕不覆蓋；首次從舊版升級時會自動從 <code>ModularIoTHub/config/</code> 遷移並寫入 <code>migrated.json</code>。</li>
 <li><strong>即時遙測暫存於記憶體</strong>：<code>DeviceSnapshotStore</code> 僅保留最新快照，不寫回 JSON 檔，也不存長期歷史波形。</li>
 <li><strong>對外輸出</strong>：透過 REST API 與 SSE（<code>/api/telemetry/stream</code>）同時供 <code>EventDrivenDSS</code>（即時決策）與 <code>AiHouse.Platform</code>（空間投影與遙測入湖）消費，<strong>可完全獨立運作</strong>。</li>
+</ul>
+<h3>設定檔案包匯出／匯入（v0.4.4 新增）</h3>
+<ul>
+<li><strong>網頁操作（<code>/admin/</code> 總覽頁「設定檔案包（匯出／匯入）」卡片）</strong>：
+  <ul>
+    <li><strong>匯出</strong>：勾選是否「包含叫修工單」，點擊<strong>「下載檔案包」</strong>即可取得含 <code>manifest.json</code>（附 SHA-256 校驗）的 zip 檔（對應 <code>GET /api/admin/export/bundle</code>）。</li>
+    <li><strong>匯入</strong>：選擇 zip 檔後選擇模式（<strong>「取代（以包內容覆蓋對應項目）」</strong>或<strong>「合併（同 ID 覆寫，其餘保留）」</strong>），可先點<strong>「驗證檔案包」</strong>做 <code>dryRun</code> 預檢，再點<strong>「匯入」</strong>（對應 <code>POST /api/admin/import</code>）。</li>
+  </ul>
+</li>
+<li><strong>安全防護</strong>：匯入前會完整檢查 zip 路徑安全、雜湊、JSON Schema 與位置／類別／平面圖交叉參照；任何錯誤整包拒絕，通過後先自動備份至 <code>{DataRoot}/updates/backup/hub-&lt;時間&gt;</code> 再原子寫入並熱重載 Registry。</li>
 </ul>
 </main>
 <div class="lightbox" id="lb" onclick="this.style.display='none'">

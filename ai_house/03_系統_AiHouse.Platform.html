@@ -125,10 +125,13 @@ flowchart LR
 <tr><td><strong>客戶主檔</strong> (<code>/cust</code>)</td><td><code>CUST</code></td><td>管理租戶／客戶基本資料。</td></tr>
 </tbody></table></div>
 <p><figure class="shot"><img src="./images/03_platform_xchg.png" alt="標準交換管理 (/xchg)" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>標準交換管理 (/xchg)</figcaption></figure></p>
-<h3>4. 平台管理中心（<code>/admin/*</code>）</h3>
+<h3>4. 平台管理中心（<code>/admin/*</code>）與跨服務整合</h3>
 <div class="table-wrap"><table><thead><tr><th>選單 / 路徑</th><th>對應模組</th><th>功能與運作說明</th></tr></thead><tbody>
-<tr><td><strong>系統管理</strong> (<code>/admin</code> ～ <code>/admin/*</code>)</td><td><code>IAM</code> / <code>NOTC</code> / <code>I18N</code></td><td>帳號管理（預設 <code>admin</code>/<code>admin</code>）、頁面路由權限控管（<code>RequireLogin</code>）、門戶連結設定、登入頁公告編輯、多語系翻譯覆寫（支援接 Ollama AI 翻譯）與系統版本更新檢視。</td></tr>
+<tr><td><strong>系統管理</strong> (<code>/admin</code> ～ <code>/admin/*</code>)</td><td><code>IAM</code> / <code>NOTC</code> / <code>I18N</code></td><td>帳號管理（預設 <code>admin</code>/<code>admin</code>）、頁面路由權限控管（<code>RequireLogin</code>）、門戶連結設定、登入頁公告編輯、多語系翻譯覆寫（支援接 Ollama AI 翻譯）。</td></tr>
+<tr><td><strong>檢查更新</strong> (<code>/admin/updates</code>)</td><td><code>UpdateScheduler</code></td><td>對照 GitHub Release 檢查三專案版本（每 6 小時排程或手動觸發），支援自動／通知套用與「回滾到前一版」，<strong>只替換程式目錄、不動資料根</strong>。</td></tr>
+<tr><td><strong>SSO 跨系統橋接</strong> (<code>/auth/bridge</code>)</td><td><code>IAM</code> / <code>SsoBridge</code></td><td>從首頁點擊 <code>EventDrivenDSS (?sso=1)</code> 時自動透過 <code>/auth/bridge</code> 換發一次性 handoff 權杖，免重複輸入帳密即可直接以目前帳號登入 EDDSS。</td></tr>
 </tbody></table></div>
+<p><figure class="shot"><img src="./images/03_platform_updates.png" alt="平台系統管理 — 檢查更新 (/admin/updates)" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>平台系統管理 — 檢查更新 (/admin/updates)</figcaption></figure></p>
 <hr>
 <h2>三、網頁操作流程圖（在 <code>:8102</code> 怎麼查詢與管理）</h2>
 <div class="mermaid">
