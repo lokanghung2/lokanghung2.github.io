@@ -1,5 +1,7 @@
+ine
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,6 +21,11 @@
 
     * {
       box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
     }
 
     body {
@@ -84,7 +91,8 @@
     }
 
     .sheet {
-      width: 210mm;
+      width: 100%;
+      max-width: 210mm;
       min-height: 297mm;
       margin: 0 auto 26px;
       background: #fff;
@@ -228,6 +236,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-bottom: 4px;
     }
 
@@ -322,6 +332,89 @@
       color: var(--ink);
     }
 
+    .angle-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+      background: #fff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .angle-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-bottom: 7px;
+    }
+
+    .angle-card-title {
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: 11.2pt;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .angle-card-ref {
+      font-size: 8.8pt;
+      font-weight: 700;
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .angle-chat {
+      background: var(--amber-soft);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 9.2pt;
+      color: #463b26;
+      margin: 0;
+    }
+
+    .scene-row {
+      display: grid;
+      grid-template-columns: 1fr 118px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .scene-row svg {
+      display: block;
+      width: 118px;
+      height: auto;
+      margin: 0;
+    }
+
+    .angle-q {
+      font-size: 9.3pt;
+      color: var(--ink);
+      margin-bottom: 7px;
+    }
+
+    .angle-q strong {
+      color: var(--sage);
+    }
+
+    .angle-write {
+      border-bottom: 1px dashed #cfc6ba;
+      height: 20px;
+      font-size: 8.4pt;
+      color: #9e958b;
+      margin-bottom: 5px;
+    }
+
+    .angle-more {
+      font-size: 8.2pt;
+      color: var(--muted);
+    }
+
     svg {
       display: block;
       max-width: 100%;
@@ -332,6 +425,57 @@
     .page-break {
       page-break-before: always;
       break-before: page;
+    }
+
+    @media screen and (max-width: 640px) {
+      body {
+        padding: 12px 10px 36px;
+        font-size: 15px;
+        line-height: 1.75;
+      }
+
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .btn-print {
+        width: 100%;
+        text-align: center;
+      }
+
+      .sheet {
+        padding: 18px 16px;
+        min-height: auto;
+        margin-bottom: 14px;
+      }
+
+      .top-bar {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      h1.doc-title {
+        font-size: 21px;
+      }
+
+      h1.lesson-title {
+        font-size: 19px;
+      }
+
+      .angle-card-ref {
+        white-space: normal;
+      }
+
+      .scene-row {
+        grid-template-columns: 1fr;
+      }
+
+      .scene-row svg {
+        width: 145px;
+        margin: 4px auto 0;
+      }
     }
 
     @page {
@@ -359,6 +503,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <div class="toolbar no-print">
@@ -384,34 +529,35 @@
     <div class="passive-banner">
       <strong>🌿 最重要的一件事：只有「果子」是被動的</strong><br />
       「愛」與「基督」是我們主動去認識；而「果子」<strong>不是靠好行為結出來的（靠好行為也做不到）</strong>，那果子是自然結出來的！<br />
-      <strong>無論哪個人生方向，其實都是耶穌已經成就了；領受的方式，就是專注你靈裡所有的、所成就的，相信就得著</strong>（約 15:4–5；可 11:24；彼後 1:3）。
+      <strong>十字架解決了過去，復活啟動了今天——你人生四方面的翻轉，全部都是「基督復活的大能」（腓 3:10；弗 1:19–20）在你身上活出來！</strong><br />
+      無論哪個人生方向，其實都是耶穌已經成就了；領受的方式，就是專注你靈裡所有的、所成就的，相信就得著（約 15:4–5；可 11:24；彼後 1:3）。
     </div>
 
     <svg viewBox="0 0 600 205" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="142" x2="580" y2="142" stroke="#d4c7b8" stroke-width="2" stroke-dasharray="5 4"/>
-      <path d="M290 142 Q288 100 296 76 Q304 100 310 142 Z" fill="#7a4932"/>
-      <path d="M296 86 Q210 66 115 62" stroke="#7a4932" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <path d="M298 82 Q245 48 220 42" stroke="#7a4932" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <path d="M302 82 Q355 48 380 42" stroke="#7a4932" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <path d="M304 86 Q390 66 485 62" stroke="#7a4932" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <rect x="42" y="18" width="110" height="36" rx="18" fill="#fcf4ef" stroke="#b55a38" stroke-width="1.5"/>
+      <line x1="20" y1="142" x2="580" y2="142" stroke="#d4c7b8" stroke-width="2" stroke-dasharray="5 4" />
+      <path d="M290 142 Q288 100 296 76 Q304 100 310 142 Z" fill="#7a4932" />
+      <path d="M296 86 Q210 66 115 62" stroke="#7a4932" stroke-width="3.5" fill="none" stroke-linecap="round" />
+      <path d="M298 82 Q245 48 220 42" stroke="#7a4932" stroke-width="3.5" fill="none" stroke-linecap="round" />
+      <path d="M302 82 Q355 48 380 42" stroke="#7a4932" stroke-width="3.5" fill="none" stroke-linecap="round" />
+      <path d="M304 86 Q390 66 485 62" stroke="#7a4932" stroke-width="3.5" fill="none" stroke-linecap="round" />
+      <rect x="42" y="18" width="110" height="36" rx="18" fill="#fcf4ef" stroke="#b55a38" stroke-width="1.5" />
       <text x="97" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#b55a38">🤝 關係</text>
-      <rect x="170" y="10" width="110" height="36" rx="18" fill="#fcf4ef" stroke="#b55a38" stroke-width="1.5"/>
+      <rect x="170" y="10" width="110" height="36" rx="18" fill="#fcf4ef" stroke="#b55a38" stroke-width="1.5" />
       <text x="225" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#b55a38">💪 健康</text>
-      <rect x="320" y="10" width="110" height="36" rx="18" fill="#fcf4ef" stroke="#b55a38" stroke-width="1.5"/>
+      <rect x="320" y="10" width="110" height="36" rx="18" fill="#fcf4ef" stroke="#b55a38" stroke-width="1.5" />
       <text x="375" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#b55a38">🕊️ 個人情緒</text>
-      <rect x="448" y="18" width="110" height="36" rx="18" fill="#fcf4ef" stroke="#b55a38" stroke-width="1.5"/>
+      <rect x="448" y="18" width="110" height="36" rx="18" fill="#fcf4ef" stroke="#b55a38" stroke-width="1.5" />
       <text x="503" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#b55a38">🌾 財富</text>
-      <rect x="225" y="96" width="150" height="24" rx="12" fill="#f0f5f1" stroke="#4a6b56"/>
+      <rect x="225" y="96" width="150" height="24" rx="12" fill="#f0f5f1" stroke="#4a6b56" />
       <text x="300" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4a6b56">枝子常在耶穌裡（被動）</text>
-      <path d="M292 142 Q220 156 115 162" stroke="#8b6b53" stroke-width="2.5" fill="none"/>
-      <path d="M300 142 L300 162" stroke="#8b6b53" stroke-width="2.5" fill="none"/>
-      <path d="M308 142 Q380 156 485 162" stroke="#8b6b53" stroke-width="2.5" fill="none"/>
-      <rect x="28" y="160" width="170" height="34" rx="8" fill="#f0f5f1" stroke="#c5d9cb"/>
+      <path d="M292 142 Q220 156 115 162" stroke="#8b6b53" stroke-width="2.5" fill="none" />
+      <path d="M300 142 L300 162" stroke="#8b6b53" stroke-width="2.5" fill="none" />
+      <path d="M308 142 Q380 156 485 162" stroke="#8b6b53" stroke-width="2.5" fill="none" />
+      <rect x="28" y="160" width="170" height="34" rx="8" fill="#f0f5f1" stroke="#c5d9cb" />
       <text x="113" y="181" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6b56">根基一：身份與權柄</text>
-      <rect x="215" y="160" width="170" height="34" rx="8" fill="#f0f5f1" stroke="#c5d9cb"/>
+      <rect x="215" y="160" width="170" height="34" rx="8" fill="#f0f5f1" stroke="#c5d9cb" />
       <text x="300" y="181" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6b56">根基二：神的旨意</text>
-      <rect x="402" y="160" width="170" height="34" rx="8" fill="#f0f5f1" stroke="#c5d9cb"/>
+      <rect x="402" y="160" width="170" height="34" rx="8" fill="#f0f5f1" stroke="#c5d9cb" />
       <text x="487" y="181" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6b56">根基三：神的名</text>
     </svg>
 
@@ -436,19 +582,19 @@
     </div>
 
     <svg viewBox="0 0 600 95" xmlns="http://www.w3.org/2000/svg">
-      <rect x="10" y="14" width="128" height="66" rx="10" fill="#fcf4ef" stroke="#e6d5cb"/>
+      <rect x="10" y="14" width="128" height="66" rx="10" fill="#fcf4ef" stroke="#e6d5cb" />
       <text x="74" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b55a38">① 抓一句亮起來的話</text>
       <text x="74" y="58" text-anchor="middle" font-size="8.8" fill="#6c645b">不貪多，停在最有感那節</text>
-      <path d="M142 47 L160 47" stroke="#b55a38" stroke-width="2"/>
-      <rect x="164" y="14" width="132" height="66" rx="10" fill="#fdf8eb" stroke="#eadcc0"/>
+      <path d="M142 47 L160 47" stroke="#b55a38" stroke-width="2" />
+      <rect x="164" y="14" width="132" height="66" rx="10" fill="#fdf8eb" stroke="#eadcc0" />
       <text x="230" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a17426">② 低聲咀嚼換名字</text>
       <text x="230" y="58" text-anchor="middle" font-size="8.8" fill="#6b5e42">反覆唸，問聖靈對我說什麼</text>
-      <path d="M300 47 L318 47" stroke="#a17426" stroke-width="2"/>
-      <rect x="322" y="14" width="128" height="66" rx="10" fill="#f0f5f1" stroke="#c5d9cb"/>
+      <path d="M300 47 L318 47" stroke="#a17426" stroke-width="2" />
+      <rect x="322" y="14" width="128" height="66" rx="10" fill="#f0f5f1" stroke="#c5d9cb" />
       <text x="386" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4a6b56">③ 安靜等候啟示</text>
       <text x="386" y="58" text-anchor="middle" font-size="8.8" fill="#5b665e">閉眼 1~2 分鐘讓聖靈吹氣</text>
-      <path d="M454 47 L472 47" stroke="#4a6b56" stroke-width="2"/>
-      <rect x="476" y="14" width="114" height="66" rx="10" fill="#f0f5f1" stroke="#4a6b56"/>
+      <path d="M454 47 L472 47" stroke="#4a6b56" stroke-width="2" />
+      <rect x="476" y="14" width="114" height="66" rx="10" fill="#f0f5f1" stroke="#4a6b56" />
       <text x="533" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4a6b56">④ 用平安分辨</text>
       <text x="533" y="58" text-anchor="middle" font-size="8.8" fill="#5b665e">不違背聖經・帶來平安</text>
     </svg>
@@ -491,7 +637,7 @@
 
     <div class="chat-bubble">
       <span class="chat-label">💬 先聊聊</span>
-      關係會累，往往是因為我們想靠自己去討好別人、或靠委屈自己來換和平。今天我們打開聖經，看看神教我們做人處事的根基在哪裡——為什麼先被神愛、學會饒恕，關係反而鬆開了？
+      關係會累，往往是因為我們想靠自己去修補已經冷掉或死去的關係。但今天我們打開聖經，看看神怎麼讓愛與饒恕在關係裡<strong>從死裡復活</strong>！
     </div>
 
     <div class="bible-box">
@@ -503,16 +649,16 @@
     </div>
 
     <svg viewBox="0 0 600 90" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="85" cy="45" r="30" fill="#fcf4ef" stroke="#b55a38" stroke-width="1.5"/>
+      <circle cx="85" cy="45" r="30" fill="#fcf4ef" stroke="#b55a38" stroke-width="1.5" />
       <text x="85" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#b55a38">神先愛你</text>
-      <path d="M120 45 L175 45" stroke="#b55a38" stroke-width="2"/>
-      <polygon points="175,41 183,45 175,49" fill="#b55a38"/>
-      <circle cx="235" cy="45" r="32" fill="#f0f5f1" stroke="#4a6b56" stroke-width="1.5"/>
+      <path d="M120 45 L175 45" stroke="#b55a38" stroke-width="2" />
+      <polygon points="175,41 183,45 175,49" fill="#b55a38" />
+      <circle cx="235" cy="45" r="32" fill="#f0f5f1" stroke="#4a6b56" stroke-width="1.5" />
       <text x="235" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4a6b56">接納自己</text>
       <text x="235" y="57" text-anchor="middle" font-size="9" fill="#5b665e">愛人「如己」</text>
-      <path d="M272 45 L327 45" stroke="#4a6b56" stroke-width="2"/>
-      <polygon points="327,41 335,45 327,49" fill="#4a6b56"/>
-      <rect x="342" y="16" width="245" height="58" rx="10" fill="#fdf8eb" stroke="#eadcc0"/>
+      <path d="M272 45 L327 45" stroke="#4a6b56" stroke-width="2" />
+      <polygon points="327,41 335,45 327,49" fill="#4a6b56" />
+      <rect x="342" y="16" width="245" height="58" rx="10" fill="#fdf8eb" stroke="#eadcc0" />
       <text x="464" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#a17426">自然流向他人（和睦・饒恕）</text>
       <text x="464" y="58" text-anchor="middle" font-size="9.2" fill="#6b5e42">不靠委屈討好，站在基督的饒恕上愛人</text>
     </svg>
@@ -536,13 +682,89 @@
     </div>
 
     <div class="extra-ref">
-      <strong>🏠 回家延伸閱讀（6 個角度自由選讀，站在話語上領受）：</strong><br />
-      1. <strong>源頭（先與神和好）</strong>：約一 4:7–21；林後 5:17–20；弗 2:13–22<br />
-      2. <strong>總綱（愛神、愛人如己）</strong>：太 22:36–40；約 13:34–35；羅 13:8–10<br />
-      3. <strong>饒恕與釋放</strong>：弗 4:31–32；太 18:21–35；西 3:12–14<br />
-      4. <strong>做人的道理（柔和、以善勝惡）</strong>：羅 12:9–21；彼前 3:8–9；箴 15:1；林前 13:1–13<br />
-      5. <strong>家庭婚姻親子</strong>：弗 5:21–33；弗 6:1–4；西 3:18–21<br />
-      6. <strong>同伴彼此擔代</strong>：加 6:1–2；傳 4:9–12；箴 17:17；來 10:24–25
+      <strong>🏠 回家延伸閱讀（以下 2 頁展開 6 個角度的引導小卡，可依需要自由選讀）：</strong> 1. 源頭｜2. 總綱｜3. 饒恕｜4. 待人道理｜5. 家庭婚姻親子｜6. 同伴彼此擔代
+    </div>
+  </div>
+
+  <!-- 01 關係 角度展開 1/2 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">01 關係 · 回家選讀引導（1/2）</span>
+      <span class="check-done">先打開聖經讀完，再看引導</span>
+    </div>
+
+    <div class="angle-card">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 1｜源頭：先與神和好，愛才流得出來</h3>
+        <span class="angle-card-ref">📖 約翰一書 4:7–21</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 覺得自己裡面已經乾枯、愛不動了嗎？打開這段經文，看看使徒約翰怎麼講「愛是從哪裡來的」。</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fcf4ef"/><path d="M55 24 Q80 12 105 24" stroke="#6ca6cd" stroke-width="3" fill="none"/><path d="M80 22 L80 48" stroke="#6ca6cd" stroke-width="3" stroke-dasharray="4 3"/><path d="M80 54 C70 42 54 52 62 68 L80 86 L98 68 C106 52 90 42 80 54 Z" fill="#b55a38"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>第 19 節說「我們愛，因為神先愛我們」——今天你哪一段關係卡住，最需要先回到「神先愛我」的源頭？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：林後 5:17–20；弗 2:13–22</div>
+    </div>
+
+    <div class="angle-card">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 2｜總綱：愛神，並「愛人如己」</h3>
+        <span class="angle-card-ref">📖 馬太福音 22:34–40</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 人與人相處有上百條規矩，但耶穌被問到「哪一條最大」時，只給了兩個重點。留意第二句最後那兩個字：「如己」。</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#f0f5f1"/><circle cx="56" cy="55" r="20" fill="#fcf4ef" stroke="#b55a38" stroke-width="2.5"/><circle cx="104" cy="55" r="20" fill="#fdf8eb" stroke="#4a6b56" stroke-width="2.5"/><path d="M76 55 L84 55" stroke="#b55a38" stroke-width="3"/><circle cx="80" cy="24" r="8" fill="#f7e1a0"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>如果自己都不看重、不接納自己，怎麼「愛人如己」？你覺得神希望你先怎麼看待在基督裡的自己？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：約 13:34–35；羅 13:8–10</div>
+    </div>
+
+    <div class="angle-card" style="margin-bottom: 0;">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 3｜饒恕：主怎樣饒恕你，你也要怎樣饒恕人</h3>
+        <span class="angle-card-ref">📖 馬太福音 18:21–35</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 有時候不是不想原諒，是真的覺得「憑什麼我受了傷還要放過他？」打開這段，聽聽耶穌對彼得說的比喻。</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fdf8eb"/><circle cx="62" cy="55" r="14" fill="none" stroke="#7a4932" stroke-width="3.5"/><circle cx="98" cy="55" r="14" fill="none" stroke="#4a6b56" stroke-width="3.5"/><line x1="76" y1="36" x2="84" y2="74" stroke="#b55a38" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>王先免了僕人一千萬銀子的債，為什麼那個僕人卻不肯免同伴十兩銀子？這段故事怎麼幫你把心裡的苦毒鬆開？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：弗 4:31–32；西 3:12–14</div>
+    </div>
+  </div>
+
+  <!-- 01 關係 角度展開 2/2 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">01 關係 · 回家選讀引導（2/2）</span>
+      <span class="check-done">先打開聖經讀完，再看引導</span>
+    </div>
+
+    <div class="angle-card">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 4｜待人道理：柔和、以善勝惡、不自己伸冤</h3>
+        <span class="angle-card-ref">📖 羅馬書 12:9–21</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 遇到不公平或被冒犯時，人的本能是立刻反擊或冷戰。打開這段，看聖經怎麼教我們在真實世界裡做人。</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#f0f5f1"/><path d="M80 20 Q92 38 80 50 Q68 38 80 20 Z" fill="#6ca6cd"/><path d="M62 84 Q66 64 78 60 Q76 74 84 64 Q96 72 94 84 Z" fill="#e07a3c" opacity="0.6"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>第 19 節說「不要自己伸冤，寧可讓步，聽憑主怒」——這段裡面哪一句待人的原則，今天最難、但你最想交給聖靈幫你活出來？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：彼前 3:8–9；箴 15:1；林前 13:1–13</div>
+    </div>
+
+    <div class="angle-card">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 5｜家庭：婚姻與親子的次序與彼此順服</h3>
+        <span class="angle-card-ref">📖 以弗所書 5:21–6:4</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 最親近的家人，往往也是最容易彼此傷害的人。打開這段，看看神為夫妻與親子設下的保護與次序。</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fcf4ef"/><polygon points="80,22 34,58 126,58" fill="#d4a373"/><rect x="46" y="58" width="68" height="32" fill="#fff" stroke="#7a4932" stroke-width="2"/><line x1="80" y1="64" x2="80" y2="84" stroke="#b55a38" stroke-width="3"/><line x1="72" y1="71" x2="88" y2="71" stroke="#b55a38" stroke-width="3"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>第 21 節開頭就說「當存敬畏基督的心，彼此順服」——在家裡，你覺得神今天最想對你說的是哪一節？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：西 3:18–21</div>
+    </div>
+
+    <div class="angle-card" style="margin-bottom: 0;">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 6｜同伴：彼此擔代、互相建造，不孤單行路</h3>
+        <span class="angle-card-ref">📖 傳道書 4:9–12</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 習慣一個人扛所有事、覺得靠別人不如靠自己嗎？打開這幾節，看看神為什麼看重屬靈同伴。</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fdf8eb"/><path d="M24 44 Q52 28 80 55 T136 44" stroke="#b55a38" stroke-width="3.5" fill="none"/><path d="M24 55 Q52 72 80 55 T136 55" stroke="#4a6b56" stroke-width="3.5" fill="none"/><path d="M24 66 Q52 44 80 55 T136 66" stroke="#a17426" stroke-width="3.5" fill="none"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>「三股合成的繩子不容易折斷」——你現在生活裡，有沒有可以一起禱告、彼此扶起來的同伴？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：加 6:1–2；箴 17:17；來 10:24–25</div>
     </div>
   </div>
 
@@ -557,7 +779,7 @@
 
     <div class="chat-bubble">
       <span class="chat-label">💬 先聊聊</span>
-      生病的時候，人最常懷疑的是：「神真的願意醫治我嗎？」今天我們直接打開以賽亞書——這段預言在耶穌上十字架幾百年前就寫好了，讓我們看清楚神對身體醫治的心意！
+      生病的時候，人最常懷疑的是：「神真的願意醫治我嗎？」聖經說住在我們裡面的，正是「叫耶穌從死裡復活者的靈」，祂必使我們必死的身體又活過來（羅 8:11）！今天我們直接打開以賽亞書，看看十字架與復活早就付過什麼代價。
     </div>
 
     <div class="bible-box">
@@ -569,17 +791,17 @@
     </div>
 
     <svg viewBox="0 0 600 90" xmlns="http://www.w3.org/2000/svg">
-      <rect x="15" y="15" width="175" height="60" rx="10" fill="#fcf4ef" stroke="#e6d5cb"/>
+      <rect x="15" y="15" width="175" height="60" rx="10" fill="#fcf4ef" stroke="#e6d5cb" />
       <text x="102" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#b55a38">十架已付代價</text>
       <text x="102" y="58" text-anchor="middle" font-size="9" fill="#6c645b">因祂受鞭傷，便得了醫治</text>
-      <path d="M196 45 L228 45" stroke="#b55a38" stroke-width="2"/>
-      <polygon points="228,41 236,45 228,49" fill="#b55a38"/>
-      <rect x="242" y="15" width="160" height="60" rx="10" fill="#f0f5f1" stroke="#c5d9cb"/>
+      <path d="M196 45 L228 45" stroke="#b55a38" stroke-width="2" />
+      <polygon points="228,41 236,45 228,49" fill="#b55a38" />
+      <rect x="242" y="15" width="160" height="60" rx="10" fill="#f0f5f1" stroke="#c5d9cb" />
       <text x="322" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6b56">身體是聖靈的殿</text>
       <text x="322" y="58" text-anchor="middle" font-size="9" fill="#5b665e">耶和華拉法・聖靈運行</text>
-      <path d="M408 45 L440 45" stroke="#4a6b56" stroke-width="2"/>
-      <polygon points="440,41 448,45 440,49" fill="#4a6b56"/>
-      <rect x="454" y="15" width="132" height="60" rx="10" fill="#fdf8eb" stroke="#eadcc0"/>
+      <path d="M408 45 L440 45" stroke="#4a6b56" stroke-width="2" />
+      <polygon points="440,41 448,45 440,49" fill="#4a6b56" />
+      <rect x="454" y="15" width="132" height="60" rx="10" fill="#fdf8eb" stroke="#eadcc0" />
       <text x="520" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#a17426">必死身體活過來</text>
       <text x="520" y="58" text-anchor="middle" font-size="9" fill="#6b5e42">羅 8:11 相信就得著</text>
     </svg>
@@ -603,12 +825,78 @@
     </div>
 
     <div class="extra-ref">
-      <strong>🏠 回家延伸閱讀（5 個角度自由選讀，站在話語上領受）：</strong><br />
-      1. <strong>十架代價與神的旨意</strong>：賽 53:4–5；彼前 2:24；可 1:40–42；太 8:1–17<br />
-      2. <strong>屬靈爭戰（除滅壓制）</strong>：徒 10:38；路 13:10–16；路 10:19；可 5:25–34<br />
-      3. <strong>聖靈內住使身體活過來</strong>：羅 8:11；林前 6:19–20<br />
-      4. <strong>話語良藥（耶和華拉法）</strong>：出 15:26；出 23:25–26；箴 4:20–22；詩 107:19–20<br />
-      5. <strong>禱告、抹油與保護</strong>：詩 91:1–16；詩 103:1–5；雅 5:14–16；約三 1:2；徒 3:1–16
+      <strong>🏠 回家延伸閱讀（以下 2 頁展開 5 個角度的引導小卡，可依需要自由選讀）：</strong> 1. 十架代價｜2. 屬靈爭戰｜3. 聖靈內住｜4. 話語良藥｜5. 禱告與保護
+    </div>
+  </div>
+
+  <!-- 02 健康 角度展開 1/2 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">02 健康 · 回家選讀引導（1/2）</span>
+      <span class="check-done">先打開聖經讀完，再看引導</span>
+    </div>
+
+    <div class="angle-card">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 1｜十架代價：因祂受的鞭傷，你們便得了醫治</h3>
+        <span class="angle-card-ref">📖 馬可福音 1:40–45</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 生病時最常問的是「神願不願意醫治我？」打開這段短短 6 節，聽聽一個痲瘋病人問耶穌同樣的問題時，耶穌怎麼回答。</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fcf4ef"/><circle cx="80" cy="55" r="24" fill="#f7e1a0" opacity="0.6"/><path d="M36 62 L74 54 L94 46" stroke="#b55a38" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="102" cy="46" r="6" fill="#4a6b56"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>第 41 節說耶穌「動了慈心，就伸手摸他，說：『我肯，你潔淨了吧！』」——看見耶穌對病人的心意，你裡面的懷疑有鬆動嗎？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：賽 53:4–5；彼前 2:24；太 8:1–17</div>
+    </div>
+
+    <div class="angle-card">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 2｜屬靈爭戰：疾病是壓制，耶穌來除滅魔鬼作為</h3>
+        <span class="angle-card-ref">📖 路加福音 13:10–17</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 有些長年的病痛讓人覺得「這就是我的命」。打開這段，看看耶穌怎麼稱呼一個駝背十八年的女人所受的苦。</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#f0f5f1"/><circle cx="52" cy="64" r="6" fill="#8b7d70"/><path d="M52 70 Q58 84 48 90" stroke="#8b7d70" stroke-width="3" fill="none"/><path d="M68 62 L88 62" stroke="#b55a38" stroke-width="2.5"/><circle cx="108" cy="36" r="7" fill="#4a6b56"/><path d="M108 43 L108 90" stroke="#4a6b56" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>第 16 節耶穌說她是「被撒但捆綁了這十八年」——知道疾病不是神用來折磨你的，而是魔鬼的壓制，你現在怎麼面對它？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：徒 10:38；路 10:19；可 5:25–34</div>
+    </div>
+
+    <div class="angle-card" style="margin-bottom: 0;">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 3｜聖靈內住：身體是聖靈的殿，聖靈使身體活過來</h3>
+        <span class="angle-card-ref">📖 哥林多前書 6:19–20</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 我們常覺得身體只是會老會壞的軀殼，但聖經怎麼看你現在的這個身體？打開這兩節看看！</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fdf8eb"/><rect x="46" y="40" width="68" height="48" rx="4" fill="#fff" stroke="#7a4932" stroke-width="2"/><polygon points="80,20 40,40 120,40" fill="#d4a373"/><path d="M80 50 Q90 64 80 78 Q70 64 80 50 Z" fill="#e07a3c"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>你的身體是「聖靈的殿」，加上羅馬書 8:11 說聖靈必使必死的身體又活過來——你現在會怎麼邀請聖靈在你身體裡運行？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：羅 8:11</div>
+    </div>
+  </div>
+
+  <!-- 02 健康 角度展開 2/2 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">02 健康 · 回家選讀引導（2/2）</span>
+      <span class="check-done">先打開聖經讀完，再看引導</span>
+    </div>
+
+    <div class="angle-card">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 4｜話語良藥：耶和華拉法，神的話是醫全體的良藥</h3>
+        <span class="angle-card-ref">📖 箴言 4:20–27</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 吃藥要按時吃，那神的話對身體是什麼？打開這段，看看所羅門王怎麼形容「神的話」對人全身的作用。</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#f0f5f1"/><path d="M36 42 Q58 34 80 44 Q102 34 124 42 L124 82 Q102 74 80 84 Q58 74 36 82 Z" fill="#fff" stroke="#7a4932" stroke-width="2"/><line x1="80" y1="44" x2="80" y2="84" stroke="#7a4932" stroke-width="1.5"/><path d="M80 34 Q96 18 106 28 Q94 42 80 34 Z" fill="#4a6b56"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>第 22 節說「因為得著祂的，就得了生命，又得了醫全體的良藥」——你今天願意像吃藥一樣，把哪一句經文反覆放進心裡？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：出 15:26；出 23:25–26；詩 107:19–20</div>
+    </div>
+
+    <div class="angle-card" style="margin-bottom: 0;">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 5｜禱告與保護：信心禱告與在神翅膀下的健壯</h3>
+        <span class="angle-card-ref">📖 詩篇 103:1–5</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 當身體軟弱、心裡跟著下沉時，大衛是怎麼對自己的靈魂說話、數算神的恩典的？</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fcf4ef"/><path d="M30 62 Q80 18 130 62" stroke="#b55a38" stroke-width="4" fill="#fdf8eb"/><circle cx="80" cy="64" r="7" fill="#4a6b56"/><path d="M80 71 L80 88" stroke="#4a6b56" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>第 3 節把「赦免一切罪孽」和「醫治一切疾病」連在一起——讀完這 5 節，你最想拿哪一節來跟神禱告？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：詩 91:1–16；雅 5:14–16；約三 1:2；徒 3:1–16</div>
     </div>
   </div>
 
@@ -623,7 +911,7 @@
 
     <div class="chat-bubble">
       <span class="chat-label">💬 先聊聊</span>
-      心情低落、焦慮或失眠的時候，別人越叫我們「不要想太多、要樂觀一點」，我們反而越無力。今天我們不靠硬撐，來看看保羅自己在監獄裡，怎麼寫下關於「情緒與平安」的秘密。
+      心情低落、掉進死蔭低谷的時候，別人越叫我們「樂觀一點」，我們反而越無力。但聖經說神藉著「耶穌基督從死裡復活，重生了我們，叫我們有活潑的盼望」（彼前 1:3）！來看看保羅在監獄裡怎麼活出這份復活的平安。
     </div>
 
     <div class="bible-box">
@@ -635,15 +923,16 @@
     </div>
 
     <svg viewBox="0 0 600 90" xmlns="http://www.w3.org/2000/svg">
-      <rect x="15" y="14" width="180" height="62" rx="10" fill="#f2f4f7" stroke="#cfd6e0"/>
-      <path d="M35 55 Q50 38 65 55 T95 55 T125 55 T155 55" stroke="#6c7a89" stroke-width="2" fill="none"/>
+      <rect x="15" y="14" width="180" height="62" rx="10" fill="#f2f4f7" stroke="#cfd6e0" />
+      <path d="M35 55 Q50 38 65 55 T95 55 T125 55 T155 55" stroke="#6c7a89" stroke-width="2" fill="none" />
       <text x="105" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4f5866">內心焦慮風暴</text>
-      <path d="M202 45 L246 45" stroke="#b55a38" stroke-width="2"/>
-      <polygon points="246,41 254,45 246,49" fill="#b55a38"/>
+      <path d="M202 45 L246 45" stroke="#b55a38" stroke-width="2" />
+      <polygon points="246,41 254,45 246,49" fill="#b55a38" />
       <text x="228" y="34" text-anchor="middle" font-size="9" font-weight="700" fill="#b55a38">卸給神</text>
-      <rect x="260" y="14" width="325" height="62" rx="10" fill="#f0f5f1" stroke="#c5d9cb"/>
-      <line x1="285" y1="56" x2="560" y2="56" stroke="#4a6b56" stroke-width="2"/>
-      <text x="422" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6b56">耶和華沙龍：出人意外的平安保守心懷意念</text>
+      <rect x="260" y="14" width="325" height="62" rx="10" fill="#f0f5f1" stroke="#c5d9cb" />
+      <line x1="285" y1="56" x2="560" y2="56" stroke="#4a6b56" stroke-width="2" />
+      <text x="422" y="35" text-anchor="middle" font-size="11" font-weight="700"
+        fill="#4a6b56">耶和華沙龍：出人意外的平安保守心懷意念</text>
       <text x="422" y="69" text-anchor="middle" font-size="9" fill="#5b665e">「住了吧！靜了吧！」→ 仁愛・喜樂・和平自然結出</text>
     </svg>
 
@@ -666,13 +955,89 @@
     </div>
 
     <div class="extra-ref">
-      <strong>🏠 回家延伸閱讀（6 個角度自由選讀，站在話語上領受）：</strong><br />
-      1. <strong>兒子的心（勝過恐懼）</strong>：提後 1:7；羅 8:15, 31–39；約一 4:18<br />
-      2. <strong>卸下重擔</strong>：彼前 5:6–7；太 11:28–30；詩 55:22<br />
-      3. <strong>超越理解的平安</strong>：腓 4:4–9；約 14:1, 27；賽 26:3；賽 41:10<br />
-      4. <strong>平靜內心風浪</strong>：可 4:35–41；約 16:33<br />
-      5. <strong>醫治傷心（華冠代替灰塵）</strong>：賽 61:1–3；詩 34:4–19；詩 42:5–11；詩 27:1–14；詩 46:1–11<br />
-      6. <strong>聖靈自然結出的果子</strong>：加 5:22–23；羅 15:13
+      <strong>🏠 回家延伸閱讀（以下 2 頁展開 6 個角度的引導小卡，可依需要自由選讀）：</strong> 1. 兒子的心｜2. 卸下重擔｜3. 超越平安｜4. 平靜風浪｜5. 醫治傷心｜6. 自然果子
+    </div>
+  </div>
+
+  <!-- 03 個人情緒 角度展開 1/2 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">03 個人情緒 · 回家選讀引導（1/2）</span>
+      <span class="check-done">先打開聖經讀完，再看引導</span>
+    </div>
+
+    <div class="angle-card">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 1｜兒子的心：神賜的不是膽怯，是剛強、仁愛、謹守的心</h3>
+        <span class="angle-card-ref">📖 提摩太後書 1:6–12</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 總是容易害怕、覺得自己不夠格、心裡沒底氣嗎？打開這段保羅寫給年輕膽怯的提摩太的信。</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#f0f5f1"/><path d="M54 26 L106 26 L106 58 Q106 82 80 90 Q54 82 54 58 Z" fill="#fff" stroke="#4a6b56" stroke-width="2.5"/><path d="M80 48 C75 42 66 47 70 55 L80 66 L90 55 C94 47 85 42 80 48 Z" fill="#b55a38"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>第 7 節說「神賜給我們，不是膽怯的心，乃是剛強、仁愛、謹守的心」——下次恐懼又來敲門時，你怎麼認出它不是從神來的？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：羅 8:15, 31–39；約一 4:18</div>
+    </div>
+
+    <div class="angle-card">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 2｜卸下重擔：不硬扛，把一切憂慮卸給顧念你的神</h3>
+        <span class="angle-card-ref">📖 馬太福音 11:28–30</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 覺得肩膀好重、心裡好累，卻又不敢停下來休息嗎？打開這短短 3 節，聽聽耶穌對勞苦擔重擔的人說什麼。</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fdf8eb"/><line x1="112" y1="24" x2="112" y2="86" stroke="#b55a38" stroke-width="3.5"/><line x1="96" y1="40" x2="128" y2="40" stroke="#b55a38" stroke-width="3.5"/><circle cx="72" cy="74" r="14" fill="#8b7d70"/><path d="M40 72 L54 72" stroke="#4a6b56" stroke-width="2.5"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>耶穌說「到我這裡來，我就使你們得安息」——你今天最想從自己肩膀上卸下來交給祂的，是哪一件重擔？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：彼前 5:6–7；詩 55:22</div>
+    </div>
+
+    <div class="angle-card" style="margin-bottom: 0;">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 3｜超越平安：堅心倚賴神，必保守你十分平安</h3>
+        <span class="angle-card-ref">📖 約翰福音 14:25–31</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 世界的平安要「所有事情都順利」才會有；但耶穌在要上十字架的前一晚，留給門徒一種完全不一樣的平安。</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#f0f5f1"/><ellipse cx="78" cy="60" rx="22" ry="13" fill="#fff" stroke="#4a6b56" stroke-width="2"/><path d="M62 52 Q44 30 68 42" fill="#fff" stroke="#4a6b56" stroke-width="2"/><circle cx="96" cy="52" r="6" fill="#fff" stroke="#4a6b56" stroke-width="2"/><line x1="102" y1="54" x2="118" y2="48" stroke="#4a6b56" stroke-width="2"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>第 27 節說「我留下平安給你們……我所賜的，不像世人所賜的」——你心裡現在最需要哪一種「不像世人所賜」的平安？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：腓 4:4–9；賽 26:3；賽 41:10</div>
+    </div>
+  </div>
+
+  <!-- 03 個人情緒 角度展開 2/2 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">03 個人情緒 · 回家選讀引導（2/2）</span>
+      <span class="check-done">先打開聖經讀完，再看引導</span>
+    </div>
+
+    <div class="angle-card">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 4｜平靜風浪：奉耶穌的名對內心風暴說「住了吧！靜了吧！」</h3>
+        <span class="angle-card-ref">📖 馬可福音 4:35–41</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 情緒突然像海上的大風浪一樣打過來、感覺快要沉下去了嗎？打開這段，看看耶穌在船上做了什麼。</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#f2f4f7"/><polygon points="62,62 98,62 90,74 70,74" fill="#7a4932"/><line x1="80" y1="30" x2="80" y2="62" stroke="#7a4932" stroke-width="2"/><polygon points="80,32 100,54 80,54" fill="#fcf4ef" stroke="#b55a38" stroke-width="1.5"/><line x1="20" y1="76" x2="140" y2="76" stroke="#6ca6cd" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>耶穌一句「住了吧！靜了吧！」風浪就大大平靜了——如果耶穌此刻就在你這條船上，你想對祂喊什麼？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：約 16:33</div>
+    </div>
+
+    <div class="angle-card">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 5｜醫治傷心：華冠代替灰塵，耶和華靠近傷心的人</h3>
+        <span class="angle-card-ref">📖 詩篇 34:4–19</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 心裡受傷、委屈或覺得被忽略的時候，神是躲在遠處看，還是走近你身邊？打開這段詩篇看看！</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fcf4ef"/><path d="M46 66 L58 38 L72 56 L80 32 L88 56 L102 38 L114 66 Z" fill="#f7e1a0" stroke="#a17426" stroke-width="2"/><line x1="46" y1="74" x2="114" y2="74" stroke="#a17426" stroke-width="2.5"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>第 18 節說「耶和華靠近傷心的人，拯救靈性痛悔的人」——讀完這段，你最被哪一節安慰到？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：賽 61:1–3；詩 42:5–11；詩 27:1–14；詩 46:1–11</div>
+    </div>
+
+    <div class="angle-card" style="margin-bottom: 0;">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 6｜自然果子：聖靈在裡面結出仁愛、喜樂、和平</h3>
+        <span class="angle-card-ref">📖 加拉太書 5:16–25</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 靠自己硬擠出「正面情緒」好累！打開這段，看看為什麼保羅把仁愛、喜樂、和平稱為「聖靈的果子」。</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#f0f5f1"/><path d="M30 34 Q80 46 130 34" stroke="#7a4932" stroke-width="3" fill="none"/><circle cx="54" cy="60" r="13" fill="#b55a38"/><circle cx="80" cy="68" r="13" fill="#e07a3c"/><circle cx="106" cy="60" r="13" fill="#4a6b56"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>果子不是用「拼命做出來」的，是「順著聖靈」自然長出來的——今天你最渴望聖靈在你裡面結出哪一顆果子？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：羅 15:13</div>
     </div>
   </div>
 
@@ -687,7 +1052,7 @@
 
     <div class="chat-bubble">
       <span class="chat-label">💬 先聊聊</span>
-      想到錢與生活帳單，人很容易陷入焦慮、怕不夠用，覺得一切都要靠自己死命抓取。但耶穌在山上直接對門徒講了一段超實際的話，告訴我們天父是怎麼看你的生活需要。
+      想到錢與生活帳單，人很容易陷入焦慮，覺得走到死胡同。但我們信靠的，是那位「叫死人復活、使無變為有」的神（羅 4:17）！來看看耶穌在山上直接對門徒講的天父供應法則。
     </div>
 
     <div class="bible-box">
@@ -699,17 +1064,17 @@
     </div>
 
     <svg viewBox="0 0 600 90" xmlns="http://www.w3.org/2000/svg">
-      <rect x="15" y="14" width="165" height="62" rx="10" fill="#fdf8eb" stroke="#eadcc0"/>
+      <rect x="15" y="14" width="165" height="62" rx="10" fill="#fdf8eb" stroke="#eadcc0" />
       <text x="97" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#a17426">天父是源頭</text>
       <text x="97" y="58" text-anchor="middle" font-size="9" fill="#6b5e42">耶和華以勒必有預備</text>
-      <path d="M186 45 L220 45" stroke="#a17426" stroke-width="2"/>
-      <polygon points="220,41 228,45 220,49" fill="#a17426"/>
-      <rect x="234" y="14" width="165" height="62" rx="10" fill="#f0f5f1" stroke="#c5d9cb"/>
+      <path d="M186 45 L220 45" stroke="#a17426" stroke-width="2" />
+      <polygon points="220,41 228,45 220,49" fill="#a17426" />
+      <rect x="234" y="14" width="165" height="62" rx="10" fill="#f0f5f1" stroke="#c5d9cb" />
       <text x="316" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6b56">先求神的國與義</text>
       <text x="316" y="58" text-anchor="middle" font-size="9" fill="#5b665e">不靠焦慮，在基督裡領受</text>
-      <path d="M405 45 L439 45" stroke="#4a6b56" stroke-width="2"/>
-      <polygon points="439,41 447,45 439,49" fill="#4a6b56"/>
-      <rect x="453" y="14" width="132" height="62" rx="10" fill="#fcf4ef" stroke="#e6d5cb"/>
+      <path d="M405 45 L439 45" stroke="#4a6b56" stroke-width="2" />
+      <polygon points="439,41 447,45 439,49" fill="#4a6b56" />
+      <rect x="453" y="14" width="132" height="62" rx="10" fill="#fcf4ef" stroke="#e6d5cb" />
       <text x="519" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#b55a38">豐盛循環</text>
       <text x="519" y="58" text-anchor="middle" font-size="9" fill="#6c645b">越給越豐盛・凡事充足</text>
     </svg>
@@ -733,13 +1098,90 @@
     </div>
 
     <div class="extra-ref">
-      <strong>🏠 回家延伸閱讀（6 個角度自由選讀，站在話語上領受）：</strong><br />
-      1. <strong>基督的交換（成為富足）</strong>：林後 8:9；約 10:10<br />
-      2. <strong>源頭與力量（不致缺乏）</strong>：申 8:18；詩 23:1–6；箴 10:22；詩 34:9–10；詩 37:3–5, 25<br />
-      3. <strong>先求神國（耶和華以勒）</strong>：太 6:25–34；創 22:14；腓 4:19；路 5:1–11<br />
-      4. <strong>給出去的超自然循環</strong>：路 6:38；林後 9:6–11；瑪 3:10–12；箴 11:24–25；徒 4:32–35<br />
-      5. <strong>話語與行道的亨通</strong>：書 1:8；詩 1:1–3；申 28:1–14<br />
-      6. <strong>知足與智慧管家</strong>：腓 4:11–13；提前 6:6–10, 17–19；箴 3:9–10
+      <strong>🏠 回家延伸閱讀（以下 2 頁展開 6 個角度的引導小卡，可依需要自由選讀）：</strong> 1. 基督交換｜2. 源頭力量｜3. 先求神國｜4. 給出循環｜5. 話語亨通｜6. 智慧管家
+    </div>
+  </div>
+
+  <!-- 04 財富 角度展開 1/2 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">04 財富 · 回家選讀引導（1/2）</span>
+      <span class="check-done">先打開聖經讀完，再看引導</span>
+    </div>
+
+    <div class="angle-card">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 1｜基督交換：祂成為貧窮，叫我們成為富足</h3>
+        <span class="angle-card-ref">📖 哥林多後書 8:1–9</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 有人以為基督徒就應該越窮越屬靈，但打開這段看看保羅怎麼講耶穌在十字架上的另一場交換！</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fdf8eb"/><rect x="34" y="48" width="32" height="36" rx="4" fill="#efe2d5" stroke="#8b7d70" stroke-width="1.8"/><path d="M72 66 L88 66" stroke="#b55a38" stroke-width="2.5"/><rect x="94" y="42" width="34" height="42" rx="4" fill="#f7e1a0" stroke="#a17426" stroke-width="2"/><circle cx="111" cy="36" r="8" fill="#d4a346"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>第 9 節說「祂本來富足，卻為你們成了貧窮，叫你們因祂的貧窮，可以成為富足」——這打破了你對神看待財務的什麼誤解？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：約 10:10</div>
+    </div>
+
+    <div class="angle-card">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 2｜源頭力量：耶和華是牧者必不致缺乏，神賜得貨財的力量</h3>
+        <span class="angle-card-ref">📖 詩篇 23:1–6</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 覺得賺錢全靠自己拚命、不拚就沒飯吃嗎？打開這篇最熟悉的詩篇，看看是誰在牧養你的生活。</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#f0f5f1"/><path d="M0 78 Q80 64 160 78 L160 110 L0 110 Z" fill="#b7d3bf"/><path d="M80 86 L80 34 Q80 22 92 22 Q100 22 100 32" stroke="#7a4932" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>第 1 節「耶和華是我的牧者，我必不致缺乏」，加上申命記 8:18
+        說「得貨財的力量」是神賜的——你今天把哪一份對缺乏的恐懼交給大牧者？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：申 8:18；箴 10:22；詩 34:9–10；詩 37:3–5, 25</div>
+    </div>
+
+    <div class="angle-card" style="margin-bottom: 0;">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 3｜先求神國：耶和華以勒，在基督裡使你充足</h3>
+        <span class="angle-card-ref">📖 路加福音 5:1–11</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 像彼得一樣整夜勞苦卻一無所獲嗎？打開這段，看看當彼得願意把船借給耶穌、照祂的話下網時發生了什麼事。</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#f2f4f7"/><ellipse cx="80" cy="58" rx="34" ry="22" fill="#d9e6e2" stroke="#4a6b56" stroke-width="2" stroke-dasharray="4 3"/><ellipse cx="72" cy="54" rx="9" ry="4" fill="#b55a38"/><ellipse cx="88" cy="62" rx="9" ry="4" fill="#a17426"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>同樣一片海、同一條船，為什麼「依從祢的話」結果完全不同？你工作或財務上最需要聽見耶穌的那句話是什麼？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：創 22:14；腓 4:19</div>
+    </div>
+  </div>
+
+  <!-- 04 財富 角度展開 2/2 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">04 財富 · 回家選讀引導（2/2）</span>
+      <span class="check-done">先打開聖經讀完，再看引導</span>
+    </div>
+
+    <div class="angle-card">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 4｜給出循環：你們要給人，就必有給你們的</h3>
+        <span class="angle-card-ref">📖 哥林多後書 9:6–15</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 越怕不夠用就越抓得緊，結果手裡反而空空的？打開這段，看看神國度裡「撒種與收成」的法則。</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fdf8eb"/><circle cx="80" cy="55" r="26" fill="none" stroke="#4a6b56" stroke-width="2.5" stroke-dasharray="6 4"/><path d="M80 72 L80 42" stroke="#a17426" stroke-width="2.5"/><ellipse cx="75" cy="48" rx="5" ry="3" fill="#d4a346"/><ellipse cx="85" cy="54" rx="5" ry="3" fill="#d4a346"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>第 8 節說「神能將各樣的恩惠多多地加給你們，使你們凡事常常充足」——你願意用歡喜而不是勉強的心，練習信任神的這個循環嗎？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：路 6:38；瑪 3:10–12；箴 11:24–25；徒 4:32–35</div>
+    </div>
+
+    <div class="angle-card">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 5｜話語亨通：晝夜思想神的話，凡所做的盡都順利</h3>
+        <span class="angle-card-ref">📖 詩篇 1:1–6</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 為什麼有的人像沙漠裡的草一吹就乾，有的人卻像栽在溪水旁的樹？打開詩篇第一篇看看秘密在哪裡。</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#f0f5f1"/><path d="M16 88 Q80 78 144 88" stroke="#6ca6cd" stroke-width="5" fill="none"/><line x1="80" y1="84" x2="80" y2="48" stroke="#7a4932" stroke-width="4"/><circle cx="80" cy="38" r="20" fill="#6b9e78"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>第 2–3 節說「惟喜愛耶和華的律法，晝夜思想……凡他所做的盡都順利」——把根扎在神的話語上，帶給你什麼踏實感？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：書 1:8；申 28:1–14</div>
+    </div>
+
+    <div class="angle-card" style="margin-bottom: 0;">
+      <div class="angle-card-head">
+        <h3 class="angle-card-title">☐ 角度 6｜智慧管家：不靠貪婪焦慮，在基督裡凡事都能做</h3>
+        <span class="angle-card-ref">📖 提摩太前書 6:6–19</span>
+      </div>
+      <div class="scene-row"><div class="angle-chat">💬 錢很棒，但錢也很容易變成主人的主人。打開這段，看看神怎麼教我們享受供應，卻不被錢捆綁。</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fcf4ef"/><circle cx="80" cy="30" r="13" fill="#f7e1a0" stroke="#a17426" stroke-width="1.5"/><line x1="80" y1="48" x2="80" y2="88" stroke="#7a4932" stroke-width="2.5"/><line x1="56" y1="88" x2="104" y2="88" stroke="#7a4932" stroke-width="3"/><circle cx="116" cy="76" r="8" fill="#d4a346"/></svg></div>
+      <div class="angle-q"><strong>🔍 看見了什麼：</strong>第 17 節說不要倚靠無定的錢財，「只要倚靠那厚賜百物給我們享受的神」——這句話怎麼調整你跟金錢的關係？</div>
+      <div class="angle-write">📖 聖靈透過這段對我說：</div>
+      <div class="angle-more">補充參考：腓 4:11–13；箴 3:9–10</div>
     </div>
   </div>
 
@@ -754,7 +1196,8 @@
 
     <div class="chat-bubble">
       <span class="chat-label">💬 最後想對你說的話</span>
-      有時候你照著神的話禱告領受了，但關係、身體或財務過了一兩週還沒立刻看見改變，魔鬼最容易這時候來問你：「你看，沒用吧？」請記得：<strong>果子已經在靈裡成就了，我們行事為人是憑著信心，不是憑著眼見</strong>（林後 5:7；加 6:9）。而且解決問題只是起點，這一生最美的是繼續認識耶穌！
+      有時候你照著神的話禱告領受了，但關係、身體或財務過了一兩週還沒立刻看見改變，魔鬼最容易這時候來問你：「你看，沒用吧？」請記得：<strong>果子已經在靈裡成就了，我們行事為人是憑著信心，不是憑著眼見</strong>（林後
+      5:7；加 6:9）。而且解決問題只是起點，這一生最美的是繼續認識耶穌！
     </div>
 
     <div class="bible-box">
@@ -765,10 +1208,26 @@
       <p class="bible-tip">看保羅走過一切之後，他這一生最看重、最想得著的是什麼？</p>
     </div>
 
+    <svg viewBox="0 0 600 92" xmlns="http://www.w3.org/2000/svg">
+      <rect x="15" y="16" width="155" height="60" rx="10" fill="#f2f4f7" stroke="#cfd6e0"/>
+      <text x="92" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4f5866">忘記背後</text>
+      <text x="92" y="59" text-anchor="middle" font-size="9" fill="#6c645b">舊人・過去已隨十架結束</text>
+      <path d="M176 46 L216 46" stroke="#b55a38" stroke-width="2.5"/>
+      <polygon points="216,41 226,46 216,51" fill="#b55a38"/>
+      <rect x="232" y="16" width="165" height="60" rx="10" fill="#fcf4ef" stroke="#e6d5cb"/>
+      <text x="314" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b55a38">努力面前</text>
+      <text x="314" y="59" text-anchor="middle" font-size="9" fill="#6c645b">曉得祂復活的大能（腓 3:10）</text>
+      <path d="M403 46 L443 46" stroke="#4a6b56" stroke-width="2.5"/>
+      <polygon points="443,41 453,46 443,51" fill="#4a6b56"/>
+      <rect x="459" y="16" width="126" height="60" rx="10" fill="#f0f5f1" stroke="#c5d9cb"/>
+      <text x="522" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4a6b56">標竿：基督</text>
+      <text x="522" y="59" text-anchor="middle" font-size="9" fill="#5b665e">一生追求・認識・活出</text>
+    </svg>
+
     <div class="talk-title">🔍 我們在剛剛的經文裡看到了什麼？</div>
     <ol class="talk-list">
-      <li>第 8 節保羅說「我以認識我主基督耶穌為至寶」——經歷過神的愛與翻轉之後，你現在最想繼續認識耶穌的哪一方面？</li>
-      <li>第 13–14 節說「忘記背後，努力面前的，向著標竿直跑」——接下來在日常生活中，你想如何繼續跟這位住在你裡面的基督同行？</li>
+      <li>第 8 節保羅說「我以認識我主基督耶穌為至寶」，第 10 節說「<strong>使我認識基督，曉得祂復活的大能</strong>」——經歷過神的愛與翻轉之後，你現在最想在這一生繼續認識復活基督的哪一方面？</li>
+      <li>第 13–14 節說「忘記背後，努力面前的，向著標竿直跑」——接下來在日常生活中，你想如何繼續跟這位復活、住在你裡面的基督同行？</li>
     </ol>
 
     <div class="pray-box">
@@ -792,4 +1251,5 @@
   </div>
 
 </body>
+
 </html>

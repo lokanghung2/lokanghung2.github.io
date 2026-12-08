@@ -23,6 +23,11 @@
       box-sizing: border-box;
     }
 
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
     body {
       margin: 0;
       padding: 28px 16px 60px;
@@ -86,7 +91,8 @@
     }
 
     .sheet {
-      width: 210mm;
+      width: 100%;
+      max-width: 210mm;
       min-height: 297mm;
       margin: 0 auto 26px;
       background: #fff;
@@ -186,6 +192,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-bottom: 4px;
     }
 
@@ -345,6 +353,44 @@
       break-before: page;
     }
 
+    @media screen and (max-width: 640px) {
+      body {
+        padding: 12px 10px 36px;
+        font-size: 15px;
+        line-height: 1.75;
+      }
+
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .btn-print {
+        width: 100%;
+        text-align: center;
+      }
+
+      .sheet {
+        padding: 18px 16px;
+        min-height: auto;
+        margin-bottom: 14px;
+      }
+
+      .top-bar {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      h1.doc-title {
+        font-size: 22px;
+      }
+
+      h1.lesson-title {
+        font-size: 20px;
+      }
+    }
+
     @page {
       size: A4 portrait;
       margin: 16mm 18mm;
@@ -490,11 +536,11 @@
       <span class="check-done">☐ 今天一起讀完了</span>
     </div>
 
-    <h1 class="lesson-title">03｜現在透過耶穌解決了：除滅魔鬼的作為</h1>
+    <h1 class="lesson-title">03｜十架解決過去，復活帶出今天的新生命！</h1>
 
     <div class="chat-bubble">
       <span class="chat-label">💬 先聊聊</span>
-      既然一切敗壞和痛苦都是從起初的魔鬼來的，那耶穌上十字架，只是為了做一個「愛心榜樣」嗎？不是的——祂是去跟魔鬼徹底算總帳，並且把我們合法地「搬家」到愛子的國度！
+      很多人只停在十字架——十字架確實解決了過去（塗抹罪債、舊人結束），但若沒有<strong>復活</strong>，人就只是回到零點！耶穌從死裡復活，才真正啟動了今天勝過魔鬼與死亡的大能大力。
     </div>
 
     <div class="bible-box">
@@ -502,24 +548,23 @@
         <span class="step-tag">📖 一起打開聖經（連貫讀完，不跳節）</span>
         <span class="bible-ref">歌羅西書 2:6–15</span>
       </div>
-      <p class="bible-tip">特別留意第 13–15 節：神在十字架上對「罪債」和「執政掌權的（魔鬼）」做了什麼？</p>
+      <p class="bible-tip">留意第 12–15 節：除了罪債釘在十字架上，神還藉著「叫祂從死裡復活」把什麼生命給了你？</p>
     </div>
 
     <svg viewBox="0 0 600 105" xmlns="http://www.w3.org/2000/svg">
-      <path d="M10 85 L180 85 L180 42 L10 42 Z" fill="#f2f4f7" stroke="#cfd6e0" stroke-width="1.5"/>
-      <text x="95" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#4f5866">黑暗權勢（罪債・控告）</text>
-      <!-- 十字架橋樑 -->
-      <rect x="180" y="42" width="240" height="10" fill="#b55a38" rx="3"/>
+      <path d="M10 85 L175 85 L175 42 L10 42 Z" fill="#f2f4f7" stroke="#cfd6e0" stroke-width="1.5"/>
+      <text x="92" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4f5866">黑暗權勢（罪債・死亡）</text>
+      <rect x="175" y="42" width="250" height="10" fill="#b55a38" rx="3"/>
       <rect x="294" y="10" width="12" height="75" fill="#b55a38" rx="3"/>
-      <text x="300" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b55a38">十字架搬遷（約一 3:8；西 1:13）</text>
-      <path d="M420 85 L590 85 L590 42 L420 42 Z" fill="#f0f5f1" stroke="#c5d9cb" stroke-width="1.5"/>
-      <text x="505" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6b56">愛子國度（除滅魔鬼作為）</text>
+      <text x="300" y="96" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b55a38">十架解決過去 → 復活啟動今天！</text>
+      <path d="M425 85 L590 85 L590 42 L425 42 Z" fill="#f0f5f1" stroke="#c5d9cb" stroke-width="1.5"/>
+      <text x="507" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4a6b56">復活新生命（愛子國度）</text>
     </svg>
 
     <div class="talk-title">🔍 我們在剛剛的經文裡看到了什麼？</div>
     <ol class="talk-list">
-      <li>第 14 節說神「塗抹了在律例上所寫攻擊我們、有礙於我們的字據，把它撤去，釘在十字架上」——你過去的罪帳還存在嗎？</li>
-      <li>第 15 節說神「既將一切執政的、掌權的擄來，明顯給眾人看，就仗著十字架誇勝」——魔鬼還有權柄合法控告或轄制你嗎？</li>
+      <li>第 14–15 節說罪債塗抹並釘在十架上、擄了執政掌權的；第 12 節更說我們「<strong>與祂一同復活</strong>」——十架清掉了過去，復活帶給今天的你什麼力量？</li>
+      <li>保羅說「若基督沒有復活，你們所信的便是枉然」（林前 15:14）——知道今天住在你裡面的不是死去的歷史人物，而是<strong>已經復活的主</strong>，這對你面對困難有什麼不同？</li>
     </ol>
 
     <div class="pray-box"><div class="pray-title">🙏 拿著剛剛的經文，直接對神說</div><p class="pray-text">從剛剛讀的聖經裡挑出最摸著你的一節，把名字換成自己，直接拿那句話跟神說；再安靜 1 分鐘，讓聖靈把亮光吹進你心裡。</p></div>
@@ -530,7 +575,8 @@
       <strong>🏠 回家延伸閱讀：</strong><br />
       • 約翰一書 3:8（除滅魔鬼的作為）<br />
       • 歌羅西書 1:13–14（遷到愛子國裡）<br />
-      • 哥林多後書 5:17–21 ／ 希伯來書 2:14–15
+      • 哥林多後書 5:17–21 ／ 希伯來書 2:14–15<br />
+      • 以弗所書 1:19–20（使祂從死裡復活的大能大力）｜哥林多前書 15:14–20
     </div>
   </div>
 
@@ -586,7 +632,7 @@
 
     <div class="chat-bubble">
       <span class="chat-label">💬 先聊聊</span>
-      我們常聽說「受洗」，很多人以為那只是加入教會的儀式。其實聖經說受洗是生命結構的真實大手術——人的「靈、魂、體」三個層次，就在這一刻重新接通了神！
+      我們常聽說「受洗」，很多人以為那只是加入教會的儀式。其實聖經說受洗是生命結構的真實大手術——不只是舊人與基督同死，更是<strong>與基督一同復活</strong>，你的「靈、魂、體」就在這一刻重新接通復活的生命！
     </div>
 
     <div class="bible-box">
@@ -681,7 +727,7 @@
     <ol class="talk-list">
       <li>聖靈住在哪裡？（第 17 節：常與你們同在，也要在你們裡面）祂來要做哪兩件事？（第 26 節：提醒、教導）</li>
       <li>我們只能藉著耶穌到父那裡，且可以「坦然無懼」（來 4:16）——下次覺得自己不夠好不敢禱告時，這句話怎麼幫你？</li>
-      <li>話語是父神的吹氣，聖靈是話語的吹氣。論到醫治或任何運行時，你知道可以直接相信哪一位在你身上運行嗎？</li>
+      <li>話語是父神的吹氣，聖靈是話語的吹氣。聖經特別稱聖靈為「叫耶穌從死裡復活者的靈」（羅 8:11），論到醫治或翻轉時，你知道可以直接相信這股復活大能在你身上運行嗎？</li>
     </ol>
 
     <div class="pray-box"><div class="pray-title">🙏 拿著剛剛的經文，直接對神說</div><p class="pray-text">從剛剛讀的聖經裡挑出最摸著你的一節，把名字換成自己，直接拿那句話跟神說；再安靜 1 分鐘，讓聖靈把亮光吹進你心裡。</p></div>
@@ -707,7 +753,7 @@
 
     <div class="chat-bubble">
       <span class="chat-label">💬 先聊聊</span>
-      當神住在你的靈裡之後，你的人生發生了一個超棒的「位置交換」：一方面基督住進你裡面替你活，另一方面天父把你放進基督裡看待你——從此你不再是孤兒與奴僕，而是神的兒子！
+      當神住在你的靈裡之後，你的人生發生了一個超棒的「位置交換」：住在你裡面的，是已經<strong>從死裡復活、勝過一切的基督</strong>，天父也把你放進基督裡看待你——從此你不再是孤兒與奴僕，而是神的兒子！
     </div>
 
     <div class="bible-box">

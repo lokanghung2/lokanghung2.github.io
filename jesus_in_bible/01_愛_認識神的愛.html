@@ -21,6 +21,11 @@
       box-sizing: border-box;
     }
 
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
     body {
       margin: 0;
       padding: 28px 16px 60px;
@@ -84,7 +89,8 @@
     }
 
     .sheet {
-      width: 210mm;
+      width: 100%;
+      max-width: 210mm;
       min-height: 297mm;
       margin: 0 auto 26px;
       background: #fff;
@@ -242,7 +248,8 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 6px 10px;
       margin-bottom: 7px;
     }
 
@@ -325,6 +332,64 @@
     .pair-break {
       page-break-after: always;
       break-after: page;
+    }
+
+    @media screen and (max-width: 640px) {
+      body {
+        padding: 12px 10px 36px;
+        font-size: 15px;
+        line-height: 1.75;
+      }
+
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .btn-print {
+        width: 100%;
+        text-align: center;
+      }
+
+      .sheet {
+        padding: 18px 16px;
+        min-height: auto;
+        margin-bottom: 14px;
+      }
+
+      .top-bar {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      h1.doc-title {
+        font-size: 22px;
+      }
+
+      .diagram {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .diag-arrow {
+        transform: rotate(90deg);
+        display: inline-block;
+        margin: 0 auto;
+      }
+
+      .scene-row {
+        grid-template-columns: 1fr;
+      }
+
+      .scene-row svg {
+        width: 150px;
+        margin: 4px auto 0;
+      }
+
+      .unit-ref {
+        white-space: normal;
+      }
     }
 
     @page {
