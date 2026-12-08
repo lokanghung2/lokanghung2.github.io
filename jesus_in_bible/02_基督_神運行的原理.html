@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jesus in Bible — 在聖經中認識耶穌｜第二階段：基督</title>
+  <style>
+    :root {
+      --ink: #2b2723;
+      --muted: #6c645b;
+      --terracotta: #b55a38;
+      --terracotta-soft: #fcf4ef;
+      --sage: #4a6b56;
+      --sage-soft: #f0f5f1;
+      --amber: #a17426;
+      --amber-soft: #fdf8eb;
+      --slate: #4f5866;
+      --slate-soft: #f2f4f7;
+      --line: #e5ded5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 16px 60px;
+      background: #efece6;
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 10.2pt;
+      line-height: 1.78;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 9.2pt;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .nav-links a:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    .nav-links a.active {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .btn-print {
+      background: var(--terracotta);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 9pt;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 26px;
+      background: #fff;
+      padding: 18mm 20mm;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px dashed var(--line);
+    }
+
+    .stage-pill {
+      display: inline-block;
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      font-size: 8.8pt;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .check-done {
+      font-size: 9pt;
+      color: var(--muted);
+    }
+
+    h1.doc-title {
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: 20pt;
+      margin: 0 0 6px;
+    }
+
+    .doc-sub {
+      color: var(--muted);
+      font-size: 9.6pt;
+      margin: 0 0 16px;
+    }
+
+    .mystery-card {
+      background: var(--terracotta-soft);
+      border-left: 4px solid var(--terracotta);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .mystery-title {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: var(--terracotta);
+      margin-bottom: 5px;
+    }
+
+    .mystery-quote {
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: 10pt;
+      line-height: 1.85;
+      margin: 0 0 6px;
+    }
+
+    h1.lesson-title {
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: 17pt;
+      margin: 0 0 10px;
+    }
+
+    .chat-bubble {
+      background: var(--amber-soft);
+      border-radius: 12px 12px 12px 2px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 9.7pt;
+      color: #463b26;
+    }
+
+    .chat-label {
+      font-weight: 700;
+      color: var(--amber);
+      font-size: 8.8pt;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .bible-box {
+      border: 1.5px solid #e6d5cb;
+      background: #fffcfa;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .bible-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .step-tag {
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .bible-ref {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
+    .bible-tip {
+      font-size: 9.2pt;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* 圖解共用 */
+    .diagram {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 12px;
+      text-align: center;
+    }
+
+    .diagram-two {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0 12px;
+      text-align: center;
+    }
+
+    .diag-node {
+      background: #f9f7f4;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 8px;
+    }
+
+    .diag-node.dark {
+      background: var(--slate-soft);
+      border-color: #cfd6e0;
+    }
+
+    .diag-node.light {
+      background: var(--sage-soft);
+      border-color: #c5d9cb;
+    }
+
+    .diag-node strong {
+      display: block;
+      color: var(--terracotta);
+      font-size: 10pt;
+      margin-bottom: 2px;
+    }
+
+    .diag-node.dark strong { color: var(--slate); }
+    .diag-node.light strong { color: var(--sage); }
+
+    .diag-node span {
+      font-size: 8.5pt;
+      color: var(--muted);
+      display: block;
+      line-height: 1.45;
+    }
+
+    .diag-arrow {
+      font-size: 13pt;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .talk-title {
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: var(--sage);
+      margin: 8px 0 4px;
+    }
+
+    .talk-list {
+      margin: 0 0 12px;
+      padding-left: 20px;
+      font-size: 9.6pt;
+    }
+
+    .talk-list li {
+      margin-bottom: 4px;
+    }
+
+    .pray-box {
+      background: var(--sage-soft);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+
+    .pray-title {
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: var(--sage);
+      margin-bottom: 3px;
+    }
+
+    .pray-text {
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: 9.8pt;
+      color: #2c3e33;
+      margin: 0;
+    }
+
+    .note-box {
+      border: 1px dashed #cfc6ba;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+    }
+
+    .note-label {
+      font-size: 8.6pt;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .note-line {
+      border-bottom: 1px solid #e7e1d8;
+      height: 20px;
+    }
+
+    .extra-ref {
+      font-size: 8.6pt;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      line-height: 1.65;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 8px 0 12px;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 16mm 18mm;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+        margin: 0;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .sheet {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar no-print">
+    <nav class="nav-links">
+      <a href="00_Jesus_in_Bible_在聖經中認識耶穌.html">00 引言</a>
+      <a href="01_愛_認識神的愛.html">01 愛</a>
+      <a href="02_基督_神運行的原理.html" class="active">02 基督</a>
+      <a href="03_果子_超自然翻轉人生.html">03 果子</a>
+    </nav>
+    <button class="btn-print" onclick="window.print()">列印 / 存為 A4 PDF</button>
+  </div>
+
+  <!-- 序言 + 01 -->
+  <div class="sheet">
+    <div class="top-bar">
+      <span class="stage-pill">第二階段：基督 · 總綱與第 01 課</span>
+      <span class="check-done">☐ 9 課照順序走，一課不跳過</span>
+    </div>
+
+    <h1 class="doc-title">第二階段：基督 — 神運行的原理</h1>
+    <p class="doc-sub">先看懂基督徒一生的藍圖，再一課一課打開聖經，看神如何在我們裡面運行。</p>
+
+    <div class="mystery-card">
+      <div class="mystery-title">✨ 總綱序言：敬虔的奧秘 × 除滅魔鬼的作為</div>
+      <p class="mystery-quote">「大哉，敬虔的奧祕！無人不以為然：就是<strong>神在肉身顯現</strong>，被聖靈稱義，被天使看見，被傳於外邦，被世人信服，被接在榮耀裡。」（提摩太前書 3:16）<br />「<strong>神的兒子顯現出來，為要除滅魔鬼的作為。</strong>」（約翰一書 3:8）</p>
+      <p style="margin:0; font-size:9.3pt; color:var(--muted);">從起初因撒但魔鬼才有敗壞和痛苦，現在透過耶穌解決了。基督徒的一生，就是讓神在你的肉身裡顯現，除滅魔鬼一切作為！</p>
+    </div>
+
+    <h1 class="lesson-title">01｜耶穌就是神自己：敬虔奧秘的原型</h1>
+
+    <div class="chat-bubble">
+      <span class="chat-label">💬 先聊聊</span>
+      很多人以為耶穌只是一位很善良的宗教老師或道德榜樣，但聖經說祂就是那位創造宇宙的神親自穿上肉身，把天父的樣子活在人眼前——而且祂在地上的樣子，就是神要在我們身上活出的原型。
+    </div>
+
+    <div class="bible-box">
+      <div class="bible-head">
+        <span class="step-tag">📖 一起打開聖經（連貫讀完，不跳節）</span>
+        <span class="bible-ref">約翰福音 14:1–14</span>
+      </div>
+      <p class="bible-tip">輪流讀這 14 節，留意第 9 節耶穌怎麼回答「把父顯給我們看」。</p>
+    </div>
+
+    <div class="talk-title">🔍 我們在剛剛的經文裡看到了什麼？</div>
+    <ol class="talk-list">
+      <li>第 9 節說「人看見了我，就是看見了父」——想知道天父怎麼對待生病、軟弱的人，看耶穌在地上做的事就知道，這給你什麼安全感？</li>
+      <li>第 10 節說「是住在我裡面的父做祂自己的事」——耶穌在地上一樣有肉身，祂是靠自己硬撐，還是靠住在裡面的父神？</li>
+    </ol>
+
+    <div class="pray-box"><div class="pray-title">🙏 拿著剛剛的經文，直接對神說</div><p class="pray-text">從剛剛讀的聖經裡挑出最摸著你的一節，把名字換成自己，直接拿那句話跟神說；再安靜 1 分鐘，讓聖靈把亮光吹進你心裡。</p></div>
+
+    <div class="note-box"><div class="note-label">📖 親手抄寫今天聖經對我說的那句話，或聖靈給我的啟示：</div><div class="note-line"></div><div class="note-line"></div><div class="note-line"></div></div>
+
+    <div class="extra-ref">
+      <strong>🏠 回家延伸閱讀：</strong><br />
+      • 約翰福音 1:1–18（太初有道，道就是神）<br />
+      • 以賽亞書 53:1–12（幾百年前對耶穌的預言）
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">第二階段：基督 · 第 02 課</span>
+      <span class="check-done">☐ 今天一起讀完了</span>
+    </div>
+
+    <h1 class="lesson-title">02｜二元世界：不是基督，就是魔鬼</h1>
+
+    <div class="chat-bubble">
+      <span class="chat-label">💬 先聊聊</span>
+      我們常以為「我不信耶穌、也不拜魔鬼，我只是靠自己過日子」，是安全的中立區。但聖經怎麼看？為什麼人靠自己撐久了，最後總是陷入無力、痛苦和灰心？
+    </div>
+
+    <div class="bible-box">
+      <div class="bible-head">
+        <span class="step-tag">📖 一起打開聖經（連貫讀完，不跳節）</span>
+        <span class="bible-ref">創世記 3:1–19</span>
+      </div>
+      <p class="bible-tip">從頭讀到第 19 節，看人類第一件痛苦、羞愧與咒詛是怎麼進來的。</p>
+    </div>
+
+    <svg viewBox="0 0 600 105" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="245" height="85" rx="10" fill="#f2f4f7" stroke="#cfd6e0" stroke-width="1.5"/>
+      <text x="132" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#4f5866">撒但／黑暗權勢（斷電）</text>
+      <text x="132" y="54" text-anchor="middle" font-size="10" fill="#6c645b">起初蛇一進來，就帶來</text>
+      <text x="132" y="72" text-anchor="middle" font-size="10" fill="#6c645b">罪、死、羞愧與一切痛苦</text>
+      <line x1="275" y1="15" x2="275" y2="90" stroke="#b55a38" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="300" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#b55a38">無中立區</text>
+      <line x1="325" y1="15" x2="325" y2="90" stroke="#b55a38" stroke-width="2" stroke-dasharray="4 3"/>
+      <rect x="345" y="10" width="245" height="85" rx="10" fill="#f0f5f1" stroke="#c5d9cb" stroke-width="1.5"/>
+      <text x="467" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#4a6b56">基督／愛子的國度（通電）</text>
+      <text x="467" y="54" text-anchor="middle" font-size="10" fill="#5b665e">神的同在、生命與平安</text>
+      <text x="467" y="72" text-anchor="middle" font-size="10" fill="#5b665e">「不與我相合的，就是敵我的」</text>
+    </svg>
+
+    <div class="talk-title">🔍 我們在剛剛的經文裡看到了什麼？</div>
+    <ol class="talk-list">
+      <li>原本伊甸園沒有任何痛苦，直到誰進來之後，躲藏、互相推卸、身體勞苦與死亡才出現？</li>
+      <li>神說「吃的日子必定死」，為什麼他們當下身體沒倒下，靈裡卻已經與神斷線了？（就像拔掉插頭的電器，再怎麼努力擦亮都不會動。）</li>
+    </ol>
+
+    <div class="pray-box"><div class="pray-title">🙏 拿著剛剛的經文，直接對神說</div><p class="pray-text">從剛剛讀的聖經裡挑出最摸著你的一節，把名字換成自己，直接拿那句話跟神說；再安靜 1 分鐘，讓聖靈把亮光吹進你心裡。</p></div>
+
+    <div class="note-box"><div class="note-label">📖 親手抄寫今天聖經對我說的那句話，或聖靈給我的啟示：</div><div class="note-line"></div><div class="note-line"></div><div class="note-line"></div></div>
+
+    <div class="extra-ref">
+      <strong>🏠 回家延伸閱讀：</strong><br />
+      • 約翰一書 5:19（全世界都臥在那惡者手下）<br />
+      • 羅馬書 5:12–21, 6:23（罪的工價乃是死）
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">第二階段：基督 · 第 03 課</span>
+      <span class="check-done">☐ 今天一起讀完了</span>
+    </div>
+
+    <h1 class="lesson-title">03｜現在透過耶穌解決了：除滅魔鬼的作為</h1>
+
+    <div class="chat-bubble">
+      <span class="chat-label">💬 先聊聊</span>
+      既然一切敗壞和痛苦都是從起初的魔鬼來的，那耶穌上十字架，只是為了做一個「愛心榜樣」嗎？不是的——祂是去跟魔鬼徹底算總帳，並且把我們合法地「搬家」到愛子的國度！
+    </div>
+
+    <div class="bible-box">
+      <div class="bible-head">
+        <span class="step-tag">📖 一起打開聖經（連貫讀完，不跳節）</span>
+        <span class="bible-ref">歌羅西書 2:6–15</span>
+      </div>
+      <p class="bible-tip">特別留意第 13–15 節：神在十字架上對「罪債」和「執政掌權的（魔鬼）」做了什麼？</p>
+    </div>
+
+    <svg viewBox="0 0 600 105" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 85 L180 85 L180 42 L10 42 Z" fill="#f2f4f7" stroke="#cfd6e0" stroke-width="1.5"/>
+      <text x="95" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#4f5866">黑暗權勢（罪債・控告）</text>
+      <!-- 十字架橋樑 -->
+      <rect x="180" y="42" width="240" height="10" fill="#b55a38" rx="3"/>
+      <rect x="294" y="10" width="12" height="75" fill="#b55a38" rx="3"/>
+      <text x="300" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b55a38">十字架搬遷（約一 3:8；西 1:13）</text>
+      <path d="M420 85 L590 85 L590 42 L420 42 Z" fill="#f0f5f1" stroke="#c5d9cb" stroke-width="1.5"/>
+      <text x="505" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6b56">愛子國度（除滅魔鬼作為）</text>
+    </svg>
+
+    <div class="talk-title">🔍 我們在剛剛的經文裡看到了什麼？</div>
+    <ol class="talk-list">
+      <li>第 14 節說神「塗抹了在律例上所寫攻擊我們、有礙於我們的字據，把它撤去，釘在十字架上」——你過去的罪帳還存在嗎？</li>
+      <li>第 15 節說神「既將一切執政的、掌權的擄來，明顯給眾人看，就仗著十字架誇勝」——魔鬼還有權柄合法控告或轄制你嗎？</li>
+    </ol>
+
+    <div class="pray-box"><div class="pray-title">🙏 拿著剛剛的經文，直接對神說</div><p class="pray-text">從剛剛讀的聖經裡挑出最摸著你的一節，把名字換成自己，直接拿那句話跟神說；再安靜 1 分鐘，讓聖靈把亮光吹進你心裡。</p></div>
+
+    <div class="note-box"><div class="note-label">📖 親手抄寫今天聖經對我說的那句話，或聖靈給我的啟示：</div><div class="note-line"></div><div class="note-line"></div><div class="note-line"></div></div>
+
+    <div class="extra-ref">
+      <strong>🏠 回家延伸閱讀：</strong><br />
+      • 約翰一書 3:8（除滅魔鬼的作為）<br />
+      • 歌羅西書 1:13–14（遷到愛子國裡）<br />
+      • 哥林多後書 5:17–21 ／ 希伯來書 2:14–15
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">第二階段：基督 · 第 04 課</span>
+      <span class="check-done">☐ 今天一起讀完了</span>
+    </div>
+
+    <h1 class="lesson-title">04｜眼見為憑：耶穌與使徒的實際作為</h1>
+
+    <div class="chat-bubble">
+      <span class="chat-label">💬 先聊聊</span>
+      「除滅魔鬼的作為」不是只寫在書上的理論，耶穌在地上真的把趕鬼、醫病、供應、平靜風浪一件件做出來——而且祂升天後，連門徒也奉祂的名照樣做！今天我們一起看使徒行傳裡的一個現場。
+    </div>
+
+    <div class="bible-box">
+      <div class="bible-head">
+        <span class="step-tag">📖 一起打開聖經（連貫讀完，不跳節）</span>
+        <span class="bible-ref">使徒行傳 3:1–16</span>
+      </div>
+      <p class="bible-tip">看彼得在美門口怎麼醫好生來瘸腿的人，並留意第 12 與 16 節他怎麼解釋這件事為什麼會發生。</p>
+    </div>
+
+    <div class="talk-title">🔍 我們在剛剛的經文裡看到了什麼？</div>
+    <ol class="talk-list">
+      <li>第 6 節彼得說「金銀我都沒有，只把我所有的給你：我奉拿撒勒人耶穌基督的名，叫你起來行走」——彼得憑的是自己的力量，還是耶穌的名？</li>
+      <li>第 16 節彼得強調「因信祂的名，祂的名便叫你們所看見所認識的這人健壯了」——這跟耶穌說「信我的人也要做」（約 14:12）有什麼關聯？</li>
+    </ol>
+
+    <div class="pray-box"><div class="pray-title">🙏 拿著剛剛的經文，直接對神說</div><p class="pray-text">從剛剛讀的聖經裡挑出最摸著你的一節，把名字換成自己，直接拿那句話跟神說；再安靜 1 分鐘，讓聖靈把亮光吹進你心裡。</p></div>
+
+    <div class="note-box"><div class="note-label">📖 親手抄寫今天聖經對我說的那句話，或聖靈給我的啟示：</div><div class="note-line"></div><div class="note-line"></div><div class="note-line"></div></div>
+
+    <div class="extra-ref">
+      <strong>🏠 回家延伸閱讀｜福音書與使徒行傳「人生四方面」實證參考（可自己翻閱）：</strong><br />
+      • <strong>關係</strong>：撒該（路 19:1–10）、撒瑪利亞婦人（約 4:1–30）、被拿的婦人（約 8:1–11）、彼得與哥尼流（徒 10:1–48）<br />
+      • <strong>健康</strong>：醫好被壓制的人（徒 10:38；太 8:14–17）、血漏婦人（可 5:25–34）、38 年癱子（約 5:1–15）、屋頂癱子（可 2:1–12）、生來瞎眼（約 9:1–12）、掃羅復明（徒 9:10–18）、多加復活（徒 9:36–42）<br />
+      • <strong>個人情緒</strong>：格拉森清醒（可 5:1–20）、平靜風浪（可 4:35–41）、不要怕只要信（可 5:21–43）、賜平安（約 14:27）、監獄讚美（徒 16:22–34）<br />
+      • <strong>財富／供應</strong>：下網滿魚（路 5:1–11）、變水為酒（約 2:1–11）、五餅二魚（約 6:1–14）、魚口得銀（太 17:24–27）、沒有一個缺乏（徒 4:32–35）
+    </div>
+  </div>
+
+  <!-- 05 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">第二階段：基督 · 第 05 課</span>
+      <span class="check-done">☐ 今天一起讀完了</span>
+    </div>
+
+    <h1 class="lesson-title">05｜神如何與人同在？靈、魂、體與受洗的變化</h1>
+
+    <div class="chat-bubble">
+      <span class="chat-label">💬 先聊聊</span>
+      我們常聽說「受洗」，很多人以為那只是加入教會的儀式。其實聖經說受洗是生命結構的真實大手術——人的「靈、魂、體」三個層次，就在這一刻重新接通了神！
+    </div>
+
+    <div class="bible-box">
+      <div class="bible-head">
+        <span class="step-tag">📖 一起打開聖經（連貫讀完，不跳節）</span>
+        <span class="bible-ref">羅馬書 6:1–14</span>
+      </div>
+      <p class="bible-tip">留意第 3–11 節：受洗時「舊人」發生了什麼事？我們裡面現在變成什麼狀態？</p>
+    </div>
+
+    <svg viewBox="0 0 600 175" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="125" cy="87" r="78" fill="#faf8f5" stroke="#c8bfb4" stroke-width="2"/>
+      <circle cx="125" cy="87" r="53" fill="#fdf8eb" stroke="#d4b46a" stroke-width="2"/>
+      <circle cx="125" cy="87" r="28" fill="#f0f5f1" stroke="#4a6b56" stroke-width="2.5"/>
+      <circle cx="125" cy="87" r="9" fill="#b55a38"/>
+      <text x="125" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4a6b56">靈</text>
+      <text x="125" y="47" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a17426">魂</text>
+      <text x="125" y="21" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6c645b">體</text>
+      <line x1="153" y1="87" x2="245" y2="34" stroke="#4a6b56" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <line x1="178" y1="87" x2="245" y2="87" stroke="#a17426" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <line x1="203" y1="87" x2="245" y2="140" stroke="#8b8176" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <rect x="250" y="13" width="338" height="42" rx="8" fill="#f0f5f1" stroke="#c5d9cb"/>
+      <text x="264" y="31" font-size="11.5" font-weight="700" fill="#4a6b56">① 靈（總電源）：受洗被點活，神住在這裡</text>
+      <text x="264" y="47" font-size="10" fill="#5b665e">基督與聖靈直接住在靈裡，成為生命的源頭</text>
+      <rect x="250" y="66" width="338" height="42" rx="8" fill="#fdf8eb" stroke="#eadcc0"/>
+      <text x="264" y="84" font-size="11.5" font-weight="700" fill="#a17426">② 魂（心思・情感・意志）：對齊真理的通道</text>
+      <text x="264" y="100" font-size="10" fill="#6b5e42">拒絕魔鬼謊言，把想法對準神的話，水流就暢通</text>
+      <rect x="250" y="119" width="338" height="42" rx="8" fill="#faf8f5" stroke="#ddd5cb"/>
+      <text x="264" y="137" font-size="11.5" font-weight="700" fill="#2b2723">③ 體（肉身與日常行動）：活出敬虔的奧秘</text>
+      <text x="264" y="153" font-size="10" fill="#6c645b">生命從靈流進魂與體，在身體與生活中顯出神自己</text>
+    </svg>
+
+    <div class="talk-title">🔍 我們在剛剛的經文裡看到了什麼？</div>
+    <ol class="talk-list">
+      <li>把人想像成房子：「靈」是總電源，「魂」是想法情緒，「體」是外牆行動。第 4 節說藉著洗禮與基督同死、同復活，這對你的「靈」代表什麼？</li>
+      <li>第 11 節說「向罪也當看自己是死的；向神在基督耶穌裡，卻當看自己是活的」——你現在怎麼看自己裡面這個「被點活的靈」？</li>
+    </ol>
+
+    <div class="pray-box"><div class="pray-title">🙏 拿著剛剛的經文，直接對神說</div><p class="pray-text">從剛剛讀的聖經裡挑出最摸著你的一節，把名字換成自己，直接拿那句話跟神說；再安靜 1 分鐘，讓聖靈把亮光吹進你心裡。</p></div>
+
+    <div class="note-box"><div class="note-label">📖 親手抄寫今天聖經對我說的那句話，或聖靈給我的啟示：</div><div class="note-line"></div><div class="note-line"></div><div class="note-line"></div></div>
+
+    <div class="extra-ref">
+      <strong>🏠 回家延伸閱讀：</strong><br />
+      • 帖撒羅尼迦前書 5:23（靈與魂與身子）<br />
+      • 希伯來書 4:12（靈與魂的剖開）<br />
+      • 哥林多後書 5:17（新造的人）
+    </div>
+  </div>
+
+  <!-- 06 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">第二階段：基督 · 第 06 課</span>
+      <span class="check-done">☐ 今天一起讀完了</span>
+    </div>
+
+    <h1 class="lesson-title">06｜神說話、耶穌是話語、聖靈是氣息（三位一體）</h1>
+
+    <div class="chat-bubble">
+      <span class="chat-label">💬 先聊聊</span>
+      禱告時到底要跟天父、耶穌還是聖靈禱告？其實神是三位一體的同一位神，跟神禱告都是一樣的——但祂們有非常明確的分工，就像人開口說話一樣！
+    </div>
+
+    <div class="bible-box">
+      <div class="bible-head">
+        <span class="step-tag">📖 一起打開聖經（連貫讀完，不跳節）</span>
+        <span class="bible-ref">約翰福音 14:15–26</span>
+      </div>
+      <p class="bible-tip">輪流讀這 12 節，留意耶穌怎麼同時講到「父」、「我」和「保惠師（聖靈）」。</p>
+    </div>
+
+    <svg viewBox="0 0 600 108" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="95" cy="54" r="38" fill="#fdf8eb" stroke="#d4b46a" stroke-width="1.5"/>
+      <text x="95" y="49" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a17426">天父（源頭）</text>
+      <text x="95" y="66" text-anchor="middle" font-size="9.5" fill="#6b5e42">耶和華・神說話</text>
+      <path d="M140 54 L195 54" stroke="#b55a38" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="195,49 205,54 195,59" fill="#b55a38"/>
+      <rect x="210" y="18" width="160" height="72" rx="12" fill="#fcf4ef" stroke="#e6d5cb" stroke-width="1.5"/>
+      <text x="290" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b55a38">基督（話語）</text>
+      <text x="290" y="63" text-anchor="middle" font-size="9.5" fill="#6c645b">父神的解釋・中保</text>
+      <text x="290" y="78" text-anchor="middle" font-size="9" fill="#6c645b">道路、真理、生命</text>
+      <path d="M378 54 L433 54" stroke="#4a6b56" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="433,49 443,54 433,59" fill="#4a6b56"/>
+      <rect x="448" y="18" width="142" height="72" rx="12" fill="#f0f5f1" stroke="#c5d9cb" stroke-width="1.5"/>
+      <text x="519" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a6b56">聖靈（氣息）</text>
+      <text x="519" y="63" text-anchor="middle" font-size="9.5" fill="#5b665e">提醒・教導・幫助</text>
+      <text x="519" y="78" text-anchor="middle" font-size="9" fill="#5b665e">聖子的應用與運行</text>
+    </svg>
+
+    <div class="talk-title">🔍 我們在剛剛的經文裡看到了什麼？</div>
+    <ol class="talk-list">
+      <li>聖靈住在哪裡？（第 17 節：常與你們同在，也要在你們裡面）祂來要做哪兩件事？（第 26 節：提醒、教導）</li>
+      <li>我們只能藉著耶穌到父那裡，且可以「坦然無懼」（來 4:16）——下次覺得自己不夠好不敢禱告時，這句話怎麼幫你？</li>
+      <li>話語是父神的吹氣，聖靈是話語的吹氣。論到醫治或任何運行時，你知道可以直接相信哪一位在你身上運行嗎？</li>
+    </ol>
+
+    <div class="pray-box"><div class="pray-title">🙏 拿著剛剛的經文，直接對神說</div><p class="pray-text">從剛剛讀的聖經裡挑出最摸著你的一節，把名字換成自己，直接拿那句話跟神說；再安靜 1 分鐘，讓聖靈把亮光吹進你心裡。</p></div>
+
+    <div class="note-box"><div class="note-label">📖 親手抄寫今天聖經對我說的那句話，或聖靈給我的啟示：</div><div class="note-line"></div><div class="note-line"></div><div class="note-line"></div></div>
+
+    <div class="extra-ref">
+      <strong>🏠 回家延伸閱讀：</strong><br />
+      • 創世記 1:1–3（創世時的分工）<br />
+      • 希伯來書 4:14–16（坦然無懼）<br />
+      • 羅馬書 8:9–11（聖靈使必死的身體活過來）
+    </div>
+  </div>
+
+  <!-- 07 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">第二階段：基督 · 第 07 課</span>
+      <span class="check-done">☐ 今天一起讀完了</span>
+    </div>
+
+    <h1 class="lesson-title">07｜生命的位置交換：基督在我們裡面 × 我們在基督裡</h1>
+
+    <div class="chat-bubble">
+      <span class="chat-label">💬 先聊聊</span>
+      當神住在你的靈裡之後，你的人生發生了一個超棒的「位置交換」：一方面基督住進你裡面替你活，另一方面天父把你放進基督裡看待你——從此你不再是孤兒與奴僕，而是神的兒子！
+    </div>
+
+    <div class="bible-box">
+      <div class="bible-head">
+        <span class="step-tag">📖 一起打開聖經（連貫讀完，不跳節）</span>
+        <span class="bible-ref">以弗所書 1:3–14</span>
+      </div>
+      <p class="bible-tip">數數看這段經文出現了幾次「在基督裡／在祂裡面／在愛子裡」，看看神已經把什麼給了你。</p>
+    </div>
+
+    <svg viewBox="0 0 600 100" xmlns="http://www.w3.org/2000/svg">
+      <rect x="15" y="10" width="265" height="80" rx="12" fill="#fcf4ef" stroke="#e6d5cb" stroke-width="1.5"/>
+      <circle cx="147" cy="50" r="24" fill="#f0f5f1" stroke="#4a6b56" stroke-width="1.5"/>
+      <text x="147" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6b56">我</text>
+      <text x="147" y="24" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b55a38">我們在基督裡（天父看你＝看基督）</text>
+      <text x="147" y="84" text-anchor="middle" font-size="9" fill="#6c645b">義・兒女名分・一切福氣算在你頭上</text>
+
+      <rect x="320" y="10" width="265" height="80" rx="12" fill="#f0f5f1" stroke="#c5d9cb" stroke-width="1.5"/>
+      <circle cx="452" cy="50" r="24" fill="#fcf4ef" stroke="#b55a38" stroke-width="1.5"/>
+      <text x="452" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b55a38">基督</text>
+      <text x="452" y="24" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4a6b56">基督在我們裡面（從裡面替你活）</text>
+      <text x="452" y="84" text-anchor="middle" font-size="9" fill="#5b665e">力量・智慧・生命從靈裡湧流出來</text>
+    </svg>
+
+    <div class="talk-title">🔍 我們在剛剛的經文裡看到了什麼？</div>
+    <ol class="talk-list">
+      <li>第 3 節說神在基督裡「<strong>曾賜給</strong>我們天上各樣屬靈的福氣」——注意是已經賜下了，我們還需要靠表現去換取嗎？</li>
+      <li>第 5 節說神預定我們「藉著耶穌基督得兒子的名分」——這對你接下來在第三階段向天父領受果子有什麼關係？</li>
+    </ol>
+
+    <div class="pray-box"><div class="pray-title">🙏 拿著剛剛的經文，直接對神說</div><p class="pray-text">從剛剛讀的聖經裡挑出最摸著你的一節，把名字換成自己，直接拿那句話跟神說；再安靜 1 分鐘，讓聖靈把亮光吹進你心裡。</p></div>
+
+    <div class="note-box"><div class="note-label">📖 親手抄寫今天聖經對我說的那句話，或聖靈給我的啟示：</div><div class="note-line"></div><div class="note-line"></div><div class="note-line"></div></div>
+
+    <div class="extra-ref">
+      <strong>🏠 回家延伸閱讀：</strong><br />
+      • 加拉太書 2:20（基督在我裡面活著）<br />
+      • 歌羅西書 1:26–29（基督在你們心裡成了有榮耀的盼望）<br />
+      • 加拉太書 3:26（因信都是神的兒子）
+    </div>
+  </div>
+
+  <!-- 08 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">第二階段：基督 · 第 08 課</span>
+      <span class="check-done">☐ 今天一起讀完了</span>
+    </div>
+
+    <h1 class="lesson-title">08｜從靈流進魂與體：拒絕魔鬼謊言，更新你的「魂」</h1>
+
+    <div class="chat-bubble">
+      <span class="chat-label">💬 先聊聊</span>
+      既然基督已經住在靈裡、魔鬼也已經敗了，為什麼生活有時候還是卡在焦慮、自卑或老習慣裡？因為魔鬼最愛在我們的「魂（想法、情緒）」裡放謊言，把靈裡的生命水流堵住！
+    </div>
+
+    <div class="bible-box">
+      <div class="bible-head">
+        <span class="step-tag">📖 一起打開聖經（連貫讀完，不跳節）</span>
+        <span class="bible-ref">羅馬書 8:1–11</span>
+      </div>
+      <p class="bible-tip">留意第 5–6 節「隨從肉體 vs. 隨從聖靈」和「體貼肉體 vs. 體貼聖靈」的對比。</p>
+    </div>
+
+    <svg viewBox="0 0 600 95" xmlns="http://www.w3.org/2000/svg">
+      <rect x="15" y="12" width="160" height="70" rx="10" fill="#f0f5f1" stroke="#c5d9cb"/>
+      <text x="95" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6b56">靈（生命水流）</text>
+      <text x="95" y="60" text-anchor="middle" font-size="9.5" fill="#5b665e">基督與聖靈住在裡面</text>
+      <path d="M180 47 L225 47" stroke="#4a6b56" stroke-width="2.5"/>
+      <polygon points="225,42 235,47 225,52" fill="#4a6b56"/>
+      <rect x="240" y="12" width="155" height="70" rx="10" fill="#fdf8eb" stroke="#eadcc0"/>
+      <text x="317" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#a17426">魂（心思濾網）</text>
+      <text x="317" y="55" text-anchor="middle" font-size="9" fill="#6b5e42">✕ 拒絕魔鬼謊言</text>
+      <text x="317" y="70" text-anchor="middle" font-size="9" fill="#4a6b56">✓ 對齊神的話語</text>
+      <path d="M400 47 L445 47" stroke="#b55a38" stroke-width="2.5"/>
+      <polygon points="445,42 455,47 445,52" fill="#b55a38"/>
+      <rect x="460" y="12" width="125" height="70" rx="10" fill="#fcf4ef" stroke="#e6d5cb"/>
+      <text x="522" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#b55a38">體與生活</text>
+      <text x="522" y="60" text-anchor="middle" font-size="9.5" fill="#6c645b">生命平安湧流出來</text>
+    </svg>
+
+    <div class="talk-title">🔍 我們在剛剛的經文裡看到了什麼？</div>
+    <ol class="talk-list">
+      <li>思想也是二元的——第 6 節說「體貼肉體的就是死，體貼聖靈的乃是生命平安」。你腦袋裡最常出現哪些魔鬼的謊言或讓你自卑的舊想法？</li>
+      <li>當我們停止聽從那些謊言，把心思對齊神的話（體貼聖靈），第 11 節說連我們「必死的身體」都會發生什麼事？</li>
+    </ol>
+
+    <div class="pray-box"><div class="pray-title">🙏 拿著剛剛的經文，直接對神說</div><p class="pray-text">從剛剛讀的聖經裡挑出最摸著你的一節，把名字換成自己，直接拿那句話跟神說；再安靜 1 分鐘，讓聖靈把亮光吹進你心裡。</p></div>
+
+    <div class="note-box"><div class="note-label">📖 親手抄寫今天聖經對我說的那句話，或聖靈給我的啟示：</div><div class="note-line"></div><div class="note-line"></div><div class="note-line"></div></div>
+
+    <div class="extra-ref">
+      <strong>🏠 回家延伸閱讀：</strong><br />
+      • 羅馬書 12:1–2（心意更新而變化）<br />
+      • 加拉太書 5:16–25（順著聖靈而行）
+    </div>
+  </div>
+
+  <!-- 09 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">第二階段：基督 · 第 09 課（總結啟動）</span>
+      <span class="check-done">☐ 今天一起讀完了</span>
+    </div>
+
+    <h1 class="lesson-title">09｜超自然的鑰匙：只要相信真理，聖靈就運行神自己</h1>
+
+    <div class="chat-bubble">
+      <span class="chat-label">💬 先聊聊</span>
+      走到第二階段的最後一課，其實所有的原理可以濃縮成一句最簡單、也最超自然的話：聖經的真理就是神自己！神不要你靠自己用力演出改變，祂要你做的只有一件事——「相信」。
+    </div>
+
+    <div class="bible-box">
+      <div class="bible-head">
+        <span class="step-tag">📖 一起打開聖經（連貫讀完，不跳節）</span>
+        <span class="bible-ref">羅馬書 10:5–13</span>
+      </div>
+      <p class="bible-tip">留意第 8–10 節：這道（神的話）離我們有多遠？我們怎麼跟它配合？</p>
+    </div>
+
+    <svg viewBox="0 0 600 92" xmlns="http://www.w3.org/2000/svg">
+      <rect x="15" y="14" width="165" height="64" rx="10" fill="#fcf4ef" stroke="#e6d5cb"/>
+      <text x="97" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#b55a38">真理／神的話</text>
+      <text x="97" y="58" text-anchor="middle" font-size="9.2" fill="#6c645b">話語就是活的神自己</text>
+      <text x="198" y="51" text-anchor="middle" font-size="14" font-weight="700" fill="#b55a38">+</text>
+      <rect x="216" y="14" width="155" height="64" rx="10" fill="#fdf8eb" stroke="#eadcc0"/>
+      <text x="293" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#a17426">只要相信</text>
+      <text x="293" y="58" text-anchor="middle" font-size="9.2" fill="#6b5e42">心裡相信・口裡承認</text>
+      <path d="M376 46 L412 46" stroke="#4a6b56" stroke-width="2.5"/>
+      <polygon points="412,41 422,46 412,51" fill="#4a6b56"/>
+      <rect x="427" y="14" width="158" height="64" rx="10" fill="#f0f5f1" stroke="#c5d9cb"/>
+      <text x="506" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6b56">聖靈運行神自己</text>
+      <text x="506" y="58" text-anchor="middle" font-size="9.2" fill="#5b665e">超自然翻轉自然成就</text>
+    </svg>
+
+    <div class="talk-title">🔍 我們在剛剛的經文裡看到了什麼？</div>
+    <ol class="talk-list">
+      <li>第 8 節說「這道離你不遠，正在你口裡，在你心裡」——原來神的話不是高掛在天上等你去爬，而是只要心裡相信、口裡承認就啟動！</li>
+      <li>回到開頭的「敬虔的奧秘」：當你相信真理、聖靈就在裡面運行神自己時，你最期待神先在你人生的哪一方面（關係、健康、情緒、財富）顯現出來？</li>
+    </ol>
+
+    <div class="pray-box"><div class="pray-title">🙏 拿著剛剛的經文，直接對神說</div><p class="pray-text">從剛剛讀的聖經裡挑出最摸著你的一節，把名字換成自己，直接拿那句話跟神說；再安靜 1 分鐘，讓聖靈把亮光吹進你心裡。</p></div>
+
+    <div class="note-box"><div class="note-label">📖 親手抄寫今天聖經對我說的那句話，或聖靈給我的啟示：</div><div class="note-line"></div><div class="note-line"></div><div class="note-line"></div></div>
+
+    <div class="extra-ref">
+      <strong>🏠 回家延伸閱讀：</strong><br />
+      • 約翰福音 6:63（我對你們所說的話就是靈，就是生命）<br />
+      • 帖撒羅尼迦前書 2:13（這道運行在你們信主的人心中）<br />
+      • 提摩太前書 3:16（敬虔的奧秘）
+    </div>
+  </div>
+
+</body>
+</html>

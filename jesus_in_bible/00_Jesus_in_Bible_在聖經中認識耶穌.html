@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jesus in Bible — 在聖經中認識耶穌</title>
+  <style>
+    :root {
+      --ink: #2b2723;
+      --muted: #6c645b;
+      --terracotta: #b55a38;
+      --terracotta-soft: #fcf4ef;
+      --sage: #4a6b56;
+      --sage-soft: #f0f5f1;
+      --amber: #a17426;
+      --amber-soft: #fdf8eb;
+      --line: #e5ded5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 16px 60px;
+      background: #efece6;
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 10.3pt;
+      line-height: 1.78;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 9.2pt;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .nav-links a:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    .nav-links a.active {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .btn-print {
+      background: var(--terracotta);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 9pt;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 26px;
+      background: #fff;
+      padding: 18mm 20mm;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed var(--line);
+    }
+
+    .stage-pill {
+      display: inline-block;
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      font-size: 8.8pt;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    h1.doc-title {
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: 21pt;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+
+    .doc-sub {
+      color: var(--muted);
+      font-size: 10pt;
+      margin: 0 0 16px;
+    }
+
+    .truth-banner {
+      background: var(--terracotta-soft);
+      border-left: 4px solid var(--terracotta);
+      border-radius: 0 10px 10px 0;
+      padding: 11px 15px;
+      margin-bottom: 16px;
+    }
+
+    .truth-banner-title {
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+
+    .truth-banner p {
+      margin: 0 0 4px;
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: 10.2pt;
+    }
+
+    .truth-banner .note {
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 9.2pt;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    h2 {
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: 12.8pt;
+      color: var(--terracotta);
+      margin: 18px 0 8px;
+    }
+
+    .vision-quote {
+      background: #faf8f5;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 9.2pt;
+      line-height: 1.72;
+      color: #3d3731;
+      margin-bottom: 14px;
+    }
+
+    .vision-quote p {
+      margin: 0 0 6px;
+    }
+
+    .vision-quote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .belief-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .belief-card {
+      background: var(--amber-soft);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 9.4pt;
+    }
+
+    .belief-card strong {
+      display: block;
+      color: var(--amber);
+      margin-bottom: 3px;
+    }
+
+    /* 圖一：三階段進程圖 */
+    .diagram {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1.15fr;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 16px;
+      text-align: center;
+    }
+
+    .diag-node {
+      background: #fff;
+      border: 1.5px solid #e6d5cb;
+      border-radius: 10px;
+      padding: 10px 8px;
+    }
+
+    .diag-node.passive {
+      background: var(--sage-soft);
+      border-color: #c5d9cb;
+    }
+
+    .diag-badge {
+      display: inline-block;
+      font-size: 7.8pt;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      margin-bottom: 3px;
+    }
+
+    .diag-node.passive .diag-badge {
+      background: #dce9e0;
+      color: var(--sage);
+    }
+
+    .diag-node strong {
+      display: block;
+      font-family: "Noto Serif TC", serif;
+      font-size: 11.5pt;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .diag-node span {
+      font-size: 8.5pt;
+      color: var(--muted);
+      display: block;
+      line-height: 1.45;
+    }
+
+    .diag-arrow {
+      font-size: 14pt;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .rhythm-list {
+      margin: 6px 0 0;
+      padding-left: 20px;
+      font-size: 9.6pt;
+    }
+
+    .rhythm-list li {
+      margin-bottom: 4px;
+    }
+
+    .outline-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+
+    .outline-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .outline-head a {
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: 12pt;
+      font-weight: 700;
+      color: var(--terracotta);
+      text-decoration: none;
+    }
+
+    .outline-head a:hover {
+      text-decoration: underline;
+    }
+
+    .outline-tag {
+      font-size: 8.5pt;
+      color: var(--muted);
+      background: #faf8f5;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+
+    .outline-items {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 9.2pt;
+      color: #3d3731;
+      line-height: 1.65;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 16mm 18mm;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+        margin: 0;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .sheet {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar no-print">
+    <nav class="nav-links">
+      <a href="00_Jesus_in_Bible_在聖經中認識耶穌.html" class="active">00 引言</a>
+      <a href="01_愛_認識神的愛.html">01 愛</a>
+      <a href="02_基督_神運行的原理.html">02 基督</a>
+      <a href="03_果子_超自然翻轉人生.html">03 果子</a>
+    </nav>
+    <button class="btn-print" onclick="window.print()">列印 / 存為 A4 PDF</button>
+  </div>
+
+  <div class="sheet">
+    <div class="top-bar">
+      <span class="stage-pill">引言 · 給帶路人的預備</span>
+      <span style="font-size: 8.8pt; color: var(--muted);">不靠人撐著，把人引到神面前</span>
+    </div>
+
+    <h1 class="doc-title">Jesus in Bible — 在聖經中認識耶穌</h1>
+    <p class="doc-sub">教材只是輔助，最重要的是回到聖經，在話語中認識耶穌、深深經歷神。</p>
+
+    <div class="truth-banner">
+      <div class="truth-banner-title">✨ 為什麼回到聖經就能超自然翻轉？</div>
+      <p><strong>「因為神就是話語、就是道、就是靈、話話就是神、就是靈，是活的、是神、是神自已，我們只要相信、聖靈就運行，就只是在運行神自已。」</strong></p>
+      <p class="note">聖經的話不是普通的道理，而是活的神自己；只要相信，聖靈就在你裡面運行神自己，這就是超自然翻轉的源頭。</p>
+    </div>
+
+    <h2>📌 核心異象（原文保留）</h2>
+    <div class="vision-quote">
+      <p>我想要做一個讓人認識耶穌、信靠耶穌的陪讀內容，jesus_in_bible就是在聖經中遇見耶穌，為何會有這件事?就是因為我看太多事工與教會，做了很多事工，但都是靠人去撐著，而不是把人引到耶穌這邊，這導致了很多事工做了也白作，比如弱勢關懷，基督徒很有愛心，很願意幫忙，但都是建立在人的感動基礎上，弱勢的對象一定是跟我們不同頻的，這也導致很多基督徒幫忙卻看不到對方改變，就會軟變為灰心或是討厭這些不成氣的弱勢，原因都是因為沒有把人引到神那邊，而是靠自已的力量想改變對方，不是讓神親自在他身上動工，而是想靠人的方式讓對方改變成自已想要的樣子。</p>
+      <p>所以，我要做一個陪讀的計畫一定在綁定聖經的，讓他們認識真理，同時因倚靠神而活出神的大能，超自然的翻轉人生，人生我覺得四方面最重要：關係、健康、個人情緒(我知道個人情緒也是健康的一部份，但我把它特別分出來更直觀)、財富，這些都可透過神超自然的翻轉。</p>
+      <p>陪讀的過程，一定要能深深的經歷神。</p>
+    </div>
+
+    <div class="belief-grid">
+      <div class="belief-card">
+        <strong>💬 信念 1｜我不是「給愛的人」，只是「帶路的人」</strong>
+        退後一步，把舞台讓給神自己去愛他，不靠人的感動硬撐。
+      </div>
+      <div class="belief-card">
+        <strong>📖 信念 2｜相信「話語本身就是活的神」</strong>
+        不靠人硬擠出感動，打開前後文連貫的聖經，聖靈就運行神自己。
+      </div>
+    </div>
+
+    <h2>🗺️ 整體三階段進程（依序推進）</h2>
+    <div class="diagram">
+      <div class="diag-node">
+        <div class="diag-badge">主動認識 · 2~3次</div>
+        <strong>一、愛</strong>
+        <span>深深被神愛到<br />好全然倚靠神</span>
+      </div>
+      <div class="diag-arrow">→</div>
+      <div class="diag-node">
+        <div class="diag-badge">主動認識 · 9課</div>
+        <strong>二、基督</strong>
+        <span>神運行的原理<br />相信真理就運行</span>
+      </div>
+      <div class="diag-arrow">→</div>
+      <div class="diag-node passive">
+        <div class="diag-badge">被動自然結出</div>
+        <strong>三、果子</strong>
+        <span>關係 · 健康 · 情緒 · 財富<br />只要信靠自然成就</span>
+      </div>
+    </div>
+
+    <h2>⏱️ 單次陪讀節奏（預計 45～55 分鐘，1 小時內完成）</h2>
+    <p style="font-size: 9.2pt; color: var(--terracotta); margin: 0 0 6px;"><strong>📌 現場原則：桌上正中間打開的是「聖經」，講義只放在旁邊做引導。甚至可以先直接讀聖經，再回頭看講義！</strong></p>
+    <ol class="rhythm-list">
+      <li><strong>☕ 寒暄與關心近況</strong>（5 分鐘）：輕鬆聊聊這幾天的生活與心情，讓對方的心先放鬆下來。</li>
+      <li><strong>📖 先直接打開聖經</strong>（12～15 分鐘）：照著單元標示的章節，直接打開聖經從頭到尾連貫讀完，讓神的話語自己先說話。</li>
+      <li><strong>💬 回頭看講義 ＋ 🔍 我們看見了什麼</strong>（15～20 分鐘）：看看「先聊聊」與示意圖，不教導說教，彼此分享在聖經裡看見了什麼。</li>
+      <li><strong>🙏 默想與領受</strong>（10 分鐘）：拿著剛剛亮起來的那句經文（換上自己的名字）安靜默想、親手抄下來並直接對神說。</li>
+      <li><strong>🏠 帶回獨處與祝福</strong>（3～5 分鐘）：鼓勵他回家找沒人看他的 3 分鐘，自己一個人打開聖經來到神面前，彼此簡短祝福結束。</li>
+    </ol>
+  </div>
+
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">完整課程大綱（一）</span>
+      <span style="font-size: 8.8pt; color: var(--muted);">透過大綱一眼看懂整套陪讀的設計</span>
+    </div>
+
+    <h1 class="doc-title" style="font-size: 17.5pt; margin-bottom: 12px;">《在聖經中認識耶穌》完整課程大綱</h1>
+
+    <div class="outline-card">
+      <div class="outline-head">
+        <a href="00_Jesus_in_Bible_在聖經中認識耶穌.html">零、引言與陪讀總設計</a>
+        <span class="outline-tag">陪讀前必讀</span>
+      </div>
+      <ul class="outline-items">
+        <li><strong>核心真理</strong>：神就是話語、就是道、就是靈；只要相信，聖靈就運行神自己（超自然翻轉的源頭）</li>
+        <li><strong>核心負擔</strong>：不靠人撐著或照人的意思改造對方，而是把人引到神面前，在陪讀中深深經歷神</li>
+        <li><strong>帶路人信念</strong>：我不是「給愛的人」，只是「帶路的人」；相信話語本身就是活的神</li>
+        <li><strong>課程週期</strong>：單次 25～35 分鐘；愛（2～3 次打底）→ 基督（9 課不可跳過）→ 果子（4 領域依需要選讀）</li>
+      </ul>
+    </div>
+
+    <div class="outline-card" style="margin-bottom: 0;">
+      <div class="outline-head">
+        <a href="01_愛_認識神的愛.html">第一階段：愛 — 認識神各樣面貌的愛（20 篇）</a>
+        <span class="outline-tag">主動認識 · 2～3 次打底</span>
+      </div>
+      <ul class="outline-items" style="font-size: 9.2pt; line-height: 1.72;">
+        <li><strong>獨處指南置前</strong>：自己一個人時，這樣來到神面前（3 分鐘獨處）</li>
+        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--terracotta);"><strong>第一幕｜起初的愛：神一開始就想和人同在</strong></li>
+        <li>01 最大之愛（起點）：照祂形象造你，只為與你同在、同享美好（創 1:26–31＋2:7–9, 15–18）</li>
+        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--terracotta);"><strong>第二幕｜中間的挽回：撒但破壞後，神極力以不同方式表達愛（按需要選讀）</strong></li>
+        <li style="list-style: none; margin-left: -10px; color: var(--amber);"><strong>一、當你躲藏、覺得破敗不配時（接納與恢復）</strong></li>
+        <li>02 遮蓋羞恥、收拾爛攤子的愛：親手為你做衣服（創 3:8–21）</li>
+        <li>03 父親的愛：不問對錯，先跑過來抱住你（路 15:11–32）</li>
+        <li>04 不看破敗、因約定而抬舉的愛：尋找「像死狗一樣」的人（撒下 9:1–13）</li>
+        <li>05 沒有秋後算帳、先為你生火烤魚的愛：失敗後的溫柔恢復（約 21:1–19）</li>
+        <li style="list-style: none; margin-left: -10px; color: var(--amber); margin-top: 4px;"><strong>二、當你疲憊、受苦、覺得被遺忘時（看見與共情）</strong></li>
+        <li>06 不遺忘邊緣與弱勢的愛：聽見曠野裡最小的哭聲（創 16:1–16 ／ 21:8–21）</li>
+        <li>07 母親般不遺忘的愛：把你刻在手掌上（賽 49:14–16）</li>
+        <li>08 有愛而有耐心的愛：不講大道理，先讓你吃飽睡好（王上 19:1–18）</li>
+        <li>09 低調守護、顧及尊嚴的愛：暗中多留給你卻不張揚（得 2:1–18）</li>
+        <li>10 比你還痛、先陪你一起哭的愛：共情同苦（約 11:1–44）</li>
+        <li style="list-style: none; margin-left: -10px; color: var(--amber); margin-top: 4px;"><strong>三、當你覺得神冷冰冰、或曾經離開神時（炙熱與執著）</strong></li>
+        <li>11 忌妒的愛：把你當作唯一，容不下你心裡有別人（出 34:10–17）</li>
+        <li>12 夫妻不害羞、露骨熱烈的愛：毫不掩飾的戀慕（歌 2:8–17）</li>
+        <li>13 鬧脾氣的愛：付出卻不被領情，最後還是心軟（何 11:1–9）</li>
+        <li>14 憤怒但骨子裡恨不得人回轉的愛：急切盼你活下來（結 18:21–32）</li>
+        <li>15 背叛後仍重價贖回的愛：超越常理的癡情（何 3:1–5）</li>
+        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--terracotta);"><strong>第三幕｜耶穌實現「同在的愛」：永遠愛你、幫助你不分離</strong></li>
+        <li>16 搬來你家隔壁的愛：道成肉身，支搭帳棚在你中間（約 1:1–18）</li>
+        <li>17 住進你裡面的愛：連面對面還不夠近，要與你合一（約 14:15–23）</li>
+        <li>18 知己朋友的愛：不當你是員工，把心裡秘密都告訴你（約 15:9–17）</li>
+        <li>19 共享家業的愛：不留一手，與基督同作後嗣（羅 8:14–17）</li>
+        <li>20 終極同住的愛：親自為你預備新家，親手擦乾你的眼淚（啟 21:1–7）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">完整課程大綱（二）</span>
+      <span style="font-size: 8.8pt; color: var(--muted);">點擊各階段標題即可直接前往該頁</span>
+    </div>
+
+    <div class="outline-card">
+      <div class="outline-head">
+        <a href="02_基督_神運行的原理.html">第二階段：基督 — 神運行的原理（9 課，不可跳過）</a>
+        <span class="outline-tag">主動認識 · 核心引擎</span>
+      </div>
+      <ul class="outline-items" style="font-size: 9.2pt; line-height: 1.72;">
+        <li><strong>總綱序言</strong>：敬虔的奧秘（神在肉身顯現，提前 3:16）× 神的兒子顯現除滅魔鬼的作為（約一 3:8）</li>
+        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--terracotta);"><strong>第一幕｜問題與解決：耶穌是誰，祂解決了什麼</strong></li>
+        <li>01 耶穌就是神自己：敬虔奧秘的原型（約 14:1–14）</li>
+        <li>02 二元世界：不是基督，就是魔鬼——罪、死與一切痛苦的源頭（創 3:1–19）</li>
+        <li>03 現在透過耶穌解決了：十架塗抹罪債，搬遷到愛子國度（西 2:6–15）</li>
+        <li>04 眼見為憑：耶穌與使徒的實際作為，含人生四方面實證參考（徒 3:1–16）</li>
+        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--terracotta);"><strong>第二幕｜運行的結構：神如何在人裡面動工</strong></li>
+        <li>05 神如何與人同在？靈、魂、體與受洗的變化——受洗點活靈，神住在裡面（羅 6:1–14）</li>
+        <li>06 神說話、耶穌是話語、聖靈是氣息：三位一體的分工與坦然無懼禱告（約 14:15–26）</li>
+        <li>07 生命的位置交換：基督在我們裡面 × 我們在基督裡（已是神的兒子）（弗 1:3–14）</li>
+        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--terracotta);"><strong>第三幕｜啟動的鑰匙：從知道變成經歷</strong></li>
+        <li>08 從靈流進魂與體：拒絕魔鬼謊言，更新你的「魂」（羅 8:1–11）</li>
+        <li>09 超自然的鑰匙：只要相信真理，聖靈就運行神自己（羅 10:5–13）</li>
+      </ul>
+    </div>
+
+    <div class="outline-card" style="margin-bottom: 0;">
+      <div class="outline-head">
+        <a href="03_果子_超自然翻轉人生.html">第三階段：果子 — 站在神的話上的領受手冊（23 個角度）</a>
+        <span class="outline-tag">被動自然結出 · 自由選讀</span>
+      </div>
+      <ul class="outline-items" style="font-size: 9.1pt; line-height: 1.7;">
+        <li><strong>核心定位</strong>：只有果子是被動的（不靠好行為，只要信靠耶穌自然成就）；專注靈裡所成就的，相信就得著</li>
+        <li><strong>三大依據</strong>：一、身份與權柄（神的兒女）｜二、神的旨意（除滅魔鬼作為）｜三、神的名（奉耶穌的名與神聖名）</li>
+        <li><strong>領受前的準備</strong>：怎麼默想神的話 × 聽見神的聲音（神怎麼說話與分辨方式，詩 119:97–105）</li>
+        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--sage);"><strong>01｜關係（現場主經文：以弗所書 4:25–32）</strong></li>
+        <li>角度 1：源頭——先與神和好，愛才流得出來（約一 4:7–21；林後 5:17–20）</li>
+        <li>角度 2：總綱——最大的命令：愛神，並「愛人如己」（太 22:36–40；約 13:34–35）</li>
+        <li>角度 3：饒恕——主怎樣饒恕你，你也要怎樣饒恕人（弗 4:31–32；太 18:21–35）</li>
+        <li>角度 4：待人——聖經做人的道理：柔和、以善勝惡、不自己伸冤（羅 12:9–21；箴 15:1）</li>
+        <li>角度 5：家庭——婚姻與親子：在基督裡的次序與彼此順服（弗 5:21–33；弗 6:1–4）</li>
+        <li>角度 6：同伴——彼此擔代、互相建造，不孤單行路（加 6:1–2；傳 4:9–12）</li>
+        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--sage);"><strong>02｜健康（現場主經文：以賽亞書 53:1–12）</strong></li>
+        <li>角度 1：十架代價——因祂受的鞭傷，你們便得了醫治（賽 53:4–5；彼前 2:24；可 1:40–42）</li>
+        <li>角度 2：屬靈爭戰——疾病是魔鬼的壓制，耶穌來醫好凡被壓制的人（徒 10:38；路 13:10–16）</li>
+        <li>角度 3：聖靈內住——身體是聖靈的殿，聖靈使必死的身體又活過來（羅 8:11；林前 6:19–20）</li>
+        <li>角度 4：話語良藥——耶和華拉法，神的話就是醫全體的良藥（出 15:26；箴 4:20–22）</li>
+        <li>角度 5：禱告保護——信心禱告、抹油與在神翅膀下的長壽健康（詩 91；詩 103；雅 5:14–16）</li>
+        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--sage);"><strong>03｜個人情緒（現場主經文：腓立比書 4:4–13）</strong></li>
+        <li>角度 1：兒子的心——神賜的不是膽怯，是剛強、仁愛、謹守的心（提後 1:7；羅 8:15；約一 4:18）</li>
+        <li>角度 2：卸下重擔——不硬扛，把一切憂慮卸給顧念你的神（彼前 5:6–7；太 11:28–30）</li>
+        <li>角度 3：超越平安——一無掛慮，讓神出人意外的平安保守心懷意念（腓 4:4–9；約 14:27）</li>
+        <li>角度 4：平靜風浪——奉耶穌的名對內心風暴說「住了吧！靜了吧！」（可 4:35–41；約 16:33）</li>
+        <li>角度 5：醫治傷心——華冠代替灰塵，耶和華靠近傷心的人（賽 61:1–3；詩 34:4–19）</li>
+        <li>角度 6：自然果子——聖靈在裡面結出仁愛、喜樂、和平（加 5:22–23；羅 15:13）</li>
+        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--sage);"><strong>04｜財富（現場主經文：馬太福音 6:25–34）</strong></li>
+        <li>角度 1：基督交換——祂成為貧窮，叫我們因祂的貧窮成為富足（林後 8:9；約 10:10）</li>
+        <li>角度 2：源頭力量——耶和華是牧者必不致缺乏，神賜得貨財的力量（申 8:18；詩 23；箴 10:22）</li>
+        <li>角度 3：先求神國——天父知道你所需，耶和華以勒必預備（太 6:25–34；創 22:14；腓 4:19）</li>
+        <li>角度 4：給出循環——你們要給人，就必有給你們的，神多多加給你們（路 6:38；林後 9:6–11）</li>
+        <li>角度 5：話語亨通——晝夜思想神的話，凡所做的盡都順利（書 1:8；詩 1:1–3；申 28:1–14）</li>
+        <li>角度 6：智慧管家——不靠貪婪與焦慮，在基督裡凡事都能做（腓 4:11–13；提前 6:6–10, 17–19）</li>
+        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--terracotta);"><strong>結語｜一生追求、認識、活出基督（腓立比書 3:7–14）</strong></li>
+        <li>還沒看見翻轉前，憑信心不憑眼見持守（林後 5:7；加 6:9）</li>
+        <li>解決人生問題只是起點，以認識基督為至寶、一生與祂同行（腓 3:7–14）</li>
+      </ul>
+    </div>
+  </div>
+
+</body>
+</html>

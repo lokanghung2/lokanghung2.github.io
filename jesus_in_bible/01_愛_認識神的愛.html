@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jesus in Bible — 在聖經中認識耶穌｜第一階段：愛</title>
+  <style>
+    :root {
+      --ink: #2b2723;
+      --muted: #6c645b;
+      --terracotta: #b55a38;
+      --terracotta-soft: #fcf4ef;
+      --sage: #4a6b56;
+      --sage-soft: #f0f5f1;
+      --amber: #a17426;
+      --amber-soft: #fdf8eb;
+      --line: #e5ded5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 16px 60px;
+      background: #efece6;
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 10.2pt;
+      line-height: 1.76;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 9.2pt;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .nav-links a:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    .nav-links a.active {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .btn-print {
+      background: var(--terracotta);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 9pt;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 26px;
+      background: #fff;
+      padding: 17mm 19mm;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px dashed var(--line);
+    }
+
+    .stage-pill {
+      display: inline-block;
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      font-size: 8.8pt;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    h1.doc-title {
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: 20pt;
+      margin: 0 0 4px;
+    }
+
+    .doc-sub {
+      color: var(--muted);
+      font-size: 9.6pt;
+      margin: 0 0 14px;
+    }
+
+    /* 圖二：聖經主線圖 */
+    .diagram {
+      display: grid;
+      grid-template-columns: 1fr auto 1.15fr auto 1fr;
+      align-items: center;
+      gap: 7px;
+      margin: 8px 0 14px;
+      text-align: center;
+    }
+
+    .diag-node {
+      background: var(--terracotta-soft);
+      border: 1.5px solid #e6d5cb;
+      border-radius: 10px;
+      padding: 9px 7px;
+    }
+
+    .diag-node.mid {
+      background: var(--amber-soft);
+      border-color: #eadcc0;
+    }
+
+    .diag-node.end {
+      background: var(--sage-soft);
+      border-color: #c5d9cb;
+    }
+
+    .diag-node strong {
+      display: block;
+      font-size: 9.8pt;
+      color: var(--terracotta);
+      margin-bottom: 2px;
+    }
+
+    .diag-node.mid strong { color: var(--amber); }
+    .diag-node.end strong { color: var(--sage); }
+
+    .diag-node span {
+      font-size: 8.4pt;
+      color: var(--muted);
+      display: block;
+      line-height: 1.45;
+    }
+
+    .diag-arrow {
+      font-size: 13pt;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .solo-box {
+      background: var(--sage-soft);
+      border: 1.5px solid #c5d9cb;
+      border-radius: 10px;
+      padding: 11px 15px;
+      margin-bottom: 16px;
+    }
+
+    .solo-title {
+      font-size: 10.2pt;
+      font-weight: 700;
+      color: var(--sage);
+      margin: 0 0 4px;
+    }
+
+    .solo-box ol {
+      margin: 4px 0 0;
+      padding-left: 20px;
+      font-size: 9.4pt;
+    }
+
+    .solo-box li {
+      margin-bottom: 3px;
+    }
+
+    h2.act-title {
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: 13.5pt;
+      color: var(--terracotta);
+      margin: 14px 0 4px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid #e6d5cb;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    .act-desc {
+      font-size: 9.2pt;
+      color: var(--muted);
+      margin: 0 0 10px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h3.sub-cat {
+      font-size: 10.5pt;
+      color: var(--amber);
+      background: var(--amber-soft);
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin: 10px 0 8px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    .unit {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      background: #fff;
+    }
+
+    .unit-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 7px;
+    }
+
+    .unit-title {
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: 11.4pt;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .unit-ref {
+      font-size: 8.8pt;
+      font-weight: 700;
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .voice {
+      background: var(--amber-soft);
+      border-radius: 10px 10px 10px 2px;
+      padding: 8px 12px;
+      font-size: 9.4pt;
+      color: #463b26;
+      margin: 0;
+    }
+
+    .scene-row {
+      display: grid;
+      grid-template-columns: 1fr 126px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .scene-row svg {
+      display: block;
+      width: 126px;
+      height: auto;
+    }
+
+    .questions {
+      margin: 4px 0 8px;
+      padding-left: 18px;
+      font-size: 9.5pt;
+    }
+
+    .questions li {
+      margin-bottom: 3px;
+    }
+
+    .receive {
+      background: var(--sage-soft);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 9.3pt;
+      color: #2c3e33;
+      margin-bottom: 8px;
+    }
+
+    .receive span {
+      color: var(--sage);
+      font-weight: 700;
+    }
+
+    .write-space {
+      border-bottom: 1px dashed #cfc6ba;
+      height: 20px;
+      font-size: 8.5pt;
+      color: #9e958b;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .pair-break {
+      page-break-after: always;
+      break-after: page;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 16mm 18mm;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+        margin: 0;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .sheet {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar no-print">
+    <nav class="nav-links">
+      <a href="00_Jesus_in_Bible_在聖經中認識耶穌.html">00 引言</a>
+      <a href="01_愛_認識神的愛.html" class="active">01 愛</a>
+      <a href="02_基督_神運行的原理.html">02 基督</a>
+      <a href="03_果子_超自然翻轉人生.html">03 果子</a>
+    </nav>
+    <button class="btn-print" onclick="window.print()">列印 / 存為 A4 PDF</button>
+  </div>
+
+  <!-- 第一幕 -->
+  <div class="sheet">
+    <div class="top-bar">
+      <span class="stage-pill">第一階段：愛（我們主動去認識）</span>
+      <span style="font-size: 8.8pt; color: var(--muted);">快速打底建議：01＋03 → 08＋10＋05 → 17＋19</span>
+    </div>
+
+    <h1 class="doc-title">第一階段：認識神各樣面貌的愛</h1>
+    <p class="doc-sub">一次打開 1～2 段連貫聖經一起讀，不需要一次讀完 20 篇，先讓心被神愛到。</p>
+
+    <div class="diagram">
+      <div class="diag-node">
+        <strong>第一幕 · 起初的愛</strong>
+        <span>神起初就極度想同在<br />同享一切美好（01）</span>
+      </div>
+      <div class="diag-arrow">→</div>
+      <div class="diag-node mid">
+        <strong>第二幕 · 中間的挽回</strong>
+        <span>撒但破壞分離之後<br />神用盡各種愛找回你（02–15）</span>
+      </div>
+      <div class="diag-arrow">→</div>
+      <div class="diag-node end">
+        <strong>第三幕 · 耶穌實現</strong>
+        <span>徹底打敗隔絕<br />永遠同在不分離（16–20）</span>
+      </div>
+    </div>
+
+    <div class="solo-box">
+      <div class="solo-title">🏠 自己一個人時，這樣來到神面前（3 分鐘獨處）</div>
+      <p style="margin: 0 0 4px; font-size: 9.3pt;">這份陪讀的重點是<strong>把你引向神</strong>。真正最深的相遇，常發生在你<strong>自己一個人、不用在意別人眼光</strong>的時候：</p>
+      <ol>
+        <li><strong>找一個安靜的角落</strong>：關上房門、在床邊或任何安靜的地方，不用裝作很屬靈。</li>
+        <li><strong>再看一次今天最有感的那句經文</strong>：把裡面的「你」或名字，換成<strong>你自己的名字</strong>，小聲唸給自己聽。</li>
+        <li><strong>停下來 1～3 分鐘，告訴神真話</strong>：<em>「主耶穌，現在只有祢跟我。我不用在這裡裝堅強，也不用演給誰看。我願意收下祢這樣愛我。」</em>（想哭就放開哭、有委屈就直接講、安靜待著也可以——讓神自己來抱你。）</li>
+      </ol>
+    </div>
+
+    <h2 class="act-title">第一幕｜起初的愛：神一開始就想和人同在</h2>
+    <p class="act-desc">在還沒出事以前，神起初造人的唯一原因。</p>
+
+    <article class="unit">
+      <div class="unit-head">
+        <h3 class="unit-title">☐ 01｜最大之愛（起點）：照祂形象造你，只為與你同在、同享美好</h3>
+        <span class="unit-ref">📖 創世記 1:26–31 ＋ 2:7–9, 15–18</span>
+      </div>
+      <div class="scene-row"><div class="voice">💬 「我起初造你的原因只有一個：我太想跟你在一起了！我照著自己的樣子造你，把生氣吹進你裡面，預備滿園的美好，不是要找僕人做事，而是要找一個能跟我面對面、一起散步、同享這一切美好的對象。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#f0f5f1"/><circle cx="122" cy="26" r="14" fill="#f7e1a0"/><path d="M45 86 Q80 100 115 86" stroke="#b55a38" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="80" cy="48" r="8" fill="#4a6b56"/><path d="M80 56 L80 78 M68 65 L92 65" stroke="#4a6b56" stroke-width="3.5" stroke-linecap="round"/><path d="M25 84 L25 56 M25 60 C12 60 12 42 25 42 C38 42 38 60 25 60 Z" fill="#8fb399" stroke="#4a6b56" stroke-width="1.5"/></svg></div>
+      <ol class="questions">
+        <li>創世記 1 章神都只用「說」的，為什麼 2 章造人卻親手造、把生氣吹進鼻孔裡？</li>
+        <li>神把一切美好預備好才放人進去，天起涼風時就來園裡散步（3:8），這打破了你對神什麼印象？</li>
+      </ol>
+      <div class="receive">
+        <div><span>🙏 換名字：</span>「神就照著自己的形像造＿＿；神看著＿＿和一切所造的都甚好。」</div>
+        <div><span>跟神說：</span>拿著上面這句有你名字的經文，安靜 1 分鐘，用自己的話直接回應神。</div>
+      </div>
+      <div class="write-space">📖 寫下今天聖經摸著我的那句話／我對神說的話：</div>
+    </article>
+  </div>
+
+  <!-- 第二幕 -->
+  <div class="sheet page-break">
+    <h2 class="act-title" style="margin-top: 0;">第二幕｜中間的挽回：撒但破壞之後，神極力以不同方式表達愛</h2>
+    <p class="act-desc">當人躲藏、破敗、受苦、被邊緣甚至背叛時，神用盡各種愛把人找回來（以下可依對象狀況自由選讀）。</p>
+
+    <h3 class="sub-cat">一、當你躲藏、覺得破敗不配時（接納與恢復）</h3>
+
+    <article class="unit">
+      <div class="unit-head">
+        <h3 class="unit-title">☐ 02｜遮蓋羞恥、收拾爛攤子的愛：親手為你做衣服</h3>
+        <span class="unit-ref">📖 創世記 3:8–21</span>
+      </div>
+      <div class="scene-row"><div class="voice">💬 「你犯了錯、做了丟臉的事，第一反應是不是想找洞鑽進去躲起來？但我來找你，不是為了揭你的瘡疤；就算事情必須面對，我還是會親手縫一件衣服幫你穿上，遮蓋你的羞恥。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fcf4ef"/><path d="M55 32 L70 24 L90 24 L105 32 L116 54 L102 60 L98 46 L98 88 L62 88 L62 46 L58 60 L44 54 Z" fill="#d4a373" stroke="#7a4932" stroke-width="2"/><path d="M72 24 Q80 34 88 24" stroke="#7a4932" stroke-width="2" fill="none"/></svg></div>
+      <ol class="questions">
+        <li>人犯罪躲起來時，神問「你在哪裡？」——祂是真的不知道，還是在給他們機會出來？</li>
+        <li>為什麼宣告後果之後，第 21 節神還要親手用皮子做衣服給他們穿？</li>
+      </ol>
+      <div class="receive">
+        <div><span>🙏 換名字：</span>「耶和華神為＿＿用皮子做衣服給他穿。」</div>
+        <div><span>跟神說：</span>拿著上面這句有你名字的經文，安靜 1 分鐘，用自己的話直接回應神。</div>
+      </div>
+      <div class="write-space">📖 寫下今天聖經摸著我的那句話／我對神說的話：</div>
+    </article>
+
+    <article class="unit pair-break">
+      <div class="unit-head">
+        <h3 class="unit-title">☐ 03｜父親的愛：不問對錯，先跑過來抱住你</h3>
+        <span class="unit-ref">📖 路加福音 15:11–32</span>
+      </div>
+      <div class="scene-row"><div class="voice">💬 「你以為搞砸了一切，回來只能跪在門口求我收留嗎？其實你還在遠遠的路上，我早就看見你了。我等不及你走過來，我是直接跑過去抱住你、親吻你的父親。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fcf4ef"/><circle cx="128" cy="26" r="13" fill="#f5d5b8"/><path d="M0 78 Q40 62 80 74 T160 72 L160 110 L0 110 Z" fill="#efe2d5"/><path d="M18 110 Q65 88 125 76" stroke="#d8c3ae" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="42" cy="70" r="5" fill="#8b7d70"/><path d="M42 75 L40 90" stroke="#8b7d70" stroke-width="2.5" stroke-linecap="round"/><circle cx="104" cy="48" r="7" fill="#b55a38"/><path d="M104 55 L98 76 L88 89 M98 76 L108 88" stroke="#b55a38" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M86 60 Q98 64 116 58" stroke="#b55a38" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
+      <ol class="questions">
+        <li>小兒子背好「我不配」的台詞，為什麼父親沒讓他講完，就直接給他袍子、戒指和鞋子？</li>
+        <li>如果你是小兒子（或委屈的大兒子），看見父親主動走出來找你，心裡是什麼感覺？</li>
+      </ol>
+      <div class="receive">
+        <div><span>🙏 換名字：</span>「＿＿還在遠遠的時候，他父親看見，就動了慈心，跑去抱著＿＿的頸項，連連與他親嘴。」</div>
+        <div><span>跟神說：</span>拿著上面這句有你名字的經文，安靜 1 分鐘，用自己的話直接回應神。</div>
+      </div>
+      <div class="write-space">📖 寫下今天聖經摸著我的那句話／我對神說的話：</div>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head">
+        <h3 class="unit-title">☐ 04｜不看破敗、因約定而抬舉的愛：尋找「像死狗一樣」的人</h3>
+        <span class="unit-ref">📖 撒母耳記下 9:1–13</span>
+      </div>
+      <div class="scene-row"><div class="voice">💬 「你覺得自己殘破不堪、躲在沒人看得見的角落，連自己都看不起自己嗎？但王正在到處派人找你——不是因為你現在多優秀，而是因為一個約定，我要接你進王宮，一輩子同桌吃飯。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fdf8eb"/><rect x="24" y="64" width="112" height="8" rx="3" fill="#7a4932"/><rect x="34" y="72" width="6" height="22" fill="#7a4932"/><rect x="120" y="72" width="6" height="22" fill="#7a4932"/><path d="M62 28 L70 42 L80 26 L90 42 L98 28 L98 48 L62 48 Z" fill="#d4a36a"/><circle cx="54" cy="58" r="6" fill="#b55a38"/><circle cx="106" cy="58" r="6" fill="#4a6b56"/></svg></div>
+      <ol class="questions">
+        <li>米非波設雙腿瘸了，自稱「像我這樣的死狗」，大衛王卻怎麼回應他？</li>
+        <li>「常與王同席吃飯」代表什麼？這跟神在耶穌裡對你的態度有什麼像的地方？</li>
+      </ol>
+      <div class="receive">
+        <div><span>🙏 換名字：</span>「你不要懼怕，我必因約定的緣故施恩給＿＿，＿＿必常與我同席吃飯。」</div>
+        <div><span>跟神說：</span>拿著上面這句有你名字的經文，安靜 1 分鐘，用自己的話直接回應神。</div>
+      </div>
+      <div class="write-space">📖 寫下今天聖經摸著我的那句話／我對神說的話：</div>
+    </article>
+
+    <article class="unit pair-break">
+      <div class="unit-head">
+        <h3 class="unit-title">☐ 05｜沒有秋後算帳、先為你生火烤魚的愛：失敗後的溫柔恢復</h3>
+        <span class="unit-ref">📖 約翰福音 21:1–19</span>
+      </div>
+      <div class="scene-row"><div class="voice">💬 「你曾經信誓旦旦卻臨陣退縮、甚至灰心回到老本行，忙了一整夜都一無所獲嗎？天亮時我已經在岸邊幫你生好炭火、烤好魚和餅了。先上來吃飽暖暖身子吧，我沒有要跟你算帳。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fdf8eb"/><circle cx="34" cy="30" r="13" fill="#f7e1a0"/><path d="M0 64 Q20 58 40 64 T80 64 T120 64 T160 64 L160 76 L0 76 Z" fill="#d9e6e2"/><path d="M0 74 L160 74 L160 110 L0 110 Z" fill="#f2e6d5"/><ellipse cx="96" cy="92" rx="22" ry="6" fill="#7a4932"/><path d="M88 90 Q86 76 94 70 Q98 78 96 90 Z" fill="#e07a3c"/><ellipse cx="96" cy="82" rx="12" ry="4" fill="#b55a38"/><polygon points="108,82 115,78 115,86" fill="#b55a38"/></svg></div>
+      <ol class="questions">
+        <li>彼得整夜沒打著魚，上岸卻看見耶穌早就生好炭火、烤好魚等著——他那一刻心裡是什麼滋味？</li>
+        <li>耶穌沒有責備他「你怎麼不認我」，而是先讓他吃飽，這對曾經失敗的你有什麼安慰？</li>
+      </ol>
+      <div class="receive">
+        <div><span>🙏 換名字：</span>「＿＿，你愛我嗎？……主啊，祢是無所不知的，祢知道我愛祢。」</div>
+        <div><span>跟神說：</span>拿著上面這句有你名字的經文，安靜 1 分鐘，用自己的話直接回應神。</div>
+      </div>
+      <div class="write-space">📖 寫下今天聖經摸著我的那句話／我對神說的話：</div>
+    </article>
+
+    <h3 class="sub-cat">二、當你疲憊、受苦、覺得被遺忘時（看見與共情）</h3>
+
+    <article class="unit">
+      <div class="unit-head">
+        <h3 class="unit-title">☐ 06｜不遺忘邊緣與弱勢的愛：聽見曠野裡最小的哭聲</h3>
+        <span class="unit-ref">📖 創世記 16:1–16 ／ 21:8–21</span>
+      </div>
+      <div class="scene-row"><div class="voice">💬 「就算你是別人眼裡多餘的配角、是被趕出門外的人，覺得沒有神會理你——但在曠野最絕望的那口水井旁，我親自走下來找你。這世上沒有人聽見你的哭聲時，我聽見了。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fcf4ef"/><polygon points="80,10 50,74 110,74" fill="#f7e1a0" opacity="0.45"/><rect x="52" y="66" width="56" height="28" rx="4" fill="#d8c3ae" stroke="#7a4932" stroke-width="1.8"/><ellipse cx="80" cy="66" rx="28" ry="6" fill="#8fb3b8"/><path d="M120 46 Q126 56 120 62 Q114 56 120 46 Z" fill="#6ca6cd"/></svg></div>
+      <ol class="questions">
+        <li>夏甲只是一個外邦女奴，為什麼神卻親自向她顯現、甚至聽見「童子的聲音」？</li>
+        <li>夏甲稱呼神為「看顧人的神」，你現在心裡有沒有哪一個角落，很需要被這位神看見？</li>
+      </ol>
+      <div class="receive">
+        <div><span>🙏 換名字：</span>「神聽見＿＿的聲音；祢是看顧＿＿的神。」</div>
+        <div><span>跟神說：</span>拿著上面這句有你名字的經文，安靜 1 分鐘，用自己的話直接回應神。</div>
+      </div>
+      <div class="write-space">📖 寫下今天聖經摸著我的那句話／我對神說的話：</div>
+    </article>
+
+    <article class="unit pair-break">
+      <div class="unit-head">
+        <h3 class="unit-title">☐ 07｜母親般不遺忘的愛：把你刻在手掌上</h3>
+        <span class="unit-ref">📖 以賽亞書 49:14–16</span>
+      </div>
+      <div class="scene-row"><div class="voice">💬 「你覺得全世界都忘記你、連神也丟下你了嗎？就算連親生媽媽都可能忘記吃奶的孩子，我也絕對不會忘記你。我把你的名字，直接刻在我每天低頭就看得見的手掌上。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#f0f5f1"/><path d="M58 92 L58 58 L52 38 M66 56 L66 26 M78 55 L78 22 M90 56 L90 28 M100 62 L110 46" stroke="#7a4932" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse cx="80" cy="72" rx="22" ry="20" fill="#d4a373"/><path d="M80 65 C75 60 68 64 72 72 L80 80 L88 72 C92 64 85 60 80 65 Z" fill="#b55a38"/></svg></div>
+      <ol class="questions">
+        <li>百姓抱怨「主忘記了我」，神沒有責備他們沒信心，祂怎麼回答？</li>
+        <li>「銘刻在掌上」是什麼畫面？你覺得自己在神心裡佔了什麼位置？</li>
+      </ol>
+      <div class="receive">
+        <div><span>🙏 換名字：</span>「即或有忘記的，我卻不忘記＿＿。看哪，我將＿＿銘刻在我掌上。」</div>
+        <div><span>跟神說：</span>拿著上面這句有你名字的經文，安靜 1 分鐘，用自己的話直接回應神。</div>
+      </div>
+      <div class="write-space">📖 寫下今天聖經摸著我的那句話／我對神說的話：</div>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head">
+        <h3 class="unit-title">☐ 08｜有愛而有耐心的愛：不講大道理，先讓你吃飽睡好</h3>
+        <span class="unit-ref">📖 列王紀上 19:1–18</span>
+      </div>
+      <div class="scene-row"><div class="voice">💬 「你累到想死了、撐不下去了嗎？我不會在你崩潰時站在旁邊講大道理、責備你沒信心。我會先讓你好好睡一覺、烤餅給你吃、陪你休息夠了，再輕聲跟你說話。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#f0f5f1"/><path d="M46 92 L46 42" stroke="#7a4932" stroke-width="5" stroke-linecap="round"/><ellipse cx="48" cy="36" rx="30" ry="18" fill="#8fb399"/><ellipse cx="86" cy="86" rx="16" ry="7" fill="#d4a36a"/><rect x="114" y="66" width="14" height="26" rx="4" fill="#8fb3b8"/><rect x="117" y="60" width="8" height="6" fill="#7a4932"/></svg></div>
+      <ol class="questions">
+        <li>以利亞求死時，神的第一個反應是什麼？祂有沒有罵他軟弱？</li>
+        <li>如果你現在很疲憊、情緒低落，神先照顧你的身體、再微聲安慰你，讓你感覺如何？</li>
+      </ol>
+      <div class="receive">
+        <div><span>🙏 換名字：</span>「起來吃吧！因為＿＿當走的路甚遠。」</div>
+        <div><span>跟神說：</span>拿著上面這句有你名字的經文，安靜 1 分鐘，用自己的話直接回應神。</div>
+      </div>
+      <div class="write-space">📖 寫下今天聖經摸著我的那句話／我對神說的話：</div>
+    </article>
+
+    <article class="unit pair-break">
+      <div class="unit-head">
+        <h3 class="unit-title">☐ 09｜低調守護、顧及尊嚴的愛：暗中多留給你卻不張揚</h3>
+        <span class="unit-ref">📖 路得記 2:1–18</span>
+      </div>
+      <div class="scene-row"><div class="voice">💬 「我知道你不喜歡被人居高臨下地施捨。所以我常常用你看不見的方式，暗中為你留出路——叫人悄悄多放一點在你的路上，讓你有尊嚴地吃飽，不用低聲下氣求人。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fdf8eb"/><path d="M45 96 Q65 62 85 26" stroke="#a17426" stroke-width="2.5" fill="none"/><ellipse cx="78" cy="36" rx="7" ry="4" transform="rotate(-30 78 36)" fill="#d4a346"/><ellipse cx="68" cy="50" rx="7" ry="4" transform="rotate(-30 68 50)" fill="#d4a346"/><ellipse cx="58" cy="64" rx="7" ry="4" transform="rotate(-30 58 64)" fill="#d4a346"/><path d="M105 96 L115 44" stroke="#a17426" stroke-width="2" fill="none"/><ellipse cx="113" cy="54" rx="6" ry="3.5" fill="#d4a346"/></svg></div>
+      <ol class="questions">
+        <li>波阿斯私下交代僕人「從捆裡抽出些來留在地上，不可叱喝她」，這個舉動細膩在哪裡？</li>
+        <li>回想你生命中有沒有「莫名其妙剛好度過難關」的時刻？會不會其實是神暗中的預備？</li>
+      </ol>
+      <div class="receive">
+        <div><span>🙏 換名字：</span>「神暗中為＿＿預備恩典，顧念＿＿的尊嚴，使＿＿滿載而歸。」</div>
+        <div><span>跟神說：</span>拿著上面這句有你名字的經文，安靜 1 分鐘，用自己的話直接回應神。</div>
+      </div>
+      <div class="write-space">📖 寫下今天聖經摸著我的那句話／我對神說的話：</div>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head">
+        <h3 class="unit-title">☐ 10｜比你還痛、先陪你一起哭的愛：共情同苦</h3>
+        <span class="unit-ref">📖 約翰福音 11:1–44</span>
+      </div>
+      <div class="scene-row"><div class="voice">💬 「我當然有能力解決你的問題，但在我出手之前，我看見你哭得那麼傷心，我的心就跟著痛起來。我不急著教你『不要哭』，我先站在你旁邊，陪你一起掉眼淚。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#f2f4f7"/><circle cx="80" cy="40" r="24" fill="#f7e1a0" opacity="0.5"/><path d="M64 46 Q72 62 64 72 Q56 62 64 46 Z" fill="#6ca6cd"/><path d="M94 52 Q102 68 94 78 Q86 68 94 52 Z" fill="#6ca6cd"/></svg></div>
+      <ol class="questions">
+        <li>耶穌明明知道等一下就要叫拉撒路復活了，為什麼第 35 節還是忍不住哭了？</li>
+        <li>知道神不是冷眼旁觀你的痛苦，而是先陪你一起痛，這對你現在經歷的事有什麼意義？</li>
+      </ol>
+      <div class="receive">
+        <div><span>🙏 換名字：</span>「耶穌看見＿＿哭，就心裡悲歎，又甚憂愁；耶穌哭了。」</div>
+        <div><span>跟神說：</span>拿著上面這句有你名字的經文，安靜 1 分鐘，用自己的話直接回應神。</div>
+      </div>
+      <div class="write-space">📖 寫下今天聖經摸著我的那句話／我對神說的話：</div>
+    </article>
+
+    <h3 class="sub-cat">三、當你覺得神冷冰冰、或曾經離開神時（炙熱與執著）</h3>
+
+    <article class="unit pair-break">
+      <div class="unit-head">
+        <h3 class="unit-title">☐ 11｜忌妒的愛：把你當作唯一，容不下你心裡有別人</h3>
+        <span class="unit-ref">📖 出埃及記 34:10–17</span>
+      </div>
+      <div class="scene-row"><div class="voice">💬 「我不是冷漠的神。我會吃醋、會忌妒，因為我把你當作唯一的寶貝。當你把希望寄託在別的人事物上、受傷了還不回頭看我時，我心裡比誰都急、都痛。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fcf4ef"/><circle cx="66" cy="55" r="22" fill="none" stroke="#b55a38" stroke-width="3.5"/><circle cx="94" cy="55" r="22" fill="none" stroke="#a17426" stroke-width="3.5"/></svg></div>
+      <ol class="questions">
+        <li>神自稱「忌邪的神」（原文即忌妒），把這想成深愛你的伴侶，代表神對你的感情有多深？</li>
+        <li>你過去曾把安全感放在哪些「不是神」的地方，最後卻讓你失望？</li>
+      </ol>
+      <div class="receive">
+        <div><span>🙏 換名字：</span>「耶和華是忌邪的神，祂的愛對＿＿是專一的，祂不會放手讓＿＿走散。」</div>
+        <div><span>跟神說：</span>拿著上面這句有你名字的經文，安靜 1 分鐘，用自己的話直接回應神。</div>
+      </div>
+      <div class="write-space">📖 寫下今天聖經摸著我的那句話／我對神說的話：</div>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head">
+        <h3 class="unit-title">☐ 12｜夫妻不害羞、露骨熱烈的愛：毫不掩飾的戀慕</h3>
+        <span class="unit-ref">📖 雅歌 2:8–17</span>
+      </div>
+      <div class="scene-row"><div class="voice">💬 「很多人把我畫得很嚴肅、很拘謹，好像只能遠遠跪著敬拜我。但其實我看你的眼神，像熱戀中的良人一樣毫不遮掩——我欣賞你、渴望靠近你，我一點也不覺得害羞。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fcf4ef"/><path d="M80 92 L80 46" stroke="#4a6b56" stroke-width="3"/><circle cx="80" cy="36" r="9" fill="#b55a38"/><circle cx="68" cy="44" r="7" fill="#e07a5f"/><circle cx="92" cy="44" r="7" fill="#e07a5f"/><circle cx="80" cy="52" r="7" fill="#e07a5f"/><circle cx="80" cy="44" r="5" fill="#f7e1a0"/></svg></div>
+      <ol class="questions">
+        <li>讀完這段像情書一樣的聖經，有沒有打破你對「神很嚴肅」的印象？</li>
+        <li>你敢不敢相信，神其實是這樣熱烈地喜歡著你？</li>
+      </ol>
+      <div class="receive">
+        <div><span>🙏 換名字：</span>「我的佳偶＿＿，起來，與我同去！我屬我的良人，祂也戀慕＿＿。」</div>
+        <div><span>跟神說：</span>拿著上面這句有你名字的經文，安靜 1 分鐘，用自己的話直接回應神。</div>
+      </div>
+      <div class="write-space">📖 寫下今天聖經摸著我的那句話／我對神說的話：</div>
+    </article>
+
+    <article class="unit pair-break">
+      <div class="unit-head">
+        <h3 class="unit-title">☐ 13｜鬧脾氣的愛：付出卻不被領情，最後還是心軟</h3>
+        <span class="unit-ref">📖 何西阿書 11:1–9</span>
+      </div>
+      <div class="scene-row"><div class="voice">💬 「我教導你走路、用慈繩愛索牽著你、偷偷醫治你，你卻以為都是靠自己……我有時候真的很委屈、很想生氣！但我看著你，又怎麼捨得放棄你？氣完一秒，我裡面全都是心軟。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fdf8eb"/><path d="M20 75 Q55 40 80 58 T140 42" stroke="#b55a38" stroke-width="3" fill="none" stroke-dasharray="5 3"/><path d="M80 46 C72 36 58 44 64 58 L80 74 L96 58 C102 44 88 36 80 46 Z" fill="#b55a38"/></svg></div>
+      <ol class="questions">
+        <li>第 1～7 節神的語氣是不是很像委屈生氣的家長？但第 8 節為什麼突然大轉折？</li>
+        <li>「我回心轉意，我的憐愛大大發動」讓你看見一位什麼樣的神？</li>
+      </ol>
+      <div class="receive">
+        <div><span>🙏 換名字：</span>「＿＿哪，我怎能捨棄你？我怎能棄絕你？我回心轉意，我的憐愛大大發動。」</div>
+        <div><span>跟神說：</span>拿著上面這句有你名字的經文，安靜 1 分鐘，用自己的話直接回應神。</div>
+      </div>
+      <div class="write-space">📖 寫下今天聖經摸著我的那句話／我對神說的話：</div>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head">
+        <h3 class="unit-title">☐ 14｜憤怒但骨子裡恨不得人回轉的愛：急切盼你活下來</h3>
+        <span class="unit-ref">📖 以西結書 18:21–32</span>
+      </div>
+      <div class="scene-row"><div class="voice">💬 「我會發怒，是因為我眼睜睜看著你往懸崖邊走、往死胡同裡鑽！我不是想處罰你，我是急得大喊：『回頭吧！你何必這樣毀掉自己呢？我要你活下來！』」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fcf4ef"/><path d="M40 76 Q80 26 120 76" stroke="#b55a38" stroke-width="4" fill="none" stroke-linecap="round"/><polygon points="36,68 40,80 50,72" fill="#b55a38"/></svg></div>
+      <ol class="questions">
+        <li>讀完這段後，你覺得神為什麼生氣？祂真正想要的是什麼？</li>
+        <li>聽到神問「你們何必死亡呢？」你心裡有什麼觸動？</li>
+      </ol>
+      <div class="receive">
+        <div><span>🙏 換名字：</span>「主耶和華說：我斷不喜悅＿＿死亡，惟喜悅＿＿轉離所行的道而活。」</div>
+        <div><span>跟神說：</span>拿著上面這句有你名字的經文，安靜 1 分鐘，用自己的話直接回應神。</div>
+      </div>
+      <div class="write-space">📖 寫下今天聖經摸著我的那句話／我對神說的話：</div>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head">
+        <h3 class="unit-title">☐ 15｜背叛後仍重價贖回的愛：超越常理的癡情</h3>
+        <span class="unit-ref">📖 何西阿書 3:1–5</span>
+      </div>
+      <div class="scene-row"><div class="voice">💬 「就算你曾經背叛我、離開我、把自己弄得遍體鱗傷，甚至落到被人踐踏的地步——我還是走進那個市場，親自出價把你買回來。不是因為你划算，是因為我就是愛你。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fdf8eb"/><line x1="80" y1="22" x2="80" y2="88" stroke="#7a4932" stroke-width="3"/><line x1="36" y1="36" x2="124" y2="36" stroke="#7a4932" stroke-width="3"/><circle cx="44" cy="64" r="12" fill="#d4a346"/><path d="M116 54 C110 48 102 53 106 61 L116 71 L126 61 C130 53 122 48 116 54 Z" fill="#b55a38"/></svg></div>
+      <ol class="questions">
+        <li>妻子都已跟別人在一起、淪落到需要花錢贖回，神為什麼還叫先知「再去愛她」？</li>
+        <li>想到耶穌用生命把我們買回來，你心裡有什麼感受？</li>
+      </ol>
+      <div class="receive">
+        <div><span>🙏 換名字：</span>「耶和華對我說：你再去愛＿＿，正如耶和華愛以色列人一樣。」</div>
+        <div><span>跟神說：</span>拿著上面這句有你名字的經文，安靜 1 分鐘，用自己的話直接回應神。</div>
+      </div>
+      <div class="write-space">📖 寫下今天聖經摸著我的那句話／我對神說的話：</div>
+    </article>
+  </div>
+
+  <!-- 第三幕 -->
+  <div class="sheet page-break">
+    <h2 class="act-title" style="margin-top: 0;">第三幕｜耶穌實現「同在的愛」：永遠愛你、幫助你不分離</h2>
+    <p class="act-desc">耶穌來了，徹底打敗撒但造成的隔絕，把起初「同在的愛」完全實現（直接銜接第二階段「基督」）。</p>
+
+    <article class="unit">
+      <div class="unit-head">
+        <h3 class="unit-title">☐ 16｜搬來你家隔壁的愛：道成肉身，支搭帳棚在你中間</h3>
+        <span class="unit-ref">📖 約翰福音 1:1–18</span>
+      </div>
+      <div class="scene-row"><div class="voice">💬 「我不滿足於只在天上遙遠地看你、偶爾丟一點祝福給你。我太想跟你在一起了，所以我脫下榮耀，親自變成有血有肉的人，搬來你住的地方，走進你的灰塵與日常裡，跟你一起生活。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#f0f5f1"/><polygon points="80,24 32,86 128,86" fill="#fcf4ef" stroke="#b55a38" stroke-width="2.5"/><polygon points="80,46 66,86 94,86" fill="#b55a38"/></svg></div>
+      <ol class="questions">
+        <li>「道成了肉身，住在我們中間」原文是「支搭帳棚」，神為什麼要親自搬下來跟人住在一起？</li>
+        <li>知道神曾經親自走過人的飢餓、疲累與孤單，這對你向祂傾訴心事有什麼幫助？</li>
+      </ol>
+      <div class="receive">
+        <div><span>🙏 換名字：</span>「道成了肉身，住在＿＿中間，充充滿滿地有恩典有真理。」</div>
+        <div><span>跟神說：</span>拿著上面這句有你名字的經文，安靜 1 分鐘，用自己的話直接回應神。</div>
+      </div>
+      <div class="write-space">📖 寫下今天聖經摸著我的那句話／我對神說的話：</div>
+    </article>
+
+    <article class="unit pair-break">
+      <div class="unit-head">
+        <h3 class="unit-title">☐ 17｜住進你裡面的愛：連面對面還不夠近，要與你合一</h3>
+        <span class="unit-ref">📖 約翰福音 14:15–23</span>
+      </div>
+      <div class="scene-row"><div class="voice">💬 「對我來說，連面對面站著都還不夠近。我極度渴望跟你貼近到一個地步——讓我自己直接住進你的裡面，成為你裡面跳動的生命，使你無論走到哪裡，一秒鐘都不曾跟我分開。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#f0f5f1"/><rect x="52" y="22" width="56" height="68" rx="4" fill="#f7e1a0" stroke="#7a4932" stroke-width="2.5"/><polygon points="52,22 86,30 86,82 52,90" fill="#b55a38"/><circle cx="96" cy="54" r="8" fill="#e07a3c"/></svg></div>
+      <ol class="questions">
+        <li>耶穌說不撇下我們為孤兒，並且要和天父「到他那裡去，與他同住」——神到底有多想住在我們裡面？</li>
+        <li>如果神此刻就住在你裡面，而不是遠在天邊，你面對今天的事情還會那麼孤單嗎？</li>
+      </ol>
+      <div class="receive">
+        <div><span>🙏 換名字：</span>「我與父要到＿＿那裡去，與＿＿同住；我在＿＿裡面。」</div>
+        <div><span>跟神說：</span>拿著上面這句有你名字的經文，安靜 1 分鐘，用自己的話直接回應神。</div>
+      </div>
+      <div class="write-space">📖 寫下今天聖經摸著我的那句話／我對神說的話：</div>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head">
+        <h3 class="unit-title">☐ 18｜知己朋友的愛：不當你是員工，把心裡秘密都告訴你</h3>
+        <span class="unit-ref">📖 約翰福音 15:9–17</span>
+      </div>
+      <div class="scene-row"><div class="voice">💬 「老闆只會交代員工做事，卻不會跟員工交心。但我不再只叫你僕人，我稱你為『朋友』——我把天父心裡最深的計畫和想法，毫無保留地都告訴你，因為我把你當成最親近的知己。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fdf8eb"/><rect x="42" y="54" width="24" height="26" rx="4" fill="#b55a38"/><path d="M66 60 C74 60 74 72 66 72" stroke="#b55a38" stroke-width="3" fill="none"/><rect x="92" y="54" width="24" height="26" rx="4" fill="#4a6b56"/><path d="M116 60 C124 60 124 72 116 72" stroke="#4a6b56" stroke-width="3" fill="none"/></svg></div>
+      <ol class="questions">
+        <li>第 15 節說僕人與朋友最大的差別是什麼？神願意把天父所聽見的「都告訴你」，代表祂怎麼看你？</li>
+        <li>你敢不敢像跟最好的知己聊天一樣，把最真實的想法跟神說？</li>
+      </ol>
+      <div class="receive">
+        <div><span>🙏 換名字：</span>「以後我不再稱＿＿為僕人，我乃稱＿＿為朋友。」</div>
+        <div><span>跟神說：</span>拿著上面這句有你名字的經文，安靜 1 分鐘，用自己的話直接回應神。</div>
+      </div>
+      <div class="write-space">📖 寫下今天聖經摸著我的那句話／我對神說的話：</div>
+    </article>
+
+    <article class="unit pair-break">
+      <div class="unit-head">
+        <h3 class="unit-title">☐ 19｜共享家業的愛：不留一手，與基督同作後嗣</h3>
+        <span class="unit-ref">📖 羅馬書 8:14–17</span>
+      </div>
+      <div class="scene-row"><div class="voice">💬 「就像起初造你時想跟你同享一切美好一樣，我從來沒有打算對你小氣。我不是只給你一點零用錢打發你，我是讓你成為我的兒女，把我在基督裡所有的榮耀和產業，全部平分給你。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fdf8eb"/><circle cx="52" cy="55" r="16" fill="none" stroke="#a17426" stroke-width="4"/><line x1="68" y1="55" x2="120" y2="55" stroke="#a17426" stroke-width="4" stroke-linecap="round"/><line x1="104" y1="55" x2="104" y2="68" stroke="#a17426" stroke-width="4"/><line x1="116" y1="55" x2="116" y2="68" stroke="#a17426" stroke-width="4"/></svg></div>
+      <ol class="questions">
+        <li>「和基督同作後嗣」代表原本屬於天父和耶穌的一切，你也有份，這對你的人生有什麼震撼？</li>
+        <li>你以前覺得自己跟神祈求時總是「不敢多要」，讀完這段後看法有什麼改變？</li>
+      </ol>
+      <div class="receive">
+        <div><span>🙏 換名字：</span>「＿＿既是兒女，便是後嗣，就是神的後嗣，和基督同作後嗣。」</div>
+        <div><span>跟神說：</span>拿著上面這句有你名字的經文，安靜 1 分鐘，用自己的話直接回應神。</div>
+      </div>
+      <div class="write-space">📖 寫下今天聖經摸著我的那句話／我對神說的話：</div>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head">
+        <h3 class="unit-title">☐ 20｜終極同住的愛：親自為你預備新家，親手擦乾你的眼淚</h3>
+        <span class="unit-ref">📖 啟示錄 21:1–7</span>
+      </div>
+      <div class="scene-row"><div class="voice">💬 「從聖經第一頁到最後一頁，我的心意從來沒有變過——我就是要跟你住在一起。我已經在為你預備新天新地，到那一天，我要親自站在你面前，用我的手擦乾你流過的每一滴眼淚。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#f0f5f1"/><path d="M26 78 A54 54 0 0 1 134 78" stroke="#e07a5f" stroke-width="4" fill="none"/><path d="M36 78 A44 44 0 0 1 124 78" stroke="#f2cc8f" stroke-width="4" fill="none"/><polygon points="80,46 54,70 106,70" fill="#b55a38"/><rect x="62" y="70" width="36" height="22" fill="#fcf4ef" stroke="#b55a38" stroke-width="1.5"/></svg></div>
+      <ol class="questions">
+        <li>創世記神想與人同在，到啟示錄「神的帳幕在人間，祂要與人同住」——神從頭到尾最看重的是什麼？</li>
+        <li>想像神「親自擦去你一切的眼淚」，這對你現在的痛苦或委屈有什麼安慰？</li>
+      </ol>
+      <div class="receive">
+        <div><span>🙏 換名字：</span>「神要親自與＿＿同在，作＿＿的神；神要擦去＿＿一切的眼淚。」</div>
+        <div><span>跟神說：</span>拿著上面這句有你名字的經文，安靜 1 分鐘，用自己的話直接回應神。</div>
+      </div>
+      <div class="write-space">📖 寫下今天聖經摸著我的那句話／我對神說的話：</div>
+    </article>
+  </div>
+
+</body>
+</html>

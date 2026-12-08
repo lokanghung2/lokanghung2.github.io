@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jesus in Bible — 在聖經中認識耶穌｜第三階段：果子</title>
+  <style>
+    :root {
+      --ink: #2b2723;
+      --muted: #6c645b;
+      --terracotta: #b55a38;
+      --terracotta-soft: #fcf4ef;
+      --sage: #4a6b56;
+      --sage-soft: #f0f5f1;
+      --amber: #a17426;
+      --amber-soft: #fdf8eb;
+      --line: #e5ded5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 16px 60px;
+      background: #efece6;
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 10.1pt;
+      line-height: 1.76;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 9.2pt;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .nav-links a:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    .nav-links a.active {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .btn-print {
+      background: var(--terracotta);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 9pt;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 26px;
+      background: #fff;
+      padding: 17mm 19mm;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px dashed var(--line);
+    }
+
+    .stage-pill {
+      display: inline-block;
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-size: 8.8pt;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .check-done {
+      font-size: 9pt;
+      color: var(--muted);
+    }
+
+    h1.doc-title {
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: 19.5pt;
+      margin: 0 0 6px;
+    }
+
+    .doc-sub {
+      color: var(--muted);
+      font-size: 9.6pt;
+      margin: 0 0 14px;
+    }
+
+    .passive-banner {
+      background: var(--sage-soft);
+      border-left: 4px solid var(--sage);
+      border-radius: 0 10px 10px 0;
+      padding: 11px 15px;
+      margin-bottom: 14px;
+      font-size: 9.6pt;
+      color: #2c3e33;
+    }
+
+    /* 圖六：葡萄樹與枝子（三大依據 × 四顆果子） */
+    .vine-diagram {
+      background: #faf8f5;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .vine-fruits {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .fruit-pill {
+      background: var(--terracotta-soft);
+      border: 1px solid #e6d5cb;
+      border-radius: 10px;
+      padding: 7px 4px;
+      font-size: 9.4pt;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .vine-trunk {
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: var(--sage);
+      padding: 4px 0;
+    }
+
+    .vine-roots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .root-card {
+      background: #fff;
+      border: 1.5px solid #c5d9cb;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 8.6pt;
+    }
+
+    .root-card strong {
+      display: block;
+      color: var(--sage);
+      font-size: 9.4pt;
+      margin-bottom: 2px;
+    }
+
+    h1.lesson-title {
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: 16.5pt;
+      margin: 0 0 10px;
+    }
+
+    .chat-bubble {
+      background: var(--amber-soft);
+      border-radius: 12px 12px 12px 2px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 9.5pt;
+      color: #463b26;
+    }
+
+    .chat-label {
+      font-weight: 700;
+      color: var(--amber);
+      font-size: 8.6pt;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .bible-box {
+      border: 1.5px solid #e6d5cb;
+      background: #fffcfa;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .bible-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .step-tag {
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .bible-ref {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
+    .bible-tip {
+      font-size: 9.1pt;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .talk-title {
+      font-size: 9.6pt;
+      font-weight: 700;
+      color: var(--sage);
+      margin: 8px 0 4px;
+    }
+
+    .talk-list {
+      margin: 0 0 10px;
+      padding-left: 20px;
+      font-size: 9.4pt;
+    }
+
+    .talk-list li {
+      margin-bottom: 4px;
+    }
+
+    .pray-box {
+      background: var(--sage-soft);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+
+    .pray-title {
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--sage);
+      margin-bottom: 3px;
+    }
+
+    .pray-text {
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: 9.6pt;
+      color: #2c3e33;
+      margin: 0;
+    }
+
+    .note-box {
+      border: 1.5px dashed #cfc6ba;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      background: #fffdf9;
+    }
+
+    .note-label {
+      font-size: 8.8pt;
+      font-weight: 700;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+
+    .note-line {
+      border-bottom: 1px solid #e7e1d8;
+      height: 24px;
+    }
+
+    .extra-ref {
+      font-size: 8.4pt;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      line-height: 1.6;
+    }
+
+    .extra-ref strong {
+      color: var(--ink);
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 8px 0 12px;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 16mm 18mm;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+        margin: 0;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .sheet {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar no-print">
+    <nav class="nav-links">
+      <a href="00_Jesus_in_Bible_在聖經中認識耶穌.html">00 引言</a>
+      <a href="01_愛_認識神的愛.html">01 愛</a>
+      <a href="02_基督_神運行的原理.html">02 基督</a>
+      <a href="03_果子_超自然翻轉人生.html" class="active">03 果子</a>
+    </nav>
+    <button class="btn-print" onclick="window.print()">列印 / 存為 A4 PDF</button>
+  </div>
+
+  <!-- 總綱頁 -->
+  <div class="sheet">
+    <div class="top-bar">
+      <span class="stage-pill">第三階段：果子（站在神的話上的領受手冊）</span>
+      <span class="check-done">按最迫切的需要選讀</span>
+    </div>
+
+    <h1 class="doc-title">第三階段：果子 — 站在神的話上的領受手冊</h1>
+    <p class="doc-sub">這本手冊不是教你更努力做好，而是讓你看見：只要信靠耶穌，你可以期待這些自然結出的果子！</p>
+
+    <div class="passive-banner">
+      <strong>🌿 最重要的一件事：只有「果子」是被動的</strong><br />
+      「愛」與「基督」是我們主動去認識；而「果子」<strong>不是靠好行為結出來的（靠好行為也做不到）</strong>，那果子是自然結出來的！<br />
+      <strong>無論哪個人生方向，其實都是耶穌已經成就了；領受的方式，就是專注你靈裡所有的、所成就的，相信就得著</strong>（約 15:4–5；可 11:24；彼後 1:3）。
+    </div>
+
+    <svg viewBox="0 0 600 205" xmlns="http://www.w3.org/2000/svg">
+      <line x1="20" y1="142" x2="580" y2="142" stroke="#d4c7b8" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M290 142 Q288 100 296 76 Q304 100 310 142 Z" fill="#7a4932"/>
+      <path d="M296 86 Q210 66 115 62" stroke="#7a4932" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M298 82 Q245 48 220 42" stroke="#7a4932" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M302 82 Q355 48 380 42" stroke="#7a4932" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M304 86 Q390 66 485 62" stroke="#7a4932" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <rect x="42" y="18" width="110" height="36" rx="18" fill="#fcf4ef" stroke="#b55a38" stroke-width="1.5"/>
+      <text x="97" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#b55a38">🤝 關係</text>
+      <rect x="170" y="10" width="110" height="36" rx="18" fill="#fcf4ef" stroke="#b55a38" stroke-width="1.5"/>
+      <text x="225" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#b55a38">💪 健康</text>
+      <rect x="320" y="10" width="110" height="36" rx="18" fill="#fcf4ef" stroke="#b55a38" stroke-width="1.5"/>
+      <text x="375" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#b55a38">🕊️ 個人情緒</text>
+      <rect x="448" y="18" width="110" height="36" rx="18" fill="#fcf4ef" stroke="#b55a38" stroke-width="1.5"/>
+      <text x="503" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#b55a38">🌾 財富</text>
+      <rect x="225" y="96" width="150" height="24" rx="12" fill="#f0f5f1" stroke="#4a6b56"/>
+      <text x="300" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4a6b56">枝子常在耶穌裡（被動）</text>
+      <path d="M292 142 Q220 156 115 162" stroke="#8b6b53" stroke-width="2.5" fill="none"/>
+      <path d="M300 142 L300 162" stroke="#8b6b53" stroke-width="2.5" fill="none"/>
+      <path d="M308 142 Q380 156 485 162" stroke="#8b6b53" stroke-width="2.5" fill="none"/>
+      <rect x="28" y="160" width="170" height="34" rx="8" fill="#f0f5f1" stroke="#c5d9cb"/>
+      <text x="113" y="181" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6b56">根基一：身份與權柄</text>
+      <rect x="215" y="160" width="170" height="34" rx="8" fill="#f0f5f1" stroke="#c5d9cb"/>
+      <text x="300" y="181" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6b56">根基二：神的旨意</text>
+      <rect x="402" y="160" width="170" height="34" rx="8" fill="#f0f5f1" stroke="#c5d9cb"/>
+      <text x="487" y="181" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6b56">根基三：神的名</text>
+    </svg>
+
+    <div class="chat-bubble" style="margin-bottom: 0;">
+      <span class="chat-label">💬 怎麼使用這本領受手冊？</span>
+      桌上正中間打開的是<strong>聖經</strong>，這張紙只放在旁邊作引導。陪讀現場<strong>每次只打開一段完整主經文</strong>一起讀，不跳書卷；拿著剛剛聖經裡亮起來的那句話直接跟神說，並親手抄寫下來！
+    </div>
+  </div>
+
+  <!-- 默想與聽見神的聲音 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">第三階段：果子 · 領受前的準備</span>
+      <span class="check-done">☐ 學會從聖經聽見神說話</span>
+    </div>
+
+    <h1 class="lesson-title">怎麼默想神的話 × 聽見神的聲音</h1>
+
+    <div class="chat-bubble">
+      <span class="chat-label">💬 先聊聊</span>
+      讀聖經的重點不是聽人講道理，而是<strong>由聖靈親自啟示你、對你說話</strong>。聖經裡的「默想」不是腦袋放空冥想，而是像反芻一樣，把讀到的經文在心裡反覆咀嚼，讓聖靈把亮光吹進來！
+    </div>
+
+    <svg viewBox="0 0 600 95" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="14" width="128" height="66" rx="10" fill="#fcf4ef" stroke="#e6d5cb"/>
+      <text x="74" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b55a38">① 抓一句亮起來的話</text>
+      <text x="74" y="58" text-anchor="middle" font-size="8.8" fill="#6c645b">不貪多，停在最有感那節</text>
+      <path d="M142 47 L160 47" stroke="#b55a38" stroke-width="2"/>
+      <rect x="164" y="14" width="132" height="66" rx="10" fill="#fdf8eb" stroke="#eadcc0"/>
+      <text x="230" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a17426">② 低聲咀嚼換名字</text>
+      <text x="230" y="58" text-anchor="middle" font-size="8.8" fill="#6b5e42">反覆唸，問聖靈對我說什麼</text>
+      <path d="M300 47 L318 47" stroke="#a17426" stroke-width="2"/>
+      <rect x="322" y="14" width="128" height="66" rx="10" fill="#f0f5f1" stroke="#c5d9cb"/>
+      <text x="386" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4a6b56">③ 安靜等候啟示</text>
+      <text x="386" y="58" text-anchor="middle" font-size="8.8" fill="#5b665e">閉眼 1~2 分鐘讓聖靈吹氣</text>
+      <path d="M454 47 L472 47" stroke="#4a6b56" stroke-width="2"/>
+      <rect x="476" y="14" width="114" height="66" rx="10" fill="#f0f5f1" stroke="#4a6b56"/>
+      <text x="533" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4a6b56">④ 用平安分辨</text>
+      <text x="533" y="58" text-anchor="middle" font-size="8.8" fill="#5b665e">不違背聖經・帶來平安</text>
+    </svg>
+
+    <div class="bible-box">
+      <div class="bible-head">
+        <span class="step-tag">📖 一起打開聖經（從頭到尾連貫讀完，不跳節）</span>
+        <span class="bible-ref">詩篇 119:97–105</span>
+      </div>
+      <p class="bible-tip">看看寫詩篇的人是怎麼默想神的話，神的話又是怎麼成為他腳前的燈、路上的光。</p>
+    </div>
+
+    <div class="talk-title">🔍 神通常怎麼對我們說話？（用聖經與平安分辨）</div>
+    <ol class="talk-list">
+      <li><strong>透過聖經的話語本身發亮（最主要）</strong>：某句經文突然像對你此刻處境說話，或聖靈提醒你想起另一句經文（約 14:26）。</li>
+      <li><strong>透過裡面的「微小的聲音」與「平安」作裁判</strong>：神常在安靜裡用微小聲音說話（王上 19:12），並讓基督的平安在心裡作主（西 3:15）。</li>
+      <li><strong>兩個安全界線</strong>：神的話絕對不會違背聖經；控告、恐嚇、讓你自卑絕望的一定不是神（羅 8:1），帶來平安、信心、把你引向耶穌的就是聖靈（林前 14:3）。</li>
+    </ol>
+
+    <div class="pray-box">
+      <div class="pray-title">🙏 拿著剛剛的經文，直接對神說</div>
+      <p class="pray-text">挑出剛剛讀的聖經裡最亮起來的一句，對裡面的聖靈說：「主啊，我安靜下來，請祢透過這句話親自對我說話。」（安靜等候 1 分鐘）</p>
+    </div>
+
+    <div class="note-box">
+      <div class="note-label">📖 親手抄寫今天聖經對我說的那句話，或聖靈給我的啟示：</div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+    </div>
+  </div>
+
+  <!-- 01 關係 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">第三階段：果子（領受手冊） · 01 關係</span>
+      <span class="check-done">☐ 今天一起讀完了</span>
+    </div>
+
+    <h1 class="lesson-title">01｜關係：愛神、愛人如己與饒恕的自由</h1>
+
+    <div class="chat-bubble">
+      <span class="chat-label">💬 先聊聊</span>
+      關係會累，往往是因為我們想靠自己去討好別人、或靠委屈自己來換和平。今天我們打開聖經，看看神教我們做人處事的根基在哪裡——為什麼先被神愛、學會饒恕，關係反而鬆開了？
+    </div>
+
+    <div class="bible-box">
+      <div class="bible-head">
+        <span class="step-tag">📖 一起打開聖經（從頭到尾連貫讀完，不跳節）</span>
+        <span class="bible-ref">以弗所書 4:25–32</span>
+      </div>
+      <p class="bible-tip">留意第 32 節的最後一句：我們能夠恩慈相待、彼此饒恕的真正依據是什麼？</p>
+    </div>
+
+    <svg viewBox="0 0 600 90" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="85" cy="45" r="30" fill="#fcf4ef" stroke="#b55a38" stroke-width="1.5"/>
+      <text x="85" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#b55a38">神先愛你</text>
+      <path d="M120 45 L175 45" stroke="#b55a38" stroke-width="2"/>
+      <polygon points="175,41 183,45 175,49" fill="#b55a38"/>
+      <circle cx="235" cy="45" r="32" fill="#f0f5f1" stroke="#4a6b56" stroke-width="1.5"/>
+      <text x="235" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4a6b56">接納自己</text>
+      <text x="235" y="57" text-anchor="middle" font-size="9" fill="#5b665e">愛人「如己」</text>
+      <path d="M272 45 L327 45" stroke="#4a6b56" stroke-width="2"/>
+      <polygon points="327,41 335,45 327,49" fill="#4a6b56"/>
+      <rect x="342" y="16" width="245" height="58" rx="10" fill="#fdf8eb" stroke="#eadcc0"/>
+      <text x="464" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#a17426">自然流向他人（和睦・饒恕）</text>
+      <text x="464" y="58" text-anchor="middle" font-size="9.2" fill="#6b5e42">不靠委屈討好，站在基督的饒恕上愛人</text>
+    </svg>
+
+    <div class="talk-title">🔍 我們在剛剛的經文裡看到了什麼？</div>
+    <ol class="talk-list">
+      <li>第 31–32 節叫我們除去苦毒、惱恨、忿怒，但神不是叫你硬忍——第 32 節說「正如神在基督裡饒恕了你們一樣」，這怎麼幫你放過自己、也放過傷害你的人？</li>
+      <li>想到最大的命令「愛神，並愛人如己」（太 22:39）：先在神裡面接納自己的價值，對你現在最卡住的一段關係有什麼幫助？</li>
+    </ol>
+
+    <div class="pray-box">
+      <div class="pray-title">🙏 拿著剛剛的經文，直接對神說（身份與權柄 × 神的旨意 × 神的名）</div>
+      <p class="pray-text">從以弗所書 4:25–32 挑出最摸著你的一節，把名字換成自己，奉耶穌的名對神說出你的領受，再安靜 1 分鐘讓聖靈啟示你。</p>
+    </div>
+
+    <div class="note-box">
+      <div class="note-label">📖 親手抄寫今天聖經對我說的那句話，或聖靈給我的啟示：</div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+    </div>
+
+    <div class="extra-ref">
+      <strong>🏠 回家延伸閱讀（6 個角度自由選讀，站在話語上領受）：</strong><br />
+      1. <strong>源頭（先與神和好）</strong>：約一 4:7–21；林後 5:17–20；弗 2:13–22<br />
+      2. <strong>總綱（愛神、愛人如己）</strong>：太 22:36–40；約 13:34–35；羅 13:8–10<br />
+      3. <strong>饒恕與釋放</strong>：弗 4:31–32；太 18:21–35；西 3:12–14<br />
+      4. <strong>做人的道理（柔和、以善勝惡）</strong>：羅 12:9–21；彼前 3:8–9；箴 15:1；林前 13:1–13<br />
+      5. <strong>家庭婚姻親子</strong>：弗 5:21–33；弗 6:1–4；西 3:18–21<br />
+      6. <strong>同伴彼此擔代</strong>：加 6:1–2；傳 4:9–12；箴 17:17；來 10:24–25
+    </div>
+  </div>
+
+  <!-- 02 健康 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">第三階段：果子（領受手冊） · 02 健康</span>
+      <span class="check-done">☐ 今天一起讀完了</span>
+    </div>
+
+    <h1 class="lesson-title">02｜健康：因祂受的鞭傷，你們便得了醫治</h1>
+
+    <div class="chat-bubble">
+      <span class="chat-label">💬 先聊聊</span>
+      生病的時候，人最常懷疑的是：「神真的願意醫治我嗎？」今天我們直接打開以賽亞書——這段預言在耶穌上十字架幾百年前就寫好了，讓我們看清楚神對身體醫治的心意！
+    </div>
+
+    <div class="bible-box">
+      <div class="bible-head">
+        <span class="step-tag">📖 一起打開聖經（從頭到尾連貫讀完，不跳節）</span>
+        <span class="bible-ref">以賽亞書 53:1–12</span>
+      </div>
+      <p class="bible-tip">特別留意第 4–5 節：耶穌在十字架上除了擔當我們的罪，還親身背負了什麼？</p>
+    </div>
+
+    <svg viewBox="0 0 600 90" xmlns="http://www.w3.org/2000/svg">
+      <rect x="15" y="15" width="175" height="60" rx="10" fill="#fcf4ef" stroke="#e6d5cb"/>
+      <text x="102" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#b55a38">十架已付代價</text>
+      <text x="102" y="58" text-anchor="middle" font-size="9" fill="#6c645b">因祂受鞭傷，便得了醫治</text>
+      <path d="M196 45 L228 45" stroke="#b55a38" stroke-width="2"/>
+      <polygon points="228,41 236,45 228,49" fill="#b55a38"/>
+      <rect x="242" y="15" width="160" height="60" rx="10" fill="#f0f5f1" stroke="#c5d9cb"/>
+      <text x="322" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6b56">身體是聖靈的殿</text>
+      <text x="322" y="58" text-anchor="middle" font-size="9" fill="#5b665e">耶和華拉法・聖靈運行</text>
+      <path d="M408 45 L440 45" stroke="#4a6b56" stroke-width="2"/>
+      <polygon points="440,41 448,45 440,49" fill="#4a6b56"/>
+      <rect x="454" y="15" width="132" height="60" rx="10" fill="#fdf8eb" stroke="#eadcc0"/>
+      <text x="520" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#a17426">必死身體活過來</text>
+      <text x="520" y="58" text-anchor="middle" font-size="9" fill="#6b5e42">羅 8:11 相信就得著</text>
+    </svg>
+
+    <div class="talk-title">🔍 我們在剛剛的經文裡看到了什麼？</div>
+    <ol class="talk-list">
+      <li>第 4–5 節說「祂誠然擔當我們的憂患，背負我們的痛苦……因祂受的鞭傷，我們得醫治」——原來醫治不是神臨時起意，而是十字架已經付過代價的旨意！</li>
+      <li>彼得前書 2:24 回顧這段時用過去式說「你們便<strong>得了</strong>醫治」，加上聖靈就住在你身體裡（羅 8:11），你現在會怎麼相信聖靈在你身體裡運行？</li>
+    </ol>
+
+    <div class="pray-box">
+      <div class="pray-title">🙏 拿著剛剛的經文，直接對神說（身份與權柄 × 神的旨意 × 神的名）</div>
+      <p class="pray-text">從以賽亞書 53 章挑出最觸動你的一節（例如第 4–5 節），把名字換成自己，呼求耶和華拉法的名對神說，再安靜領受聖靈在身體裡的運行。</p>
+    </div>
+
+    <div class="note-box">
+      <div class="note-label">📖 親手抄寫今天聖經對我說的那句話，或聖靈給我的啟示：</div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+    </div>
+
+    <div class="extra-ref">
+      <strong>🏠 回家延伸閱讀（5 個角度自由選讀，站在話語上領受）：</strong><br />
+      1. <strong>十架代價與神的旨意</strong>：賽 53:4–5；彼前 2:24；可 1:40–42；太 8:1–17<br />
+      2. <strong>屬靈爭戰（除滅壓制）</strong>：徒 10:38；路 13:10–16；路 10:19；可 5:25–34<br />
+      3. <strong>聖靈內住使身體活過來</strong>：羅 8:11；林前 6:19–20<br />
+      4. <strong>話語良藥（耶和華拉法）</strong>：出 15:26；出 23:25–26；箴 4:20–22；詩 107:19–20<br />
+      5. <strong>禱告、抹油與保護</strong>：詩 91:1–16；詩 103:1–5；雅 5:14–16；約三 1:2；徒 3:1–16
+    </div>
+  </div>
+
+  <!-- 03 個人情緒 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">第三階段：果子（領受手冊） · 03 個人情緒</span>
+      <span class="check-done">☐ 今天一起讀完了</span>
+    </div>
+
+    <h1 class="lesson-title">03｜個人情緒：一無掛慮，領受超越理解的平安</h1>
+
+    <div class="chat-bubble">
+      <span class="chat-label">💬 先聊聊</span>
+      心情低落、焦慮或失眠的時候，別人越叫我們「不要想太多、要樂觀一點」，我們反而越無力。今天我們不靠硬撐，來看看保羅自己在監獄裡，怎麼寫下關於「情緒與平安」的秘密。
+    </div>
+
+    <div class="bible-box">
+      <div class="bible-head">
+        <span class="step-tag">📖 一起打開聖經（從頭到尾連貫讀完，不跳節）</span>
+        <span class="bible-ref">腓立比書 4:4–13</span>
+      </div>
+      <p class="bible-tip">留意第 6–7 節與第 11–13 節：保羅是怎麼把「焦慮」換成「出人意外的平安」？</p>
+    </div>
+
+    <svg viewBox="0 0 600 90" xmlns="http://www.w3.org/2000/svg">
+      <rect x="15" y="14" width="180" height="62" rx="10" fill="#f2f4f7" stroke="#cfd6e0"/>
+      <path d="M35 55 Q50 38 65 55 T95 55 T125 55 T155 55" stroke="#6c7a89" stroke-width="2" fill="none"/>
+      <text x="105" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4f5866">內心焦慮風暴</text>
+      <path d="M202 45 L246 45" stroke="#b55a38" stroke-width="2"/>
+      <polygon points="246,41 254,45 246,49" fill="#b55a38"/>
+      <text x="228" y="34" text-anchor="middle" font-size="9" font-weight="700" fill="#b55a38">卸給神</text>
+      <rect x="260" y="14" width="325" height="62" rx="10" fill="#f0f5f1" stroke="#c5d9cb"/>
+      <line x1="285" y1="56" x2="560" y2="56" stroke="#4a6b56" stroke-width="2"/>
+      <text x="422" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6b56">耶和華沙龍：出人意外的平安保守心懷意念</text>
+      <text x="422" y="69" text-anchor="middle" font-size="9" fill="#5b665e">「住了吧！靜了吧！」→ 仁愛・喜樂・和平自然結出</text>
+    </svg>
+
+    <div class="talk-title">🔍 我們在剛剛的經文裡看到了什麼？</div>
+    <ol class="talk-list">
+      <li>第 6 節說「應當一無掛慮」，神給的方法不是「忍住別想」，而是哪三個動作？（禱告、祈求、感謝）</li>
+      <li>第 7 節說「神所賜出人意外的平安，必在基督耶穌裡保守你們的心懷意念」——這個平安是人自己想出來的，還是神親自來「保守」？</li>
+    </ol>
+
+    <div class="pray-box">
+      <div class="pray-title">🙏 拿著剛剛的經文，直接對神說（身份與權柄 × 神的旨意 × 神的名）</div>
+      <p class="pray-text">從腓立比書 4:4–13 挑出最安慰你的一節，把名字換成自己，奉耶穌的名把掛慮卸給賜平安的神（耶和華沙龍），安靜等候祂的平安臨到。</p>
+    </div>
+
+    <div class="note-box">
+      <div class="note-label">📖 親手抄寫今天聖經對我說的那句話，或聖靈給我的啟示：</div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+    </div>
+
+    <div class="extra-ref">
+      <strong>🏠 回家延伸閱讀（6 個角度自由選讀，站在話語上領受）：</strong><br />
+      1. <strong>兒子的心（勝過恐懼）</strong>：提後 1:7；羅 8:15, 31–39；約一 4:18<br />
+      2. <strong>卸下重擔</strong>：彼前 5:6–7；太 11:28–30；詩 55:22<br />
+      3. <strong>超越理解的平安</strong>：腓 4:4–9；約 14:1, 27；賽 26:3；賽 41:10<br />
+      4. <strong>平靜內心風浪</strong>：可 4:35–41；約 16:33<br />
+      5. <strong>醫治傷心（華冠代替灰塵）</strong>：賽 61:1–3；詩 34:4–19；詩 42:5–11；詩 27:1–14；詩 46:1–11<br />
+      6. <strong>聖靈自然結出的果子</strong>：加 5:22–23；羅 15:13
+    </div>
+  </div>
+
+  <!-- 04 財富 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">第三階段：果子（領受手冊） · 04 財富</span>
+      <span class="check-done">☐ 今天一起讀完了</span>
+    </div>
+
+    <h1 class="lesson-title">04｜財富：先求神的國，天父必加給你一切所需</h1>
+
+    <div class="chat-bubble">
+      <span class="chat-label">💬 先聊聊</span>
+      想到錢與生活帳單，人很容易陷入焦慮、怕不夠用，覺得一切都要靠自己死命抓取。但耶穌在山上直接對門徒講了一段超實際的話，告訴我們天父是怎麼看你的生活需要。
+    </div>
+
+    <div class="bible-box">
+      <div class="bible-head">
+        <span class="step-tag">📖 一起打開聖經（從頭到尾連貫讀完，不跳節）</span>
+        <span class="bible-ref">馬太福音 6:25–34</span>
+      </div>
+      <p class="bible-tip">從頭讀到第 34 節，留意耶穌用「飛鳥」和「百合花」對我們說了什麼。</p>
+    </div>
+
+    <svg viewBox="0 0 600 90" xmlns="http://www.w3.org/2000/svg">
+      <rect x="15" y="14" width="165" height="62" rx="10" fill="#fdf8eb" stroke="#eadcc0"/>
+      <text x="97" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#a17426">天父是源頭</text>
+      <text x="97" y="58" text-anchor="middle" font-size="9" fill="#6b5e42">耶和華以勒必有預備</text>
+      <path d="M186 45 L220 45" stroke="#a17426" stroke-width="2"/>
+      <polygon points="220,41 228,45 220,49" fill="#a17426"/>
+      <rect x="234" y="14" width="165" height="62" rx="10" fill="#f0f5f1" stroke="#c5d9cb"/>
+      <text x="316" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6b56">先求神的國與義</text>
+      <text x="316" y="58" text-anchor="middle" font-size="9" fill="#5b665e">不靠焦慮，在基督裡領受</text>
+      <path d="M405 45 L439 45" stroke="#4a6b56" stroke-width="2"/>
+      <polygon points="439,41 447,45 439,49" fill="#4a6b56"/>
+      <rect x="453" y="14" width="132" height="62" rx="10" fill="#fcf4ef" stroke="#e6d5cb"/>
+      <text x="519" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#b55a38">豐盛循環</text>
+      <text x="519" y="58" text-anchor="middle" font-size="9" fill="#6c645b">越給越豐盛・凡事充足</text>
+    </svg>
+
+    <div class="talk-title">🔍 我們在剛剛的經文裡看到了什麼？</div>
+    <ol class="talk-list">
+      <li>第 32 節說「你們需用的這一切東西，你們的天父是知道的」——這打破了我們覺得「必須像孤兒一樣自己拚命搶」的焦慮嗎？</li>
+      <li>第 33 節說「你們要先求祂的國和祂的義，這些東西都要加給你們了」——把順序放對（先站進基督裡），結果是誰負責把這些東西加給你？</li>
+    </ol>
+
+    <div class="pray-box">
+      <div class="pray-title">🙏 拿著剛剛的經文，直接對神說（身份與權柄 × 神的旨意 × 神的名）</div>
+      <p class="pray-text">從馬太福音 6:25–34 挑出最讓你有信心的一節，把名字換成自己，仰望耶和華以勒的聖名，奉耶穌的名向天父領受供應與安息。</p>
+    </div>
+
+    <div class="note-box">
+      <div class="note-label">📖 親手抄寫今天聖經對我說的那句話，或聖靈給我的啟示：</div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+    </div>
+
+    <div class="extra-ref">
+      <strong>🏠 回家延伸閱讀（6 個角度自由選讀，站在話語上領受）：</strong><br />
+      1. <strong>基督的交換（成為富足）</strong>：林後 8:9；約 10:10<br />
+      2. <strong>源頭與力量（不致缺乏）</strong>：申 8:18；詩 23:1–6；箴 10:22；詩 34:9–10；詩 37:3–5, 25<br />
+      3. <strong>先求神國（耶和華以勒）</strong>：太 6:25–34；創 22:14；腓 4:19；路 5:1–11<br />
+      4. <strong>給出去的超自然循環</strong>：路 6:38；林後 9:6–11；瑪 3:10–12；箴 11:24–25；徒 4:32–35<br />
+      5. <strong>話語與行道的亨通</strong>：書 1:8；詩 1:1–3；申 28:1–14<br />
+      6. <strong>知足與智慧管家</strong>：腓 4:11–13；提前 6:6–10, 17–19；箴 3:9–10
+    </div>
+  </div>
+
+  <!-- 結語頁 -->
+  <div class="sheet page-break">
+    <div class="top-bar">
+      <span class="stage-pill">全書結語 · 一生認識基督</span>
+      <span class="check-done">☐ 走完一輪，繼續一生同行</span>
+    </div>
+
+    <h1 class="lesson-title">結語：一生追求、認識、活出基督</h1>
+
+    <div class="chat-bubble">
+      <span class="chat-label">💬 最後想對你說的話</span>
+      有時候你照著神的話禱告領受了，但關係、身體或財務過了一兩週還沒立刻看見改變，魔鬼最容易這時候來問你：「你看，沒用吧？」請記得：<strong>果子已經在靈裡成就了，我們行事為人是憑著信心，不是憑著眼見</strong>（林後 5:7；加 6:9）。而且解決問題只是起點，這一生最美的是繼續認識耶穌！
+    </div>
+
+    <div class="bible-box">
+      <div class="bible-head">
+        <span class="step-tag">📖 一起打開聖經（從頭到尾連貫讀完，不跳節）</span>
+        <span class="bible-ref">腓立比書 3:7–14</span>
+      </div>
+      <p class="bible-tip">看保羅走過一切之後，他這一生最看重、最想得著的是什麼？</p>
+    </div>
+
+    <div class="talk-title">🔍 我們在剛剛的經文裡看到了什麼？</div>
+    <ol class="talk-list">
+      <li>第 8 節保羅說「我以認識我主基督耶穌為至寶」——經歷過神的愛與翻轉之後，你現在最想繼續認識耶穌的哪一方面？</li>
+      <li>第 13–14 節說「忘記背後，努力面前的，向著標竿直跑」——接下來在日常生活中，你想如何繼續跟這位住在你裡面的基督同行？</li>
+    </ol>
+
+    <div class="pray-box">
+      <div class="pray-title">🙏 拿著剛剛的經文，直接對神說</div>
+      <p class="pray-text">從腓立比書 3:7–14 挑出你最想回應主的一句話，直接對耶穌說出你這一生想追求、認識、活出祂的心願，安靜在祂裡面。</p>
+    </div>
+
+    <div class="note-box">
+      <div class="note-label">📖 親手抄寫今天聖經對我說的那句話，或走完陪讀想寫給耶穌的話：</div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+    </div>
+
+    <div class="extra-ref">
+      <strong>🏠 回家延伸閱讀：</strong><br />
+      • 哥林多後書 5:7（憑著信心，不憑眼見）<br />
+      • 加拉太書 6:9（若不灰心，到了時候就要收成）<br />
+      • 希伯來書 6:12（憑信心和忍耐承受應許）
+    </div>
+  </div>
+
+</body>
+</html>
