@@ -178,6 +178,56 @@ ai-housectl update apply [包路徑]   # 只替換 /opt/ai-house/apps/，不動 
 </li>
 <li><strong>GCP 演示機自動部署（<code>.github/workflows/deploy-gcp.yml</code>）</strong>：推送 <code>X.Y.Z</code> Tag 後會自動打包並部署至 GCP GCE 演示環境。</li>
 </ol>
+<hr>
+<h2>六、Windows 離線版打包與執行使用（<code>pack_offline.py</code>）</h2>
+<p>若需將系統交付至未安裝 Visual Studio 2026 或 .NET 10 SDK 的 Windows 主機執行，可直接透過 <code>Scripts/05_ops/pack_offline.py</code> 產出自包含（Self-contained）的 Windows 執行包（不需修改專案或影響共用的 Linux <code>release.yml</code>）。</p>
+<h3>1. 在建置機打包 Windows 離線包</h3>
+<pre><code class="lang-powershell">cd C:\Users\kh\Desktop\AI_House
+python Scripts/05_ops/pack_offline.py --from-workdir --allow-dirty --version 0.4.4 --runtime win-x64 --out dist/offline</code></pre>
+<ul>
+<li><strong>產出位置</strong>：<code>dist/offline/AI_House-Offline-0.4.4-win-x64.zip</code>（附 <code>.sha256</code> 校驗檔）。</li>
+<li><strong>目錄結構</strong>：腳本已自動將 8 個微服務的獨立 <code>.exe</code> 與預設種子（<code>seeds/hub</code>、<code>seeds/eddss</code>）集中輸出至 ZIP 內的 <code>apps\</code> 資料夾，無需手動從各專案 <code>bin\</code> 複製檔案（若想保留未壓縮暫存目錄可加 <code>--keep-stage</code>）。</li>
+</ul>
+<h3>2. 在目標 Windows 電腦解壓並啟停</h3>
+<p>目前 Windows 離線包未自動附帶 <code>.bat</code> 啟動器，請於解壓後的根目錄（與 <code>apps\</code> 同層）建立以下兩支批次檔即可一鍵啟停：</p>
+<p><strong>啟動腳本（<code>start-win.bat</code>）</strong>：</p>
+<pre><code class="lang-bat">@echo off
+cd /d "%~dp0"
+
+REM 將設定與資料存在解壓目錄下的 data\（若移除此行則預設存於 C:\ProgramData\AI_House）
+set "AI_HOUSE_DATA_ROOT=%~dp0data"
+
+start "Hub-Telemetry"     /D "%~dp0apps\ModularIoTHub.Telemetry" ModularIoTHub.Telemetry.exe
+start "Hub-Stream"        /D "%~dp0apps\ModularIoTHub.Stream"    ModularIoTHub.Stream.exe
+start "Hub-Api"           /D "%~dp0apps\ModularIoTHub.Api"       ModularIoTHub.Api.exe
+timeout /t 5 /nobreak &gt;nul
+
+start "Platform-Host"     /D "%~dp0apps\Platform.Host"           Platform.Host.exe
+start "Exchange-Host"     /D "%~dp0apps\Exchange.Host"           Exchange.Host.exe
+timeout /t 3 /nobreak &gt;nul
+
+start "Platform-Frontend" /D "%~dp0apps\Platform.Frontend"       Platform.Frontend.exe
+start "EDDSS-Api"         /D "%~dp0apps\EventDrivenDSS.Api"      EventDrivenDSS.Api.exe
+timeout /t 3 /nobreak &gt;nul
+
+start "EDDSS-Web"         /D "%~dp0apps\EventDrivenDSS.Web"      EventDrivenDSS.Web.exe
+echo 已啟動全部 8 個服務，請開啟瀏覽器前往 http://localhost:8102</code></pre>
+<p><strong>停止腳本（<code>stop-win.bat</code>）</strong>：</p>
+<pre><code class="lang-bat">@echo off
+for %%P in (
+  ModularIoTHub.Telemetry
+  ModularIoTHub.Stream
+  ModularIoTHub.Api
+  Platform.Host
+  Exchange.Host
+  Platform.Frontend
+  EventDrivenDSS.Api
+  EventDrivenDSS.Web
+) do taskkill /F /IM %%P.exe &gt;nul 2&gt;&amp;1
+echo 已停止全部 8 個服務。</code></pre>
+<ul>
+<li><strong>設定與資料分離</strong>：依上述方式啟動後，Hub 與 EDDSS 的設定與執行資料會自動存放在 <code>AI_HOUSE_DATA_ROOT</code>（如 <code>data\hub\</code>、<code>data\eddss\</code>），日後只需覆蓋替換 <code>apps\</code> 內的程式檔即可完成升級，既有設定不會被覆蓋。</li>
+</ul>
 </main>
 <div class="lightbox" id="lb" onclick="this.style.display='none'">
   <img id="lb-img" src="">
