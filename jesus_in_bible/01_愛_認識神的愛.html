@@ -77,15 +77,87 @@
       font-weight: 700;
     }
 
-    .btn-print {
+    .btn-print, .btn-mode {
       background: var(--terracotta);
       color: #fff;
       border: none;
-      padding: 7px 16px;
+      padding: 7px 14px;
       border-radius: 999px;
       font-size: 9pt;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    .btn-mode {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid #d4ccc0;
+    }
+
+    .btn-mode:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    /* 簡報模式（方案 B） */
+    .ppt-deck, .ppt-nav { display: none; }
+    @media screen {
+      body.ppt-mode .sheet { display: none; }
+      body.ppt-mode .ppt-deck {
+        display: block;
+        max-width: 780px;
+        margin: 0 auto;
+      }
+      body.ppt-mode .ppt-slide {
+        display: none;
+        background: #fff;
+        border-radius: 16px;
+        padding: 32px 36px;
+        min-height: 430px;
+        box-shadow: 0 8px 28px rgba(43, 39, 35, 0.08);
+        flex-direction: column;
+        justify-content: center;
+      }
+      body.ppt-mode .ppt-slide.active { display: flex; }
+      body.ppt-mode .ppt-slide .unit { border: none; padding: 0; margin: 0; }
+      body.ppt-mode .ppt-slide .unit-title { font-size: 15pt; }
+      body.ppt-mode .ppt-slide .unit-ref { font-size: 11.2pt; padding: 4px 13px; }
+      body.ppt-mode .ppt-slide .voice,
+      body.ppt-mode .ppt-slide .questions,
+      body.ppt-mode .ppt-slide .receive { font-size: 10.6pt; line-height: 1.82; }
+      body.ppt-mode .ppt-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        max-width: 780px;
+        margin: 14px auto 0;
+      }
+      .ppt-btn {
+        background: #fff;
+        border: 1px solid #d4ccc0;
+        color: var(--ink);
+        padding: 8px 18px;
+        border-radius: 999px;
+        font-size: 9.4pt;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .ppt-btn.primary {
+        background: var(--terracotta);
+        border-color: var(--terracotta);
+        color: #fff;
+      }
+      .ppt-select {
+        padding: 6px 10px;
+        border-radius: 8px;
+        border: 1px solid #d4ccc0;
+        font-size: 9pt;
+        max-width: 240px;
+        background: #fff;
+        color: var(--ink);
+      }
     }
 
     .sheet {
@@ -246,11 +318,10 @@
 
     .unit-head {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 6px 10px;
-      margin-bottom: 7px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 8px;
     }
 
     .unit-title {
@@ -261,19 +332,19 @@
     }
 
     .unit-ref {
-      font-size: 8.8pt;
+      font-size: 9.4pt;
       font-weight: 700;
-      color: var(--terracotta);
-      background: var(--terracotta-soft);
-      padding: 2px 8px;
+      color: #fff;
+      background: var(--terracotta);
+      padding: 3px 11px;
       border-radius: 6px;
       white-space: nowrap;
     }
 
     .voice {
-      background: var(--amber-soft);
-      border-radius: 10px 10px 10px 2px;
-      padding: 8px 12px;
+      background: transparent;
+      border: none;
+      padding: 2px 0;
       font-size: 9.4pt;
       color: #463b26;
       margin: 0;
@@ -304,9 +375,10 @@
     }
 
     .receive {
-      background: var(--sage-soft);
-      border-radius: 8px;
-      padding: 7px 11px;
+      background: transparent;
+      border-top: 1px solid var(--line);
+      border-radius: 0;
+      padding: 8px 0 2px;
       font-size: 9.3pt;
       color: #2c3e33;
       margin-bottom: 8px;
@@ -426,7 +498,10 @@
       <a href="02_基督_神運行的原理.html">02 基督</a>
       <a href="03_果子_超自然翻轉人生.html">03 果子</a>
     </nav>
-    <button class="btn-print" onclick="window.print()">列印 / 存為 A4 PDF</button>
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <button class="btn-mode" id="btnMode" onclick="togglePptMode()">🖥️ 簡報模式</button>
+      <button class="btn-print" onclick="window.print()">列印 / 存為 A4 PDF</button>
+    </div>
   </div>
 
   <!-- 第一幕 -->
@@ -437,7 +512,7 @@
     </div>
 
     <h1 class="doc-title">第一階段：認識神各樣面貌的愛</h1>
-    <p class="doc-sub">一次打開 1～2 段連貫聖經一起讀，不需要一次讀完 20 篇，先讓心被神愛到。</p>
+    <p class="doc-sub">一次打開 1～2 段連貫聖經一起讀，不需要一次讀完 20 篇，先讓心被神愛到。這 20 篇不是畢業就結束的起點，而是你往後走進《基督》與《果子》時，永遠可以回來充電的家（神就是愛，唯有愛是最大的）。</p>
 
     <div class="diagram">
       <div class="diag-node">
@@ -567,7 +642,7 @@
     <article class="unit">
       <div class="unit-head">
         <h3 class="unit-title">☐ 06｜不遺忘邊緣與弱勢的愛：聽見曠野裡最小的哭聲</h3>
-        <span class="unit-ref">📖 創世記 16:1–16 ／ 21:8–21</span>
+        <span class="unit-ref">📖 創世記 16:1–16（可連讀 21:8–21）</span>
       </div>
       <div class="scene-row"><div class="voice">💬 「就算你是別人眼裡多餘的配角、是被趕出門外的人，覺得沒有神會理你——但在曠野最絕望的那口水井旁，我親自走下來找你。這世上沒有人聽見你的哭聲時，我聽見了。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fcf4ef"/><polygon points="80,10 50,74 110,74" fill="#f7e1a0" opacity="0.45"/><rect x="52" y="66" width="56" height="28" rx="4" fill="#d8c3ae" stroke="#7a4932" stroke-width="1.8"/><ellipse cx="80" cy="66" rx="28" ry="6" fill="#8fb3b8"/><path d="M120 46 Q126 56 120 62 Q114 56 120 46 Z" fill="#6ca6cd"/></svg></div>
       <ol class="questions">
@@ -584,7 +659,7 @@
     <article class="unit pair-break">
       <div class="unit-head">
         <h3 class="unit-title">☐ 07｜母親般不遺忘的愛：把你刻在手掌上</h3>
-        <span class="unit-ref">📖 以賽亞書 49:14–16</span>
+        <span class="unit-ref">📖 以賽亞書 49:8–23</span>
       </div>
       <div class="scene-row"><div class="voice">💬 「你覺得全世界都忘記你、連神也丟下你了嗎？就算連親生媽媽都可能忘記吃奶的孩子，我也絕對不會忘記你。我把你的名字，直接刻在我每天低頭就看得見的手掌上。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#f0f5f1"/><path d="M58 92 L58 58 L52 38 M66 56 L66 26 M78 55 L78 22 M90 56 L90 28 M100 62 L110 46" stroke="#7a4932" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse cx="80" cy="72" rx="22" ry="20" fill="#d4a373"/><path d="M80 65 C75 60 68 64 72 72 L80 80 L88 72 C92 64 85 60 80 65 Z" fill="#b55a38"/></svg></div>
       <ol class="questions">
@@ -653,12 +728,12 @@
 
     <article class="unit pair-break">
       <div class="unit-head">
-        <h3 class="unit-title">☐ 11｜忌妒的愛：把你當作唯一，容不下你心裡有別人</h3>
-        <span class="unit-ref">📖 出埃及記 34:10–17</span>
+        <h3 class="unit-title">☐ 11｜嫉妒的愛：把你當作唯一，容不下你心裡有別人</h3>
+        <span class="unit-ref">📖 出埃及記 34:1–17</span>
       </div>
-      <div class="scene-row"><div class="voice">💬 「我不是冷漠的神。我會吃醋、會忌妒，因為我把你當作唯一的寶貝。當你把希望寄託在別的人事物上、受傷了還不回頭看我時，我心裡比誰都急、都痛。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fcf4ef"/><circle cx="66" cy="55" r="22" fill="none" stroke="#b55a38" stroke-width="3.5"/><circle cx="94" cy="55" r="22" fill="none" stroke="#a17426" stroke-width="3.5"/></svg></div>
+      <div class="scene-row"><div class="voice">💬 「我不是冷漠的神。我會吃醋、會嫉妒，因為我把你當作唯一的寶貝。當你把希望寄託在別的人事物上、受傷了還不回頭看我時，我心裡比誰都急、都痛。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fcf4ef"/><circle cx="66" cy="55" r="22" fill="none" stroke="#b55a38" stroke-width="3.5"/><circle cx="94" cy="55" r="22" fill="none" stroke="#a17426" stroke-width="3.5"/></svg></div>
       <ol class="questions">
-        <li>神自稱「忌邪的神」（原文即忌妒），把這想成深愛你的伴侶，代表神對你的感情有多深？</li>
+        <li>神自稱「忌邪的神」（原文即嫉妒），把這想成深愛你的伴侶，代表神對你的感情有多深？</li>
         <li>你過去曾把安全感放在哪些「不是神」的地方，最後卻讓你失望？</li>
       </ol>
       <div class="receive">
@@ -722,7 +797,7 @@
     <article class="unit">
       <div class="unit-head">
         <h3 class="unit-title">☐ 15｜背叛後仍重價贖回的愛：超越常理的癡情</h3>
-        <span class="unit-ref">📖 何西阿書 3:1–5</span>
+        <span class="unit-ref">📖 何西阿書 2:14–3:5</span>
       </div>
       <div class="scene-row"><div class="voice">💬 「就算你曾經背叛我、離開我、把自己弄得遍體鱗傷，甚至落到被人踐踏的地步——我還是走進那個市場，親自出價把你買回來。不是因為你划算，是因為我就是愛你。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fdf8eb"/><line x1="80" y1="22" x2="80" y2="88" stroke="#7a4932" stroke-width="3"/><line x1="36" y1="36" x2="124" y2="36" stroke="#7a4932" stroke-width="3"/><circle cx="44" cy="64" r="12" fill="#d4a346"/><path d="M116 54 C110 48 102 53 106 61 L116 71 L126 61 C130 53 122 48 116 54 Z" fill="#b55a38"/></svg></div>
       <ol class="questions">
@@ -762,7 +837,7 @@
     <article class="unit pair-break">
       <div class="unit-head">
         <h3 class="unit-title">☐ 17｜住進你裡面的愛：連面對面還不夠近，要與你合一</h3>
-        <span class="unit-ref">📖 約翰福音 14:15–23</span>
+        <span class="unit-ref">📖 約翰福音 14:15–27</span>
       </div>
       <div class="scene-row"><div class="voice">💬 「對我來說，連面對面站著都還不夠近。我極度渴望跟你貼近到一個地步——讓我自己直接住進你的裡面，成為你裡面跳動的生命，使你無論走到哪裡，一秒鐘都不曾跟我分開。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#f0f5f1"/><rect x="52" y="22" width="56" height="68" rx="4" fill="#f7e1a0" stroke="#7a4932" stroke-width="2.5"/><polygon points="52,22 86,30 86,82 52,90" fill="#b55a38"/><circle cx="96" cy="54" r="8" fill="#e07a3c"/></svg></div>
       <ol class="questions">
@@ -796,7 +871,7 @@
     <article class="unit pair-break">
       <div class="unit-head">
         <h3 class="unit-title">☐ 19｜共享家業的愛：不留一手，與基督同作後嗣</h3>
-        <span class="unit-ref">📖 羅馬書 8:14–17</span>
+        <span class="unit-ref">📖 羅馬書 8:14–39</span>
       </div>
       <div class="scene-row"><div class="voice">💬 「就像起初造你時想跟你同享一切美好一樣，我從來沒有打算對你小氣。我不是只給你一點零用錢打發你，我是讓你成為我的兒女，把我在基督裡所有的榮耀和產業，全部平分給你。」</div><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#fdf8eb"/><circle cx="52" cy="55" r="16" fill="none" stroke="#a17426" stroke-width="4"/><line x1="68" y1="55" x2="120" y2="55" stroke="#a17426" stroke-width="4" stroke-linecap="round"/><line x1="104" y1="55" x2="104" y2="68" stroke="#a17426" stroke-width="4"/><line x1="116" y1="55" x2="116" y2="68" stroke="#a17426" stroke-width="4"/></svg></div>
       <ol class="questions">
@@ -827,6 +902,111 @@
       <div class="write-space">📖 寫下今天聖經摸著我的那句話／我對神說的話：</div>
     </article>
   </div>
+
+  <div class="ppt-deck no-print" id="pptDeck"></div>
+  <div class="ppt-nav no-print" id="pptNav">
+    <button class="ppt-btn" onclick="moveSlide(-1)">← 上一張</button>
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <select class="ppt-select" id="pptSelect" onchange="goSlide(Number(this.value))"></select>
+      <span id="pptInd" style="font-size:9pt; color:var(--muted);"></span>
+    </div>
+    <button class="ppt-btn primary" onclick="moveSlide(1)">下一張 →</button>
+  </div>
+
+  <script>
+    let pptBuilt = false, pptIdx = 0;
+    function buildPpt() {
+      if (pptBuilt) return;
+      const deck = document.getElementById('pptDeck');
+      const sel = document.getElementById('pptSelect');
+      const slides = [];
+      const firstSheet = document.querySelector('.sheet');
+      if (firstSheet) {
+        const s0 = document.createElement('div');
+        s0.className = 'ppt-slide';
+        ['.top-bar', '.doc-title', '.doc-sub', '.diagram', '.solo-box'].forEach(q => {
+          const el = firstSheet.querySelector(q);
+          if (el) s0.appendChild(el.cloneNode(true));
+        });
+        slides.push({ el: s0, label: '序言與 3 分鐘獨處' });
+      }
+      document.querySelectorAll('.unit').forEach((u, i) => {
+        const s = document.createElement('div');
+        s.className = 'ppt-slide';
+        s.appendChild(u.cloneNode(true));
+        const t = u.querySelector('.unit-title')?.textContent?.replace('☐ ', '').trim() || `第 ${i + 1} 篇`;
+        slides.push({ el: s, label: t.slice(0, 18) });
+      });
+      slides.forEach((item, idx) => {
+        if (idx === 0) item.el.classList.add('active');
+        deck.appendChild(item.el);
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `${idx + 1}. ${item.label}`;
+        sel.appendChild(opt);
+      });
+      pptBuilt = true;
+      updateInd();
+    }
+    function updateInd() {
+      const all = document.querySelectorAll('#pptDeck .ppt-slide');
+      if (!all.length) return;
+      document.getElementById('pptInd').textContent = `${pptIdx + 1} / ${all.length}`;
+      document.getElementById('pptSelect').value = pptIdx;
+    }
+    function goSlide(n) {
+      const all = document.querySelectorAll('#pptDeck .ppt-slide');
+      if (!all.length) return;
+      all[pptIdx].classList.remove('active');
+      pptIdx = (n + all.length) % all.length;
+      all[pptIdx].classList.add('active');
+      updateInd();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function moveSlide(d) { goSlide(pptIdx + d); }
+    function syncLinksMode(modeStr) {
+      document.querySelectorAll('a[href$=".html"], a[href*=".html?"]').forEach(a => {
+        try {
+          const u = new URL(a.getAttribute('href'), window.location.href);
+          u.searchParams.set('mode', modeStr);
+          a.setAttribute('href', u.pathname.split('/').pop() + u.search + u.hash);
+        } catch (e) {}
+      });
+    }
+    function togglePptMode() {
+      buildPpt();
+      const on = document.body.classList.toggle('ppt-mode');
+      const modeStr = on ? 'ppt' : 'doc';
+      document.getElementById('btnMode').textContent = on ? '📄 講義模式' : '🖥️ 簡報模式';
+      syncLinksMode(modeStr);
+      try { localStorage.setItem('jesus_in_bible_mode', modeStr); } catch (e) {}
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('mode', modeStr);
+        window.history.replaceState(null, '', url.toString());
+      } catch (e) {}
+    }
+    document.addEventListener('keydown', e => {
+      if (!document.body.classList.contains('ppt-mode')) return;
+      if (e.key === 'ArrowRight') moveSlide(1);
+      if (e.key === 'ArrowLeft') moveSlide(-1);
+    });
+    (function initModeFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      let saved = '';
+      try { saved = localStorage.getItem('jesus_in_bible_mode') || ''; } catch (e) {}
+      const mode = (params.get('mode') || saved || 'ppt').toLowerCase();
+      const isDoc = (mode === 'doc' || mode === 'a4');
+      const modeStr = isDoc ? 'doc' : 'ppt';
+      if (!isDoc) {
+        buildPpt();
+        document.body.classList.add('ppt-mode');
+        document.getElementById('btnMode').textContent = '📄 講義模式';
+      }
+      syncLinksMode(modeStr);
+      try { localStorage.setItem('jesus_in_bible_mode', modeStr); } catch (e) {}
+    })();
+  </script>
 
 </body>
 </html>

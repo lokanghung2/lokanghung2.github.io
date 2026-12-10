@@ -78,15 +78,82 @@
       font-weight: 700;
     }
 
-    .btn-print {
+    .btn-print, .btn-mode {
       background: var(--terracotta);
       color: #fff;
       border: none;
-      padding: 7px 16px;
+      padding: 7px 14px;
       border-radius: 999px;
       font-size: 9pt;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    .btn-mode {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid #d4ccc0;
+    }
+
+    .btn-mode:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    /* 簡報模式（方案 B） */
+    .ppt-deck, .ppt-nav { display: none; }
+    @media screen {
+      body.ppt-mode .sheet { display: none; }
+      body.ppt-mode .ppt-deck {
+        display: block;
+        max-width: 780px;
+        margin: 0 auto;
+      }
+      body.ppt-mode .ppt-slide {
+        display: none;
+        background: #fff;
+        border-radius: 16px;
+        padding: 32px 36px;
+        min-height: 430px;
+        box-shadow: 0 8px 28px rgba(43, 39, 35, 0.08);
+        flex-direction: column;
+        justify-content: center;
+      }
+      body.ppt-mode .ppt-slide.active { display: flex; }
+      body.ppt-mode .ppt-slide .outline-card { border: none; padding: 0; margin: 0; }
+      body.ppt-mode .ppt-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        max-width: 780px;
+        margin: 14px auto 0;
+      }
+      .ppt-btn {
+        background: #fff;
+        border: 1px solid #d4ccc0;
+        color: var(--ink);
+        padding: 8px 18px;
+        border-radius: 999px;
+        font-size: 9.4pt;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .ppt-btn.primary {
+        background: var(--terracotta);
+        border-color: var(--terracotta);
+        color: #fff;
+      }
+      .ppt-select {
+        padding: 6px 10px;
+        border-radius: 8px;
+        border: 1px solid #d4ccc0;
+        font-size: 9pt;
+        max-width: 240px;
+        background: #fff;
+        color: var(--ink);
+      }
     }
 
     .sheet {
@@ -415,7 +482,10 @@
       <a href="02_基督_神運行的原理.html">02 基督</a>
       <a href="03_果子_超自然翻轉人生.html">03 果子</a>
     </nav>
-    <button class="btn-print" onclick="window.print()">列印 / 存為 A4 PDF</button>
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <button class="btn-mode" id="btnMode" onclick="togglePptMode()">🖥️ 簡報模式</button>
+      <button class="btn-print" onclick="window.print()">列印 / 存為 A4 PDF</button>
+    </div>
   </div>
 
   <div class="sheet">
@@ -429,19 +499,19 @@
 
     <div class="truth-banner">
       <div class="truth-banner-title">✨ 為什麼回到聖經就能超自然翻轉？</div>
-      <p><strong>「因為神就是話語、就是道、就是靈、話話就是神、就是靈，是活的、是神、是神自已，我們只要相信、聖靈就運行，就只是在運行神自已。」</strong></p>
+      <p><strong>「因為神就是話語、就是道、就是靈、話語就是神、就是靈，是活的、是神、是神自己，我們只要相信、聖靈就運行，就只是在運行神自己。」</strong></p>
       <p class="note">聖經的話不是普通的道理，而是活的神自己；只要相信，聖靈就在你裡面運行神自己，這就是超自然翻轉的源頭。</p>
     </div>
 
     <h2>📌 核心異象（原文保留）</h2>
     <div class="vision-quote">
       <p>我想要做一個讓人認識耶穌、信靠耶穌的陪讀內容，Jesus in
-        Bible就是在聖經中遇見耶穌，為何會有這件事?就是因為我看太多事工與教會，做了很多事工，但都是靠人去撐著，而不是把人引到耶穌這邊，這導致了很多事工做了也白作，比如弱勢關懷，基督徒很有愛心，很願意幫忙，但都是建立在人的感動基礎上，弱勢的對象一定是跟我們不同頻的，這也導致很多基督徒幫忙卻看不到對方改變，就會軟變為灰心或是討厭這些不成氣的弱勢，原因都是因為沒有把人引到神那邊，而是靠自已的力量想改變對方，不是讓神親自在他身上動工，而是想靠人的方式讓對方改變成自已想要的樣子。
+        Bible就是在聖經中認識耶穌，為何會有這件事?就是因為我看太多事工與教會，做了很多事工，但都是靠人去撐著，而不是把人引到耶穌這邊，這導致了很多事工做了也白做，比如弱勢關懷，基督徒很有愛心，很願意幫忙，但都是建立在人的感動基礎上，弱勢的對象一定是跟我們不同頻的，這也導致很多基督徒幫忙卻看不到對方改變，就會轉變為灰心或是討厭這些不成氣的弱勢，原因都是因為沒有把人引到神那邊，而是靠自己的力量想改變對方，不是讓神親自在他身上動工，而是想靠人的方式讓對方改變成自己想要的樣子。
       </p>
       <p>
-        所以，我要做一個陪讀的計畫一定在綁定聖經的，讓他們認識真理，同時因倚靠神而活出神的大能，超自然的翻轉人生，人生我覺得四方面最重要：關係、健康、個人情緒(我知道個人情緒也是健康的一部份，但我把它特別分出來更直觀)、財富，這些都可透過神超自然的翻轉。
+        所以，我要做一個陪讀的計畫一定是綁定聖經的，讓他們認識真理，同時因倚靠神而活出神的大能，超自然地翻轉人生，人生我覺得四方面最重要：關係、健康、個人情緒(我知道個人情緒也是健康的一部份，但我把它特別分出來更直觀)、財富，這些都可透過神超自然地翻轉。
       </p>
-      <p>陪讀的過程，一定要能深深的經歷神。</p>
+      <p>陪讀的過程，一定要能深深地經歷神。</p>
     </div>
 
     <div class="belief-grid">
@@ -464,7 +534,7 @@
       </div>
       <div class="diag-arrow">→</div>
       <div class="diag-node">
-        <div class="diag-badge">主動認識 · 9課</div>
+        <div class="diag-badge">主動認識 · 13課</div>
         <strong>二、基督</strong>
         <span>神運行的原理<br />相信真理就運行</span>
       </div>
@@ -474,6 +544,10 @@
         <strong>三、果子</strong>
         <span>關係 · 健康 · 情緒 · 財富<br />只要信靠自然成就</span>
       </div>
+    </div>
+
+    <div style="background: var(--amber-soft); border-left: 3.5px solid var(--amber); border-radius: 0 8px 8px 0; padding: 8px 12px; margin: 0 0 14px; font-size: 9.2pt; line-height: 1.65;">
+      <strong>💛 唯有愛是最大的（林前 13:13）——卡住時隨時回到第一階段：</strong>神真的就是愛，所以才為你做了後面這一切。「愛」不是上完就過去的入門課，而是第二、第三階段能領受的唯一土壤——若你在第二或第三階段覺得卡住、領受不到，或發現自己開始把真理當成「知識」在追求時，請立刻回到<a href="01_愛_認識神的愛.html" style="color: var(--terracotta); font-weight: 700;">第一階段《愛》</a>，重新被神的愛抱住。
     </div>
 
     <h2>⏱️ 單次陪讀節奏（預計 45～55 分鐘，1 小時內完成）</h2>
@@ -505,7 +579,7 @@
         <li><strong>核心真理</strong>：神就是話語、就是道、就是靈；只要相信，聖靈就運行神自己（超自然翻轉的源頭）</li>
         <li><strong>核心負擔</strong>：不靠人撐著或照人的意思改造對方，而是把人引到神面前，在陪讀中深深經歷神</li>
         <li><strong>帶路人信念</strong>：我不是「給愛的人」，只是「帶路的人」；相信話語本身就是活的神</li>
-        <li><strong>課程週期</strong>：單次 25～35 分鐘；愛（2～3 次打底）→ 基督（9 課不可跳過）→ 果子（4 領域依需要選讀）</li>
+        <li><strong>課程週期</strong>：單次 45～55 分鐘；愛（2～3 次打底）→ 基督（13 課不可跳過）→ 果子（4 領域依需要選讀）</li>
       </ul>
     </div>
 
@@ -532,26 +606,26 @@
         <li style="list-style: none; margin-left: -10px; color: var(--amber); margin-top: 4px;">
           <strong>二、當你疲憊、受苦、覺得被遺忘時（看見與共情）</strong>
         </li>
-        <li>06 不遺忘邊緣與弱勢的愛：聽見曠野裡最小的哭聲（創 16:1–16 ／ 21:8–21）</li>
-        <li>07 母親般不遺忘的愛：把你刻在手掌上（賽 49:14–16）</li>
+        <li>06 不遺忘邊緣與弱勢的愛：聽見曠野裡最小的哭聲（創 16:1–16）</li>
+        <li>07 母親般不遺忘的愛：把你刻在手掌上（賽 49:8–23）</li>
         <li>08 有愛而有耐心的愛：不講大道理，先讓你吃飽睡好（王上 19:1–18）</li>
         <li>09 低調守護、顧及尊嚴的愛：暗中多留給你卻不張揚（得 2:1–18）</li>
         <li>10 比你還痛、先陪你一起哭的愛：共情同苦（約 11:1–44）</li>
         <li style="list-style: none; margin-left: -10px; color: var(--amber); margin-top: 4px;">
           <strong>三、當你覺得神冷冰冰、或曾經離開神時（炙熱與執著）</strong>
         </li>
-        <li>11 忌妒的愛：把你當作唯一，容不下你心裡有別人（出 34:10–17）</li>
+        <li>11 嫉妒的愛：把你當作唯一，容不下你心裡有別人（出 34:1–17）</li>
         <li>12 夫妻不害羞、露骨熱烈的愛：毫不掩飾的戀慕（歌 2:8–17）</li>
         <li>13 鬧脾氣的愛：付出卻不被領情，最後還是心軟（何 11:1–9）</li>
         <li>14 憤怒但骨子裡恨不得人回轉的愛：急切盼你活下來（結 18:21–32）</li>
-        <li>15 背叛後仍重價贖回的愛：超越常理的癡情（何 3:1–5）</li>
+        <li>15 背叛後仍重價贖回的愛：超越常理的癡情（何 2:14–3:5）</li>
         <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--terracotta);">
           <strong>第三幕｜耶穌實現「同在的愛」：永遠愛你、幫助你不分離</strong>
         </li>
         <li>16 搬來你家隔壁的愛：道成肉身，支搭帳棚在你中間（約 1:1–18）</li>
-        <li>17 住進你裡面的愛：連面對面還不夠近，要與你合一（約 14:15–23）</li>
+        <li>17 住進你裡面的愛：連面對面還不夠近，要與你合一（約 14:15–27）</li>
         <li>18 知己朋友的愛：不當你是員工，把心裡秘密都告訴你（約 15:9–17）</li>
-        <li>19 共享家業的愛：不留一手，與基督同作後嗣（羅 8:14–17）</li>
+        <li>19 共享家業的愛：不留一手，與基督同作後嗣（羅 8:14–39）</li>
         <li>20 終極同住的愛：親自為你預備新家，親手擦乾你的眼淚（啟 21:1–7）</li>
       </ul>
     </div>
@@ -565,81 +639,205 @@
 
     <div class="outline-card">
       <div class="outline-head">
-        <a href="02_基督_神運行的原理.html">第二階段：基督 — 神運行的原理（9 課，不可跳過）</a>
+        <a href="02_基督_神運行的原理.html">第二階段：基督 — 神運行的原理（13 課，不可跳過）</a>
         <span class="outline-tag">主動認識 · 核心引擎</span>
       </div>
       <ul class="outline-items" style="font-size: 9.2pt; line-height: 1.72;">
         <li><strong>總綱序言</strong>：敬虔的奧秘（神在肉身顯現，提前 3:16）× 神的兒子顯現除滅魔鬼的作為（約一 3:8）</li>
         <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--terracotta);">
-          <strong>第一幕｜問題與解決：耶穌是誰，祂解決了什麼</strong>
+          <strong>第一幕｜問題與解決：耶穌為何而來，祂解決了什麼</strong>
         </li>
-        <li>01 耶穌就是神自己：敬虔奧秘的原型（約 14:1–14）</li>
-        <li>02 二元世界：不是基督，就是魔鬼——罪、死與一切痛苦的源頭（創 3:1–19）</li>
-        <li>03 十架解決過去，復活帶出今天的新生命！——除滅魔鬼作為、搬遷到愛子國度（西 2:6–15；弗 1:19–20）</li>
-        <li>04 眼見為憑：耶穌與使徒的實際作為，含人生四方面實證參考（徒 3:1–16）</li>
+        <li>01 耶穌來的目的、如何來、如何成就（約 1:1–34）</li>
+        <li>02 二元世界：不是基督，就是魔鬼（創 3:1–24）</li>
+        <li>03 罪與死透過靈、魂、體破壞人——耶穌除去了罪，也除去了死（羅 5:1–21）</li>
+        <li>04 十架解決過去，復活帶出今天的新生命！（弗 1:15–2:10）</li>
+        <li>05 眼見為憑：耶穌與使徒的實際作為，含人生四方面實證參考（徒 3:1–26）</li>
         <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--terracotta);">
           <strong>第二幕｜運行的結構：神如何在人裡面動工</strong>
         </li>
-        <li>05 神如何與人同在？靈、魂、體與受洗的變化——受洗點活靈，神住在裡面（羅 6:1–14）</li>
-        <li>06 神說話、耶穌是話語、聖靈是氣息：三位一體的分工與坦然無懼禱告（約 14:15–26）</li>
-        <li>07 生命的位置交換：基督在我們裡面 × 我們在基督裡（已是神的兒子）（弗 1:3–14）</li>
+        <li>06 神如何與人同在？靈、魂、體與受洗的變化——受洗點活靈，神住在裡面（羅 6:1–14）</li>
+        <li>07 生命的切換：從「罪與死」切換進「義與生命」（羅 6:15–7:6）</li>
+        <li>08 神說話（耶穌），聖靈運行實現：創世與禱告的同一法則（約 14:15–31）</li>
+        <li>09 生命的位置交換與完全合一：與耶穌、與父合而為一（約 17:1–26）</li>
         <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--terracotta);">
-          <strong>第三幕｜啟動的鑰匙：從知道變成經歷</strong>
+          <strong>第三幕｜啟動與活出：從知道變成經歷</strong>
         </li>
-        <li>08 從靈流進魂與體：拒絕魔鬼謊言，更新你的「魂」（羅 8:1–11）</li>
-        <li>09 超自然的鑰匙：只要相信真理，聖靈就運行神自己（羅 10:5–13）</li>
+        <li>10 從靈流進魂與體：拒絕魔鬼謊言，更新你的「魂」（羅 8:1–27）</li>
+        <li>11 主動被聖靈充滿：讓聖靈自由運行（徒 4:1–35）</li>
+        <li>12 超自然的鑰匙：只要相信真理，聖靈就運行神自己（羅 10:1–21）</li>
+        <li>13 活出耶穌的生命：神在肉身顯現（敬虔的奧秘）（提前 3:1–16）</li>
       </ul>
     </div>
 
     <div class="outline-card" style="margin-bottom: 0;">
       <div class="outline-head">
-        <a href="03_果子_超自然翻轉人生.html">第三階段：果子 — 站在神的話上的領受手冊（23 個角度）</a>
+        <a href="03_果子_超自然翻轉人生.html">第三階段：果子 — 站在神的話上的領受手冊（四大領域 × 24 課）</a>
         <span class="outline-tag">被動自然結出 · 自由選讀</span>
       </div>
       <ul class="outline-items" style="font-size: 9.1pt; line-height: 1.7;">
         <li><strong>核心定位</strong>：只有果子是被動的（不靠好行為，只要信靠耶穌自然成就）；十字架解決過去，<strong>復活啟動今天</strong>（腓 3:10）</li>
         <li><strong>三大依據</strong>：一、身份與權柄（神的兒女）｜二、神的旨意（除滅魔鬼作為）｜三、神的名（奉耶穌的名與神聖名）</li>
         <li><strong>領受前的準備</strong>：怎麼默想神的話 × 聽見神的聲音（神怎麼說話與分辨方式，詩 119:97–105）</li>
-        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--sage);"><strong>01｜關係（現場主經文：以弗所書
-            4:25–32）</strong></li>
-        <li>角度 1：源頭——先與神和好，愛才流得出來（約一 4:7–21；林後 5:17–20）</li>
-        <li>角度 2：總綱——最大的命令：愛神，並「愛人如己」（太 22:36–40；約 13:34–35）</li>
-        <li>角度 3：饒恕——主怎樣饒恕你，你也要怎樣饒恕人（弗 4:31–32；太 18:21–35）</li>
-        <li>角度 4：待人——聖經做人的道理：柔和、以善勝惡、不自己伸冤（羅 12:9–21；箴 15:1）</li>
-        <li>角度 5：家庭——婚姻與親子：在基督裡的次序與彼此順服（弗 5:21–33；弗 6:1–4）</li>
-        <li>角度 6：同伴——彼此擔代、互相建造，不孤單行路（加 6:1–2；傳 4:9–12）</li>
-        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--sage);"><strong>02｜健康（現場主經文：以賽亞書
-            53:1–12）</strong></li>
-        <li>角度 1：十架代價——因祂受的鞭傷，你們便得了醫治（賽 53:4–5；彼前 2:24；可 1:40–42）</li>
-        <li>角度 2：屬靈爭戰——疾病是魔鬼的壓制，耶穌來醫好凡被壓制的人（徒 10:38；路 13:10–16）</li>
-        <li>角度 3：聖靈內住——身體是聖靈的殿，聖靈使必死的身體又活過來（羅 8:11；林前 6:19–20）</li>
-        <li>角度 4：話語良藥——耶和華拉法，神的話就是醫全體的良藥（出 15:26；箴 4:20–22）</li>
-        <li>角度 5：禱告保護——信心禱告、抹油與在神翅膀下的長壽健康（詩 91；詩 103；雅 5:14–16）</li>
-        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--sage);">
-          <strong>03｜個人情緒（現場主經文：腓立比書 4:4–13）</strong>
-        </li>
-        <li>角度 1：兒子的心——神賜的不是膽怯，是剛強、仁愛、謹守的心（提後 1:7；羅 8:15；約一 4:18）</li>
-        <li>角度 2：卸下重擔——不硬扛，把一切憂慮卸給顧念你的神（彼前 5:6–7；太 11:28–30）</li>
-        <li>角度 3：超越平安——一無掛慮，讓神出人意外的平安保守心懷意念（腓 4:4–9；約 14:27）</li>
-        <li>角度 4：平靜風浪——奉耶穌的名對內心風暴說「住了吧！靜了吧！」（可 4:35–41；約 16:33）</li>
-        <li>角度 5：醫治傷心——華冠代替灰塵，耶和華靠近傷心的人（賽 61:1–3；詩 34:4–19）</li>
-        <li>角度 6：自然果子——聖靈在裡面結出仁愛、喜樂、和平（加 5:22–23；羅 15:13）</li>
-        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--sage);"><strong>04｜財富（現場主經文：馬太福音
-            6:25–34）</strong></li>
-        <li>角度 1：基督交換——祂成為貧窮，叫我們因祂的貧窮成為富足（林後 8:9；約 10:10）</li>
-        <li>角度 2：源頭力量——耶和華是牧者必不致缺乏，神賜得貨財的力量（申 8:18；詩 23；箴 10:22）</li>
-        <li>角度 3：先求神國——天父知道你所需，耶和華以勒必預備（太 6:25–34；創 22:14；腓 4:19）</li>
-        <li>角度 4：給出循環——你們要給人，就必有給你們的，神多多加給你們（路 6:38；林後 9:6–11）</li>
-        <li>角度 5：話語亨通——晝夜思想神的話，凡所做的盡都順利（書 1:8；詩 1:1–3；申 28:1–14）</li>
-        <li>角度 6：智慧管家——不靠貪婪與焦慮，在基督裡凡事都能做（腓 4:11–13；提前 6:6–10, 17–19）</li>
+        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--sage);"><strong>01｜關係（5 課，聖經反常識之道
+            × 權柄次序 × 說神的話鼓勵）</strong></li>
+        <li>01 愛的源頭與聖靈的果子：先被神愛，愛才流出來（約一 4:7–21）</li>
+        <li>02 聖經「奇怪的道」：連乖謬的也順服，把公義交託給父（彼前 2:11–25）</li>
+        <li>03 神國的次序與權柄：家庭與職場裡的彼此順服（弗 5:21–6:9）</li>
+        <li>04 說神的話、相信、鼓勵：用造就人的好話帶出生命（弗 4:17–5:2）</li>
+        <li>05 以善勝惡與合一同行：聽憑主怒，活出基督的身體（羅 12:1–21）</li>
+        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--sage);"><strong>02｜健康（5 課，十架根基 →
+            聖靈充滿、靈化醫治）</strong></li>
+        <li>01 醫治的根基：因祂受的鞭傷，你們已經得了醫治（賽 53:1–12）</li>
+        <li>02 看清敵人：疾病是魔鬼的壓制，耶穌來除滅魔鬼作為（路 13:1–17）</li>
+        <li>03 話語的權柄：只要主說一句話，聖靈就運行醫治（太 8:1–17）</li>
+        <li>04 靈化醫治的核心：身體是聖靈的殿，主動被聖靈充滿（羅 8:1–17）</li>
+        <li>05 反覆用神的話：話語作良藥，聖靈運行話語就是神在運行祂自己（箴 4:1–27）</li>
+        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--sage);"><strong>03｜個人情緒（7 課，靈魂體切換
+            × 清明的心 × 聖靈果子）</strong></li>
+        <li>01 靈裡已經擁有：不是向外苦求，而是看見並釋放靈裡已有的（彼後 1:1–15）</li>
+        <li>02 靈魂體的切換：把「魂」轉向靈裡已有的基督（西 3:1–17）</li>
+        <li>03 恢復清明的心：耶穌能叫失控混亂的魂「心裡明白過來」（可 5:1–20）</li>
+        <li>04 奪回心意與謹守的心：攻破腦中控告營壘，領受清明頭腦（林後 10:1–18）</li>
+        <li>05 聖靈的果子：不靠硬撐正面思考，順著聖靈自然長出喜樂和平（加 5:1–26）</li>
+        <li>06 風暴中的衛兵：一無掛慮，超越理解的平安保守心懷意念（腓 4:1–23）</li>
+        <li>07 低谷裡的托住：聖靈親自替我們禱告，無可隔絕的愛（羅 8:18–39）</li>
+        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--sage);"><strong>04｜財富（7
+            課，以財務管家與給予為主軸）</strong></li>
+        <li>01 打破貧窮思維：基督成為貧窮，叫我們因祂成為富足（林後 8:1–15）</li>
+        <li>02 管家的所有權：萬有都是神的，不事奉瑪門也不必憂慮（太 6:19–34）</li>
+        <li>03 管家的忠心與力量：在託付上忠心，神賜得貨財的力量（太 25:14–30）</li>
+        <li>04 財富的目的就是給予：不是只為自己，神使你充足是為了給予（林後 9:1–15）</li>
+        <li>05 福音的合作夥伴：在授受上有份，領受神榮耀豐富的祝福（腓 4:10–23）</li>
+        <li>06 照神的話經歷倍增：依從主的話下網，看見超自然供應（路 5:1–11）</li>
+        <li>07 危機中的出路：帶著僅有的來到神面前，還清債務並有餘（王下 4:1–17）</li>
         <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--terracotta);">
           <strong>結語｜一生追求、認識、活出基督（腓立比書 3:7–14）</strong>
         </li>
-        <li>還沒看見翻轉前，憑信心不憑眼見持守（林後 5:7；加 6:9）</li>
+        <li>還沒看見翻轉前，憑信心不憑眼見持守（林後 5:1–10；加 6:1–10）</li>
         <li>解決人生問題只是起點，以認識基督為至寶、一生與祂同行（腓 3:7–14）</li>
       </ul>
     </div>
   </div>
+
+  <div class="ppt-deck no-print" id="pptDeck"></div>
+  <div class="ppt-nav no-print" id="pptNav">
+    <button class="ppt-btn" onclick="moveSlide(-1)">← 上一張</button>
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <select class="ppt-select" id="pptSelect" onchange="goSlide(Number(this.value))"></select>
+      <span id="pptInd" style="font-size:9pt; color:var(--muted);"></span>
+    </div>
+    <button class="ppt-btn primary" onclick="moveSlide(1)">下一張 →</button>
+  </div>
+
+  <script>
+    let pptBuilt = false, pptIdx = 0;
+    function addSlide(slides, sel, deck, nodes, label) {
+      const s = document.createElement('div');
+      s.className = 'ppt-slide';
+      nodes.forEach(n => { if (n) s.appendChild(n.cloneNode(true)); });
+      if (!s.children.length) return;
+      const idx = slides.length;
+      if (idx === 0) s.classList.add('active');
+      slides.push(s);
+      deck.appendChild(s);
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = `${idx + 1}. ${label}`;
+      sel.appendChild(opt);
+    }
+    function buildPpt() {
+      if (pptBuilt) return;
+      const deck = document.getElementById('pptDeck');
+      const sel = document.getElementById('pptSelect');
+      const slides = [];
+      const firstSheet = document.querySelector('.sheet');
+      if (firstSheet) {
+        const h2s = firstSheet.querySelectorAll('h2');
+        addSlide(slides, sel, deck, [
+          firstSheet.querySelector('.top-bar'),
+          firstSheet.querySelector('.doc-title'),
+          firstSheet.querySelector('.doc-sub'),
+          firstSheet.querySelector('.truth-banner'),
+          h2s[0],
+          firstSheet.querySelector('.vision-quote')
+        ], '核心異象與真理');
+        const loveNote = firstSheet.querySelector('.diagram')?.nextElementSibling;
+        addSlide(slides, sel, deck, [
+          firstSheet.querySelector('.top-bar'),
+          h2s[1],
+          firstSheet.querySelector('.diagram'),
+          loveNote,
+          h2s[2],
+          firstSheet.querySelector('.rhythm-list')?.previousElementSibling,
+          firstSheet.querySelector('.rhythm-list')
+        ], '三階段架構與陪讀節奏');
+      }
+      document.querySelectorAll('.outline-card').forEach((card, i) => {
+        const title = card.querySelector('.outline-head a')?.textContent?.trim() || `大綱 ${i + 1}`;
+        addSlide(slides, sel, deck, [card], title.slice(0, 20));
+      });
+      pptBuilt = true;
+      updateInd();
+    }
+    function updateInd() {
+      const all = document.querySelectorAll('#pptDeck .ppt-slide');
+      if (!all.length) return;
+      document.getElementById('pptInd').textContent = `${pptIdx + 1} / ${all.length}`;
+      document.getElementById('pptSelect').value = pptIdx;
+    }
+    function goSlide(n) {
+      const all = document.querySelectorAll('#pptDeck .ppt-slide');
+      if (!all.length) return;
+      all[pptIdx].classList.remove('active');
+      pptIdx = (n + all.length) % all.length;
+      all[pptIdx].classList.add('active');
+      updateInd();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function moveSlide(d) { goSlide(pptIdx + d); }
+    function syncLinksMode(modeStr) {
+      document.querySelectorAll('a[href$=".html"], a[href*=".html?"]').forEach(a => {
+        try {
+          const u = new URL(a.getAttribute('href'), window.location.href);
+          u.searchParams.set('mode', modeStr);
+          a.setAttribute('href', u.pathname.split('/').pop() + u.search + u.hash);
+        } catch (e) {}
+      });
+    }
+    function togglePptMode() {
+      buildPpt();
+      const on = document.body.classList.toggle('ppt-mode');
+      const modeStr = on ? 'ppt' : 'doc';
+      document.getElementById('btnMode').textContent = on ? '📄 講義模式' : '🖥️ 簡報模式';
+      syncLinksMode(modeStr);
+      try { localStorage.setItem('jesus_in_bible_mode', modeStr); } catch (e) {}
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('mode', modeStr);
+        window.history.replaceState(null, '', url.toString());
+      } catch (e) {}
+    }
+    document.addEventListener('keydown', e => {
+      if (!document.body.classList.contains('ppt-mode')) return;
+      if (e.key === 'ArrowRight') moveSlide(1);
+      if (e.key === 'ArrowLeft') moveSlide(-1);
+    });
+    (function initModeFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      let saved = '';
+      try { saved = localStorage.getItem('jesus_in_bible_mode') || ''; } catch (e) {}
+      const mode = (params.get('mode') || saved || 'ppt').toLowerCase();
+      const isDoc = (mode === 'doc' || mode === 'a4');
+      const modeStr = isDoc ? 'doc' : 'ppt';
+      if (!isDoc) {
+        buildPpt();
+        document.body.classList.add('ppt-mode');
+        document.getElementById('btnMode').textContent = '📄 講義模式';
+      }
+      syncLinksMode(modeStr);
+      try { localStorage.setItem('jesus_in_bible_mode', modeStr); } catch (e) {}
+    })();
+  </script>
 
 </body>
 
