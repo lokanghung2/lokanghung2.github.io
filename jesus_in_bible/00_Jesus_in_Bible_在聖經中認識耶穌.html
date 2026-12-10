@@ -145,6 +145,11 @@
         border-color: var(--terracotta);
         color: #fff;
       }
+      .ppt-btn:disabled {
+        opacity: 0.4;
+        cursor: default;
+        pointer-events: none;
+      }
       .ppt-select {
         padding: 6px 10px;
         border-radius: 8px;
@@ -406,9 +411,47 @@
         gap: 8px;
       }
 
-      .btn-print {
+      .toolbar-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        width: 100%;
+      }
+
+      .toolbar-actions .btn-mode {
         width: 100%;
         text-align: center;
+      }
+
+      .btn-print {
+        grid-column: 1 / -1;
+        width: 100%;
+        text-align: center;
+      }
+
+      body.ppt-mode .ppt-slide {
+        padding: 20px 16px;
+        min-height: 340px;
+      }
+
+      body.ppt-mode .ppt-nav {
+        gap: 8px;
+      }
+
+      .ppt-jump {
+        order: -1;
+        width: 100%;
+      }
+
+      .ppt-select {
+        flex: 1;
+        max-width: none;
+      }
+
+      .ppt-btn {
+        flex: 1;
+        text-align: center;
+        padding: 9px 10px;
       }
 
       .sheet {
@@ -482,7 +525,8 @@
       <a href="02_基督_神運行的原理.html">02 基督</a>
       <a href="03_果子_超自然翻轉人生.html">03 果子</a>
     </nav>
-    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+    <div class="toolbar-actions" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <button class="btn-mode" id="btnShare" onclick="copyShareUrl()">🔗 複製分享</button>
       <button class="btn-mode" id="btnMode" onclick="togglePptMode()">🖥️ 簡報模式</button>
       <button class="btn-print" onclick="window.print()">列印 / 存為 A4 PDF</button>
     </div>
@@ -721,12 +765,12 @@
 
   <div class="ppt-deck no-print" id="pptDeck"></div>
   <div class="ppt-nav no-print" id="pptNav">
-    <button class="ppt-btn" onclick="moveSlide(-1)">← 上一張</button>
-    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+    <button class="ppt-btn" id="pptPrev" onclick="moveSlide(-1)">← 上一張</button>
+    <div class="ppt-jump" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
       <select class="ppt-select" id="pptSelect" onchange="goSlide(Number(this.value))"></select>
       <span id="pptInd" style="font-size:9pt; color:var(--muted);"></span>
     </div>
-    <button class="ppt-btn primary" onclick="moveSlide(1)">下一張 →</button>
+    <button class="ppt-btn primary" id="pptNext" onclick="moveSlide(1)">下一張 →</button>
   </div>
 
   <script>
@@ -779,19 +823,60 @@
       pptBuilt = true;
       updateInd();
     }
+    const PREV_STAGE = null;
+    const NEXT_STAGE = { url: '01_愛_認識神的愛.html', label: '前往第一階段：愛 →' };
     function updateInd() {
       const all = document.querySelectorAll('#pptDeck .ppt-slide');
       if (!all.length) return;
       document.getElementById('pptInd').textContent = `${pptIdx + 1} / ${all.length}`;
       document.getElementById('pptSelect').value = pptIdx;
+      const prevBtn = document.getElementById('pptPrev');
+      const nextBtn = document.getElementById('pptNext');
+      if (pptIdx === 0) {
+        prevBtn.textContent = PREV_STAGE ? PREV_STAGE.label : '← 已在最前';
+        prevBtn.disabled = !PREV_STAGE;
+      } else {
+        prevBtn.textContent = '← 上一張';
+        prevBtn.disabled = false;
+      }
+      if (pptIdx === all.length - 1) {
+        nextBtn.textContent = NEXT_STAGE ? NEXT_STAGE.label : '已到最後一張';
+        nextBtn.disabled = !NEXT_STAGE;
+      } else {
+        nextBtn.textContent = '下一張 →';
+        nextBtn.disabled = false;
+      }
     }
-    function goSlide(n) {
+    function goStage(stage, toLast) {
+      const modeStr = document.body.classList.contains('ppt-mode') ? 'ppt' : 'doc';
+      const q = toLast ? `?mode=${modeStr}&slide=last` : `?mode=${modeStr}`;
+      window.location.href = stage.url + q;
+    }
+    function syncUrl(modeStr, pageNum) {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('mode', modeStr);
+        url.searchParams.delete('slide');
+        if (modeStr === 'ppt' && pageNum) {
+          url.searchParams.set('page', String(pageNum));
+        } else {
+          url.searchParams.delete('page');
+        }
+        window.history.replaceState(null, '', url.toString());
+      } catch (e) {}
+    }
+    function goSlide(n, skipUrl) {
       const all = document.querySelectorAll('#pptDeck .ppt-slide');
       if (!all.length) return;
+      if (n < 0) { if (PREV_STAGE) goStage(PREV_STAGE, true); return; }
+      if (n >= all.length) { if (NEXT_STAGE) goStage(NEXT_STAGE, false); return; }
       all[pptIdx].classList.remove('active');
-      pptIdx = (n + all.length) % all.length;
+      pptIdx = n;
       all[pptIdx].classList.add('active');
       updateInd();
+      if (!skipUrl && document.body.classList.contains('ppt-mode')) {
+        syncUrl('ppt', pptIdx + 1);
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function moveSlide(d) { goSlide(pptIdx + d); }
@@ -811,11 +896,7 @@
       document.getElementById('btnMode').textContent = on ? '📄 講義模式' : '🖥️ 簡報模式';
       syncLinksMode(modeStr);
       try { localStorage.setItem('jesus_in_bible_mode', modeStr); } catch (e) {}
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.set('mode', modeStr);
-        window.history.replaceState(null, '', url.toString());
-      } catch (e) {}
+      syncUrl(modeStr, on ? pptIdx + 1 : null);
     }
     document.addEventListener('keydown', e => {
       if (!document.body.classList.contains('ppt-mode')) return;
@@ -833,10 +914,42 @@
         buildPpt();
         document.body.classList.add('ppt-mode');
         document.getElementById('btnMode').textContent = '📄 講義模式';
+        const all = document.querySelectorAll('#pptDeck .ppt-slide');
+        const pParam = parseInt(params.get('page'), 10);
+        if (params.get('slide') === 'last' && all.length) {
+          goSlide(all.length - 1, true);
+        } else if (!isNaN(pParam) && pParam >= 1 && pParam <= all.length) {
+          goSlide(pParam - 1, true);
+        }
+        syncUrl('ppt', pptIdx + 1);
       }
       syncLinksMode(modeStr);
       try { localStorage.setItem('jesus_in_bible_mode', modeStr); } catch (e) {}
     })();
+    function copyShareUrl() {
+      const shareUrl = window.location.href;
+      const btn = document.getElementById('btnShare');
+      const done = () => {
+        if (!btn) return;
+        btn.textContent = '✓ 已複製連結';
+        setTimeout(() => { btn.textContent = '🔗 複製分享'; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(done).catch(() => fallbackCopy(shareUrl, done));
+      } else {
+        fallbackCopy(shareUrl, done);
+      }
+    }
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); cb(); } catch (e) { window.prompt('請複製以下連結分享：', text); }
+      document.body.removeChild(ta);
+    }
   </script>
 
 </body>
