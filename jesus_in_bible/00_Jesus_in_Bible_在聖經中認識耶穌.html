@@ -203,6 +203,52 @@
       margin: 0 0 16px;
     }
 
+    .gospel-promise {
+      background: var(--amber-soft);
+      border: 1px solid #eadcbe;
+      border-left: 4px solid var(--amber);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .gospel-promise-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .gospel-promise-title {
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .gospel-promise-ref {
+      font-size: 8.4pt;
+      color: var(--muted);
+    }
+
+    .gospel-promise blockquote {
+      margin: 0 0 8px;
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: 10.2pt;
+      line-height: 1.78;
+      color: var(--ink);
+    }
+
+    .gospel-promise .promise-note {
+      margin: 0;
+      font-size: 9.2pt;
+      line-height: 1.68;
+      color: #4a4035;
+    }
+
     .truth-banner {
       background: var(--terracotta-soft);
       border-left: 4px solid var(--terracotta);
@@ -541,9 +587,21 @@
     <h1 class="doc-title">Jesus in Bible — 在聖經中認識耶穌</h1>
     <p class="doc-sub">教材只是輔助，最重要的是回到聖經，在話語中認識耶穌、深深經歷神。</p>
 
+    <div class="gospel-promise">
+      <div class="gospel-promise-head">
+        <span class="gospel-promise-title">🕊️ 給正在困難中、尋找生路的你——耶穌親自宣告的好消息</span>
+        <span class="gospel-promise-ref">路加福音 4:18–21 和合本（完整段落見 4:14–30）</span>
+      </div>
+      <blockquote>
+        「主的靈在我身上，因為他用膏膏我，叫我傳福音給貧窮的人；差遣我報告：被擄的得釋放，瞎眼的得看見，叫那受壓制的得自由，報告神悅納人的禧年。」<br />
+        於是把書捲起來，交還執事，就坐下。會堂裡的人都定睛看他。耶穌對他們說：「今天這經應驗在你們耳中了。」
+      </blockquote>
+      <p class="promise-note">如果你現在的生活正走在困境裡、真的在找一條生路，這就是耶穌要給你的福音好消息——不是要你靠自己苦撐，祂要親自帶你得自由、翻轉一切。</p>
+    </div>
+
     <div class="truth-banner">
       <div class="truth-banner-title">✨ 為什麼回到聖經就能超自然翻轉？</div>
-      <p><strong>「因為神就是話語、就是道、就是靈、話語就是神、就是靈，是活的、是神、是神自己，我們只要相信、聖靈就運行，就只是在運行神自己。」</strong></p>
+      <p><strong>「因為神就是話語、就是道、就是靈；這話語是活的，就是神自己。我們只要相信，聖靈就運行——所運行的，就是神自己。」</strong></p>
       <p class="note">聖經的話不是普通的道理，而是活的神自己；只要相信，聖靈就在你裡面運行神自己，這就是超自然翻轉的源頭。</p>
     </div>
 
@@ -811,11 +869,15 @@
           firstSheet.querySelector('.top-bar'),
           firstSheet.querySelector('.doc-title'),
           firstSheet.querySelector('.doc-sub'),
-          firstSheet.querySelector('.truth-banner'),
+          firstSheet.querySelector('.gospel-promise'),
+          firstSheet.querySelector('.truth-banner')
+        ], '給你的好消息與核心真理');
+        addSlide(slides, sel, deck, [
+          firstSheet.querySelector('.top-bar'),
           firstSheet.querySelector('.know-box'),
           h2s[0],
           firstSheet.querySelector('.vision-quote')
-        ], '核心異象與真理');
+        ], '認識耶穌與核心異象');
         const loveNote = firstSheet.querySelector('.diagram')?.nextElementSibling;
         addSlide(slides, sel, deck, [
           firstSheet.querySelector('.top-bar'),
