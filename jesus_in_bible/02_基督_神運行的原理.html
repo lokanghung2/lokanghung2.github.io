@@ -80,7 +80,8 @@
       font-weight: 700;
     }
 
-    .btn-print, .btn-mode {
+    .btn-print,
+    .btn-mode {
       background: var(--terracotta);
       color: #fff;
       border: none;
@@ -103,14 +104,22 @@
     }
 
     /* 簡報模式（方案 B） */
-    .ppt-deck, .ppt-nav { display: none; }
+    .ppt-deck,
+    .ppt-nav {
+      display: none;
+    }
+
     @media screen {
-      body.ppt-mode .sheet { display: none; }
+      body.ppt-mode .sheet {
+        display: none;
+      }
+
       body.ppt-mode .ppt-deck {
         display: block;
         max-width: 780px;
         margin: 0 auto;
       }
+
       body.ppt-mode .ppt-slide {
         display: none;
         background: #fff;
@@ -121,13 +130,42 @@
         flex-direction: column;
         justify-content: center;
       }
-      body.ppt-mode .ppt-slide.active { display: flex; }
-      body.ppt-mode .ppt-slide h1.lesson-title { font-size: 18pt; margin-bottom: 14px; }
-      body.ppt-mode .ppt-slide .chat-bubble { font-size: 11pt; line-height: 1.82; margin-bottom: 18px; }
-      body.ppt-mode .ppt-slide .bible-box { padding: 16px 20px; margin-bottom: 0; }
-      body.ppt-mode .ppt-slide .bible-ref { font-size: 13.5pt; padding: 4px 16px; }
-      body.ppt-mode .ppt-slide .talk-list { font-size: 11pt; line-height: 1.85; }
-      body.ppt-mode .ppt-slide .pray-text { font-size: 11.2pt; line-height: 1.85; }
+
+      body.ppt-mode .ppt-slide.active {
+        display: flex;
+      }
+
+      body.ppt-mode .ppt-slide h1.lesson-title {
+        font-size: 18pt;
+        margin-bottom: 14px;
+      }
+
+      body.ppt-mode .ppt-slide .chat-bubble {
+        font-size: 11pt;
+        line-height: 1.82;
+        margin-bottom: 18px;
+      }
+
+      body.ppt-mode .ppt-slide .bible-box {
+        padding: 16px 20px;
+        margin-bottom: 0;
+      }
+
+      body.ppt-mode .ppt-slide .bible-ref {
+        font-size: 13.5pt;
+        padding: 4px 16px;
+      }
+
+      body.ppt-mode .ppt-slide .talk-list {
+        font-size: 11pt;
+        line-height: 1.85;
+      }
+
+      body.ppt-mode .ppt-slide .pray-text {
+        font-size: 11.2pt;
+        line-height: 1.85;
+      }
+
       body.ppt-mode .ppt-nav {
         display: flex;
         justify-content: space-between;
@@ -137,6 +175,7 @@
         max-width: 780px;
         margin: 14px auto 0;
       }
+
       .ppt-btn {
         background: #fff;
         border: 1px solid #d4ccc0;
@@ -147,16 +186,19 @@
         font-weight: 600;
         cursor: pointer;
       }
+
       .ppt-btn.primary {
         background: var(--terracotta);
         border-color: var(--terracotta);
         color: #fff;
       }
+
       .ppt-btn:disabled {
         opacity: 0.4;
         cursor: default;
         pointer-events: none;
       }
+
       .ppt-select {
         padding: 6px 10px;
         border-radius: 8px;
@@ -501,14 +543,18 @@
     </div>
 
     <h1 class="doc-title">第二階段：基督 — 神運行的原理</h1>
-    <p class="doc-sub">先看懂神為何差遣耶穌來，再一課一課打開聖經，看神如何在我們裡面運行、並讓我們活出耶穌的生命。</p>
+    <p class="doc-sub">先看懂神為何差遣耶穌來，再一課一課打開聖經，看神如何在我們裡面運行——這裡的一切跟第一階段的
+      <strong><em>Agape</em>（無條件的愛）</strong>一樣，<strong>完全無條件，只要相信</strong>。</p>
 
     <div class="mystery-card">
       <div class="mystery-title">✨ 總綱序言：敬虔的奧秘 × 除滅魔鬼的作為</div>
       <p class="mystery-quote">「大哉，敬虔的奧祕！無人不以為然：就是<strong>神在肉身顯現</strong>，被聖靈稱義，被天使看見，被傳於外邦，被世人信服，被接在榮耀裡。」（提摩太前書
         3:16）<br />「<strong>神的兒子顯現出來，為要除滅魔鬼的作為。</strong>」（約翰一書 3:8）</p>
-      <p style="margin:0; font-size:9.3pt; color:var(--muted);">從起初因撒但魔鬼才有敗壞和痛苦，現在透過耶穌解決了。基督徒的一生，就是讓神在你的肉身裡顯現，除滅魔鬼一切作為！</p>
-      <p style="margin:6px 0 0; font-size:9pt; color:var(--terracotta);">💛 <strong>提醒：</strong>神是因為愛你，才預備了這一切。如果讀到哪一課覺得卡住、領受不到，或像在學神學知識，請先回到<a href="01_愛_認識神的愛.html" style="color:var(--terracotta); font-weight:700;">第一階段《愛》</a>，重新被神的愛抱住。</p>
+      <p style="margin:0; font-size:9.3pt; color:var(--muted);">從起初因撒但魔鬼才有敗壞和痛苦，現在透過耶穌解決了。基督徒的一生，就是讓神在你的肉身裡顯現，除滅魔鬼一切作為！
+      </p>
+      <p style="margin:6px 0 0; font-size:9pt; color:var(--terracotta);">💛 <strong>橋梁提醒（先問「心」）：</strong>這一切跟
+        <em>Agape</em> 一樣是無條件的，只要相信就運行。無論面對任何難題（甚至疾病絕症），先問自己：「我的心現在是否向著神？」如果領受不到，或又想靠表現換取，請先回到<a href="01_愛_認識神的愛.html"
+          style="color:var(--terracotta); font-weight:700;">第一階段《愛》</a>——先被神愛才能愛神；愛神的人，心就對了，就能全心領受基督。</p>
     </div>
 
     <h1 class="lesson-title">01｜耶穌來的目的、如何來、如何成就</h1>
@@ -1439,7 +1485,7 @@
           url.searchParams.delete('page');
         }
         window.history.replaceState(null, '', url.toString());
-      } catch (e) {}
+      } catch (e) { }
     }
     function goSlide(n, skipUrl) {
       const all = document.querySelectorAll('#pptDeck .ppt-slide');
@@ -1462,7 +1508,7 @@
           const u = new URL(a.getAttribute('href'), window.location.href);
           u.searchParams.set('mode', modeStr);
           a.setAttribute('href', u.pathname.split('/').pop() + u.search + u.hash);
-        } catch (e) {}
+        } catch (e) { }
       });
     }
     function togglePptMode() {
@@ -1471,7 +1517,7 @@
       const modeStr = on ? 'ppt' : 'doc';
       document.getElementById('btnMode').textContent = on ? '📄 講義模式' : '🖥️ 簡報模式';
       syncLinksMode(modeStr);
-      try { localStorage.setItem('jesus_in_bible_mode', modeStr); } catch (e) {}
+      try { localStorage.setItem('jesus_in_bible_mode', modeStr); } catch (e) { }
       syncUrl(modeStr, on ? pptIdx + 1 : null);
     }
     document.addEventListener('keydown', e => {
@@ -1482,7 +1528,7 @@
     (function initModeFromUrl() {
       const params = new URLSearchParams(window.location.search);
       let saved = '';
-      try { saved = localStorage.getItem('jesus_in_bible_mode') || ''; } catch (e) {}
+      try { saved = localStorage.getItem('jesus_in_bible_mode') || ''; } catch (e) { }
       const mode = (params.get('mode') || saved || 'ppt').toLowerCase();
       const isDoc = (mode === 'doc' || mode === 'a4');
       const modeStr = isDoc ? 'doc' : 'ppt';
@@ -1500,7 +1546,7 @@
         syncUrl('ppt', pptIdx + 1);
       }
       syncLinksMode(modeStr);
-      try { localStorage.setItem('jesus_in_bible_mode', modeStr); } catch (e) {}
+      try { localStorage.setItem('jesus_in_bible_mode', modeStr); } catch (e) { }
     })();
     function copyShareUrl() {
       const shareUrl = window.location.href;

@@ -78,7 +78,8 @@
       font-weight: 700;
     }
 
-    .btn-print, .btn-mode {
+    .btn-print,
+    .btn-mode {
       background: var(--terracotta);
       color: #fff;
       border: none;
@@ -101,14 +102,22 @@
     }
 
     /* 簡報模式（方案 B） */
-    .ppt-deck, .ppt-nav { display: none; }
+    .ppt-deck,
+    .ppt-nav {
+      display: none;
+    }
+
     @media screen {
-      body.ppt-mode .sheet { display: none; }
+      body.ppt-mode .sheet {
+        display: none;
+      }
+
       body.ppt-mode .ppt-deck {
         display: block;
         max-width: 780px;
         margin: 0 auto;
       }
+
       body.ppt-mode .ppt-slide {
         display: none;
         background: #fff;
@@ -119,8 +128,17 @@
         flex-direction: column;
         justify-content: center;
       }
-      body.ppt-mode .ppt-slide.active { display: flex; }
-      body.ppt-mode .ppt-slide .outline-card { border: none; padding: 0; margin: 0; }
+
+      body.ppt-mode .ppt-slide.active {
+        display: flex;
+      }
+
+      body.ppt-mode .ppt-slide .outline-card {
+        border: none;
+        padding: 0;
+        margin: 0;
+      }
+
       body.ppt-mode .ppt-nav {
         display: flex;
         justify-content: space-between;
@@ -130,6 +148,7 @@
         max-width: 780px;
         margin: 14px auto 0;
       }
+
       .ppt-btn {
         background: #fff;
         border: 1px solid #d4ccc0;
@@ -140,16 +159,19 @@
         font-weight: 600;
         cursor: pointer;
       }
+
       .ppt-btn.primary {
         background: var(--terracotta);
         border-color: var(--terracotta);
         color: #fff;
       }
+
       .ppt-btn:disabled {
         opacity: 0.4;
         cursor: default;
         pointer-events: none;
       }
+
       .ppt-select {
         padding: 6px 10px;
         border-radius: 8px;
@@ -605,12 +627,14 @@
       <p class="note">聖經的話不是普通的道理，而是活的神自己；只要相信，聖靈就在你裡面運行神自己，這就是超自然翻轉的源頭。</p>
     </div>
 
-    <div class="know-box" style="background: var(--sage-soft); border-left: 3.5px solid var(--sage); border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 0 0 14px; font-size: 9.2pt; line-height: 1.68;">
+    <div class="know-box"
+      style="background: var(--sage-soft); border-left: 3.5px solid var(--sage); border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 0 0 14px; font-size: 9.2pt; line-height: 1.68;">
       <div style="font-weight: 700; color: var(--sage); margin-bottom: 4px;">📖 為什麼書名是「認識」耶穌？——聖經原文的意思是「認識就得著」</div>
       <div style="margin-bottom: 4px;">中文常把「認識」理解成頭腦上的知道，但聖經原文說的「認識」，遠不只是知道資料：</div>
       <ul style="margin: 0 0 4px; padding-left: 18px;">
         <li><strong>舊約希伯來文 <em>yada</em>（יָדַע）</strong>：指最親密、生命與生命結合的經歷（連《創世記 4:1》夫妻「同房」生子，原文用的就是這個字）。</li>
-        <li><strong>新約希臘文 <em>ginōskō</em>（γινώσκω）與 <em>epignōsis</em>（ἐπίγνωσις）</strong>：指親身經歷、與祂合一、直接得著。所以《約翰福音 17:3》說「認識神與耶穌基督，這就是永生」；《彼得後書 1:2–3》說恩惠、平安和一切關乎生命與虔敬的神能，都是<strong>因「真認識」祂而直接得著</strong>！</li>
+        <li><strong>新約希臘文 <em>ginōskō</em>（γινώσκω）與 <em>epignōsis</em>（ἐπίγνωσις）</strong>：指親身經歷、與祂合一、直接得著。所以《約翰福音
+          17:3》說「認識神與耶穌基督，這就是永生」；《彼得後書 1:2–3》說恩惠、平安和一切關乎生命與虔敬的神能，都是<strong>因「真認識」祂而直接得著</strong>！</li>
       </ul>
       <div>因此，這套陪讀不是要你用頭腦「讀懂一套知識」，而是帶你<strong>回到聖經裡真認識耶穌——你一認識祂，就直接得著祂自己。</strong></div>
     </div>
@@ -642,24 +666,28 @@
       <div class="diag-node">
         <div class="diag-badge">主動認識 · 2~3次</div>
         <strong>一、愛</strong>
-        <span>深深被神愛到<br />好全然倚靠神</span>
+        <span>領受 Agape 無條件的愛<br />被愛 → 愛神 → 心向著神</span>
       </div>
       <div class="diag-arrow">→</div>
       <div class="diag-node">
         <div class="diag-badge">主動認識 · 13課</div>
         <strong>二、基督</strong>
-        <span>神運行的原理<br />相信真理就運行</span>
+        <span>神運行的原理（同樣無條件）<br />只要相信，聖靈就運行</span>
       </div>
       <div class="diag-arrow">→</div>
       <div class="diag-node passive">
         <div class="diag-badge">被動自然結出</div>
         <strong>三、果子</strong>
-        <span>關係 · 健康 · 情緒 · 財富<br />只要信靠自然成就</span>
+        <span>關係 · 健康 · 情緒 · 財富<br />同樣無條件，只要相信</span>
       </div>
     </div>
 
-    <div style="background: var(--amber-soft); border-left: 3.5px solid var(--amber); border-radius: 0 8px 8px 0; padding: 8px 12px; margin: 0 0 14px; font-size: 9.2pt; line-height: 1.65;">
-      <strong>💛 唯有愛是最大的（林前 13:13）——卡住時隨時回到第一階段：</strong>神真的就是愛，所以才為你做了後面這一切。「愛」不是上完就過去的入門課，而是第二、第三階段能領受的唯一土壤——若你在第二或第三階段覺得卡住、領受不到，或發現自己開始把真理當成「知識」在追求時，請立刻回到<a href="01_愛_認識神的愛.html" style="color: var(--terracotta); font-weight: 700;">第一階段《愛》</a>，重新被神的愛抱住。
+    <div
+      style="background: var(--amber-soft); border-left: 3.5px solid var(--amber); border-radius: 0 8px 8px 0; padding: 8px 12px; margin: 0 0 14px; font-size: 9.2pt; line-height: 1.65;">
+      <strong>💛 貫穿三階段的同一條線——<em>Agape</em>（無條件的愛）＋「心」向著神：</strong>神對你的愛是
+      <strong><em>Agape</em>（無條件的愛）</strong>；後面的《基督》與《果子》跟 <em>Agape</em>
+      一樣，<strong>全都是無條件的，只要相信</strong>！先被神愛到，人就會愛神——愛神的人，「心」就對了，哪怕面對絕症或任何風暴都堅定不移向著祂。若你在第二或第三階段覺得卡住、領受不到，或發現自己又想靠表現交換時，先問自己「我的心現在是否向著神？」，然後立刻回到<a
+        href="01_愛_認識神的愛.html" style="color: var(--terracotta); font-weight: 700;">第一階段《愛》</a>，重新被 <em>Agape</em> 無條件抱住。
     </div>
 
     <h2>⏱️ 單次陪讀節奏（預計 45～55 分鐘，1 小時內完成）</h2>
@@ -669,7 +697,8 @@
       <li><strong>☕ 寒暄與關心近況</strong>（5 分鐘）：輕鬆聊聊這幾天的生活與心情，讓對方的心先放鬆下來。</li>
       <li><strong>📖 先直接打開聖經</strong>（12～15 分鐘）：照著單元標示的章節，直接打開聖經從頭到尾連貫讀完，讓神的話語自己先說話。</li>
       <li><strong>💬 回頭看講義 ＋ 🔍 我們看見了什麼</strong>（15～20 分鐘）：看看「先聊聊」與示意圖，不教導說教，彼此分享在聖經裡看見了什麼。</li>
-      <li><strong>🙏 默想與領受</strong>（10 分鐘）：拿著剛剛亮起來的那句經文（換上自己的名字）安靜默想、親手抄下來並直接對神說。</li>
+      <li><strong>🙏 默想與領受</strong>（10 分鐘）：拿著剛剛亮起來的那句經文（換上自己的名字）安靜默想，<strong>刻意留白 1 分鐘讓聖靈親自抱住他</strong>，再親手抄下來並直接對神說。
+      </li>
       <li><strong>🏠 帶回獨處與祝福</strong>（3～5 分鐘）：鼓勵他回家找沒人看他的 3 分鐘，自己一個人打開聖經來到神面前，彼此簡短祝福結束。</li>
     </ol>
   </div>
@@ -936,7 +965,7 @@
           url.searchParams.delete('page');
         }
         window.history.replaceState(null, '', url.toString());
-      } catch (e) {}
+      } catch (e) { }
     }
     function goSlide(n, skipUrl) {
       const all = document.querySelectorAll('#pptDeck .ppt-slide');
@@ -959,7 +988,7 @@
           const u = new URL(a.getAttribute('href'), window.location.href);
           u.searchParams.set('mode', modeStr);
           a.setAttribute('href', u.pathname.split('/').pop() + u.search + u.hash);
-        } catch (e) {}
+        } catch (e) { }
       });
     }
     function togglePptMode() {
@@ -968,7 +997,7 @@
       const modeStr = on ? 'ppt' : 'doc';
       document.getElementById('btnMode').textContent = on ? '📄 講義模式' : '🖥️ 簡報模式';
       syncLinksMode(modeStr);
-      try { localStorage.setItem('jesus_in_bible_mode', modeStr); } catch (e) {}
+      try { localStorage.setItem('jesus_in_bible_mode', modeStr); } catch (e) { }
       syncUrl(modeStr, on ? pptIdx + 1 : null);
     }
     document.addEventListener('keydown', e => {
@@ -979,7 +1008,7 @@
     (function initModeFromUrl() {
       const params = new URLSearchParams(window.location.search);
       let saved = '';
-      try { saved = localStorage.getItem('jesus_in_bible_mode') || ''; } catch (e) {}
+      try { saved = localStorage.getItem('jesus_in_bible_mode') || ''; } catch (e) { }
       const mode = (params.get('mode') || saved || 'ppt').toLowerCase();
       const isDoc = (mode === 'doc' || mode === 'a4');
       const modeStr = isDoc ? 'doc' : 'ppt';
@@ -997,7 +1026,7 @@
         syncUrl('ppt', pptIdx + 1);
       }
       syncLinksMode(modeStr);
-      try { localStorage.setItem('jesus_in_bible_mode', modeStr); } catch (e) {}
+      try { localStorage.setItem('jesus_in_bible_mode', modeStr); } catch (e) { }
     })();
     function copyShareUrl() {
       const shareUrl = window.location.href;
