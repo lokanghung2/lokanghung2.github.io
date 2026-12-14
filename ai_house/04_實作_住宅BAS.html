@@ -296,13 +296,21 @@ sudo systemctl restart ai-house-hub-telemetry ai-house-hub-stream ai-house-hub-a
       <span style="font-size:13px;color:var(--muted);">測試階段建議先匯入「黃＋藍（20 台）」，現場確定需要其餘點位時再補匯「白底（33 台）」即可；請勿使用 <code>devices.html</code> 單台表單儲存（0.4.4 版有序列化大小寫問題）。</span>
     </div>
     <div class="filter-bar">
-      <strong>📦 下載設備 ZIP（皆存於 <code>./docs/</code>）：</strong>
+      <strong>📦 下載設備 ZIP（直連現場 <code>10.1.7.139:8080</code>，皆存於 <code>./docs/</code>）：</strong>
       <a class="btn btn-sm" style="background:#0f766e;text-decoration:none;" href="./docs/04_devices_yellow_blue_20.zip" download="04_devices_yellow_blue_20.zip">🟨+🟦 黃藍測試包 (20台)</a>
       <a class="btn btn-sm" style="background:#ca8a04;text-decoration:none;" href="./docs/04_devices_yellow_13.zip" download="04_devices_yellow_13.zip">🟨 黃底 (13台)</a>
       <a class="btn btn-sm" style="background:#0284c7;text-decoration:none;" href="./docs/04_devices_blue_7.zip" download="04_devices_blue_7.zip">🟦 藍底 (7台)</a>
       <a class="btn btn-sm" style="background:#475569;text-decoration:none;" href="./docs/04_devices_white_33.zip" download="04_devices_white_33.zip">⬜ 白底選配 (33台)</a>
       <a class="btn btn-sm btn-outline" style="text-decoration:none;" href="./docs/04_devices_all_53.zip" download="04_devices_all_53.zip">📦 全部 53 台</a>
       <a class="btn btn-sm btn-outline" style="text-decoration:none;display:inline-flex;align-items:center;" href="./docs/住宅BAS_已部署點位與API_示範選擇1202.xlsx" download="住宅BAS_已部署點位與API_示範選擇1202.xlsx">📊 下載原始點位表 (.xlsx)</a>
+    </div>
+    <div class="filter-bar">
+      <strong>🔀 下載 Proxy 專用設備 ZIP（<code>baseUrl → http://127.0.0.1:18080</code>，搭配 <code>BasProxy</code> 使用）：</strong>
+      <a class="btn btn-sm" style="background:#0f766e;text-decoration:none;" href="./docs/04_devices_yellow_blue_20_proxy_18080.zip" download="04_devices_yellow_blue_20_proxy_18080.zip">🟨+🟦 黃藍測試包 (20台)</a>
+      <a class="btn btn-sm" style="background:#ca8a04;text-decoration:none;" href="./docs/04_devices_yellow_13_proxy_18080.zip" download="04_devices_yellow_13_proxy_18080.zip">🟨 黃底 (13台)</a>
+      <a class="btn btn-sm" style="background:#0284c7;text-decoration:none;" href="./docs/04_devices_blue_7_proxy_18080.zip" download="04_devices_blue_7_proxy_18080.zip">🟦 藍底 (7台)</a>
+      <a class="btn btn-sm" style="background:#475569;text-decoration:none;" href="./docs/04_devices_white_33_proxy_18080.zip" download="04_devices_white_33_proxy_18080.zip">⬜ 白底選配 (33台)</a>
+      <a class="btn btn-sm btn-outline" style="text-decoration:none;" href="./docs/04_devices_all_53_proxy_18080.zip" download="04_devices_all_53_proxy_18080.zip">📦 全部 53 台</a>
     </div>
     <div class="filter-bar">
       <strong>篩選檢視清單 — 樓層：</strong>
@@ -860,25 +868,35 @@ sudo systemctl restart ai-house-hub-telemetry ai-house-hub-stream ai-house-hub-a
       <li><label class="chk-label"><input type="checkbox" class="step-chk" data-key="s5_hook"> 若未來要讓外部主動推播（Webhook），需在後端 <code>appsettings.Development.json</code> 補上 <code>PublicBaseUrl</code>（於「🏠 總覽」頁可確認狀態）。</label></li>
     </ul>
 
-    <h3>3-1 單點實機 API 模擬測試（以 <code>DEV_BAS_B2F_EM01</code> 驗證真實輪詢）</h3>
-    <p>若目前不在現場區網（連不到 <code>10.1.7.139:8080</code>），想先驗證 Hub <strong>真的會對外部 <code>baseUrl</code> 發出輪詢並把回傳數值顯示到儀表板</strong>，可使用以下單點測試包：</p>
-    <div class="filter-bar">
-      <a class="btn btn-sm" style="background:#0f766e;text-decoration:none;" href="./docs/mock_bas_em01_server.py" download="mock_bas_em01_server.py">🐍 下載模擬 Server (mock_bas_em01_server.py)</a>
-      <a class="btn btn-sm" style="background:#0284c7;text-decoration:none;" href="./docs/test_em01_18080.zip" download="test_em01_18080.zip">📦 下載單台測試 ZIP (test_em01_18080.zip)</a>
-    </div>
+    <h3>3-1 雙服務離線驗證（<code>Hub :8989</code> → <code>BasProxy :18080</code> → <code>MockBasGateway :28080</code>）</h3>
+    <p>若目前不在現場區網（連不到 <code>10.1.7.139:8080</code>），可使用 <code>temp/BasProxy</code> 與 <code>temp/MockBasGateway</code> 兩個獨立 .NET 程式進行完整三層對接驗證（安裝與打包方式見 <a href="index.html">00 總導讀第八節</a>）：</p>
     <ol>
-      <li><strong>啟動模擬 TAG API Server</strong>（監聽 <code>0.0.0.0:18080</code>，同時支援 <code>127.0.0.1</code> 與區網 IP，啟動時會印出偵測到的區網 IP）：
-        <pre><code>python mock_bas_em01_server.py</code></pre>
+      <li><strong>啟動 <code>MockBasGateway</code>（模擬現場 BAS，預設 <code>:28080</code>）</strong>：
+        <pre><code># Windows：
+temp\MockBasGateway\bin\Release\net10.0\MockBasGateway.exe
+# Linux / GB10：./start-mock-bas.sh</code></pre>
+        <span style="font-size:13px;color:var(--muted);">預設 <code>MockBas:EnabledDevices</code> 僅開啟 <code>["BAS_B2F_EM01"]</code>（1 台、5 點）；若要模擬全部 53 台／159 點，在 <code>appsettings.json</code> 改為 <code>[]</code> 後重啟即可（完整 ID 見 <code>temp/MockBasGateway/devices_list.txt</code>）。</span>
       </li>
-      <li><strong>匯入單台覆寫 ZIP</strong>：於 Hub <code>/admin/</code> 選擇 <code>test_em01_18080.zip</code>（已將 <code>DEV_BAS_B2F_EM01</code> 的 <code>baseUrl</code> 改為 <code>http://127.0.0.1:18080</code>；若要跨機用區網 IP 測試，改其 <code>baseUrl</code> 並重算 <code>manifest.json</code> 即可）→ 模式選 <strong>合併（<code>merge</code>）</strong> → 驗證 → 匯入。</li>
-      <li><strong>確認 Hub 已帶輪詢啟動</strong>：依步驟 0 設好 <code>DeviceRegistry__Path=devices.real</code> 與 <code>BaGateway__PollingEnabled=true</code>。</li>
-      <li><strong>觀察驗證結果</strong>：
+      <li><strong>啟動 <code>BasProxy</code>（協定轉接代理，預設 <code>:18080</code>）</strong>：
+        <pre><code># 確認 appsettings.json 的 UpstreamBaseUrl 為 http://127.0.0.1:28080
+# Windows：
+temp\BasProxy\bin\Release\net10.0\BasProxy.exe
+# Linux / GB10：./start-proxy.sh</code></pre>
+      </li>
+      <li><strong>Hub 匯入 Proxy 專用設備 ZIP 並切到「真實」</strong>：
         <ul>
-          <li><strong>模擬 Server 終端機</strong>：每 15 秒會印出一筆 <code>GET /tag/get_tag_values</code> 與回傳的 5 個點位數值（<code>voltage</code>、<code>current</code>、<code>power</code>、<code>pf</code>、<code>energy</code>）。</li>
-          <li><strong>儀表板（<code>http://localhost:8989/</code>）</strong>：上方切到 <strong>「真實」</strong> 後，<code>B2F 全棟總電表 (EM01)</code> 會停止失敗提示並顯示即時跳動的數值，失敗台數也會少 1 台。</li>
+          <li>於 Hub <code>/admin/</code> 選 <strong>合併（<code>merge</code>）</strong> 匯入步驟 2 的 <code>04_devices_yellow_blue_20_proxy_18080.zip</code>（或 <code>04_devices_all_53_proxy_18080.zip</code>）。</li>
+          <li>確認 Hub 啟動時已帶 <code>DeviceRegistry__Path=devices.real</code> 與 <code>BaGateway__PollingEnabled=true</code>，並將儀表板上方切到 <strong>「真實」</strong>。</li>
         </ul>
       </li>
-      <li><strong>測試完還原</strong>：重新以 <strong>合併（<code>merge</code>）</strong> 匯入 <code>04_devices_blue_7.zip</code>（或 <code>04_devices_yellow_blue_20.zip</code>），即可將 <code>EM01</code> 還原回現場位址 <code>http://10.1.7.139:8080</code>。</li>
+      <li><strong>觀察驗證項目</strong>：
+        <ul>
+          <li><strong>確認轉接有打通</strong>：開啟 <code>http://127.0.0.1:18080/proxy/status</code> 可見 <code>lastError: null</code>；<code>MockBasGateway</code> 預設只開 <code>BAS_B2F_EM01</code> 時，儀表板上只會有 <code>B2F 全棟總電表 (EM01)</code> 成功跳動數據、其餘顯示失敗。</li>
+          <li><strong>確認沒有假資料</strong>：關掉 <code>MockBasGateway</code> 後，<code>BasProxy</code> 會清空快取回傳 <code>0</code> 筆，重啟 Hub 即顯示全數斷線。</li>
+          <li><strong>驗證全部設備</strong>：將 <code>MockBasGateway/appsettings.json</code> 的 <code>EnabledDevices</code> 改為 <code>[]</code> 並重啟，即可一次看到匯入的全部 20／53 台設備即時更新。</li>
+        </ul>
+      </li>
+      <li><strong>上線切換現場實機</strong>：只需把 <code>BasProxy/appsettings.json</code> 的 <code>UpstreamBaseUrl</code> 改為 <code>http://10.1.7.139:8080</code> 並重啟 <code>BasProxy</code>（不需再重匯 Hub ZIP）。</li>
     </ol>
   </section>
 
