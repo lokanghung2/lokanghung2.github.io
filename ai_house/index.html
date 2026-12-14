@@ -42,16 +42,38 @@
   .lightbox img { max-width: 95%; max-height: 88vh; border-radius: 8px; }
   .lightbox p { color: #e2e8f0; margin-top: 10px; font-size: 14px; }
   
+  .mobile-bar { display: none; align-items: center; justify-content: space-between; background: var(--sidebar); color: #fff; padding: 0 16px; height: 52px; position: fixed; top: 0; left: 0; right: 0; z-index: 990; box-shadow: 0 2px 10px rgba(15,23,42,0.18); }
+  .mobile-brand { font-size: 15px; font-weight: 700; letter-spacing: .01em; }
+  .mobile-menu-btn { background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 6px; padding: 6px 12px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .nav-close { display: none; position: absolute; top: 14px; right: 12px; background: #1e293b; color: #cbd5e1; border: 1px solid #334155; border-radius: 6px; width: 30px; height: 30px; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; }
+  .nav-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 1000; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  main { min-width: 0; width: 100%; }
+
   @media (max-width: 860px) {
-    body { flex-direction: column; }
-    aside { width: 100%; height: auto; position: static; }
-    main { padding: 20px; }
+    body { flex-direction: column; padding-top: 52px; }
+    .mobile-bar { display: flex; }
+    .nav-close { display: inline-flex; }
+    .nav-backdrop.open { display: block; }
+    aside { position: fixed; left: 0; top: 0; bottom: 0; width: 270px; height: 100vh; z-index: 1001; transform: translateX(-100%); transition: transform .22s ease; box-shadow: 4px 0 24px rgba(0,0,0,0.3); }
+    aside.open { transform: translateX(0); }
+    .brand { padding-right: 40px; }
+    main { padding: 18px 16px; box-shadow: none; }
+    h1 { font-size: 21px; }
+    h2 { font-size: 18px; }
+    h1, h2, h3, p, li, code, a, .url-box { overflow-wrap: anywhere; word-break: break-word; }
+    table { display: block; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+    .step-section { padding: 14px 12px; }
+    .step-title { flex-wrap: wrap; font-size: 16px; }
+    .url-box { display: block; max-width: 100%; }
   }
 </style>
 </head>
 <body>
+<header class="mobile-bar"><span class="mobile-brand">AI_House 文件庫</span><button class="mobile-menu-btn" type="button" onclick="toggleNav(true)">☰ 選單</button></header>
+<div class="nav-backdrop" id="nav-backdrop" onclick="toggleNav(false)"></div>
 <aside>
-  <div class="brand">AI_House 文件庫<span>架構 · 操作 · 實作指南</span></div>
+  <div class="brand">AI_House 文件庫<span>架構 · 操作 · 實作指南</span><button class="nav-close" type="button" aria-label="關閉選單" onclick="toggleNav(false)">✕</button></div>
   <div class="nav-group"><div class="nav-cat">入口總覽</div>
 <a class="nav-link active" href="index.html">00 總導讀與快速上手</a>
 </div>
@@ -245,5 +267,20 @@ echo 已停止全部 8 個服務。</code></pre>
   }
 </script>
 
+
+<script>
+  function toggleNav(force) {
+    const aside = document.querySelector('aside');
+    const backdrop = document.getElementById('nav-backdrop');
+    if (!aside || !backdrop) return;
+    const open = (typeof force === 'boolean') ? force : !aside.classList.contains('open');
+    aside.classList.toggle('open', open);
+    backdrop.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  document.querySelectorAll('aside .nav-link').forEach(link => {
+    link.addEventListener('click', () => toggleNav(false));
+  });
+</script>
 </body>
 </html>
