@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>04-1 BAS API 對接落差報告 — AI_House 文件庫</title>
+<style>
+  :root { --bg: #f8fafc; --sidebar: #0f172a; --card: #ffffff; --text: #1e293b; --muted: #64748b; --primary: #2563eb; --border: #e2e8f0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+  aside { width: 270px; background: var(--sidebar); color: #e2e8f0; padding: 20px 14px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .brand { font-size: 18px; font-weight: 700; color: #fff; padding: 4px 10px 16px; border-bottom: 1px solid #1e293b; margin-bottom: 14px; }
+  .brand span { font-size: 12px; color: #94a3b8; display: block; font-weight: 400; margin-top: 2px; }
+  .nav-group { margin-bottom: 16px; }
+  .nav-cat { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; padding: 4px 10px; font-weight: 600; }
+  .nav-link { display: block; color: #cbd5e1; text-decoration: none; padding: 7px 10px; border-radius: 6px; font-size: 13.5px; margin: 2px 0; }
+  .nav-link:hover { background: #1e293b; color: #fff; }
+  .nav-link.active { background: var(--primary); color: #fff; font-weight: 600; }
+  main { flex: 1; padding: 32px 40px; max-width: 1120px; margin: 0 auto; background: var(--card); min-height: 100vh; box-shadow: 0 0 24px rgba(15,23,42,0.04); min-width: 0; }
+  h1 { font-size: 25px; border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-top: 0; }
+  h2 { font-size: 19px; margin-top: 28px; color: #0f172a; border-left: 4px solid var(--primary); padding-left: 10px; }
+  h3 { font-size: 15.5px; margin-top: 18px; color: #334155; }
+  p, li { line-height: 1.7; font-size: 14.5px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .alert { background: #fef2f2; border-left: 4px solid #dc2626; padding: 14px 16px; border-radius: 8px; margin: 14px 0; }
+  .info { background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px 16px; border-radius: 8px; margin: 14px 0; }
+  code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; color: #0f172a; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  .table-wrap { overflow-x: auto; max-height: 520px; border: 1px solid var(--border); border-radius: 8px; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 600; position: sticky; top: 0; z-index: 1; }
+  .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+  input, select { padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13.5px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #dbeafe; color: #1e40af; }
+  .mobile-bar { display: none; align-items: center; justify-content: space-between; background: var(--sidebar); color: #fff; padding: 0 16px; height: 52px; position: fixed; top: 0; left: 0; right: 0; z-index: 990; }
+  .mobile-menu-btn { background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 6px; padding: 6px 12px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .nav-close { display: none; position: absolute; top: 14px; right: 12px; background: #1e293b; color: #cbd5e1; border: 1px solid #334155; border-radius: 6px; width: 30px; height: 30px; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; }
+  .nav-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 1000; }
+  @media (max-width: 860px) {
+    body { flex-direction: column; padding-top: 52px; }
+    .mobile-bar { display: flex; }
+    .nav-close { display: inline-flex; }
+    .nav-backdrop.open { display: block; }
+    aside { position: fixed; left: 0; top: 0; bottom: 0; width: 270px; height: 100vh; z-index: 1001; transform: translateX(-100%); transition: transform .22s ease; }
+    aside.open { transform: translateX(0); }
+    main { padding: 18px 16px; }
+  }
+</style>
+</head>
+<body>
+<header class="mobile-bar"><span style="font-weight:700;">AI_House 文件庫</span><button class="mobile-menu-btn" type="button" onclick="toggleNav(true)">☰ 選單</button></header>
+<div class="nav-backdrop" id="nav-backdrop" onclick="toggleNav(false)"></div>
+<aside>
+  <div class="brand">AI_House 文件庫<span>架構 · 操作 · 實作指南</span><button class="nav-close" type="button" aria-label="關閉選單" onclick="toggleNav(false)">✕</button></div>
+  <div class="nav-group"><div class="nav-cat">入口總覽</div>
+<a class="nav-link" href="index.html">00 總導讀與快速上手</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第一類：系統架構與使用</div>
+<a class="nav-link" href="01_系統_ModularIoTHub.html">01 ModularIoTHub</a>
+<a class="nav-link" href="02_系統_EventDrivenDSS.html">02 EventDrivenDSS</a>
+<a class="nav-link" href="03_系統_AiHouse.Platform.html">03 AiHouse.Platform</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第二類：專案實作（住宅 BAS）</div>
+<a class="nav-link" href="04_實作_住宅BAS.html">04 住宅 BAS 對接方案</a>
+<a class="nav-link active" href="bas_api_gap_report.html">04-1 BAS API 對接落差報告</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第三類：演進規劃</div>
+<a class="nav-link" href="05_規劃_模組收斂分析.html">05 模組收斂分析</a>
+<a class="nav-link" href="06_規劃_Copilot實現規劃.html">06 Copilot 實現規劃</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第四類：實戰附錄</div>
+<a class="nav-link" href="07_附錄_排錯與範例.html">07 附錄：排錯與範例</a>
+</div>
+</aside>
+<main>
+  <h1>住宅 BAS 現場 API 規格與 AI_House Hub 0.4.4 對接落差說明</h1>
+  <p class="muted">資料來源：<code>住宅BAS_已部署點位與API_示範選擇1202.xlsx</code>（共 159 個 RW 點位）對照 <code>ModularIoTHub.Api/BaGateway/TagApiClient.cs</code>（v0.4.4）</p>
+  <div class="alert">
+    <strong>核心問題（給開發者一句話總結）：</strong><br>
+    現場 BAS Gateway（<code>http://10.1.7.139:8080</code>）提供的是 <strong>新版 REST API</strong>（<code>GET /api/external/v1/points</code> 與 <code>POST /api/external/v1/points/{point_code}/value</code>，回應 <code>points[].point_code</code>）；<br>
+    但目前 AI_House Hub 0.4.4 的 <code>TagApiClient.cs</code> 寫死只打 <strong>舊版 TAG API</strong>（<code>GET /tag/get_tag_values</code> 與 <code>POST /tag/set_tag_value/{name}</code>，只認 <code>tags[].name</code>），因此兩邊<strong>網址路徑與 JSON 欄位皆不相容</strong>，且無法單靠修改設備 JSON 的 <code>baseUrl</code> 解決。
+  </div>
+
+  <h2>一、問題在哪裡？（Hub 0.4.4 vs 現場 BAS 規格對照）</h2>
+  <table>
+    <tr><th style="width:16%">項目</th><th style="width:42%">AI_House Hub 0.4.4（<code>TagApiClient.cs</code> 現況）</th><th style="width:42%">現場 BAS 實機契約（Excel 規格）</th></tr>
+    <tr>
+      <td><strong>讀取全部點位路徑</strong></td>
+      <td><code>GET {baseUrl}/tag/get_tag_values</code><br><span class="muted">（程式固定在 <code>baseUrl</code> 後面串接 <code>/tag/get_tag_values</code>）</span></td>
+      <td><code>GET {baseUrl}/api/external/v1/points</code><br><span class="muted">（可選帶 <code>?codes=...</code> 或 <code>?q=...</code>，無分頁一次回傳 171 點）</span></td>
+    </tr>
+    <tr>
+      <td><strong>讀取回傳 JSON 結構</strong></td>
+      <td><pre><code>{
+  "tags": [
+    { "name": "bas.b2f.em01.voltage", "value": 220.5 }
+  ]
+}</code></pre></td>
+      <td><pre><code>{
+  "ok": true,
+  "api_version": "v1",
+  "count": 171,
+  "points": [
+    { "point_code": "bas.b2f.em01.voltage", "value": 220.5, ... }
+  ]
+}</code></pre></td>
+    </tr>
+    <tr>
+      <td><strong>寫入控制路徑</strong></td>
+      <td><code>POST {baseUrl}/tag/set_tag_value/{point_code}</code></td>
+      <td><code>POST {baseUrl}/api/external/v1/points/{point_code}/value</code><br><span class="muted">Body：<code>{"value": 24.5}</code></span></td>
+    </tr>
+    <tr>
+      <td><strong>恢復模擬</strong></td>
+      <td>無對應呼叫</td>
+      <td><code>POST {baseUrl}/api/external/v1/points/{point_code}/restore</code><br><span class="muted">Body：<code>{"scope": "point"}</code> 或 <code>{"scope": "device"}</code></span></td>
+    </tr>
+  </table>
+
+  <div class="info">
+    <strong>為什麼不能在設備 JSON 裡解決？</strong>
+    <ul style="margin:6px 0 0 18px;padding:0;">
+      <li>若把 JSON 的 <code>baseUrl</code> 填成 <code>http://10.1.7.139:8080/api/external/v1/points</code>，Hub 會組出 <code>.../api/external/v1/points/tag/get_tag_values</code> 導致 <strong>404</strong>。</li>
+      <li>若把 JSON 的 <code>map.*.tag</code> 加上 <code>/value</code>，會破壞點位名稱 <code>bas.b2f.em01.voltage</code> 的比對鍵值。</li>
+      <li>Hub 反序列化類別 <code>TagValuesListResponse</code> 寫死只認 <code>tags</code> 與 <code>name</code>，不認 <code>points</code> 與 <code>point_code</code>。</li>
+    </ul>
+  </div>
+
+  <h2>二、實例對照：<code>DEV_BAS_B2F_EM01</code>（B2F 全棟總電表 / Excel 設備代碼 <code>EM01</code>）</h2>
+  <p>以下完整列出 <strong>Hub 設備設定檔（<code>devices.real/DEV_BAS_B2F_EM01.json</code>）</strong> 與 <strong>Excel「已部署點位」中對應 <code>B2F / EM01</code> 的 5 筆原始資料</strong>：</p>
+
+  <h3>1. Hub 完整設備 JSON（檔案：<code>devices.real/DEV_BAS_B2F_EM01.json</code>，對應設備：<code>BAS_B2F_EM01</code> / B2F 全棟總電表）</h3>
+  <pre><code>{
+  &quot;deviceId&quot;: &quot;DEV_BAS_B2F_EM01&quot;,
+  &quot;catalogId&quot;: &quot;BAS_B2F_EM01&quot;,
+  &quot;categoryId&quot;: &quot;SMART_METER&quot;,
+  &quot;displayName&quot;: &quot;B2F 全棟總電表 (EM01)&quot;,
+  &quot;deviceType&quot;: &quot;SmartMeter&quot;,
+  &quot;protocol&quot;: &quot;Http&quot;,
+  &quot;mode&quot;: &quot;Real&quot;,
+  &quot;connection&quot;: {
+    &quot;vendor&quot;: &quot;BA_Gateway&quot;,
+    &quot;baseUrl&quot;: &quot;http://10.1.7.139:8080&quot;,
+    &quot;dataSource&quot;: &quot;poll&quot;,
+    &quot;map.voltage.tag&quot;: &quot;bas.b2f.em01.voltage&quot;,
+    &quot;map.voltage.unit&quot;: &quot;V&quot;,
+    &quot;map.current.tag&quot;: &quot;bas.b2f.em01.current&quot;,
+    &quot;map.current.unit&quot;: &quot;A&quot;,
+    &quot;map.power.tag&quot;: &quot;bas.b2f.em01.power&quot;,
+    &quot;map.power.unit&quot;: &quot;kW&quot;,
+    &quot;map.pf.tag&quot;: &quot;bas.b2f.em01.pf&quot;,
+    &quot;map.energy.tag&quot;: &quot;bas.b2f.em01.energy&quot;,
+    &quot;map.energy.unit&quot;: &quot;kWh&quot;
+  },
+  &quot;thingModelVersion&quot;: &quot;smart-meter.v1&quot;,
+  &quot;locationId&quot;: &quot;A_B2_M01&quot;,
+  &quot;installation&quot;: {
+    &quot;locationDescription&quot;: &quot;A 棟 B2F 機房 - 全棟總電表&quot;,
+    &quot;environment&quot;: &quot;mechanical&quot;
+  },
+  &quot;asset&quot;: {
+    &quot;manufacturer&quot;: &quot;住宅 BAS&quot;,
+    &quot;model&quot;: &quot;EM01&quot;
+  },
+  &quot;maintenance&quot;: {
+    &quot;vendorName&quot;: &quot;通航國際股份有限公司&quot;,
+    &quot;vendorContact&quot;: &quot;值班工程師&quot;,
+    &quot;vendorPhone&quot;: &quot;02-29993377&quot;,
+    &quot;vendorEmail&quot;: &quot;georgey@tonnet.com.tw&quot;,
+    &quot;contractId&quot;: &quot;MA-DEFAULT-2024&quot;,
+    &quot;slaResponseHours&quot;: 8,
+    &quot;notes&quot;: &quot;來源：住宅BAS_已部署點位與API_示範選擇1202（電力，5點）&quot;
+  }
+}</code></pre>
+
+  <h3>2. Excel「已部署點位」原始抓出資料（篩選條件：樓層=<code>B2F</code>、設備代碼=<code>EM01</code>、設備名稱=<code>全棟總電表</code>，共 5 點）</h3>
+  <div class="table-wrap" style="max-height: none;">
+    <table>
+      <thead>
+        <tr>
+          <th>序號</th><th>樓層</th><th>設備代碼</th><th>設備名稱</th>
+          <th>point_code（對應 JSON <code>map.*.tag</code>）</th><th>point_id</th><th>點位名稱</th><th>API資料型別</th><th>單位</th><th>Excel 寫入端點（V 欄）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>155</td><td>B2F</td><td><code>EM01</code></td><td>全棟總電表</td><td><code>bas.b2f.em01.voltage</code></td><td><code>vp155</code></td><td>電壓</td><td>FLOAT32</td><td>V</td><td><code>POST /api/external/v1/points/bas.b2f.em01.voltage/value</code></td></tr>
+<tr><td>156</td><td>B2F</td><td><code>EM01</code></td><td>全棟總電表</td><td><code>bas.b2f.em01.current</code></td><td><code>vp156</code></td><td>電流</td><td>FLOAT32</td><td>A</td><td><code>POST /api/external/v1/points/bas.b2f.em01.current/value</code></td></tr>
+<tr><td>157</td><td>B2F</td><td><code>EM01</code></td><td>全棟總電表</td><td><code>bas.b2f.em01.power</code></td><td><code>vp157</code></td><td>有效功率</td><td>FLOAT32</td><td>kW</td><td><code>POST /api/external/v1/points/bas.b2f.em01.power/value</code></td></tr>
+<tr><td>158</td><td>B2F</td><td><code>EM01</code></td><td>全棟總電表</td><td><code>bas.b2f.em01.pf</code></td><td><code>vp158</code></td><td>功率因數</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.em01.pf/value</code></td></tr>
+<tr><td>159</td><td>B2F</td><td><code>EM01</code></td><td>全棟總電表</td><td><code>bas.b2f.em01.energy</code></td><td><code>vp159</code></td><td>累積用電</td><td>FLOAT32</td><td>kWh</td><td><code>POST /api/external/v1/points/bas.b2f.em01.energy/value</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>三、建議開發者採用的解法</h2>
+  <ol>
+    <li><strong>現場先測是否已有 TAG 相容介面（零改動確認）</strong>：Excel「API介接約定」提及 Gateway 可能另含 <code>TAG相容讀取／寫入</code>。先在區網實測 <code>GET http://10.1.7.139:8080/tag/get_tag_values</code>，若回傳 <code>tags[].name</code> 正好為 <code>bas.*</code>，則 Hub 0.4.4 可直接對接。</li>
+    <li><strong>短期過渡（不改 0.4.4 主程式）— 中繼轉接服務</strong>：於區網跑一支輕量轉接程式，對 Hub 提供 <code>/tag/get_tag_values</code> 與 <code>/tag/set_tag_value/{point_code}</code>，內部轉打 <code>GET /api/external/v1/points</code> 與 <code>POST /api/external/v1/points/{point_code}/value</code>，將 <code>points[].point_code</code> 轉成 <code>tags[].name</code>。</li>
+    <li><strong>長期正本清源（改版 Hub 程式）</strong>：擴充 <code>TagApiClient.cs</code>（或新增 <code>ExternalPointsV1Client</code>，透過 <code>connection.apiStyle</code> 切換），直接支援 <code>GET /api/external/v1/points</code> 與 <code>POST /api/external/v1/points/{point_code}/value</code>。</li>
+  </ol>
+
+  <h2>四、Excel 原始資料（1）：<code>API介接約定</code> 完整內容</h2>
+  <div class="table-wrap">
+    <table>
+      <tr><th style="width:20%">項目</th><th>內容</th></tr>
+      <tr><th>服務位址</th><td>同Wi-Fi：http://10.1.7.139:8080；Gateway本機：http://127.0.0.1:8080。目前有線網卡未連線，改用有線時需重新確認IP。IP改變時更新base_url。</td></tr>
+<tr><th>正式讀取端點</th><td>目前外部讀取與控制寫入均為internal內網開放，內網測試不需金鑰。若日後改為api_key模式，讀取需points.read，寫入需hr.write。</td></tr>
+<tr><th>認證</th><td>171個住宅點位全部RW可讀寫；目前內網開放。其他非住宅或實體點位不開放。</td></tr>
+<tr><th>已設定應用</th><td>所有55組、171點已啟用；此住宅版外部points API固定只輸出指定171點。TAG相容讀取可能另含停用的範例點，請以point_code清單篩選。</td></tr>
+<tr><th>讀取範圍</th><td>全部55台／組、171點均已建立並自動啟動；第一階段74點是開發優先序，擴充97點也已啟用。</td></tr>
+<tr><th>查詢條件</th><td>?codes=bas.1f.lt01.command,bas.b2f.tk01.level；目前codes依point_code篩選。point_id雖為固定身分，請勿直接代入codes。</td></tr>
+<tr><th>搜尋</th><td>?q=關鍵字；q是文字包含搜尋；沒有匹配時HTTP200且count=0。</td></tr>
+<tr><th>頂層回應</th><td>ok:boolean、api_version:&quot;v1&quot;、count:number、points:array。沒有分頁，單次讀取全部171點即可。</td></tr>
+<tr><th>點位身分</th><td>point_id是本機固定ID，例如vp1；point_code是本案固定介接代碼。跨主機搬移後以manifest重新確認ID，不以中文名稱當鍵。</td></tr>
+<tr><th>點位欄位</th><td>point_id、point_code、name、display_name、device、signal、value、unit、type、data_type、direction、quality、source、source_type、timestamp、aliases、overridden。</td></tr>
+<tr><th>型別</th><td>本案171點direction=RW，包含感測值、故障、回饋、電表、停車、電梯、消防等，無R點。</td></tr>
+<tr><th>權限與方向</th><td>所有外部HTTP點位direction=R。名稱含「命令」「設定」仍是模擬狀態的唯讀資料，不代表可透過本API寫入。</td></tr>
+<tr><th>品質</th><td>正常模擬quality=simulated、source=simulation、source_type=virtual；停止為quality=unavailable、value=null；公式錯誤可為formula_error。</td></tr>
+<tr><th>時間戳</th><td>實測timestamp格式YYYY-MM-DD HH:mm:ss，無時區字尾；此主機已確認為台北UTC+08:00。第三方解析時明確套用Asia/Taipei。</td></tr>
+<tr><th>資料逾時</th><td>Gateway未保證把所有逾時改為stale；第三方自行計算age，超過max(3×更新秒數,10秒)視為過期。不能把null當0。</td></tr>
+<tr><th>數值與單位</th><td>%使用0至100；電表為單相220V展示模型，非實際配電設計；累積能耗以名目更新秒數積分。</td></tr>
+<tr><th>建議輪詢</th><td>每5秒批次讀全表；有即時展示需求可每1至2秒讀。點位更新週期為名目值，實際取決於Gateway維護迴圈。</td></tr>
+<tr><th>速率限制</th><td>V18.1實作以呼叫者滑動1秒視窗限讀取20次；HTTP429時延遲至少5秒再試。</td></tr>
+<tr><th>錯誤處理</th><td>提供40條第三方告警判斷規則。故障、消防等可直接寫0/1；覆蓋的值會影響其他引用該點的模擬計算。</td></tr>
+<tr><th>告警處理</th><td>提供40條消費端告警規則與Python延遲／遲滯範例。由第三方依讀值計算；本案未建立Gateway正式通報，不宣稱有告警事件API。</td></tr>
+<tr><th>模擬範圍</th><td>使用既有fixed、oscillate、formula等模式。環境濃度與水位採週期腳本；風機／泵跟隨門檻，並非閉迴路物理模型。</td></tr>
+<tr><th>累積值與重啟</th><td>第三方可直接操作33個允許設定點；其他感測／回饋仍唯讀。外部寫入不需Owner登入，需對應金鑰權限。</td></tr>
+<tr><th>人工測試值</th><td>Gateway管理者可在虛擬設備頁套用暫時測試值；第三方金鑰不可呼叫管理API。測試值仍為simulated。</td></tr>
+<tr><th>停電情境邊界</th><td>ATS與發電機為獨立狀態展示；目前未把停電聯動至全部照明／泵浦／分表負載。第三方不可由此推導真實備援供電。</td></tr>
+<tr><th>跨主機與網路</th><td>原第三方金鑰已升級讀寫，值不變；private_handoff/third_party_api_key.json由管理者單獨提供，禁止傳Owner密碼。</td></tr>
+<tr><th>金鑰交付</th><td>金鑰另存管理者private_handoff/third_party_api_key.json，不包含在第三方文件ZIP或Postman環境中。由管理者單獨提供。</td></tr>
+<tr><th>單點寫入API</th><td>POST /api/external/v1/points/{point_code}/value；JSON {&quot;value&quot;:24.5}；成功status=applied，value_written是實際接受的工程值。</td></tr>
+<tr><th>TAG相容寫入</th><td>boolean只接受true/false/0/1，數字須有限且在範圍內，整數不得小數，電梯樓層只接受-2/-1/1。停車容量可改1至200，實體模擬車位仍20個。</td></tr>
+<tr><th>寫入驗證</th><td>command回應applied及value_written；不再回傳mode_written、hold_sec或auto_return_mode。running、power仍依模擬引擎更新。</td></tr>
+<tr><th>寫入回饋</th><td>寫入每秒最多5次；錯誤READ_ONLY、SIMULATOR_STOPPED、INVALID_VALUE、FORBIDDEN；429至少等1秒再試。command無mode前置限制。</td></tr>
+<tr><th>寫入頻率與錯誤</th><td>恢復單點POST /api/external/v1/points/{point_code}/restore，JSON {&quot;scope&quot;:&quot;point&quot;}；恢復整台JSON {&quot;scope&quot;:&quot;device&quot;}。亦可寫mode=1解除該設備全部覆蓋。</td></tr>
+<tr><th>生效與還原</th><td>寫入持續到情境重新開始／Gateway重啟；切mode=1只解除command手動值，亮度、溫度、風速與enable設定保留到重啟。原始HR寫入在本住宅展示版拒絕。</td></tr>
+<tr><th>全點開放的資料關聯</th><td>可直接覆蓋running、power、energy、車位統計等；它們可能與command、故障或其他統計不一致，適合異常測試，不作實體因果保證。</td></tr>
+<tr><th>mode=1的新恢復範圍</th><td>由原先解除command，擴大為解除同一設備所有點覆蓋。其他設備不受影響。</td></tr>
+<tr><th>無mode設備恢復</th><td>例如IAQ、電表、車位、電梯、消防，可選該設備任一point_code呼叫restore，scope=device。不新增點位，總數仍171。</td></tr>
+    </table>
+  </div>
+
+  <h2>五、Excel 原始資料（2）：<code>已部署點位</code>（共 159 點完整清單）</h2>
+  <div class="filter-bar">
+    <label>樓層：
+      <select id="fFloor" onchange="filterPts()">
+        <option value="">全部</option>
+        <option value="1F">1F</option>
+        <option value="B1F">B1F</option>
+        <option value="B2F">B2F</option>
+      </select>
+    </label>
+    <label>搜尋（設備代碼 / point_code / 名稱）：
+      <input id="fQuery" type="search" placeholder="例如 EM01、LT01、voltage..." oninput="filterPts()">
+    </label>
+    <span class="badge" id="ptCount">顯示 159 / 159 點</span>
+  </div>
+  <div class="table-wrap">
+    <table id="ptsTable">
+      <thead>
+        <tr>
+          <th>#</th><th>樓層</th><th>系統</th><th>設備代碼</th><th>設備名稱</th>
+          <th>point_code</th><th>point_id</th><th>點位名稱</th><th>型別</th><th>單位</th><th>Excel 寫入端點</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-floor="1F" data-dev="LT01"><td>1</td><td>1F</td><td>照明</td><td><code>LT01</code></td><td>大廳照明</td><td><code>bas.1f.lt01.command</code></td><td><code>vp1</code></td><td>啟停命令</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.1f.lt01.command/value</code></td></tr>
+<tr data-floor="1F" data-dev="LT01"><td>2</td><td>1F</td><td>照明</td><td><code>LT01</code></td><td>大廳照明</td><td><code>bas.1f.lt01.running</code></td><td><code>vp2</code></td><td>運轉回饋</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.1f.lt01.running/value</code></td></tr>
+<tr data-floor="1F" data-dev="LT01"><td>3</td><td>1F</td><td>照明</td><td><code>LT01</code></td><td>大廳照明</td><td><code>bas.1f.lt01.mode</code></td><td><code>vp3</code></td><td>控制模式</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.1f.lt01.mode/value</code></td></tr>
+<tr data-floor="1F" data-dev="LT01"><td>4</td><td>1F</td><td>照明</td><td><code>LT01</code></td><td>大廳照明</td><td><code>bas.1f.lt01.fault</code></td><td><code>vp4</code></td><td>故障狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.1f.lt01.fault/value</code></td></tr>
+<tr data-floor="1F" data-dev="LT01"><td>5</td><td>1F</td><td>照明</td><td><code>LT01</code></td><td>大廳照明</td><td><code>bas.1f.lt01.brightness</code></td><td><code>vp5</code></td><td>亮度設定</td><td>FLOAT32</td><td>%</td><td><code>POST /api/external/v1/points/bas.1f.lt01.brightness/value</code></td></tr>
+<tr data-floor="1F" data-dev="LT01"><td>6</td><td>1F</td><td>照明</td><td><code>LT01</code></td><td>大廳照明</td><td><code>bas.1f.lt01.power</code></td><td><code>vp6</code></td><td>即時功率</td><td>FLOAT32</td><td>kW</td><td><code>POST /api/external/v1/points/bas.1f.lt01.power/value</code></td></tr>
+<tr data-floor="1F" data-dev="LT01"><td>7</td><td>1F</td><td>照明</td><td><code>LT01</code></td><td>大廳照明</td><td><code>bas.1f.lt01.energy</code></td><td><code>vp7</code></td><td>累積用電</td><td>FLOAT32</td><td>kWh</td><td><code>POST /api/external/v1/points/bas.1f.lt01.energy/value</code></td></tr>
+<tr data-floor="1F" data-dev="LUX01"><td>15</td><td>1F</td><td>環境</td><td><code>LUX01</code></td><td>戶外照度</td><td><code>bas.1f.lux01.lux</code></td><td><code>vp15</code></td><td>環境照度</td><td>FLOAT32</td><td>lux</td><td><code>POST /api/external/v1/points/bas.1f.lux01.lux/value</code></td></tr>
+<tr data-floor="1F" data-dev="AC01"><td>16</td><td>1F</td><td>空調</td><td><code>AC01</code></td><td>大廳空調</td><td><code>bas.1f.ac01.command</code></td><td><code>vp16</code></td><td>啟停命令</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.1f.ac01.command/value</code></td></tr>
+<tr data-floor="1F" data-dev="AC01"><td>17</td><td>1F</td><td>空調</td><td><code>AC01</code></td><td>大廳空調</td><td><code>bas.1f.ac01.running</code></td><td><code>vp17</code></td><td>運轉回饋</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.1f.ac01.running/value</code></td></tr>
+<tr data-floor="1F" data-dev="AC01"><td>18</td><td>1F</td><td>空調</td><td><code>AC01</code></td><td>大廳空調</td><td><code>bas.1f.ac01.mode</code></td><td><code>vp18</code></td><td>控制模式</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.1f.ac01.mode/value</code></td></tr>
+<tr data-floor="1F" data-dev="AC01"><td>19</td><td>1F</td><td>空調</td><td><code>AC01</code></td><td>大廳空調</td><td><code>bas.1f.ac01.fault</code></td><td><code>vp19</code></td><td>故障狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.1f.ac01.fault/value</code></td></tr>
+<tr data-floor="1F" data-dev="AC01"><td>20</td><td>1F</td><td>空調</td><td><code>AC01</code></td><td>大廳空調</td><td><code>bas.1f.ac01.runtime</code></td><td><code>vp20</code></td><td>累積運轉時數</td><td>FLOAT32</td><td>h</td><td><code>POST /api/external/v1/points/bas.1f.ac01.runtime/value</code></td></tr>
+<tr data-floor="1F" data-dev="AC01"><td>21</td><td>1F</td><td>空調</td><td><code>AC01</code></td><td>大廳空調</td><td><code>bas.1f.ac01.setpoint</code></td><td><code>vp21</code></td><td>設定溫度</td><td>FLOAT32</td><td>°C</td><td><code>POST /api/external/v1/points/bas.1f.ac01.setpoint/value</code></td></tr>
+<tr data-floor="1F" data-dev="AC01"><td>22</td><td>1F</td><td>空調</td><td><code>AC01</code></td><td>大廳空調</td><td><code>bas.1f.ac01.temperature</code></td><td><code>vp22</code></td><td>室內溫度</td><td>FLOAT32</td><td>°C</td><td><code>POST /api/external/v1/points/bas.1f.ac01.temperature/value</code></td></tr>
+<tr data-floor="1F" data-dev="AC01"><td>23</td><td>1F</td><td>空調</td><td><code>AC01</code></td><td>大廳空調</td><td><code>bas.1f.ac01.fan_speed</code></td><td><code>vp23</code></td><td>風速設定</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.1f.ac01.fan_speed/value</code></td></tr>
+<tr data-floor="1F" data-dev="AC01"><td>24</td><td>1F</td><td>空調</td><td><code>AC01</code></td><td>大廳空調</td><td><code>bas.1f.ac01.power</code></td><td><code>vp24</code></td><td>即時功率</td><td>FLOAT32</td><td>kW</td><td><code>POST /api/external/v1/points/bas.1f.ac01.power/value</code></td></tr>
+<tr data-floor="1F" data-dev="FA01"><td>30</td><td>1F</td><td>通風</td><td><code>FA01</code></td><td>大廳新風機</td><td><code>bas.1f.fa01.command</code></td><td><code>vp30</code></td><td>啟停命令</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.1f.fa01.command/value</code></td></tr>
+<tr data-floor="1F" data-dev="FA01"><td>31</td><td>1F</td><td>通風</td><td><code>FA01</code></td><td>大廳新風機</td><td><code>bas.1f.fa01.running</code></td><td><code>vp31</code></td><td>運轉回饋</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.1f.fa01.running/value</code></td></tr>
+<tr data-floor="1F" data-dev="FA01"><td>32</td><td>1F</td><td>通風</td><td><code>FA01</code></td><td>大廳新風機</td><td><code>bas.1f.fa01.mode</code></td><td><code>vp32</code></td><td>控制模式</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.1f.fa01.mode/value</code></td></tr>
+<tr data-floor="1F" data-dev="FA01"><td>33</td><td>1F</td><td>通風</td><td><code>FA01</code></td><td>大廳新風機</td><td><code>bas.1f.fa01.fault</code></td><td><code>vp33</code></td><td>故障狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.1f.fa01.fault/value</code></td></tr>
+<tr data-floor="1F" data-dev="FA01"><td>34</td><td>1F</td><td>通風</td><td><code>FA01</code></td><td>大廳新風機</td><td><code>bas.1f.fa01.runtime</code></td><td><code>vp34</code></td><td>累積運轉時數</td><td>FLOAT32</td><td>h</td><td><code>POST /api/external/v1/points/bas.1f.fa01.runtime/value</code></td></tr>
+<tr data-floor="1F" data-dev="EM01"><td>35</td><td>1F</td><td>電力</td><td><code>EM01</code></td><td>公共區域電表</td><td><code>bas.1f.em01.voltage</code></td><td><code>vp35</code></td><td>電壓</td><td>FLOAT32</td><td>V</td><td><code>POST /api/external/v1/points/bas.1f.em01.voltage/value</code></td></tr>
+<tr data-floor="1F" data-dev="EM01"><td>36</td><td>1F</td><td>電力</td><td><code>EM01</code></td><td>公共區域電表</td><td><code>bas.1f.em01.current</code></td><td><code>vp36</code></td><td>電流</td><td>FLOAT32</td><td>A</td><td><code>POST /api/external/v1/points/bas.1f.em01.current/value</code></td></tr>
+<tr data-floor="1F" data-dev="EM01"><td>37</td><td>1F</td><td>電力</td><td><code>EM01</code></td><td>公共區域電表</td><td><code>bas.1f.em01.power</code></td><td><code>vp37</code></td><td>有效功率</td><td>FLOAT32</td><td>kW</td><td><code>POST /api/external/v1/points/bas.1f.em01.power/value</code></td></tr>
+<tr data-floor="1F" data-dev="EM01"><td>38</td><td>1F</td><td>電力</td><td><code>EM01</code></td><td>公共區域電表</td><td><code>bas.1f.em01.pf</code></td><td><code>vp38</code></td><td>功率因數</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.1f.em01.pf/value</code></td></tr>
+<tr data-floor="1F" data-dev="EM01"><td>39</td><td>1F</td><td>電力</td><td><code>EM01</code></td><td>公共區域電表</td><td><code>bas.1f.em01.energy</code></td><td><code>vp39</code></td><td>累積用電</td><td>FLOAT32</td><td>kWh</td><td><code>POST /api/external/v1/points/bas.1f.em01.energy/value</code></td></tr>
+<tr data-floor="1F" data-dev="DR01"><td>40</td><td>1F</td><td>門禁</td><td><code>DR01</code></td><td>大廳大門</td><td><code>bas.1f.dr01.open</code></td><td><code>vp40</code></td><td>門開狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.1f.dr01.open/value</code></td></tr>
+<tr data-floor="1F" data-dev="DR01"><td>41</td><td>1F</td><td>門禁</td><td><code>DR01</code></td><td>大廳大門</td><td><code>bas.1f.dr01.online</code></td><td><code>vp41</code></td><td>控制器連線</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.1f.dr01.online/value</code></td></tr>
+<tr data-floor="1F" data-dev="EL01"><td>42</td><td>1F</td><td>電梯</td><td><code>EL01</code></td><td>共用電梯（跨三層）</td><td><code>bas.1f.el01.floor</code></td><td><code>vp42</code></td><td>所在樓層</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.1f.el01.floor/value</code></td></tr>
+<tr data-floor="1F" data-dev="EL01"><td>43</td><td>1F</td><td>電梯</td><td><code>EL01</code></td><td>共用電梯（跨三層）</td><td><code>bas.1f.el01.direction</code></td><td><code>vp43</code></td><td>運轉方向</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.1f.el01.direction/value</code></td></tr>
+<tr data-floor="1F" data-dev="EL01"><td>44</td><td>1F</td><td>電梯</td><td><code>EL01</code></td><td>共用電梯（跨三層）</td><td><code>bas.1f.el01.door</code></td><td><code>vp44</code></td><td>門狀態</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.1f.el01.door/value</code></td></tr>
+<tr data-floor="1F" data-dev="EL01"><td>45</td><td>1F</td><td>電梯</td><td><code>EL01</code></td><td>共用電梯（跨三層）</td><td><code>bas.1f.el01.moving</code></td><td><code>vp45</code></td><td>運轉狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.1f.el01.moving/value</code></td></tr>
+<tr data-floor="1F" data-dev="EL01"><td>46</td><td>1F</td><td>電梯</td><td><code>EL01</code></td><td>共用電梯（跨三層）</td><td><code>bas.1f.el01.fault</code></td><td><code>vp46</code></td><td>故障狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.1f.el01.fault/value</code></td></tr>
+<tr data-floor="1F" data-dev="FACP01"><td>47</td><td>1F</td><td>消防</td><td><code>FACP01</code></td><td>消防受信狀態</td><td><code>bas.1f.facp01.fire</code></td><td><code>vp47</code></td><td>火警狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.1f.facp01.fire/value</code></td></tr>
+<tr data-floor="1F" data-dev="FACP01"><td>48</td><td>1F</td><td>消防</td><td><code>FACP01</code></td><td>消防受信狀態</td><td><code>bas.1f.facp01.fault</code></td><td><code>vp48</code></td><td>故障狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.1f.facp01.fault/value</code></td></tr>
+<tr data-floor="1F" data-dev="FACP01"><td>49</td><td>1F</td><td>消防</td><td><code>FACP01</code></td><td>消防受信狀態</td><td><code>bas.1f.facp01.online</code></td><td><code>vp49</code></td><td>通訊狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.1f.facp01.online/value</code></td></tr>
+<tr data-floor="B1F" data-dev="LT01"><td>50</td><td>B1F</td><td>照明</td><td><code>LT01</code></td><td>停車場照明</td><td><code>bas.b1f.lt01.command</code></td><td><code>vp50</code></td><td>啟停命令</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.lt01.command/value</code></td></tr>
+<tr data-floor="B1F" data-dev="LT01"><td>51</td><td>B1F</td><td>照明</td><td><code>LT01</code></td><td>停車場照明</td><td><code>bas.b1f.lt01.running</code></td><td><code>vp51</code></td><td>運轉回饋</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.lt01.running/value</code></td></tr>
+<tr data-floor="B1F" data-dev="LT01"><td>52</td><td>B1F</td><td>照明</td><td><code>LT01</code></td><td>停車場照明</td><td><code>bas.b1f.lt01.mode</code></td><td><code>vp52</code></td><td>控制模式</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.lt01.mode/value</code></td></tr>
+<tr data-floor="B1F" data-dev="LT01"><td>53</td><td>B1F</td><td>照明</td><td><code>LT01</code></td><td>停車場照明</td><td><code>bas.b1f.lt01.fault</code></td><td><code>vp53</code></td><td>故障狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.lt01.fault/value</code></td></tr>
+<tr data-floor="B1F" data-dev="LT01"><td>54</td><td>B1F</td><td>照明</td><td><code>LT01</code></td><td>停車場照明</td><td><code>bas.b1f.lt01.brightness</code></td><td><code>vp54</code></td><td>亮度設定</td><td>FLOAT32</td><td>%</td><td><code>POST /api/external/v1/points/bas.b1f.lt01.brightness/value</code></td></tr>
+<tr data-floor="B1F" data-dev="LT01"><td>55</td><td>B1F</td><td>照明</td><td><code>LT01</code></td><td>停車場照明</td><td><code>bas.b1f.lt01.power</code></td><td><code>vp55</code></td><td>即時功率</td><td>FLOAT32</td><td>kW</td><td><code>POST /api/external/v1/points/bas.b1f.lt01.power/value</code></td></tr>
+<tr data-floor="B1F" data-dev="LT01"><td>56</td><td>B1F</td><td>照明</td><td><code>LT01</code></td><td>停車場照明</td><td><code>bas.b1f.lt01.energy</code></td><td><code>vp56</code></td><td>累積用電</td><td>FLOAT32</td><td>kWh</td><td><code>POST /api/external/v1/points/bas.b1f.lt01.energy/value</code></td></tr>
+<tr data-floor="B1F" data-dev="LT02"><td>57</td><td>B1F</td><td>照明</td><td><code>LT02</code></td><td>車道照明</td><td><code>bas.b1f.lt02.command</code></td><td><code>vp57</code></td><td>啟停命令</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.lt02.command/value</code></td></tr>
+<tr data-floor="B1F" data-dev="LT02"><td>58</td><td>B1F</td><td>照明</td><td><code>LT02</code></td><td>車道照明</td><td><code>bas.b1f.lt02.running</code></td><td><code>vp58</code></td><td>運轉回饋</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.lt02.running/value</code></td></tr>
+<tr data-floor="B1F" data-dev="LT02"><td>59</td><td>B1F</td><td>照明</td><td><code>LT02</code></td><td>車道照明</td><td><code>bas.b1f.lt02.mode</code></td><td><code>vp59</code></td><td>控制模式</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.lt02.mode/value</code></td></tr>
+<tr data-floor="B1F" data-dev="LT02"><td>60</td><td>B1F</td><td>照明</td><td><code>LT02</code></td><td>車道照明</td><td><code>bas.b1f.lt02.fault</code></td><td><code>vp60</code></td><td>故障狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.lt02.fault/value</code></td></tr>
+<tr data-floor="B1F" data-dev="LT02"><td>61</td><td>B1F</td><td>照明</td><td><code>LT02</code></td><td>車道照明</td><td><code>bas.b1f.lt02.brightness</code></td><td><code>vp61</code></td><td>亮度設定</td><td>FLOAT32</td><td>%</td><td><code>POST /api/external/v1/points/bas.b1f.lt02.brightness/value</code></td></tr>
+<tr data-floor="B1F" data-dev="LT02"><td>62</td><td>B1F</td><td>照明</td><td><code>LT02</code></td><td>車道照明</td><td><code>bas.b1f.lt02.power</code></td><td><code>vp62</code></td><td>即時功率</td><td>FLOAT32</td><td>kW</td><td><code>POST /api/external/v1/points/bas.b1f.lt02.power/value</code></td></tr>
+<tr data-floor="B1F" data-dev="LT02"><td>63</td><td>B1F</td><td>照明</td><td><code>LT02</code></td><td>車道照明</td><td><code>bas.b1f.lt02.energy</code></td><td><code>vp63</code></td><td>累積用電</td><td>FLOAT32</td><td>kWh</td><td><code>POST /api/external/v1/points/bas.b1f.lt02.energy/value</code></td></tr>
+<tr data-floor="B1F" data-dev="CO01"><td>64</td><td>B1F</td><td>環境</td><td><code>CO01</code></td><td>停車場CO感測器</td><td><code>bas.b1f.co01.co</code></td><td><code>vp64</code></td><td>一氧化碳</td><td>FLOAT32</td><td>ppm</td><td><code>POST /api/external/v1/points/bas.b1f.co01.co/value</code></td></tr>
+<tr data-floor="B1F" data-dev="CO01"><td>65</td><td>B1F</td><td>環境</td><td><code>CO01</code></td><td>停車場CO感測器</td><td><code>bas.b1f.co01.fault</code></td><td><code>vp65</code></td><td>故障狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.co01.fault/value</code></td></tr>
+<tr data-floor="B1F" data-dev="EF01"><td>66</td><td>B1F</td><td>通風</td><td><code>EF01</code></td><td>停車場排風機</td><td><code>bas.b1f.ef01.command</code></td><td><code>vp66</code></td><td>啟停命令</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ef01.command/value</code></td></tr>
+<tr data-floor="B1F" data-dev="EF01"><td>67</td><td>B1F</td><td>通風</td><td><code>EF01</code></td><td>停車場排風機</td><td><code>bas.b1f.ef01.running</code></td><td><code>vp67</code></td><td>運轉回饋</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ef01.running/value</code></td></tr>
+<tr data-floor="B1F" data-dev="EF01"><td>68</td><td>B1F</td><td>通風</td><td><code>EF01</code></td><td>停車場排風機</td><td><code>bas.b1f.ef01.mode</code></td><td><code>vp68</code></td><td>控制模式</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ef01.mode/value</code></td></tr>
+<tr data-floor="B1F" data-dev="EF01"><td>69</td><td>B1F</td><td>通風</td><td><code>EF01</code></td><td>停車場排風機</td><td><code>bas.b1f.ef01.fault</code></td><td><code>vp69</code></td><td>故障狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ef01.fault/value</code></td></tr>
+<tr data-floor="B1F" data-dev="EF01"><td>70</td><td>B1F</td><td>通風</td><td><code>EF01</code></td><td>停車場排風機</td><td><code>bas.b1f.ef01.runtime</code></td><td><code>vp70</code></td><td>累積運轉時數</td><td>FLOAT32</td><td>h</td><td><code>POST /api/external/v1/points/bas.b1f.ef01.runtime/value</code></td></tr>
+<tr data-floor="B1F" data-dev="EF01"><td>71</td><td>B1F</td><td>通風</td><td><code>EF01</code></td><td>停車場排風機</td><td><code>bas.b1f.ef01.frequency</code></td><td><code>vp71</code></td><td>變頻器頻率</td><td>FLOAT32</td><td>Hz</td><td><code>POST /api/external/v1/points/bas.b1f.ef01.frequency/value</code></td></tr>
+<tr data-floor="B1F" data-dev="EF01"><td>72</td><td>B1F</td><td>通風</td><td><code>EF01</code></td><td>停車場排風機</td><td><code>bas.b1f.ef01.power</code></td><td><code>vp72</code></td><td>即時功率</td><td>FLOAT32</td><td>kW</td><td><code>POST /api/external/v1/points/bas.b1f.ef01.power/value</code></td></tr>
+<tr data-floor="B1F" data-dev="SF01"><td>73</td><td>B1F</td><td>通風</td><td><code>SF01</code></td><td>停車場送風機</td><td><code>bas.b1f.sf01.command</code></td><td><code>vp73</code></td><td>啟停命令</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.sf01.command/value</code></td></tr>
+<tr data-floor="B1F" data-dev="SF01"><td>74</td><td>B1F</td><td>通風</td><td><code>SF01</code></td><td>停車場送風機</td><td><code>bas.b1f.sf01.running</code></td><td><code>vp74</code></td><td>運轉回饋</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.sf01.running/value</code></td></tr>
+<tr data-floor="B1F" data-dev="SF01"><td>75</td><td>B1F</td><td>通風</td><td><code>SF01</code></td><td>停車場送風機</td><td><code>bas.b1f.sf01.mode</code></td><td><code>vp75</code></td><td>控制模式</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.sf01.mode/value</code></td></tr>
+<tr data-floor="B1F" data-dev="SF01"><td>76</td><td>B1F</td><td>通風</td><td><code>SF01</code></td><td>停車場送風機</td><td><code>bas.b1f.sf01.fault</code></td><td><code>vp76</code></td><td>故障狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.sf01.fault/value</code></td></tr>
+<tr data-floor="B1F" data-dev="SF01"><td>77</td><td>B1F</td><td>通風</td><td><code>SF01</code></td><td>停車場送風機</td><td><code>bas.b1f.sf01.runtime</code></td><td><code>vp77</code></td><td>累積運轉時數</td><td>FLOAT32</td><td>h</td><td><code>POST /api/external/v1/points/bas.b1f.sf01.runtime/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PK01"><td>78</td><td>B1F</td><td>停車</td><td><code>PK01</code></td><td>停車位統計</td><td><code>bas.b1f.pk01.capacity</code></td><td><code>vp78</code></td><td>總車位</td><td>FLOAT32</td><td>位</td><td><code>POST /api/external/v1/points/bas.b1f.pk01.capacity/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PK01"><td>79</td><td>B1F</td><td>停車</td><td><code>PK01</code></td><td>停車位統計</td><td><code>bas.b1f.pk01.occupied</code></td><td><code>vp79</code></td><td>已用車位</td><td>FLOAT32</td><td>位</td><td><code>POST /api/external/v1/points/bas.b1f.pk01.occupied/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PK01"><td>80</td><td>B1F</td><td>停車</td><td><code>PK01</code></td><td>停車位統計</td><td><code>bas.b1f.pk01.available</code></td><td><code>vp80</code></td><td>剩餘車位</td><td>FLOAT32</td><td>位</td><td><code>POST /api/external/v1/points/bas.b1f.pk01.available/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PK01"><td>81</td><td>B1F</td><td>停車</td><td><code>PK01</code></td><td>停車位統計</td><td><code>bas.b1f.pk01.occupancy</code></td><td><code>vp81</code></td><td>使用率</td><td>FLOAT32</td><td>%</td><td><code>POST /api/external/v1/points/bas.b1f.pk01.occupancy/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PS01"><td>82</td><td>B1F</td><td>停車</td><td><code>PS01</code></td><td>車位01</td><td><code>bas.b1f.ps01.occupied</code></td><td><code>vp82</code></td><td>車位占用</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ps01.occupied/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PS02"><td>83</td><td>B1F</td><td>停車</td><td><code>PS02</code></td><td>車位02</td><td><code>bas.b1f.ps02.occupied</code></td><td><code>vp83</code></td><td>車位占用</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ps02.occupied/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PS03"><td>84</td><td>B1F</td><td>停車</td><td><code>PS03</code></td><td>車位03</td><td><code>bas.b1f.ps03.occupied</code></td><td><code>vp84</code></td><td>車位占用</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ps03.occupied/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PS04"><td>85</td><td>B1F</td><td>停車</td><td><code>PS04</code></td><td>車位04</td><td><code>bas.b1f.ps04.occupied</code></td><td><code>vp85</code></td><td>車位占用</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ps04.occupied/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PS05"><td>86</td><td>B1F</td><td>停車</td><td><code>PS05</code></td><td>車位05</td><td><code>bas.b1f.ps05.occupied</code></td><td><code>vp86</code></td><td>車位占用</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ps05.occupied/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PS06"><td>87</td><td>B1F</td><td>停車</td><td><code>PS06</code></td><td>車位06</td><td><code>bas.b1f.ps06.occupied</code></td><td><code>vp87</code></td><td>車位占用</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ps06.occupied/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PS07"><td>88</td><td>B1F</td><td>停車</td><td><code>PS07</code></td><td>車位07</td><td><code>bas.b1f.ps07.occupied</code></td><td><code>vp88</code></td><td>車位占用</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ps07.occupied/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PS08"><td>89</td><td>B1F</td><td>停車</td><td><code>PS08</code></td><td>車位08</td><td><code>bas.b1f.ps08.occupied</code></td><td><code>vp89</code></td><td>車位占用</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ps08.occupied/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PS09"><td>90</td><td>B1F</td><td>停車</td><td><code>PS09</code></td><td>車位09</td><td><code>bas.b1f.ps09.occupied</code></td><td><code>vp90</code></td><td>車位占用</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ps09.occupied/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PS10"><td>91</td><td>B1F</td><td>停車</td><td><code>PS10</code></td><td>車位10</td><td><code>bas.b1f.ps10.occupied</code></td><td><code>vp91</code></td><td>車位占用</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ps10.occupied/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PS11"><td>92</td><td>B1F</td><td>停車</td><td><code>PS11</code></td><td>車位11</td><td><code>bas.b1f.ps11.occupied</code></td><td><code>vp92</code></td><td>車位占用</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ps11.occupied/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PS12"><td>93</td><td>B1F</td><td>停車</td><td><code>PS12</code></td><td>車位12</td><td><code>bas.b1f.ps12.occupied</code></td><td><code>vp93</code></td><td>車位占用</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ps12.occupied/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PS13"><td>94</td><td>B1F</td><td>停車</td><td><code>PS13</code></td><td>車位13</td><td><code>bas.b1f.ps13.occupied</code></td><td><code>vp94</code></td><td>車位占用</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ps13.occupied/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PS14"><td>95</td><td>B1F</td><td>停車</td><td><code>PS14</code></td><td>車位14</td><td><code>bas.b1f.ps14.occupied</code></td><td><code>vp95</code></td><td>車位占用</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ps14.occupied/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PS15"><td>96</td><td>B1F</td><td>停車</td><td><code>PS15</code></td><td>車位15</td><td><code>bas.b1f.ps15.occupied</code></td><td><code>vp96</code></td><td>車位占用</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ps15.occupied/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PS16"><td>97</td><td>B1F</td><td>停車</td><td><code>PS16</code></td><td>車位16</td><td><code>bas.b1f.ps16.occupied</code></td><td><code>vp97</code></td><td>車位占用</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ps16.occupied/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PS17"><td>98</td><td>B1F</td><td>停車</td><td><code>PS17</code></td><td>車位17</td><td><code>bas.b1f.ps17.occupied</code></td><td><code>vp98</code></td><td>車位占用</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ps17.occupied/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PS18"><td>99</td><td>B1F</td><td>停車</td><td><code>PS18</code></td><td>車位18</td><td><code>bas.b1f.ps18.occupied</code></td><td><code>vp99</code></td><td>車位占用</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ps18.occupied/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PS19"><td>100</td><td>B1F</td><td>停車</td><td><code>PS19</code></td><td>車位19</td><td><code>bas.b1f.ps19.occupied</code></td><td><code>vp100</code></td><td>車位占用</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ps19.occupied/value</code></td></tr>
+<tr data-floor="B1F" data-dev="PS20"><td>101</td><td>B1F</td><td>停車</td><td><code>PS20</code></td><td>車位20</td><td><code>bas.b1f.ps20.occupied</code></td><td><code>vp101</code></td><td>車位占用</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ps20.occupied/value</code></td></tr>
+<tr data-floor="B1F" data-dev="GT01"><td>102</td><td>B1F</td><td>停車</td><td><code>GT01</code></td><td>車道柵欄機</td><td><code>bas.b1f.gt01.open</code></td><td><code>vp102</code></td><td>柵欄開啟</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.gt01.open/value</code></td></tr>
+<tr data-floor="B1F" data-dev="GT01"><td>103</td><td>B1F</td><td>停車</td><td><code>GT01</code></td><td>車道柵欄機</td><td><code>bas.b1f.gt01.vehicle</code></td><td><code>vp103</code></td><td>車輛偵測</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.gt01.vehicle/value</code></td></tr>
+<tr data-floor="B1F" data-dev="GT01"><td>104</td><td>B1F</td><td>停車</td><td><code>GT01</code></td><td>車道柵欄機</td><td><code>bas.b1f.gt01.fault</code></td><td><code>vp104</code></td><td>故障狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.gt01.fault/value</code></td></tr>
+<tr data-floor="B1F" data-dev="EV01"><td>105</td><td>B1F</td><td>充電</td><td><code>EV01</code></td><td>電動車充電樁</td><td><code>bas.b1f.ev01.state</code></td><td><code>vp105</code></td><td>充電狀態</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ev01.state/value</code></td></tr>
+<tr data-floor="B1F" data-dev="EV01"><td>106</td><td>B1F</td><td>充電</td><td><code>EV01</code></td><td>電動車充電樁</td><td><code>bas.b1f.ev01.enable</code></td><td><code>vp106</code></td><td>允許充電</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ev01.enable/value</code></td></tr>
+<tr data-floor="B1F" data-dev="EV01"><td>107</td><td>B1F</td><td>充電</td><td><code>EV01</code></td><td>電動車充電樁</td><td><code>bas.b1f.ev01.power</code></td><td><code>vp107</code></td><td>充電功率</td><td>FLOAT32</td><td>kW</td><td><code>POST /api/external/v1/points/bas.b1f.ev01.power/value</code></td></tr>
+<tr data-floor="B1F" data-dev="EV01"><td>108</td><td>B1F</td><td>充電</td><td><code>EV01</code></td><td>電動車充電樁</td><td><code>bas.b1f.ev01.energy</code></td><td><code>vp108</code></td><td>累積充電量</td><td>FLOAT32</td><td>kWh</td><td><code>POST /api/external/v1/points/bas.b1f.ev01.energy/value</code></td></tr>
+<tr data-floor="B1F" data-dev="EV01"><td>109</td><td>B1F</td><td>充電</td><td><code>EV01</code></td><td>電動車充電樁</td><td><code>bas.b1f.ev01.fault</code></td><td><code>vp109</code></td><td>故障狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.ev01.fault/value</code></td></tr>
+<tr data-floor="B1F" data-dev="SP01"><td>110</td><td>B1F</td><td>排水</td><td><code>SP01</code></td><td>B1F集水坑</td><td><code>bas.b1f.sp01.level</code></td><td><code>vp110</code></td><td>集水坑水位</td><td>FLOAT32</td><td>%</td><td><code>POST /api/external/v1/points/bas.b1f.sp01.level/value</code></td></tr>
+<tr data-floor="B1F" data-dev="SP01P"><td>111</td><td>B1F</td><td>排水</td><td><code>SP01P</code></td><td>B1F集水坑排水泵</td><td><code>bas.b1f.sp01p.command</code></td><td><code>vp111</code></td><td>啟停命令</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.sp01p.command/value</code></td></tr>
+<tr data-floor="B1F" data-dev="SP01P"><td>112</td><td>B1F</td><td>排水</td><td><code>SP01P</code></td><td>B1F集水坑排水泵</td><td><code>bas.b1f.sp01p.running</code></td><td><code>vp112</code></td><td>運轉回饋</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.sp01p.running/value</code></td></tr>
+<tr data-floor="B1F" data-dev="SP01P"><td>113</td><td>B1F</td><td>排水</td><td><code>SP01P</code></td><td>B1F集水坑排水泵</td><td><code>bas.b1f.sp01p.mode</code></td><td><code>vp113</code></td><td>控制模式</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.sp01p.mode/value</code></td></tr>
+<tr data-floor="B1F" data-dev="SP01P"><td>114</td><td>B1F</td><td>排水</td><td><code>SP01P</code></td><td>B1F集水坑排水泵</td><td><code>bas.b1f.sp01p.fault</code></td><td><code>vp114</code></td><td>故障狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.sp01p.fault/value</code></td></tr>
+<tr data-floor="B1F" data-dev="SP01P"><td>115</td><td>B1F</td><td>排水</td><td><code>SP01P</code></td><td>B1F集水坑排水泵</td><td><code>bas.b1f.sp01p.runtime</code></td><td><code>vp115</code></td><td>累積運轉時數</td><td>FLOAT32</td><td>h</td><td><code>POST /api/external/v1/points/bas.b1f.sp01p.runtime/value</code></td></tr>
+<tr data-floor="B1F" data-dev="EM01"><td>116</td><td>B1F</td><td>電力</td><td><code>EM01</code></td><td>停車區域電表</td><td><code>bas.b1f.em01.voltage</code></td><td><code>vp116</code></td><td>電壓</td><td>FLOAT32</td><td>V</td><td><code>POST /api/external/v1/points/bas.b1f.em01.voltage/value</code></td></tr>
+<tr data-floor="B1F" data-dev="EM01"><td>117</td><td>B1F</td><td>電力</td><td><code>EM01</code></td><td>停車區域電表</td><td><code>bas.b1f.em01.current</code></td><td><code>vp117</code></td><td>電流</td><td>FLOAT32</td><td>A</td><td><code>POST /api/external/v1/points/bas.b1f.em01.current/value</code></td></tr>
+<tr data-floor="B1F" data-dev="EM01"><td>118</td><td>B1F</td><td>電力</td><td><code>EM01</code></td><td>停車區域電表</td><td><code>bas.b1f.em01.power</code></td><td><code>vp118</code></td><td>有效功率</td><td>FLOAT32</td><td>kW</td><td><code>POST /api/external/v1/points/bas.b1f.em01.power/value</code></td></tr>
+<tr data-floor="B1F" data-dev="EM01"><td>119</td><td>B1F</td><td>電力</td><td><code>EM01</code></td><td>停車區域電表</td><td><code>bas.b1f.em01.pf</code></td><td><code>vp119</code></td><td>功率因數</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.b1f.em01.pf/value</code></td></tr>
+<tr data-floor="B1F" data-dev="EM01"><td>120</td><td>B1F</td><td>電力</td><td><code>EM01</code></td><td>停車區域電表</td><td><code>bas.b1f.em01.energy</code></td><td><code>vp120</code></td><td>累積用電</td><td>FLOAT32</td><td>kWh</td><td><code>POST /api/external/v1/points/bas.b1f.em01.energy/value</code></td></tr>
+<tr data-floor="B2F" data-dev="TK01"><td>121</td><td>B2F</td><td>給水</td><td><code>TK01</code></td><td>生活用水水箱</td><td><code>bas.b2f.tk01.level</code></td><td><code>vp121</code></td><td>水箱水位</td><td>FLOAT32</td><td>%</td><td><code>POST /api/external/v1/points/bas.b2f.tk01.level/value</code></td></tr>
+<tr data-floor="B2F" data-dev="TK01"><td>122</td><td>B2F</td><td>給水</td><td><code>TK01</code></td><td>生活用水水箱</td><td><code>bas.b2f.tk01.volume</code></td><td><code>vp122</code></td><td>估計儲水量</td><td>FLOAT32</td><td>m³</td><td><code>POST /api/external/v1/points/bas.b2f.tk01.volume/value</code></td></tr>
+<tr data-floor="B2F" data-dev="TK01"><td>123</td><td>B2F</td><td>給水</td><td><code>TK01</code></td><td>生活用水水箱</td><td><code>bas.b2f.tk01.fill_valve</code></td><td><code>vp123</code></td><td>補水閥開啟</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.tk01.fill_valve/value</code></td></tr>
+<tr data-floor="B2F" data-dev="WP01"><td>124</td><td>B2F</td><td>給水</td><td><code>WP01</code></td><td>給水泵A</td><td><code>bas.b2f.wp01.command</code></td><td><code>vp124</code></td><td>啟停命令</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.wp01.command/value</code></td></tr>
+<tr data-floor="B2F" data-dev="WP01"><td>125</td><td>B2F</td><td>給水</td><td><code>WP01</code></td><td>給水泵A</td><td><code>bas.b2f.wp01.running</code></td><td><code>vp125</code></td><td>運轉回饋</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.wp01.running/value</code></td></tr>
+<tr data-floor="B2F" data-dev="WP01"><td>126</td><td>B2F</td><td>給水</td><td><code>WP01</code></td><td>給水泵A</td><td><code>bas.b2f.wp01.mode</code></td><td><code>vp126</code></td><td>控制模式</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.wp01.mode/value</code></td></tr>
+<tr data-floor="B2F" data-dev="WP01"><td>127</td><td>B2F</td><td>給水</td><td><code>WP01</code></td><td>給水泵A</td><td><code>bas.b2f.wp01.fault</code></td><td><code>vp127</code></td><td>故障狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.wp01.fault/value</code></td></tr>
+<tr data-floor="B2F" data-dev="WP01"><td>128</td><td>B2F</td><td>給水</td><td><code>WP01</code></td><td>給水泵A</td><td><code>bas.b2f.wp01.runtime</code></td><td><code>vp128</code></td><td>累積運轉時數</td><td>FLOAT32</td><td>h</td><td><code>POST /api/external/v1/points/bas.b2f.wp01.runtime/value</code></td></tr>
+<tr data-floor="B2F" data-dev="WP01"><td>129</td><td>B2F</td><td>給水</td><td><code>WP01</code></td><td>給水泵A</td><td><code>bas.b2f.wp01.frequency</code></td><td><code>vp129</code></td><td>運轉頻率</td><td>FLOAT32</td><td>Hz</td><td><code>POST /api/external/v1/points/bas.b2f.wp01.frequency/value</code></td></tr>
+<tr data-floor="B2F" data-dev="WP01"><td>130</td><td>B2F</td><td>給水</td><td><code>WP01</code></td><td>給水泵A</td><td><code>bas.b2f.wp01.power</code></td><td><code>vp130</code></td><td>即時功率</td><td>FLOAT32</td><td>kW</td><td><code>POST /api/external/v1/points/bas.b2f.wp01.power/value</code></td></tr>
+<tr data-floor="B2F" data-dev="WP02"><td>131</td><td>B2F</td><td>給水</td><td><code>WP02</code></td><td>給水泵B</td><td><code>bas.b2f.wp02.command</code></td><td><code>vp131</code></td><td>啟停命令</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.wp02.command/value</code></td></tr>
+<tr data-floor="B2F" data-dev="WP02"><td>132</td><td>B2F</td><td>給水</td><td><code>WP02</code></td><td>給水泵B</td><td><code>bas.b2f.wp02.running</code></td><td><code>vp132</code></td><td>運轉回饋</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.wp02.running/value</code></td></tr>
+<tr data-floor="B2F" data-dev="WP02"><td>133</td><td>B2F</td><td>給水</td><td><code>WP02</code></td><td>給水泵B</td><td><code>bas.b2f.wp02.mode</code></td><td><code>vp133</code></td><td>控制模式</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.wp02.mode/value</code></td></tr>
+<tr data-floor="B2F" data-dev="WP02"><td>134</td><td>B2F</td><td>給水</td><td><code>WP02</code></td><td>給水泵B</td><td><code>bas.b2f.wp02.fault</code></td><td><code>vp134</code></td><td>故障狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.wp02.fault/value</code></td></tr>
+<tr data-floor="B2F" data-dev="WP02"><td>135</td><td>B2F</td><td>給水</td><td><code>WP02</code></td><td>給水泵B</td><td><code>bas.b2f.wp02.runtime</code></td><td><code>vp135</code></td><td>累積運轉時數</td><td>FLOAT32</td><td>h</td><td><code>POST /api/external/v1/points/bas.b2f.wp02.runtime/value</code></td></tr>
+<tr data-floor="B2F" data-dev="WP02"><td>136</td><td>B2F</td><td>給水</td><td><code>WP02</code></td><td>給水泵B</td><td><code>bas.b2f.wp02.frequency</code></td><td><code>vp136</code></td><td>運轉頻率</td><td>FLOAT32</td><td>Hz</td><td><code>POST /api/external/v1/points/bas.b2f.wp02.frequency/value</code></td></tr>
+<tr data-floor="B2F" data-dev="WP02"><td>137</td><td>B2F</td><td>給水</td><td><code>WP02</code></td><td>給水泵B</td><td><code>bas.b2f.wp02.power</code></td><td><code>vp137</code></td><td>即時功率</td><td>FLOAT32</td><td>kW</td><td><code>POST /api/external/v1/points/bas.b2f.wp02.power/value</code></td></tr>
+<tr data-floor="B2F" data-dev="PT01"><td>138</td><td>B2F</td><td>給水</td><td><code>PT01</code></td><td>給水管路壓力</td><td><code>bas.b2f.pt01.pressure</code></td><td><code>vp138</code></td><td>管路壓力</td><td>FLOAT32</td><td>bar</td><td><code>POST /api/external/v1/points/bas.b2f.pt01.pressure/value</code></td></tr>
+<tr data-floor="B2F" data-dev="WM01"><td>139</td><td>B2F</td><td>給水</td><td><code>WM01</code></td><td>生活用水總表</td><td><code>bas.b2f.wm01.flow</code></td><td><code>vp139</code></td><td>瞬間流量</td><td>FLOAT32</td><td>m³/h</td><td><code>POST /api/external/v1/points/bas.b2f.wm01.flow/value</code></td></tr>
+<tr data-floor="B2F" data-dev="WM01"><td>140</td><td>B2F</td><td>給水</td><td><code>WM01</code></td><td>生活用水總表</td><td><code>bas.b2f.wm01.volume</code></td><td><code>vp140</code></td><td>累積用水量</td><td>FLOAT32</td><td>m³</td><td><code>POST /api/external/v1/points/bas.b2f.wm01.volume/value</code></td></tr>
+<tr data-floor="B2F" data-dev="SP01"><td>141</td><td>B2F</td><td>排水</td><td><code>SP01</code></td><td>B2F污水坑</td><td><code>bas.b2f.sp01.level</code></td><td><code>vp141</code></td><td>集水坑水位</td><td>FLOAT32</td><td>%</td><td><code>POST /api/external/v1/points/bas.b2f.sp01.level/value</code></td></tr>
+<tr data-floor="B2F" data-dev="SP01P"><td>142</td><td>B2F</td><td>排水</td><td><code>SP01P</code></td><td>B2F污水坑排水泵</td><td><code>bas.b2f.sp01p.command</code></td><td><code>vp142</code></td><td>啟停命令</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.sp01p.command/value</code></td></tr>
+<tr data-floor="B2F" data-dev="SP01P"><td>143</td><td>B2F</td><td>排水</td><td><code>SP01P</code></td><td>B2F污水坑排水泵</td><td><code>bas.b2f.sp01p.running</code></td><td><code>vp143</code></td><td>運轉回饋</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.sp01p.running/value</code></td></tr>
+<tr data-floor="B2F" data-dev="SP01P"><td>144</td><td>B2F</td><td>排水</td><td><code>SP01P</code></td><td>B2F污水坑排水泵</td><td><code>bas.b2f.sp01p.mode</code></td><td><code>vp144</code></td><td>控制模式</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.sp01p.mode/value</code></td></tr>
+<tr data-floor="B2F" data-dev="SP01P"><td>145</td><td>B2F</td><td>排水</td><td><code>SP01P</code></td><td>B2F污水坑排水泵</td><td><code>bas.b2f.sp01p.fault</code></td><td><code>vp145</code></td><td>故障狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.sp01p.fault/value</code></td></tr>
+<tr data-floor="B2F" data-dev="SP01P"><td>146</td><td>B2F</td><td>排水</td><td><code>SP01P</code></td><td>B2F污水坑排水泵</td><td><code>bas.b2f.sp01p.runtime</code></td><td><code>vp146</code></td><td>累積運轉時數</td><td>FLOAT32</td><td>h</td><td><code>POST /api/external/v1/points/bas.b2f.sp01p.runtime/value</code></td></tr>
+<tr data-floor="B2F" data-dev="EF01"><td>147</td><td>B2F</td><td>通風</td><td><code>EF01</code></td><td>機房排風機</td><td><code>bas.b2f.ef01.command</code></td><td><code>vp147</code></td><td>啟停命令</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.ef01.command/value</code></td></tr>
+<tr data-floor="B2F" data-dev="EF01"><td>148</td><td>B2F</td><td>通風</td><td><code>EF01</code></td><td>機房排風機</td><td><code>bas.b2f.ef01.running</code></td><td><code>vp148</code></td><td>運轉回饋</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.ef01.running/value</code></td></tr>
+<tr data-floor="B2F" data-dev="EF01"><td>149</td><td>B2F</td><td>通風</td><td><code>EF01</code></td><td>機房排風機</td><td><code>bas.b2f.ef01.mode</code></td><td><code>vp149</code></td><td>控制模式</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.ef01.mode/value</code></td></tr>
+<tr data-floor="B2F" data-dev="EF01"><td>150</td><td>B2F</td><td>通風</td><td><code>EF01</code></td><td>機房排風機</td><td><code>bas.b2f.ef01.fault</code></td><td><code>vp150</code></td><td>故障狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.ef01.fault/value</code></td></tr>
+<tr data-floor="B2F" data-dev="EF01"><td>151</td><td>B2F</td><td>通風</td><td><code>EF01</code></td><td>機房排風機</td><td><code>bas.b2f.ef01.runtime</code></td><td><code>vp151</code></td><td>累積運轉時數</td><td>FLOAT32</td><td>h</td><td><code>POST /api/external/v1/points/bas.b2f.ef01.runtime/value</code></td></tr>
+<tr data-floor="B2F" data-dev="ENV01"><td>152</td><td>B2F</td><td>環境</td><td><code>ENV01</code></td><td>機房環境</td><td><code>bas.b2f.env01.temperature</code></td><td><code>vp152</code></td><td>機房溫度</td><td>FLOAT32</td><td>°C</td><td><code>POST /api/external/v1/points/bas.b2f.env01.temperature/value</code></td></tr>
+<tr data-floor="B2F" data-dev="ENV01"><td>153</td><td>B2F</td><td>環境</td><td><code>ENV01</code></td><td>機房環境</td><td><code>bas.b2f.env01.humidity</code></td><td><code>vp153</code></td><td>機房濕度</td><td>FLOAT32</td><td>%</td><td><code>POST /api/external/v1/points/bas.b2f.env01.humidity/value</code></td></tr>
+<tr data-floor="B2F" data-dev="ENV01"><td>154</td><td>B2F</td><td>環境</td><td><code>ENV01</code></td><td>機房環境</td><td><code>bas.b2f.env01.leak</code></td><td><code>vp154</code></td><td>漏水偵測</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.env01.leak/value</code></td></tr>
+<tr data-floor="B2F" data-dev="EM01"><td>155</td><td>B2F</td><td>電力</td><td><code>EM01</code></td><td>全棟總電表</td><td><code>bas.b2f.em01.voltage</code></td><td><code>vp155</code></td><td>電壓</td><td>FLOAT32</td><td>V</td><td><code>POST /api/external/v1/points/bas.b2f.em01.voltage/value</code></td></tr>
+<tr data-floor="B2F" data-dev="EM01"><td>156</td><td>B2F</td><td>電力</td><td><code>EM01</code></td><td>全棟總電表</td><td><code>bas.b2f.em01.current</code></td><td><code>vp156</code></td><td>電流</td><td>FLOAT32</td><td>A</td><td><code>POST /api/external/v1/points/bas.b2f.em01.current/value</code></td></tr>
+<tr data-floor="B2F" data-dev="EM01"><td>157</td><td>B2F</td><td>電力</td><td><code>EM01</code></td><td>全棟總電表</td><td><code>bas.b2f.em01.power</code></td><td><code>vp157</code></td><td>有效功率</td><td>FLOAT32</td><td>kW</td><td><code>POST /api/external/v1/points/bas.b2f.em01.power/value</code></td></tr>
+<tr data-floor="B2F" data-dev="EM01"><td>158</td><td>B2F</td><td>電力</td><td><code>EM01</code></td><td>全棟總電表</td><td><code>bas.b2f.em01.pf</code></td><td><code>vp158</code></td><td>功率因數</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.em01.pf/value</code></td></tr>
+<tr data-floor="B2F" data-dev="EM01"><td>159</td><td>B2F</td><td>電力</td><td><code>EM01</code></td><td>全棟總電表</td><td><code>bas.b2f.em01.energy</code></td><td><code>vp159</code></td><td>累積用電</td><td>FLOAT32</td><td>kWh</td><td><code>POST /api/external/v1/points/bas.b2f.em01.energy/value</code></td></tr>
+<tr data-floor="B2F" data-dev="GEN01"><td>160</td><td>B2F</td><td>備援電力</td><td><code>GEN01</code></td><td>緊急發電機</td><td><code>bas.b2f.gen01.state</code></td><td><code>vp160</code></td><td>發電機狀態</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.gen01.state/value</code></td></tr>
+<tr data-floor="B2F" data-dev="GEN01"><td>161</td><td>B2F</td><td>備援電力</td><td><code>GEN01</code></td><td>緊急發電機</td><td><code>bas.b2f.gen01.fuel</code></td><td><code>vp161</code></td><td>燃油量</td><td>FLOAT32</td><td>%</td><td><code>POST /api/external/v1/points/bas.b2f.gen01.fuel/value</code></td></tr>
+<tr data-floor="B2F" data-dev="GEN01"><td>162</td><td>B2F</td><td>備援電力</td><td><code>GEN01</code></td><td>緊急發電機</td><td><code>bas.b2f.gen01.voltage</code></td><td><code>vp162</code></td><td>發電機電壓</td><td>FLOAT32</td><td>V</td><td><code>POST /api/external/v1/points/bas.b2f.gen01.voltage/value</code></td></tr>
+<tr data-floor="B2F" data-dev="GEN01"><td>163</td><td>B2F</td><td>備援電力</td><td><code>GEN01</code></td><td>緊急發電機</td><td><code>bas.b2f.gen01.frequency</code></td><td><code>vp163</code></td><td>發電機頻率</td><td>FLOAT32</td><td>Hz</td><td><code>POST /api/external/v1/points/bas.b2f.gen01.frequency/value</code></td></tr>
+<tr data-floor="B2F" data-dev="GEN01"><td>164</td><td>B2F</td><td>備援電力</td><td><code>GEN01</code></td><td>緊急發電機</td><td><code>bas.b2f.gen01.fault</code></td><td><code>vp164</code></td><td>故障狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.gen01.fault/value</code></td></tr>
+<tr data-floor="B2F" data-dev="ATS01"><td>165</td><td>B2F</td><td>備援電力</td><td><code>ATS01</code></td><td>ATS切換盤</td><td><code>bas.b2f.ats01.mains_ok</code></td><td><code>vp165</code></td><td>市電正常</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.ats01.mains_ok/value</code></td></tr>
+<tr data-floor="B2F" data-dev="ATS01"><td>166</td><td>B2F</td><td>備援電力</td><td><code>ATS01</code></td><td>ATS切換盤</td><td><code>bas.b2f.ats01.generator_ok</code></td><td><code>vp166</code></td><td>發電電源正常</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.ats01.generator_ok/value</code></td></tr>
+<tr data-floor="B2F" data-dev="ATS01"><td>167</td><td>B2F</td><td>備援電力</td><td><code>ATS01</code></td><td>ATS切換盤</td><td><code>bas.b2f.ats01.source</code></td><td><code>vp167</code></td><td>供電來源</td><td>FLOAT32</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.ats01.source/value</code></td></tr>
+<tr data-floor="B2F" data-dev="FT01"><td>168</td><td>B2F</td><td>消防</td><td><code>FT01</code></td><td>消防水箱</td><td><code>bas.b2f.ft01.level</code></td><td><code>vp168</code></td><td>消防水箱水位</td><td>FLOAT32</td><td>%</td><td><code>POST /api/external/v1/points/bas.b2f.ft01.level/value</code></td></tr>
+<tr data-floor="B2F" data-dev="FP01"><td>169</td><td>B2F</td><td>消防</td><td><code>FP01</code></td><td>消防泵監視</td><td><code>bas.b2f.fp01.running</code></td><td><code>vp169</code></td><td>消防泵運轉</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.fp01.running/value</code></td></tr>
+<tr data-floor="B2F" data-dev="FP01"><td>170</td><td>B2F</td><td>消防</td><td><code>FP01</code></td><td>消防泵監視</td><td><code>bas.b2f.fp01.fault</code></td><td><code>vp170</code></td><td>故障狀態</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.fp01.fault/value</code></td></tr>
+<tr data-floor="B2F" data-dev="FP01"><td>171</td><td>B2F</td><td>消防</td><td><code>FP01</code></td><td>消防泵監視</td><td><code>bas.b2f.fp01.power_ok</code></td><td><code>vp171</code></td><td>電源正常</td><td>BOOL</td><td></td><td><code>POST /api/external/v1/points/bas.b2f.fp01.power_ok/value</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+function toggleNav(force) {
+  const aside = document.querySelector('aside');
+  const backdrop = document.getElementById('nav-backdrop');
+  if (!aside || !backdrop) return;
+  const open = (typeof force === 'boolean') ? force : !aside.classList.contains('open');
+  aside.classList.toggle('open', open);
+  backdrop.classList.toggle('open', open);
+}
+function filterPts() {
+  const fl = document.getElementById('fFloor').value;
+  const q = document.getElementById('fQuery').value.trim().toLowerCase();
+  const rows = document.querySelectorAll('#ptsTable tbody tr');
+  let shown = 0;
+  rows.forEach(tr => {
+    const matchFloor = !fl || tr.dataset.floor === fl;
+    const matchQ = !q || tr.innerText.toLowerCase().includes(q);
+    const ok = matchFloor && matchQ;
+    tr.style.display = ok ? '' : 'none';
+    if (ok) shown++;
+  });
+  document.getElementById('ptCount').innerText = `顯示 ${shown} / 159 點`;
+}
+</script>
+</body>
+</html>
