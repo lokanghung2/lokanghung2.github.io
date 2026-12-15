@@ -89,6 +89,14 @@
   .mermaid-modal-body svg { max-width: none !important; height: auto !important; display: inline-block; }
   html, body { max-width: 100%; overflow-x: hidden; }
   main { min-width: 0; width: 100%; }
+  .cmd-group { margin: 16px 0; }
+  .cmd-group h4 { margin: 14px 0 8px; font-size: 14.5px; color: #334155; }
+  .cmd-list { display: flex; flex-direction: column; gap: 6px; }
+  .cmd-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: #f8fafc; flex-wrap: wrap; }
+  .cmd-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; flex: 1; }
+  .cmd-code { font-family: Consolas, monospace; font-size: 13px; background: #0f172a; color: #e2e8f0; padding: 4px 10px; border-radius: 6px; user-select: all; word-break: break-all; }
+  .cmd-desc { font-size: 13px; color: var(--muted); }
+  .cmd-copy { flex-shrink: 0; min-width: 72px; }
 
   @media (max-width: 860px) {
     body { flex-direction: column; padding-top: 52px; }
@@ -916,6 +924,66 @@ temp\BasProxy\bin\Release\net10.0\BasProxy.exe
     </ul>
     <p><figure class="shot"><img src="./images/02_eddss_designer.png" alt="EDDSS 流程設計頁 — 單筆匯出與匯入操作畫面" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>EDDSS 流程設計頁（/designer）— 單筆匯出／匯入操作畫面</figcaption></figure></p>
   </section>
+
+  <!-- Step 5: 維運指令工具 -->
+  <section class="step-section" id="ops-commands">
+    <h2 class="step-title"><span class="step-num">指令工具</span> Linux 服務與腳本常用維運指令（單鍵複製）</h2>
+    <p>點擊右側「複製」即可複製單一指令（不含註解），可直接貼到 Linux 終端機執行。</p>
+
+    <h3>一、systemd 服務指令</h3>
+    <div class="cmd-group">
+      <h4>ai_house（整套 AI_House）</h4>
+      <div class="cmd-list">
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">sudo systemctl start ai-house.target</code><span class="cmd-desc">啟動</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">sudo systemctl stop ai-house.target</code><span class="cmd-desc">停止</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">sudo systemctl restart ai-house.target</code><span class="cmd-desc">重啟</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">systemctl list-units 'ai-house-*' --no-pager</code><span class="cmd-desc">查看狀態</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+      </div>
+
+      <h4>bas_proxy（BasProxy）</h4>
+      <div class="cmd-list">
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">sudo systemctl start bas-proxy</code><span class="cmd-desc">啟動</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">sudo systemctl stop bas-proxy</code><span class="cmd-desc">停止</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">sudo systemctl restart bas-proxy</code><span class="cmd-desc">重啟（改完 appsettings.json 後用）</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">systemctl status bas-proxy --no-pager</code><span class="cmd-desc">查看狀態</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+      </div>
+
+      <h4>mock_bas_gateway（MockBasGateway）</h4>
+      <div class="cmd-list">
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">sudo systemctl start bas-mock</code><span class="cmd-desc">啟動</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">sudo systemctl stop bas-mock</code><span class="cmd-desc">停止</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">sudo systemctl restart bas-mock</code><span class="cmd-desc">重啟</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">systemctl status bas-mock --no-pager</code><span class="cmd-desc">查看狀態</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+      </div>
+    </div>
+
+    <h3>二、快捷腳本指令（<code>/home/altos/scripts/</code>）</h3>
+    <div class="cmd-group">
+      <h4>ai_house.sh</h4>
+      <div class="cmd-list">
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">/home/altos/scripts/ai_house.sh start</code><span class="cmd-desc">啟動 AI_House</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">/home/altos/scripts/ai_house.sh stop</code><span class="cmd-desc">停止 AI_House</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">/home/altos/scripts/ai_house.sh restart</code><span class="cmd-desc">重啟 AI_House</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">/home/altos/scripts/ai_house.sh status</code><span class="cmd-desc">查看狀態</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+      </div>
+
+      <h4>bas_proxy.sh</h4>
+      <div class="cmd-list">
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">/home/altos/scripts/bas_proxy.sh start</code><span class="cmd-desc">啟動 BasProxy</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">/home/altos/scripts/bas_proxy.sh stop</code><span class="cmd-desc">停止 BasProxy</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">/home/altos/scripts/bas_proxy.sh restart</code><span class="cmd-desc">重啟 BasProxy（改完 appsettings.json 後用）</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">/home/altos/scripts/bas_proxy.sh status</code><span class="cmd-desc">查看狀態</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+      </div>
+
+      <h4>mock_bas_gateway.sh</h4>
+      <div class="cmd-list">
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">/home/altos/scripts/mock_bas_gateway.sh start</code><span class="cmd-desc">啟動 MockBasGateway</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">/home/altos/scripts/mock_bas_gateway.sh stop</code><span class="cmd-desc">停止 MockBasGateway</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">/home/altos/scripts/mock_bas_gateway.sh restart</code><span class="cmd-desc">重啟 MockBasGateway</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+        <div class="cmd-row"><div class="cmd-left"><code class="cmd-code">/home/altos/scripts/mock_bas_gateway.sh status</code><span class="cmd-desc">查看狀態</span></div><button type="button" class="btn btn-sm cmd-copy" onclick="copyCmd(this)">複製</button></div>
+      </div>
+    </div>
+  </section>
 </main>
 <div class="lightbox" id="lb" onclick="this.style.display='none'">
   <img id="lb-img" src="">
@@ -1064,6 +1132,30 @@ function copyJson(id, btn) {
     btn.innerText = '已複製 ✓';
     setTimeout(() => btn.innerText = old, 1500);
   });
+}
+function copyCmd(btn) {
+  const code = btn.closest('.cmd-row')?.querySelector('.cmd-code');
+  if (!code) return;
+  const text = code.innerText.trim();
+  const done = () => {
+    const old = btn.innerText;
+    btn.innerText = '已複製 ✓';
+    setTimeout(() => btn.innerText = old, 1500);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+function fallbackCopy(text, cb) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); cb(); } finally { document.body.removeChild(ta); }
 }
 let curFloor = 'ALL';
 let curColor = 'ALL';
