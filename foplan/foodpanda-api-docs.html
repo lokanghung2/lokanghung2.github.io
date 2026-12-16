@@ -14,14 +14,15 @@
       --text: #1e293b;
       --text-muted: #64748b;
       --border: #e2e8f0;
-      --code-bg: #0f172a;
-      --code-text: #e2e8f0;
       --warn-bg: #fffbeb;
       --warn-border: #fcd34d;
       --warn-text: #92400e;
       --info-bg: #eff6ff;
       --info-border: #bfdbfe;
       --info-text: #1e40af;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --ok-text: #166534;
     }
 
     * { box-sizing: border-box; }
@@ -34,7 +35,6 @@
       line-height: 1.7;
     }
 
-    /* Header & Tabs */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -74,6 +74,7 @@
       display: flex;
       gap: 6px;
       overflow-x: auto;
+      align-items: center;
     }
 
     .tab-btn {
@@ -90,10 +91,7 @@
       transition: all 0.15s ease;
     }
 
-    .tab-btn:hover {
-      color: var(--primary);
-    }
-
+    .tab-btn:hover { color: var(--primary); }
     .tab-btn.active {
       color: var(--primary);
       border-bottom-color: var(--primary);
@@ -120,7 +118,6 @@
       border-color: var(--primary);
     }
 
-    /* Main Container */
     main {
       max-width: 1120px;
       margin: 28px auto 64px;
@@ -136,11 +133,8 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
     }
 
-    .doc-panel.active {
-      display: block;
-    }
+    .doc-panel.active { display: block; }
 
-    /* Typography */
     h1 {
       font-size: 1.75rem;
       margin: 0 0 12px;
@@ -165,27 +159,11 @@
     }
 
     p { margin: 10px 0; }
-
-    ul, ol {
-      margin: 10px 0;
-      padding-left: 24px;
-    }
-
+    ul, ol { margin: 10px 0; padding-left: 24px; }
     li { margin: 6px 0; }
-
-    a {
-      color: var(--primary);
-      text-decoration: none;
-    }
+    a { color: var(--primary); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    hr {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 28px 0;
-    }
-
-    /* Callouts */
     .callout {
       padding: 14px 18px;
       border-radius: 8px;
@@ -194,25 +172,43 @@
       font-size: 0.95rem;
     }
 
-    .callout-info {
-      background: var(--info-bg);
-      border-color: var(--info-border);
-      color: var(--info-text);
+    .callout-info { background: var(--info-bg); border-color: var(--info-border); color: var(--info-text); }
+    .callout-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .callout-pink { background: var(--primary-light); border-color: var(--primary); color: #831843; }
+    .callout-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
     }
 
-    .callout-warn {
-      background: var(--warn-bg);
-      border-color: var(--warn-border);
-      color: var(--warn-text);
+    .api-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      background: #fafafa;
     }
 
-    .callout-pink {
+    .api-card.highlight {
+      border-color: var(--primary-border);
       background: var(--primary-light);
-      border-color: var(--primary);
-      color: #831843;
     }
 
-    /* Tables */
+    .api-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .tag-partner { background: var(--primary); color: #fff; }
+    .tag-pos { background: #1e293b; color: #fff; }
+    .tag-pandago { background: #475569; color: #fff; }
+
     .table-wrap {
       overflow-x: auto;
       margin: 16px 0;
@@ -243,7 +239,6 @@
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: #f8fafc; }
 
-    /* Code & Template */
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       background: #f1f5f9;
@@ -282,7 +277,6 @@
       color: var(--primary);
     }
 
-    /* Checklist */
     .checklist {
       list-style: none;
       padding-left: 0;
@@ -316,7 +310,7 @@
 
     @media print {
       header { position: static; box-shadow: none; }
-      .tabs, .copy-btn { display: none; }
+      .tabs, .copy-btn, .copy-link-btn { display: none; }
       .doc-panel { display: block !important; border: none; box-shadow: none; page-break-after: always; }
     }
   </style>
@@ -326,12 +320,12 @@
     <div class="header-inner">
       <div class="brand-title">
         <span class="brand-badge">foodpanda API</span>
-        <span>跨店自訂報表與串接規劃文件</span>
+        <span>三大官方 API 選型、申請與報表規劃文件</span>
       </div>
       <nav class="tabs" aria-label="文件切換">
         <button class="tab-btn active" data-target="doc-onboarding" data-hash="onboarding">1. 申請方式、角色與開通流程</button>
-        <button class="tab-btn" data-target="doc-reference" data-hash="reference">2. API 總覽與報表組合手冊</button>
-        <button class="tab-btn" data-target="doc-webhook" data-hash="webhook">3. Webhook 決策指南（給管理人）</button>
+        <button class="tab-btn" data-target="doc-reference" data-hash="reference">2. 三大 API 總覽與報表組合</button>
+        <button class="tab-btn" data-target="doc-webhook" data-hash="webhook">3. API 選型與 Webhook 決策（給管理人）</button>
         <button class="copy-link-btn" id="copy-page-url" type="button" title="複製目前分頁連結">🔗 複製此頁連結</button>
       </nav>
     </div>
@@ -342,30 +336,53 @@
     <section id="doc-onboarding" class="doc-panel active">
       <h1>foodpanda API 申請方式、角色與開通流程指南</h1>
       <div class="callout callout-info">
-        <strong>文件用途：</strong>整理自研系統串接 foodpanda（Delivery Hero 體系）API 的申請方式、各角色職責與標準開通 SOP，作為內部專案執行與向 foodpanda 提出申請的作業手冊。
+        <strong>核心邏輯：</strong>foodpanda 官方提供三套不同用途的 API（<strong>Partner API</strong>、<strong>POS Middleware API</strong>、<strong>pandago API</strong>）。申請前必須先依管理人需求確認「要啟用哪一套」，因為三者的申請窗口、必備技術條件與對門市平板的影響完全不同。
       </div>
 
-      <h2>⚠️ 重要前置釐清：報表需求 vs. POS 接單模式</h2>
-      <p>foodpanda 官方 API 體系（基於母公司 Delivery Hero 架構）主要分為兩條路線，<strong>申請前務必先確認你的系統定位</strong>：</p>
-      <ol>
-        <li>
-          <strong>POS Integration Middleware API（POS 整合串接）</strong><br />
-          <ul>
-            <li><strong>用途：</strong>讓自研 POS 取代門市現場的 foodpanda 平板。</li>
-            <li><strong>重要影響：</strong>一旦門市切換為 POS API 模式，<strong>門市原本的 foodpanda 平板會停止響鈴</strong>，所有訂單都會直接推送到你的伺服器，你必須在期限內回傳「接單 / 拒單 / 出餐」狀態，否則訂單會逾時自動取消。</li>
-          </ul>
-        </li>
-        <li>
-          <strong>Partner API（合作夥伴 API：訂單查詢 / 目錄 / 門市管理）</strong><br />
-          <ul>
-            <li><strong>用途：</strong>管理連鎖品牌（<code>chains</code>）與分店（<code>vendors</code>）的菜單目錄、上下架狀態，以及透過 Order Report Service 查詢歷史訂單明細進行對帳與報表分析。</li>
-          </ul>
-        </li>
-      </ol>
-
-      <div class="callout callout-pink">
-        <strong>如果你「只想做多店自訂報表與對帳」，不想接管門市平板接單：</strong><br />
-        在提交工單或與 foodpanda 業務／技術窗口溝通時，請明確說明：<strong>「我們希望保留門市現有平板接單流程，僅需取得 Partner API / Order Report Service（訂單查詢、菜單與門市狀態讀取）權限來產出跨店自訂報表」</strong>，請官方確認貴司帳號適用的授權方案，避免誤將門市切換成純 POS 接單模式而影響現場營運。
+      <h2>⚠️ 申請前必看：三大 API 申請路線對照</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>1. Partner API<br />（合作夥伴管理）⭐ 報表首選</th>
+              <th>2. POS Middleware API<br />（POS 現場接單）</th>
+              <th>3. pandago API<br />（自有通路快遞物流）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>適用目的</strong></td>
+              <td>總部跨店報表、60 天歷史訂單對帳、跨店菜單與促銷管理</td>
+              <td>自研 POS 取代門市平板接單、出餐狀態回傳、24 小時內補單</td>
+              <td>自有官網／自有 App 叫 foodpanda 外送員送貨</td>
+            </tr>
+            <tr>
+              <td><strong>門市現有平板</strong></td>
+              <td>✅ <strong>不受影響</strong>（可維持平板正常接單）</td>
+              <td>⚠️ <strong>會停止響鈴</strong>（全部改由你的系統接單）</td>
+              <td>✅ 不相關（獨立外送服務）</td>
+            </tr>
+            <tr>
+              <td><strong>歷史訂單回溯</strong></td>
+              <td>✅ <strong>最多可查過去 60 天</strong></td>
+              <td>❌ <strong>最多僅 24 小時內</strong></td>
+              <td>僅限 pandago 自己的物流單</td>
+            </tr>
+            <tr>
+              <td><strong>申請門檻與窗口</strong></td>
+              <td>需透過業務經理評估連鎖資格、簽署 NDA（台灣餐飲端需向窗口確認是否開放）</td>
+              <td>Partner Portal 提交 POS Integration 工單（一般餐飲最常核發這套）</td>
+              <td>另行申請 pandago 商業帳號與物流 API</td>
+            </tr>
+            <tr>
+              <td><strong>技術必備條件</strong></td>
+              <td>OAuth2 認證、<code>Chain ID</code> + <code>Vendor Code</code>（Webhook 依即時需求選配）</td>
+              <td>Public HTTPS Webhook（3～5 秒回應）、<strong>Public PGP Key</strong>、接單／拒單流程</td>
+              <td>Webhook 接收配送狀態更新</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <h2>一、 專案角色與權責分工（Roles &amp; Responsibilities）</h2>
@@ -381,38 +398,37 @@
           <tbody>
             <tr>
               <td><strong>品牌／連鎖總部管理員</strong><br />（Chain Admin）</td>
-              <td>你／總部管理帳號</td>
+              <td>營運管理人／總部帳號</td>
               <td>
-                1. 確認所有目標分店在 <a href="https://partner.foodpanda.com/" target="_blank" rel="noopener">Partner Portal</a> 皆具備 <strong>管理員（Admin）</strong> 權限。<br />
-                2. 彙整各店名稱、Vendor Code、聯絡人資訊。<br />
-                3. 提出 API 開通工單、簽署 NDA（保密協議）、指定上線日期與示範店。
+                1. 先確認要啟用哪一套 API（純報表優先爭取 Partner API；或需取代平板用 POS API）。<br />
+                2. 確認所有分店在 <a href="https://partner.foodpanda.com/" target="_blank" rel="noopener">Partner Portal</a> 皆具備 <strong>管理員（Admin）</strong> 權限。<br />
+                3. 彙整各店名稱、<code>Vendor Code</code>、聯絡人資訊，並協調業務經理簽署 NDA。
               </td>
             </tr>
             <tr>
               <td><strong>技術開發與維運方</strong><br />（Developer / Integrator）</td>
               <td>工程師／系統團隊</td>
               <td>
-                1. 準備具備有效 SSL 憑證的公開 <code>https://</code> Webhook 接收端點。<br />
-                2. 產生 <strong>Public PGP Key</strong>（供 foodpanda 加密寄送測試／正式環境憑證）。<br />
-                3. 實作 OAuth 2.0 / JWT Token 取得與自動換發、Webhook 驗證與資料入庫。<br />
-                4. 依據官方提供的 OpenAPI / Swagger 規格完成 Staging 測試與驗收。
+                1. 依所選 API 準備認證機制（OAuth2 / JWT）與資料落庫排程。<br />
+                2. 若啟用即時推播或 POS 模式：準備公開 <code>https://</code> Webhook 端點（可用 Vercel）與 <strong>Public PGP Key</strong>。<br />
+                3. 依據官方核發的 OpenAPI / Swagger 規格書完成 Sandbox / Staging 測試。
               </td>
             </tr>
             <tr>
               <td><strong>foodpanda 官方窗口</strong><br />（Account Manager &amp; Tech Team）</td>
               <td>業務經理與技術整合團隊</td>
               <td>
-                1. 審核連鎖品牌資格與 NDA。<br />
-                2. 核發 Staging 測試環境憑證、測試店代碼與 OpenAPI 規格書。<br />
-                3. 協助驗收測試並將分店掛載至正式環境（Production）。
+                1. 確認貴品牌適用的 API 授權方案（Partner API 或 POS Middleware API）。<br />
+                2. 核發測試環境憑證、測試店代碼與 OpenAPI 規格書。<br />
+                3. 協助驗收並將所有分店掛載至正式環境（Production）。
               </td>
             </tr>
             <tr>
               <td><strong>各分店門市</strong><br />（Vendor / Store）</td>
               <td>各分店店長／現場人員</td>
               <td>
-                1. 提供正確的門市 Vendor Code 與聯絡電話。<br />
-                2. 若有切換 POS 接單，需配合上線切換時程調整現場接單作業。
+                1. 提供正確的門市 <code>Vendor Code</code> 與聯絡電話。<br />
+                2. 若啟用 POS Middleware API，需配合上線切換時程停止使用平板改用系統接單。
               </td>
             </tr>
           </tbody>
@@ -421,162 +437,169 @@
 
       <h2>二、 申請與開通標準流程（SOP）</h2>
 
-      <h3>階段 1：事前準備（提出申請前必須完成）</h3>
+      <h3>階段 1：事前準備（依選定 API 路線準備）</h3>
       <ol>
-        <li><strong>準備公開 HTTPS 伺服器端點：</strong>準備好具備有效 SSL 憑證的公開網址作為 Webhook 接收端點（例如：<code>https://yourdomain.com/foodpanda/webhook</code>）。</li>
-        <li><strong>準備 Public PGP Key（視地區／POS 方案要求）：</strong>Delivery Hero 體系在核發 API 憑證時，常要求申請方提供一組 <strong>Public PGP Key</strong> 以加密傳輸敏感憑證。建議預先產生一組公私鑰備用。</li>
-        <li><strong>盤點所有管理分店清單：</strong>登入 <a href="https://partner.foodpanda.com/" target="_blank" rel="noopener">Partner Portal</a>，確認帳號對所有分店皆有 Admin 權限，並整理：分店完整名稱（須與後台一致）、各店獨立 <strong>Vendor Code</strong>、Chain ID（若有）及各店聯絡人與電話。</li>
-        <li><strong>確認首波開通功能模組：</strong>報表與對帳核心（訂單明細查詢、Webhook 訂單事件接收、門市與菜單讀取）；進階營運整合（接單／拒單／出餐、菜單同步、庫存控制）。</li>
+        <li><strong>盤點所有管理分店清單（全路線必備）：</strong>登入 <a href="https://partner.foodpanda.com/" target="_blank" rel="noopener">Partner Portal</a>，確認帳號對所有分店皆有 Admin 權限，整理：分店完整名稱（須與後台一致）、各店 <strong>Vendor Code</strong>、連鎖代碼 <strong>Chain ID</strong>（Partner API 必備）、各店聯絡人與電話。</li>
+        <li><strong>準備公開 HTTPS 端點（POS API 必備；Partner API 視是否需即時推播選配）：</strong>具備有效 SSL 憑證的公開網址（例如：<code>https://yourdomain.vercel.app/api/foodpanda/webhook</code>）。</li>
+        <li><strong>產生 Public PGP Key（POS Middleware 必備）：</strong>用於加密接收 foodpanda 寄來的測試／正式憑證（可用本地 <code>gpg</code> 指令產生，私鑰絕對不可外流）。</li>
       </ol>
 
-      <h3>階段 2：提交官方開通工單（Partner Portal）</h3>
+      <h3>階段 2：提出官方申請（Partner Portal 工單 ＋ 業務經理）</h3>
       <ol>
-        <li>使用具備「管理員（Admin）」權限的帳號登入 <a href="https://partner.foodpanda.com/" target="_blank" rel="noopener">foodpanda 商家後台（Partner Portal）</a>。</li>
-        <li>點擊右上角 <strong>Help（幫助中心）</strong>，選擇 <strong>POS Integration（POS 系統整合）</strong> 或 <strong>Technical / API Support</strong> 相關分類提交技術工單。</li>
-        <li>若貴品牌有專屬的 <strong>Account Manager（業務經理）</strong>，建議同步聯繫協助推進審核與 NDA 簽署。</li>
-        <li>附上申請說明、Webhook URL 及所有分店的 Vendor Code 清單（可使用下方範本）。</li>
+        <li><strong>若目標為「總部跨店報表（Partner API）」：</strong>
+          <ul>
+            <li>強烈建議<strong>同步聯繫貴品牌的 foodpanda 業務經理（Account Manager）</strong>，並於 Partner Portal → <strong>Help</strong> 提交技術工單。</li>
+            <li>明確指明需要 <strong>Partner API</strong> 權限（特別是 <code>GET /v2/chains/{chain_id}/vendors/{vendor_id}/orders</code>），並強調「<strong>保留門市現有平板接單</strong>」。</li>
+            <li><em>備案提醒：</em>若窗口回覆台灣區餐飲端僅提供 POS Middleware API，則改走下方情境 B（並務必搭配 Webhook 或每日定時同步，避免超過 24 小時漏單）。</li>
+          </ul>
+        </li>
+        <li><strong>若目標為「自研 POS 取代平板（POS Middleware API）」：</strong>於 Partner Portal 點擊右上角 <strong>Help</strong> → 選擇 <strong>POS Integration</strong> 分類提交工單。</li>
+        <li><strong>若目標為「自有官網叫外送員（pandago API）」：</strong>另行透過 foodpanda 商業窗口或 pandago 頁面申請物流服務帳號，不與門市報表混在同一張工單。</li>
       </ol>
 
-      <h3>階段 3：取得測試憑證與沙盒開發（Staging）</h3>
-      <p>foodpanda 技術團隊審核通過後，會核發 <strong>Staging 憑證</strong>（<code>Client ID</code> / <code>Client Secret</code> 或 <code>username</code> / <code>password</code>）、<strong>測試店家代碼</strong>與官方 <strong>OpenAPI / Swagger 規格書</strong>。</p>
+      <h3>階段 3：取得測試憑證與沙盒開發（Sandbox / Staging）</h3>
+      <p>審核通過後，官方會提供測試憑證、測試店代碼與該區域對應的 <strong>OpenAPI / Swagger 規格書</strong>：</p>
       <ul>
-        <li><strong>認證授權：</strong>實作呼叫 <code>/v2/login</code> 或 <code>/v2/oauth/token</code> 取得 Bearer Access Token，並於伺服器端快取與自動換發。</li>
-        <li><strong>Webhook 接收端點（若啟用推播）：</strong>驗證標頭 JWT / HMAC 簽章，將原始訂單 JSON 寫入資料庫，並於 <strong>3～5 秒內</strong> 回傳 <code>HTTP 200 OK</code>。</li>
-        <li><strong>報表資料抓取：</strong>實作呼叫訂單查詢 API 補齊或核對過去 24 小時訂單明細，並抓回各分店的菜單目錄與目前營業／售完狀態。</li>
-        <li><strong>（僅限 POS 接單模式）訂單狀態回傳：</strong>實作接單（Accepted）、拒單（Rejected）、標記出餐（Prepared）。</li>
+        <li><strong>Partner API 開發重點：</strong>實作 <code>POST /v2/oauth/token</code> 換發 Token、呼叫 <code>GET /v2/chains/{chain_id}/vendors/{vendor_id}/orders</code>（測試 <code>start_time</code> / <code>end_time</code> 與分頁拉取 60 天資料）及 <code>catalog</code> 目錄讀取。</li>
+        <li><strong>POS Middleware API 開發重點：</strong>實作 <code>POST /v2/login</code>、Webhook 端點驗證 JWT/HMAC 簽章並於 <strong>3～5 秒內</strong>回傳 <code>HTTP 200 OK</code>，以及接單／拒單／出餐回傳與 24 小時內 <code>GET /orders/ids</code> 補漏。</li>
       </ul>
 
       <h3>階段 4：驗收與切換正式環境（Go-Live）</h3>
       <ol>
-        <li>在 Staging 環境完成完整情境測試（模擬下單 → 接收／查詢明細 → 狀態變更與取消 → 多分店 <code>vendorCode</code> 路由驗證）。</li>
-        <li>通知 foodpanda 技術窗口驗收完成，申請核發 <strong>Production（正式環境）</strong> 憑證。</li>
-        <li>指定正式上線日期：建議先選 <strong>1～2 家示範店</strong> 進行實際資料驗證與報表核對，確認數據一致後再批次掛載其餘分店。</li>
+        <li>在測試環境完成多店 <code>vendorCode</code> 路由與數據核對。</li>
+        <li>申請核發 <strong>Production（正式環境）</strong> 憑證，建議先指定 <strong>1～2 家示範店</strong> 驗證報表數據與後台完全一致後，再批次掛載全部分店。</li>
+        <li><strong>⚠️ POS API 特別注意：</strong>正式切換瞬間，該示範店的現場平板會停止響鈴，務必提前通知門市人員。</li>
       </ol>
 
       <h3>階段 5：未來新開分店擴充流程</h3>
-      <p><strong>免重寫程式、免重申請主憑證：</strong>所有分店共用同一組總部 API 憑證與 Webhook 端點，新分店取得 <code>Vendor Code</code> 後，只需在資料庫新增對照資料，並於 Partner Portal 開一張簡短 Help 工單請技術團隊掛載至既有設定即可。</p>
+      <p><strong>免重寫程式、免重申請主憑證：</strong>所有分店共用同一組總部 API 憑證，新分店取得 <code>Vendor Code</code> 後，於資料庫新增對照並在 Partner Portal 開一張簡短 Help 工單請技術團隊掛載至既有整合設定即可。</p>
 
-      <h3>階段 6：提交給 foodpanda 的申請工單範本</h3>
-      <div class="template-box" id="ticket-template">
-        <button class="copy-btn" onclick="copyTemplate()">複製範本</button>
-        <p><strong>主旨（Subject）：</strong>自研系統 API 串接申請（連鎖多店架構 / In-house System API Integration）</p>
+      <h2>三、 申請工單範本（依需求二選一複製）</h2>
+
+      <div class="template-box" id="ticket-template-partner">
+        <button class="copy-btn" onclick="copyTemplate('ticket-template-partner')">複製範本 A</button>
+        <p><strong>【範本 A｜總部跨店報表專用 — 申請 Partner API（保留門市平板）】</strong></p>
+        <p><strong>主旨（Subject）：</strong>連鎖品牌跨店報表系統串接申請（Partner API / Order History &amp; Catalog Integration）</p>
         <p><strong>內容（Description）：</strong><br />
-您好，我們是連鎖餐飲品牌，目前正在進行自研系統與 foodpanda 官方 API 的技術串接，申請帳號已具備以下所有分店的管理員（Admin）權限。</p>
-        <p>本次串接主要目的為【<strong>跨店自訂營運報表與對帳分析</strong> / 若需同步接單請改為：自研 POS 接單與營運整合】。<br />
-<em>（※ 若不需取代門市平板，請保留此句：我們希望保留門市現有平板接單流程，請協助確認並開通適合讀取訂單明細、菜單與門市狀態的 API 權限。）</em></p>
-        <p>請協助為我們開通 Staging（測試環境）API 憑證與提供對應的 OpenAPI 規格文件，並將以下分店統一綁定在同一組整合設定下：</p>
+您好，我們是連鎖餐飲品牌，申請帳號已具備以下所有分店的管理員（Admin）權限。<br />
+本次串接主要目的為<strong>「總部跨店自訂營運報表與財務對帳」</strong>，<strong>我們希望保留門市現有平板接單流程（不切換為 POS 接單模式）</strong>。</p>
+        <p>請協助確認貴司方案並為我們開通 <strong>Partner API</strong>（Sandbox 測試環境憑證與 OpenAPI 規格文件），特別是以下模組權限：</p>
         <ul>
-          <li><strong>串接系統類型：</strong>品牌自研系統（In-house System）</li>
-          <li><strong>預計串接功能：</strong>訂單明細查詢與事件接收（Orders API）、菜單與庫存讀取（Catalog &amp; Availability API）</li>
-          <li><strong>Webhook 接收網址：</strong><code>https://你的網域/foodpanda/webhook</code></li>
+          <li><strong>訂單歷史查詢（Order Management）：</strong><code>GET /v2/chains/{chain_id}/vendors/{vendor_id}/orders</code>（支援查詢 60 天內歷史訂單與對帳）</li>
+          <li><strong>菜單與門市狀態讀取（Catalog &amp; Availability）：</strong>跨店品項、價格與營業／售完狀態讀取</li>
+          <li><em>（若台灣區餐飲端無法單獨開通 Partner API，再請告知適用的替代方案與授權方式。）</em></li>
+        </ul>
+        <p><strong>連鎖代碼（Chain ID）：</strong><code>xxxx</code>（若有）<br />
+        <strong>預計串接分店清單（共 X 家）：</strong><br />
+        分店名稱 A ｜ Vendor Code: <code>xxxx</code> ｜ 聯絡電話：<code>09xx-xxx-xxx</code><br />
+        分店名稱 B ｜ Vendor Code: <code>yyyy</code> ｜ 聯絡電話：<code>09xx-xxx-xxx</code></p>
+        <p>若需簽署 NDA 或提供進一步技術資料，再請告知，謝謝！</p>
+      </div>
+
+      <div class="template-box" id="ticket-template-pos">
+        <button class="copy-btn" onclick="copyTemplate('ticket-template-pos')">複製範本 B</button>
+        <p><strong>【範本 B｜自研 POS 整合專用 — 申請 POS Middleware API（接管門市平板）】</strong></p>
+        <p><strong>主旨（Subject）：</strong>自研 POS 系統 API 串接申請（連鎖多店架構 / In-house POS API Integration）</p>
+        <p><strong>內容（Description）：</strong><br />
+您好，我們是連鎖餐飲品牌，目前正在進行自研 POS／接單系統與 foodpanda 官方 API 的技術串接，申請帳號已具備以下所有分店的管理員（Admin）權限。<br />
+請協助為我們開通 Staging（測試環境）API 憑證與提供 OpenAPI 規格書，並將以下分店統一綁定在同一組 POS Integration 設定下：</p>
+        <ul>
+          <li><strong>串接系統類型：</strong>品牌自研 POS 系統（In-house POS System）</li>
+          <li><strong>預計串接功能：</strong>即時訂單推播與狀態回傳（Orders API）、菜單與庫存同步（Catalog &amp; Availability API）</li>
+          <li><strong>Webhook 接收網址：</strong><code>https://你的網域/api/foodpanda/webhook</code></li>
           <li><strong>預計串接分店清單（共 X 家）：</strong><br />
             分店名稱 A ｜ Vendor Code: <code>xxxx</code> ｜ 聯絡電話：<code>09xx-xxx-xxx</code><br />
             分店名稱 B ｜ Vendor Code: <code>yyyy</code> ｜ 聯絡電話：<code>09xx-xxx-xxx</code>
           </li>
         </ul>
-        <p>若需我們提供 Public PGP Key 或簽署相關技術協議，再請告知，謝謝！</p>
+        <p>若需我們提供 Public PGP Key 以加密接收憑證，再請告知，謝謝！</p>
       </div>
     </section>
 
     <!-- ==================== DOC 2: API Reference ==================== -->
     <section id="doc-reference" class="doc-panel">
-      <h1>foodpanda（Delivery Hero 體系）API 總覽與報表組合手冊</h1>
+      <h1>foodpanda 三大官方 API 總覽與報表組合手冊</h1>
       <div class="callout callout-info">
-        <strong>重要備註：</strong>foodpanda 隸屬 Delivery Hero 集團，依合作方案分為 <strong>POS Integration Middleware API</strong> 與 <strong>Partner API</strong>，不同區域與版本的實際 URL 路徑與欄位細節，須以申請通過後官方核發的 <strong>OpenAPI / Swagger 規格書</strong> 為最終準據。
+        <strong>重要備註：</strong>foodpanda（Delivery Hero 體系）依合作方案分為 <strong>Partner API</strong>、<strong>POS Integration Middleware API</strong> 與 <strong>pandago API</strong>；不同區域與版本的實際端點與欄位細節，須以申請通過後官方核發的 <strong>OpenAPI / Swagger 規格書</strong> 為最終準據。
       </div>
 
-      <h2>一、 環境架構與 Base URLs</h2>
-      <h3>1. POS Integration Middleware API（即時接單／POS 整合）</h3>
-      <ul>
-        <li><strong>雙向架構：</strong>Outbound（系統主動呼叫 Middleware）＋ Inbound（Middleware 主動推送 Webhook 至你的伺服器）。</li>
-        <li><strong>Staging Base URL：</strong><code>https://integration-middleware.stg.restaurant-partners.com</code></li>
-        <li><strong>Production Base URL：</strong>由官方依區域核發。</li>
-      </ul>
-
-      <h3>2. Partner API（連鎖目錄／門市與訂單管理）</h3>
-      <ul>
-        <li><strong>Sandbox Base URL：</strong><code>https://sandbox.partner.deliveryhero.io</code></li>
-        <li><strong>Production Base URL：</strong><code>https://foodpanda.partner.deliveryhero.io</code></li>
-        <li><strong>官方開發者入口：</strong><a href="https://developer.foodpanda.com" target="_blank" rel="noopener">developer.foodpanda.com</a> / <a href="https://integration.foodpanda.com" target="_blank" rel="noopener">integration.foodpanda.com</a></li>
-      </ul>
-
-      <h3>3. 多店路由核心設計</h3>
-      <ul>
-        <li><strong>Inbound（收資料）：</strong>從 Webhook JSON 內的 <code>vendorCode</code>（或 <code>remote_id</code> / <code>vendor_id</code>）識別訂單歸屬分店。</li>
-        <li><strong>Outbound（送請求）：</strong>在 API URL 路徑帶入目標分店的 <code>{chain_id}</code> 與 <code>{vendor_id}</code>（或 <code>{vendorCode}</code>）。</li>
-      </ul>
-
-      <h2>二、 認證與安全機制（Authentication &amp; Security）</h2>
+      <h2>一、 三大 API 環境架構與認證方式</h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>項目</th>
-              <th>POS Middleware API</th>
-              <th>Partner API</th>
+              <th>1. Partner API（總部管理／報表）</th>
+              <th>2. POS Middleware API（現場接單）</th>
+              <th>3. pandago API（快遞物流）</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>認證端點</strong></td>
-              <td><code>POST /v2/login</code></td>
-              <td><code>POST /v2/oauth/token</code></td>
+              <td><strong>Sandbox / Staging URL</strong></td>
+              <td><code>https://sandbox.partner.deliveryhero.io</code></td>
+              <td><code>https://integration-middleware.stg.restaurant-partners.com</code></td>
+              <td>依 pandago 區域文件核發</td>
             </tr>
             <tr>
-              <td><strong>Content-Type</strong></td>
-              <td><code>application/x-www-form-urlencoded</code></td>
-              <td><code>application/x-www-form-urlencoded</code> / <code>application/json</code></td>
+              <td><strong>Production URL</strong></td>
+              <td><code>https://foodpanda.partner.deliveryhero.io</code></td>
+              <td>由官方依區域核發（<code>restaurant-partners.com</code>）</td>
+              <td>依 pandago 區域文件核發</td>
             </tr>
             <tr>
-              <td><strong>必要參數</strong></td>
-              <td><code>grant_type=client_credentials</code>, <code>username</code>, <code>password</code></td>
-              <td><code>grant_type=client_credentials</code>, <code>client_id</code>, <code>client_secret</code></td>
+              <td><strong>認證端點與參數</strong></td>
+              <td><code>POST /v2/oauth/token</code><br />（<code>client_id</code> + <code>client_secret</code>）</td>
+              <td><code>POST /v2/login</code><br />（<code>username</code> + <code>password</code>）</td>
+              <td>OAuth 2.0 Bearer Token</td>
             </tr>
             <tr>
-              <td><strong>請求標頭</strong></td>
-              <td><code>Authorization: Bearer &lt;access_token&gt;</code></td>
-              <td><code>Authorization: Bearer &lt;access_token&gt;</code></td>
+              <td><strong>多店路由方式</strong></td>
+              <td>URL 路徑帶入 <code>{chain_id}</code> 與 <code>{vendor_id}</code></td>
+              <td>Webhook JSON 讀 <code>vendorCode</code>；呼叫時帶 <code>vendorCode</code></td>
+              <td>依物流訂單 ID 與門市地址／代碼派單</td>
             </tr>
             <tr>
               <td><strong>Webhook 驗證</strong></td>
-              <td>Header 夾帶 JWT（HS256 / HS512 簽章驗證）</td>
-              <td>Static Secret 或 <strong>HMAC 簽章驗證</strong></td>
+              <td>Static Secret 或 <strong>HMAC 簽章</strong></td>
+              <td>Header 夾帶 <strong>JWT</strong>（HS256 / HS512）</td>
+              <td>Webhook 簽章驗證</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>三、 API 端點分類總覽</h2>
+      <h2>二、 報表與營運核心端點分類總覽</h2>
 
-      <h3>1. 訂單查詢與對帳報表（Orders &amp; Reporting）⭐ 報表核心</h3>
+      <h3>1. 歷史訂單查詢與對帳（Orders &amp; Reporting）⭐ 報表核心</h3>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>API 名稱 / 方向</th>
+              <th>所屬 API / 方向</th>
               <th>Endpoint 範例</th>
-              <th>用途說明</th>
-              <th>報表關鍵資料</th>
+              <th>關鍵參數與限制</th>
+              <th>報表用途</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>查詢區間訂單 ID</strong><br /><em>(Outbound)</em></td>
-              <td><code>GET /orders/ids</code></td>
-              <td>取得指定時間區間（通常為過去 24 小時）內的所有訂單 ID 清單。</td>
-              <td>訂單 ID 清單（搭配批次排程確保無漏單）。</td>
-            </tr>
-            <tr>
-              <td><strong>查詢單筆訂單明細</strong><br /><em>(Outbound)</em></td>
-              <td><code>GET /orders/{order_id}</code></td>
-              <td>依訂單 ID 取得該筆訂單的完整 JSON 明細。</td>
-              <td>金額、折扣、稅額、品項清單、客製配料（Modifiers）、時間戳記。</td>
-            </tr>
-            <tr>
-              <td><strong>依分店查詢訂單</strong><br /><em>(Outbound)</em></td>
+              <td><strong>Partner API</strong><br /><em>(Outbound)</em></td>
               <td><code>GET /v2/chains/{chain_id}/vendors/{vendor_id}/orders</code></td>
-              <td>依連鎖群組與分店代碼拉取訂單列表與識別碼。</td>
-              <td>各分店交易明細、時間區間統計。</td>
+              <td>• <code>start_time</code> / <code>end_time</code>（ISO 8601）<br />• <code>page</code> / <code>page_size</code>（單頁最多 500 筆）<br />• <strong>最長可回溯過去 60 天</strong></td>
+              <td><strong>跨店對帳與補齊歷史資料首選：</strong>就算連假幾天沒開報表，事後也能一次補回 60 天內所有分店訂單明細。</td>
+            </tr>
+            <tr>
+              <td><strong>POS Middleware API</strong><br /><em>(Outbound)</em></td>
+              <td><code>GET /orders/ids</code></td>
+              <td>• <strong>最多只保留過去 24 小時</strong>內的訂單 ID（Order Report Service）</td>
+              <td>POS 斷線補漏用。若僅有這支 API，務必每天至少同步一次或搭配 Webhook，否則超過 24 小時會漏單。</td>
+            </tr>
+            <tr>
+              <td><strong>POS Middleware API</strong><br /><em>(Outbound)</em></td>
+              <td><code>GET /orders/{order_id}</code></td>
+              <td>• 依訂單 ID 取得單筆完整 JSON 明細</td>
+              <td>取得品項、客製配料（Modifiers）、金額、折扣、稅額、時間戳記。</td>
             </tr>
           </tbody>
         </table>
@@ -587,7 +610,7 @@
         <table>
           <thead>
             <tr>
-              <th>API 名稱 / 方向</th>
+              <th>所屬 API / 方向</th>
               <th>Endpoint 範例</th>
               <th>用途說明</th>
               <th>報表／系統用途</th>
@@ -595,25 +618,25 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>新訂單推播</strong><br /><em>(Inbound Webhook)</em></td>
+              <td><strong>POS / Partner Webhook</strong><br /><em>(Inbound)</em></td>
               <td><code>POST /your-webhook-path/order/{remote_id}</code></td>
-              <td>顧客下單時主動推送完整訂單 JSON，需於 3～5 秒內回 <code>200 OK</code>。</td>
-              <td>即時業績看板、計算各店尖峰時段進單量。</td>
+              <td>顧客下單時即時推送完整訂單 JSON，需於 3～5 秒內回傳 <code>200 OK</code>。</td>
+              <td>即時業績戰情室、尖峰時段進單熱度即時監控。</td>
             </tr>
             <tr>
-              <td><strong>訂單狀態異動通知</strong><br /><em>(Inbound Webhook)</em></td>
+              <td><strong>POS / Partner Webhook</strong><br /><em>(Inbound)</em></td>
               <td><code>POST /your-webhook-path/status</code></td>
-              <td>接收平台端推送的訂單取消、修改或外送進度更新通知。</td>
-              <td>追蹤取消單原因、計算實際成交率與損耗分析。</td>
+              <td>即時推送訂單取消、修改或外送進度變更通知。</td>
+              <td>取消單／高異常分店即時警示、實際成交率統計。</td>
             </tr>
             <tr>
-              <td><strong>接單 / 拒單 / 更新狀態</strong><br /><em>(Outbound)</em></td>
+              <td><strong>POS Middleware API</strong><br /><em>(Outbound)</em></td>
               <td><code>POST /v2/order/status/{orderToken}</code><br />或 <code>POST /orders/{order_id}/accept</code> | <code>reject</code></td>
               <td>POS 模式必備：通知平台接單（附預計備餐時間）或拒單。</td>
               <td>記錄接單反應時間與主動拒單率（純報表模式勿隨意呼叫）。</td>
             </tr>
             <tr>
-              <td><strong>標記備餐完成</strong><br /><em>(Outbound)</em></td>
+              <td><strong>POS Middleware API</strong><br /><em>(Outbound)</em></td>
               <td><code>POST /orders/{order_id}/prepared</code></td>
               <td>通知外送員餐點已備妥可取餐。</td>
               <td>計算門市實際備餐耗時（出餐速度 KPI）。</td>
@@ -622,40 +645,12 @@
         </table>
       </div>
 
-      <h3>3. 門市與營業狀態管理（Vendor &amp; Store Availability）</h3>
+      <h3>3. 門市狀態、菜單目錄與促銷洞察（Availability, Catalog &amp; Promotions）</h3>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>API 名稱 / 方向</th>
-              <th>Endpoint 範例</th>
-              <th>用途說明</th>
-              <th>報表／監控用途</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>查詢門市營業狀態</strong><br /><em>(Outbound)</em></td>
-              <td><code>GET .../vendor-availability</code></td>
-              <td>讀取指定門市目前的營業／接單狀態（營業中、忙碌、關閉）。</td>
-              <td>跨店異常監控報表：檢查營業時間內是否異常離線、計算上線率。</td>
-            </tr>
-            <tr>
-              <td><strong>更新門市營業狀態</strong><br /><em>(Outbound)</em></td>
-              <td><code>POST .../vendor-availability</code></td>
-              <td>主動設定門市開關店、暫停接單或離線時間。</td>
-              <td>營運自動化控制（純報表不需呼叫）。</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>4. 菜單與品項庫存管理（Catalog, Menu &amp; Item Availability）</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>API 名稱 / 方向</th>
+              <th>所屬 API / 方向</th>
               <th>Endpoint 範例</th>
               <th>用途說明</th>
               <th>報表／稽核用途</th>
@@ -663,40 +658,45 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>匯出門市商品目錄</strong><br /><em>(Outbound)</em></td>
-              <td><code>POST /v2/chains/{chain_id}/vendors/{vendor_id}/catalog/export</code></td>
-              <td>匯出指定分店目前的完整商品與分類快照。</td>
-              <td>跨店菜單／價格一致性稽核、SKU 與內部成本對照（算毛利）。</td>
+              <td><strong>門市營業狀態</strong><br /><em>(POS / Partner)</em></td>
+              <td><code>GET .../vendor-availability</code><br /><code>POST .../vendor-availability</code></td>
+              <td>查詢或更新門市目前的營業／暫停接單狀態。</td>
+              <td><strong>跨店上線率監控：</strong>定時輪詢檢查是否有分店在營業時間異常離線。</td>
             </tr>
             <tr>
-              <td><strong>查詢目錄與分類</strong><br /><em>(Outbound)</em></td>
-              <td><code>GET /v2/chains/{chain_id}/vendors/{vendor_id}/catalog/...</code></td>
-              <td>讀取已上架品項、分類結構、SKU、價格與非同步任務結果。</td>
-              <td>取得品項基礎維度（如依主餐／飲料／加購分類統計）。</td>
+              <td><strong>商品目錄匯出與查詢</strong><br /><em>(Partner API)</em></td>
+              <td><code>POST /v2/chains/{chain_id}/vendors/{vendor_id}/catalog/export</code><br /><code>GET .../catalog/...</code></td>
+              <td>匯出或查詢各分店商品、分類、SKU、價格與上下架狀態。</td>
+              <td><strong>跨店價格稽核</strong>、建立品項 SKU 與內部成本對照（算毛利）。</td>
             </tr>
             <tr>
-              <td><strong>更新／批次同步菜單</strong><br /><em>(Outbound)</em></td>
+              <td><strong>批次更新菜單</strong><br /><em>(Partner API)</em></td>
               <td><code>PUT /v2/chains/{chain_id}/vendors/{vendor_id}/catalog</code></td>
-              <td>建立、更新或刪除菜單品項、價格、<code>sku</code>、<code>active</code> 等。</td>
+              <td>建立、更新商品價格、<code>sku</code>、<code>active</code> 等（非同步回傳 <code>job_id</code>）。</td>
               <td>總部統一控價與同步上架（純報表不需呼叫）。</td>
             </tr>
             <tr>
-              <td><strong>查詢目前售完品項</strong><br /><em>(Outbound)</em></td>
-              <td><code>GET .../unavailable-items</code></td>
-              <td>取得分店目前被標記為「暫時售完」的品項清單。</td>
-              <td>缺貨損失監控報表：統計高頻缺貨品項與缺貨時長。</td>
+              <td><strong>品項缺貨清單</strong><br /><em>(POS / Partner)</em></td>
+              <td><code>GET .../unavailable-items</code><br /><code>POST .../update-item-availability</code></td>
+              <td>查詢或更新目前被標記為「暫時售完」的品項清單。</td>
+              <td><strong>缺貨損失監控：</strong>定時輪詢統計高頻缺貨品項與缺貨時長。</td>
             </tr>
             <tr>
-              <td><strong>更新單品項庫存狀態</strong><br /><em>(Outbound)</em></td>
-              <td><code>POST .../update-item-availability</code></td>
-              <td>將特定品項標記為有貨或暫時售完。</td>
-              <td>庫存連動控制（純報表不需呼叫）。</td>
+              <td><strong>促銷活動與洞察</strong><br /><em>(Partner API)</em></td>
+              <td>Promotion Management &amp; Insights 模組</td>
+              <td>管理平台促銷折扣活動、讀取營運洞察指標。</td>
+              <td>分析促銷活動前後的客單價變化與折扣成本占比。</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>四、 常見自訂報表需求 × API 組合對照表</h2>
+      <h3>4. pandago 即時快遞物流 API（獨立外送服務，非平台報表用）</h3>
+      <div class="callout callout-warn">
+        <strong>定位說明：</strong><strong>pandago</strong> 是讓商家在「<strong>自有官網／自有 App</strong>」接單後，呼叫 foodpanda 外送員來取件配送的 B2B 物流服務（含派單建立、運費試算、Webhook 即時追蹤外送員位置與送達狀態）。它<strong>不會回傳 foodpanda 外送平台上的門市訂單資料</strong>，除非你們有經營自有外送官網，否則報表專案不需申請此 API。
+      </div>
+
+      <h2>三、 常見自訂報表需求 × API 組合對照表</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -708,29 +708,28 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>1. 多店每日／每月營收與客單價報表</strong></td>
+              <td><strong>1. 多店每日／每月營收與客單價報表（含 60 天補帳）</strong></td>
               <td>
-                • <code>Webhook: New Order</code>（即時）<br />
-                • <code>GET /orders/ids</code> + <code>GET /orders/{order_id}</code>（對帳補漏）<br />
-                • <code>Webhook: Order Status Update</code>（排除取消單）
+                • <strong>首選（Partner API）：</strong><code>GET /v2/chains/{chain_id}/vendors/{vendor_id}/orders</code><br />
+                • <strong>備案（POS API）：</strong><code>Webhook: New Order</code> + <code>GET /orders/ids</code>（限 24h）
               </td>
               <td>依 <code>vendorCode</code>、日期彙總成交筆數、總金額、折扣金額、淨額與平均客單價（AOV）。</td>
             </tr>
             <tr>
               <td><strong>2. 熱銷品項、加購配料與毛利分析報表</strong></td>
               <td>
-                • <code>GET /orders/{order_id}</code>（取得 <code>items</code> 與 <code>modifiers</code>）<br />
+                • <code>GET .../orders</code> 或 <code>GET /orders/{order_id}</code>（拆解 <code>items</code> 與 <code>modifiers</code>）<br />
                 • <code>GET / POST .../catalog</code>（取得 SKU 與分類）
               </td>
-              <td>將訂單品項拆解入庫，與內部「品項成本表」Join 算出銷量與毛利貢獻。</td>
+              <td>將訂單品項拆解入庫，與內部「品項成本表」Join 算出各店銷量與毛利貢獻。</td>
             </tr>
             <tr>
-              <td><strong>3. 退單／拒單與營運異常檢討報表</strong></td>
+              <td><strong>3. 退單／拒單即時警示與異常檢討報表</strong></td>
               <td>
-                • <code>Webhook: Order Status Update</code><br />
-                • <code>GET /orders/{order_id}</code>
+                • <code>Webhook: Order Status Update</code>（即時警示）<br />
+                • <code>GET .../orders</code>（事後統計原因代碼）
               </td>
-              <td>統計各店取消筆數、取消金額與原因代碼分布，找出高異常分店。</td>
+              <td>即時發送異常通知給督導，並依月統計各店取消筆數、金額與原因分布。</td>
             </tr>
             <tr>
               <td><strong>4. 門市上線率與缺貨品項監控報表</strong></td>
@@ -738,7 +737,7 @@
                 • <code>GET .../vendor-availability</code>（定時輪詢）<br />
                 • <code>GET .../unavailable-items</code>（定時輪詢）
               </td>
-              <td>記錄營業時間內的離線紀錄與熱門品項缺貨紀錄，做成營運警示日報。</td>
+              <td>記錄營業時間內的離線紀錄與熱門品項缺貨時長，做成營運警示日報。</td>
             </tr>
             <tr>
               <td><strong>5. 跨店菜單與定價一致性稽核報表</strong></td>
@@ -758,116 +757,168 @@
       </div>
     </section>
 
-    <!-- ==================== DOC 3: Webhook Decision Guide ==================== -->
+    <!-- ==================== DOC 3: Decision Guide ==================== -->
     <section id="doc-webhook" class="doc-panel">
-      <h1>foodpanda 跨店自訂報表：需要「即時自動通報（Webhook）」嗎？</h1>
+      <h1>foodpanda API 選型與 Webhook 決策指南（給管理人）</h1>
       <div class="callout callout-pink">
-        <strong>文件用途：</strong>提供給 <strong>foodpanda 營運管理人</strong> 快速評估與決策使用。以 foodpanda 商家後台（Partner Portal）的實際管理功能出發，比較「有接 Webhook」與「沒接 Webhook」的差異，協助確認實際報表需求。
+        <strong>文件用途：</strong>給 <strong>foodpanda 營運管理人</strong> 快速判斷「我們到底要申請哪一套 API」以及「需不需要接即時通報（Webhook）」。管理人只需依實際營運需求勾選下方檢查表，工程端與申請窗口就能立刻對齊。
       </div>
 
-      <h2>兩種資料取得方式的白話說明</h2>
-      <ol>
-        <li><strong>方式 A｜有接 Webhook（即時自動通報）：</strong>只要門市有任何新訂單、取消或異動，foodpanda 系統會<strong>在 1 秒內主動通知我們</strong>，資料馬上進到報表系統。</li>
-        <li><strong>方式 B｜沒接 Webhook（人工／進系統時才抓取）：</strong>foodpanda 不會主動通知我們，而是<strong>當我們打開自訂報表、或按下「更新資料」按鈕時</strong>，系統才去 foodpanda 把最近（通常限 24 小時內）的訂單紀錄抓回來。</li>
-      </ol>
+      <h2>一、 先認識 foodpanda 三套官方 API（白話對照）</h2>
+      <div class="card-grid">
+        <div class="api-card highlight">
+          <span class="api-tag tag-partner">1. Partner API（總部報表首選）</span>
+          <p><strong>適合：</strong>總部做跨店報表、查歷史對帳、統一管理多店菜單與促銷。</p>
+          <ul>
+            <li>✅ <strong>門市原本的平板照常使用</strong>，不會受影響。</li>
+            <li>✅ <strong>可回頭查最多 60 天的歷史訂單</strong>，連假沒開電腦也不怕漏單。</li>
+          </ul>
+        </div>
+        <div class="api-card">
+          <span class="api-tag tag-pos">2. POS Middleware API（取代平板）</span>
+          <p><strong>適合：</strong>連鎖店有自研收銀系統，想讓訂單直接進 POS、不再看平板。</p>
+          <ul>
+            <li>⚠️ <strong>切換後門市平板會停止響鈴</strong>，必須由系統接單／拒單／按出餐。</li>
+            <li>❌ 補單查詢<strong>最多只留 24 小時</strong>，幾乎必須接 Webhook。</li>
+          </ul>
+        </div>
+        <div class="api-card">
+          <span class="api-tag tag-pandago">3. pandago API（自有通路物流）</span>
+          <p><strong>適合：</strong>品牌自己有官網或 App，想單純叫 foodpanda 外送員幫忙送貨。</p>
+          <ul>
+            <li>ℹ️ 這是純快遞物流服務，<strong>與 foodpanda 平台上的門市報表無關</strong>。</li>
+          </ul>
+        </div>
+      </div>
 
-      <h2>一、 用「foodpanda 商家後台功能」逐項比較差異</h2>
+      <h2>二、 用「foodpanda 商家後台功能」比較需求與對應 API</h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>foodpanda 後台常見功能 / 管理需求</th>
-              <th>方式 A：有 Webhook<br />（即時通報）</th>
-              <th>方式 B：沒 Webhook<br />（手動／開報表才抓）</th>
-              <th>白話結論：沒接會少掉什麼？</th>
+              <th>foodpanda 後台管理需求</th>
+              <th>建議啟用的 API</th>
+              <th>有接 Webhook（即時通報）</th>
+              <th>沒接 Webhook（開報表才抓）</th>
+              <th>白話結論</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>1. 每日／每週／每月「總營收、訂單數、客單價」</strong><br /><em>（對應後台：財務對帳、訂單紀錄）</em></td>
+              <td><strong>1. 每日／每週／每月「總營收、訂單數、客單價」</strong><br /><em>（財務對帳、訂單紀錄）</em></td>
+              <td><strong>Partner API</strong><br /><em>(備案：POS API)</em></td>
               <td>✅ <strong>完整支援</strong></td>
-              <td>⚠️ <strong>有條件支援</strong></td>
-              <td><strong>沒接也能做</strong>，但 foodpanda 查詢介面通常只留最近 24 小時內的訂單紀錄。<strong>超過 1 天沒按更新（例如連假休息），中間漏掉的訂單可能會救不回來。</strong></td>
+              <td>✅ <strong>Partner API 可補查 60 天</strong><br />⚠️ <em>若只拿到 POS API 則限 24 小時</em></td>
+              <td>只要申請到 <strong>Partner API</strong>，沒接 Webhook 也能穩穩對帳 60 天；若官方只給 POS API，就建議每天自動抓或接 Webhook。</td>
             </tr>
             <tr>
-              <td><strong>2. 熱銷品項排行、加購配料統計、毛利計算</strong><br /><em>（對應後台：銷售分析、商品銷量）</em></td>
+              <td><strong>2. 熱銷品項排行、加購配料統計、毛利計算</strong><br /><em>（銷售分析、商品銷量）</em></td>
+              <td><strong>Partner API</strong><br /><em>(備案：POS API)</em></td>
               <td>✅ <strong>完整支援</strong></td>
-              <td>⚠️ <strong>有條件支援</strong></td>
-              <td>同上，只要每天都有固定更新不漏單，兩種方式做出來的品項報表都一樣完整。</td>
+              <td>✅ <strong>同上（可搭配目錄 SKU）</strong></td>
+              <td>兩種方式做出來的品項與毛利報表都一樣完整。</td>
             </tr>
             <tr>
-              <td><strong>3. 「即時」查看所有分店現在的接單戰況</strong><br /><em>（對應後台：即時訂單／現場接單狀況）</em></td>
+              <td><strong>3. 「即時」查看所有分店現在的接單戰況</strong><br /><em>（現場接單即時狀況）</em></td>
+              <td><strong>Webhook</strong><br /><em>(搭配 Partner 或 POS API)</em></td>
               <td>✅ <strong>1 秒內即時更新</strong></td>
               <td>❌ <strong>無法即時</strong><br /><em>（一直手動重整會被擋）</em></td>
-              <td><strong>沒接就看不到「當下這分鐘」哪家店爆單、哪家店沒單</strong>，只能事後看結果。</td>
+              <td>沒接 Webhook 就看不到「當下這分鐘」哪家店爆單、哪家店沒單。</td>
             </tr>
             <tr>
-              <td><strong>4. 取消單／退單「即時警示」</strong><br /><em>（對應後台：已取消訂單、客訴追蹤）</em></td>
+              <td><strong>4. 取消單／退單「即時警示」</strong><br /><em>（已取消訂單、客訴追蹤）</em></td>
+              <td><strong>Webhook</strong><br /><em>(搭配 Partner 或 POS API)</em></td>
               <td>✅ <strong>一取消就立刻跳通知</strong></td>
               <td>❌ <strong>無法即時發現</strong></td>
-              <td><strong>沒接就無法在現場發生異常時第一時間介入處理</strong>，只能隔天看事後紀錄。</td>
+              <td>沒接就只能隔天看事後紀錄，無法在現場出狀況時第一時間介入。</td>
             </tr>
             <tr>
-              <td><strong>5. 門市「接單速度／備餐花了幾分鐘」</strong><br /><em>（對應後台：營運表現、備餐時間 KPI）</em></td>
+              <td><strong>5. 門市「接單速度／備餐花了幾分鐘」</strong><br /><em>（營運表現、備餐時間 KPI）</em></td>
+              <td><strong>POS Middleware API + Webhook</strong></td>
               <td>✅ <strong>精準記錄每個時間點</strong></td>
               <td>❌ <strong>容易不完整或抓不到過程</strong></td>
-              <td><strong>沒接的話，很難精準追蹤各分店的出餐效率與接單反應速度。</strong></td>
+              <td>要精準追蹤出餐效率與接單反應速度，需要 POS API 搭配 Webhook。</td>
             </tr>
             <tr>
-              <td><strong>6. 跨店「菜單價格、品項上下架」檢查</strong><br /><em>（對應後台：菜單管理）</em></td>
+              <td><strong>6. 跨店「菜單價格、品項上下架」檢查</strong><br /><em>（菜單管理）</em></td>
+              <td><strong>Partner API</strong></td>
               <td>✅ <strong>支援</strong></td>
               <td>✅ <strong>支援</strong></td>
-              <td><strong>兩者沒差。</strong> 菜單本來就可以隨時去後台抓最新一份來比對各店有沒有設錯價錢。</td>
+              <td><strong>兩者沒差。</strong> 菜單隨時都能去抓最新一份來稽核各店價格。</td>
             </tr>
             <tr>
-              <td><strong>7. 門市「異常關店 / 暫停接單 / 缺貨品項」統計</strong><br /><em>（對應後台：門市營業狀態、暫時售完清單）</em></td>
+              <td><strong>7. 門市「異常關店 / 缺貨品項」統計</strong><br /><em>（營業狀態、暫時售完清單）</em></td>
+              <td><strong>Partner / POS API</strong><br /><em>(需定時檢查)</em></td>
               <td>⚠️ <strong>皆需搭配定時檢查</strong></td>
               <td>❌ <strong>手動只能看「當下」，無法統計昨天關店多久</strong></td>
-              <td><strong>兩者都不會主動通報「門市偷關店」</strong>；如果要抓「昨天中午偷關店 1 小時」，必須另外做定時自動檢查，不能只靠手動。</td>
+              <td>foodpanda 不會主動通報「門市偷關店」，想抓離線時數必須開定時自動檢查。</td>
+            </tr>
+            <tr>
+              <td><strong>8. 自有官網／App 叫外送員送貨</strong><br /><em>（非 foodpanda 平台訂單）</em></td>
+              <td><strong>pandago API</strong></td>
+              <td>✅ <strong>即時追蹤騎士位置</strong></td>
+              <td>❌ 無法即時追蹤配送</td>
+              <td>完全獨立於門市營業報表之外，有自有電商外送需求才申請。</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>二、 給 foodpanda 管理人的「30 秒決策檢查表」</h2>
-      <p>請管理人直接勾選以下項目，確認實際需要的報表方向：</p>
+      <h2>三、 給 foodpanda 管理人的「兩步驟決策檢查表」</h2>
+      <p>請管理人直接勾選，我們就能立刻確定要向 foodpanda 申請哪一套 API 以及技術架構：</p>
+
+      <h3>Step 1：決定要申請哪一套 API（可複選）</h3>
       <ul class="checklist">
         <li>
-          <input type="checkbox" id="chk1" />
-          <label for="chk1">
-            <strong>1. 我只需要「昨天／上週／上個月」的營收與商品銷售報表，不需要看「此刻這一分鐘」各店接了幾張單。</strong><br />
-            👉 只要這樣就好 → <strong>不需要 Webhook</strong>（但建議至少保留每天自動備份一次，避免連假漏單）。
+          <input type="checkbox" id="api1" />
+          <label for="api1">
+            <strong>【我要這個】只做總部跨店報表、對帳、菜單／價格稽核，門市原本的平板要繼續留著用。</strong><br />
+            👉 對應申請：<strong>Partner API</strong>（優先向 foodpanda 爭取這套，可查 60 天歷史訂單且不動平板）。
           </label>
         </li>
         <li>
-          <input type="checkbox" id="chk2" />
-          <label for="chk2">
-            <strong>2. 我希望像看戰情室一樣，隨時打開就能看到「現在此刻」所有分店的進單狀況，或是有高金額／大量取消單時要「立刻跳通知」提醒我。</strong><br />
-            👉 我要這個 → <strong>需要 Webhook</strong>。
+          <input type="checkbox" id="api2" />
+          <label for="api2">
+            <strong>【我要這個】我想讓自己的 POS 系統直接接單與按出餐，取代門市現有的 foodpanda 平板。</strong><br />
+            👉 對應申請：<strong>POS Middleware API</strong>（注意：上線後門市平板會停止響鈴）。
           </label>
         </li>
         <li>
-          <input type="checkbox" id="chk3" />
-          <label for="chk3">
-            <strong>3. 我希望嚴格追蹤各分店的「接單反應時間」與「實際備餐速度 KPI」。</strong><br />
-            👉 我要這個 → <strong>需要 Webhook</strong>。
-          </label>
-        </li>
-        <li>
-          <input type="checkbox" id="chk4" />
-          <label for="chk4">
-            <strong>4. 我希望抓出「哪家分店在營業時間偷關店、或是熱門商品常態性缺貨總時數」。</strong><br />
-            👉 我要這個 → 這跟 Webhook 無關，<strong>需要開「定時自動檢查」</strong>（不能只靠手動按更新）。
+          <input type="checkbox" id="api3" />
+          <label for="api3">
+            <strong>【我要這個】我們有自己的品牌官網／App，想呼叫 foodpanda 外送員幫忙送貨。</strong><br />
+            👉 對應申請：<strong>pandago API</strong>（與平台門市報表分開申請）。
           </label>
         </li>
       </ul>
 
-      <h2>三、 一句話總結</h2>
-      <div class="callout callout-warn">
-        <ul style="margin: 0;">
-          <li><strong>只看「事後帳務與銷售報表」</strong>（日報／週報／品項分析）👉 <strong>不用接 Webhook</strong>。</li>
-          <li><strong>要看「當下即時戰況、異常即時警示、出餐速度 KPI」</strong> 👉 <strong>建議接 Webhook</strong>。</li>
-        </ul>
+      <h3>Step 2：決定是否要啟用 Webhook（即時自動通報）與定時檢查</h3>
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="wh1" />
+          <label for="wh1">
+            <strong>我只需要「昨天／上週／上個月」的營收與商品銷售報表，不需要看「此刻這一分鐘」各店接了幾張單。</strong><br />
+            👉 <strong>不需要 Webhook</strong>（若順利申請到 Partner API，事後可補查 60 天；若只拿到 POS API，建議每天自動備份一次）。
+          </label>
+        </li>
+        <li>
+          <input type="checkbox" id="wh2" />
+          <label for="wh2">
+            <strong>我希望像戰情室一樣即時看到「現在此刻」各店進單，或有大量取消單時「立刻跳通知」提醒我。</strong><br />
+            👉 <strong>需要 Webhook</strong>。
+          </label>
+        </li>
+        <li>
+          <input type="checkbox" id="wh3" />
+          <label for="wh3">
+            <strong>我希望抓出「哪家分店在營業時間偷關店、或是熱門商品常態性缺貨總時數」。</strong><br />
+            👉 這跟 Webhook 無關，<strong>需要開「定時自動檢查」</strong>（不能只靠手動按更新）。
+          </label>
+        </li>
+      </ul>
+
+      <div class="callout callout-ok">
+        <strong>一句話總結：</strong>大多數「只想做跨店報表、不動門市平板」的情況 👉 向 foodpanda 優先申請 <strong>Partner API</strong>；若只需要事後日報／週報，<strong>不用接 Webhook</strong>；若需要即時戰情或異常警示，再開啟 <strong>Webhook</strong>。
       </div>
     </section>
   </main>
@@ -910,7 +961,6 @@
       activateTab(window.location.hash, false);
     });
 
-    // 初始化時依網址 hash 切換分頁（預設第一個）
     activateTab(window.location.hash, !window.location.hash);
 
     copyLinkBtn.addEventListener('click', () => {
@@ -920,13 +970,14 @@
       });
     });
 
-    function copyTemplate() {
-      const box = document.getElementById('ticket-template');
-      const text = box.innerText.replace(/^複製範本\s*/, '');
+    function copyTemplate(boxId) {
+      const box = document.getElementById(boxId);
+      const btn = box.querySelector('.copy-btn');
+      const originalLabel = btn.textContent;
+      const text = box.innerText.replace(new RegExp('^' + originalLabel + '\\s*'), '');
       navigator.clipboard.writeText(text).then(() => {
-        const btn = box.querySelector('.copy-btn');
         btn.textContent = '已複製！';
-        setTimeout(() => { btn.textContent = '複製範本'; }, 2000);
+        setTimeout(() => { btn.textContent = originalLabel; }, 2000);
       });
     }
   </script>
