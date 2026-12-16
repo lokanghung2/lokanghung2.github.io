@@ -225,6 +225,199 @@
       margin: 0 0 16px;
     }
 
+    .christ-start {
+      background: #fff;
+      border: 1.5px solid #d9cbb8;
+      border-left: 4px solid var(--sage);
+      border-radius: 0 12px 12px 0;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .christ-start-title {
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: 11pt;
+      font-weight: 700;
+      color: var(--sage);
+      margin-bottom: 5px;
+    }
+
+    .christ-start p {
+      margin: 0 0 4px;
+      font-size: 9.6pt;
+      line-height: 1.72;
+      color: var(--ink);
+    }
+
+    .christ-start .christ-seal {
+      margin: 6px 0 0;
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .christ-divider {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed #d6ccb9;
+      font-size: 9pt;
+      line-height: 1.65;
+      color: #3d3731;
+    }
+
+    .christ-divider-title {
+      font-weight: 700;
+      color: var(--sage);
+      margin-bottom: 3px;
+    }
+
+    .christ-divider ul {
+      margin: 3px 0 4px;
+      padding-left: 18px;
+    }
+
+    /* 立體大綱結構 */
+    .arch-map-card {
+      border: 1.5px solid #e2d7c8;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      background: #fdfcfa;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .arch-map-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .core-badge, .ext-badge {
+      display: inline-block;
+      font-size: 7.6pt;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 4px;
+      vertical-align: 1px;
+    }
+
+    .core-badge {
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      border: 1px solid #e7c8ba;
+    }
+
+    .ext-badge {
+      background: #f5f2ed;
+      color: var(--muted);
+      border: 1px solid #e1dad0;
+    }
+
+    .tree-group {
+      border-left: 2.5px solid #e6d8cc;
+      padding-left: 11px;
+      margin: 8px 0 10px 4px;
+    }
+
+    .tree-group-title {
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+
+    .tree-sublist {
+      margin: 3px 0 0 12px;
+      padding-left: 10px;
+      border-left: 1.5px dashed #d8cec2;
+      list-style: none;
+    }
+
+    .tree-sublist li {
+      margin-bottom: 2px;
+      font-size: 8.9pt;
+      color: #4b443c;
+    }
+
+    .love-branches {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 6px 0 8px;
+    }
+
+    .sub-set-card {
+      background: #faf8f5;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .sub-set-card h4 {
+      margin: 0 0 4px;
+      font-size: 8.7pt;
+      color: var(--amber);
+    }
+
+    .sub-set-card ul {
+      margin: 0;
+      padding-left: 14px;
+      font-size: 8.4pt;
+      line-height: 1.55;
+      color: #464039;
+    }
+
+    .fruit-base-box {
+      background: var(--sage-soft);
+      border: 1px solid #c7d9cc;
+      border-radius: 8px;
+      padding: 8px 11px;
+      margin: 6px 0 10px;
+      font-size: 8.9pt;
+      line-height: 1.6;
+    }
+
+    .fruit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .fruit-domain-card {
+      background: #fff;
+      border: 1px solid #dce5de;
+      border-top: 3px solid var(--sage);
+      border-radius: 8px;
+      padding: 8px 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .fruit-domain-card h4 {
+      margin: 0 0 5px;
+      font-size: 9pt;
+      color: var(--sage);
+    }
+
+    .fruit-domain-card ul {
+      margin: 0;
+      padding-left: 15px;
+      font-size: 8.5pt;
+      line-height: 1.56;
+    }
+
+    .fruit-domain-card li {
+      margin-bottom: 2px;
+    }
+
     .gospel-promise {
       background: var(--amber-soft);
       border: 1px solid #eadcbe;
@@ -556,6 +749,11 @@
         font-size: 14px !important;
         line-height: 1.7 !important;
       }
+
+      .love-branches,
+      .fruit-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @page {
@@ -609,6 +807,22 @@
     <h1 class="doc-title">Jesus in Bible — 在聖經中認識耶穌</h1>
     <p class="doc-sub">教材只是輔助，最重要的是回到聖經，在話語中認識耶穌、深深經歷神。</p>
 
+    <div class="christ-start">
+      <div class="christ-start-title">🌟 基督是怎樣的神？——為什麼要一直透過聖經認識祂？</div>
+      <p>就是<strong>你越認識祂，就越能得著祂要給你的</strong>。</p>
+      <p>祂要給你的就是我們這裡說的「<strong>果子</strong>」，果子中有<strong>關係、健康、個人情緒、財富</strong>。透過「愛」與「基督」，快速認識這是一位怎樣的神。</p>
+      <p class="christ-seal">一切都藉由耶穌基督。</p>
+      <div class="christ-divider">
+        <div class="christ-divider-title">📖 為什麼書名是「認識」耶穌？——聖經原文的意思就是「認識就得著」</div>
+        <div>中文常把「認識」理解成頭腦知道，但聖經原文說的「認識」，本身就是生命結合與直接得著：</div>
+        <ul>
+          <li><strong>舊約希伯來文 <em>yada</em>（יָדַע）</strong>：指最親密、生命與生命結合的經歷（連《創世記 4:1》夫妻「同房」生子，原文用的就是這個字）。</li>
+          <li><strong>新約希臘文 <em>ginōskō</em>（γινώσκω）與 <em>epignōsis</em>（ἐπίγνωσις）</strong>：指親身經歷、與祂合一、直接得著（《約翰福音 17:3》認識祂就是永生；《彼得後書 1:2–3》恩惠、平安與神能，都是因真認識祂而直接得著）。</li>
+        </ul>
+        <div>因此，這套陪讀不是要你用頭腦「讀懂一套知識」，而是帶你<strong>回到聖經裡真認識耶穌——你一認識祂，就直接得著祂自己。</strong></div>
+      </div>
+    </div>
+
     <div class="gospel-promise">
       <div class="gospel-promise-head">
         <span class="gospel-promise-title">🕊️ 給正在困難中、尋找生路的你——耶穌親自宣告的好消息</span>
@@ -625,18 +839,6 @@
       <div class="truth-banner-title">✨ 為什麼回到聖經就能超自然翻轉？</div>
       <p><strong>「因為神就是話語、就是道、就是靈；這話語是活的，就是神自己。我們只要相信，聖靈就運行——所運行的，就是神自己。」</strong></p>
       <p class="note">聖經的話不是普通的道理，而是活的神自己；只要相信，聖靈就在你裡面運行神自己，這就是超自然翻轉的源頭。</p>
-    </div>
-
-    <div class="know-box"
-      style="background: var(--sage-soft); border-left: 3.5px solid var(--sage); border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 0 0 14px; font-size: 9.2pt; line-height: 1.68;">
-      <div style="font-weight: 700; color: var(--sage); margin-bottom: 4px;">📖 為什麼書名是「認識」耶穌？——聖經原文的意思是「認識就得著」</div>
-      <div style="margin-bottom: 4px;">中文常把「認識」理解成頭腦上的知道，但聖經原文說的「認識」，遠不只是知道資料：</div>
-      <ul style="margin: 0 0 4px; padding-left: 18px;">
-        <li><strong>舊約希伯來文 <em>yada</em>（יָדַע）</strong>：指最親密、生命與生命結合的經歷（連《創世記 4:1》夫妻「同房」生子，原文用的就是這個字）。</li>
-        <li><strong>新約希臘文 <em>ginōskō</em>（γινώσκω）與 <em>epignōsis</em>（ἐπίγνωσις）</strong>：指親身經歷、與祂合一、直接得著。所以《約翰福音
-          17:3》說「認識神與耶穌基督，這就是永生」；《彼得後書 1:2–3》說恩惠、平安和一切關乎生命與虔敬的神能，都是<strong>因「真認識」祂而直接得著</strong>！</li>
-      </ul>
-      <div>因此，這套陪讀不是要你用頭腦「讀懂一套知識」，而是帶你<strong>回到聖經裡真認識耶穌——你一認識祂，就直接得著祂自己。</strong></div>
     </div>
 
     <h2>📌 核心異象（原文保留）</h2>
@@ -709,66 +911,164 @@
       <span style="font-size: 8.8pt; color: var(--muted);">透過大綱一眼看懂整套陪讀的設計</span>
     </div>
 
-    <h1 class="doc-title" style="font-size: 17.5pt; margin-bottom: 12px;">《在聖經中認識耶穌》完整課程大綱</h1>
+    <h1 class="doc-title" style="font-size: 17.5pt; margin-bottom: 10px;">《在聖經中認識耶穌》立體架構與完整大綱</h1>
+
+    <div class="arch-map-card">
+      <div style="font-size: 9.2pt; font-weight: 700; color: var(--terracotta); margin-bottom: 6px;">🗺️ 課程立體關聯圖：包住一切的土壤（愛）→ 💛 心（橋梁）→ 核心樹幹（基督）→ 長出來的果實（果子）</div>
+      <svg viewBox="0 0 760 226" xmlns="http://www.w3.org/2000/svg">
+        <!-- 外層土壤：01 愛 Agape -->
+        <rect x="6" y="8" width="748" height="210" rx="14" fill="#fdf8eb" stroke="#d8c08c" stroke-width="1.8" stroke-dasharray="6 4"/>
+        <text x="20" y="28" font-size="11" font-weight="700" fill="#a17426">包住一切的土壤與空氣：第一階段《愛》— Agape 無條件的愛（從頭到尾貫穿全部）</text>
+
+        <!-- 左側：01 愛 -->
+        <rect x="16" y="40" width="166" height="130" rx="10" fill="#fff" stroke="#e6d5cb" stroke-width="1.5"/>
+        <text x="99" y="59" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b55a38">一、愛（20 篇）</text>
+        <text x="99" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#2b2723">★ 核心：神同在（01, 16–20）</text>
+        <rect x="25" y="85" width="148" height="46" rx="6" fill="#fcf4ef" stroke="#ead5ca"/>
+        <text x="99" y="102" text-anchor="middle" font-size="8.5" fill="#6c645b">↳ 3 種傷口情境（02–15）</text>
+        <text x="99" y="118" text-anchor="middle" font-size="8" fill="#6c645b">躲藏(02–05) · 遺忘(06–10) · 冷漠(11–15)</text>
+        <text x="99" y="154" text-anchor="middle" font-size="8.4" font-weight="700" fill="#a17426">先被 Agape 無條件抱住</text>
+
+        <!-- 箭頭：愛 -> 心 -->
+        <line x1="184" y1="105" x2="202" y2="105" stroke="#c88a1e" stroke-width="2.2"/>
+        <polygon points="202,100 210,105 202,110" fill="#c88a1e"/>
+
+        <!-- 關鍵橋梁 Block：💛 心 -->
+        <rect x="212" y="54" width="94" height="102" rx="10" fill="#fff6db" stroke="#d49b27" stroke-width="2"/>
+        <text x="259" y="77" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9c6a10">💛 心</text>
+        <text x="259" y="96" text-anchor="middle" font-size="8.6" font-weight="700" fill="#2b2723">是否向著神？</text>
+        <line x1="226" y1="105" x2="292" y2="105" stroke="#e5c780" stroke-width="1"/>
+        <text x="259" y="122" text-anchor="middle" font-size="8.3" font-weight="700" fill="#b55a38">被愛 → 愛神</text>
+        <text x="259" y="138" text-anchor="middle" font-size="8.3" font-weight="700" fill="#b55a38">心就對了</text>
+
+        <!-- 箭頭：心 -> 基督 -->
+        <line x1="308" y1="105" x2="326" y2="105" stroke="#b55a38" stroke-width="2.2"/>
+        <polygon points="326,100 334,105 326,110" fill="#b55a38"/>
+
+        <!-- 中間：02 基督 核心樹幹 -->
+        <rect x="336" y="40" width="204" height="130" rx="10" fill="#fff" stroke="#b55a38" stroke-width="2"/>
+        <text x="438" y="59" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b55a38">二、基督（13 課 · 核心樹幹）</text>
+        <rect x="346" y="68" width="184" height="24" rx="5" fill="#fcf4ef"/>
+        <text x="438" y="84" text-anchor="middle" font-size="8.2" fill="#2b2723">1. 為何來與復活（核心 01,04＋延伸 02,03,05）</text>
+        <rect x="346" y="96" width="184" height="24" rx="5" fill="#fcf4ef"/>
+        <text x="438" y="112" text-anchor="middle" font-size="8.2" fill="#2b2723">2. 運行結構與合一（核心 06,09＋延伸 07,08）</text>
+        <rect x="346" y="124" width="184" height="24" rx="5" fill="#fcf4ef"/>
+        <text x="438" y="140" text-anchor="middle" font-size="8.2" fill="#2b2723">3. 相信與顯現（核心 12,13＋延伸 10,11）</text>
+        <text x="438" y="163" text-anchor="middle" font-size="8" font-weight="700" fill="#b55a38">同樣無條件，只要相信就運行</text>
+
+        <!-- 箭頭：基督 -> 果子 -->
+        <line x1="542" y1="105" x2="558" y2="105" stroke="#4a6b56" stroke-width="2.2"/>
+        <polygon points="558,100 566,105 558,110" fill="#4a6b56"/>
+
+        <!-- 右側：03 果子 四大果實 -->
+        <rect x="568" y="40" width="176" height="130" rx="10" fill="#f0f5f1" stroke="#4a6b56" stroke-width="1.8"/>
+        <text x="656" y="59" text-anchor="middle" font-size="11.2" font-weight="700" fill="#4a6b56">三、果子（被動 · 24 課）</text>
+        <text x="656" y="75" text-anchor="middle" font-size="8" font-weight="700" fill="#2b2723">共通底座：身份權柄 × 旨意 × 名 ＋ 默想</text>
+        <rect x="578" y="83" width="73" height="32" rx="6" fill="#fff" stroke="#c5d9cb"/>
+        <text x="614" y="103" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4a6b56">🤝 關係 (5)</text>
+        <rect x="661" y="83" width="73" height="32" rx="6" fill="#fff" stroke="#c5d9cb"/>
+        <text x="697" y="103" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4a6b56">💪 健康 (5)</text>
+        <rect x="578" y="121" width="73" height="32" rx="6" fill="#fff" stroke="#c5d9cb"/>
+        <text x="614" y="141" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4a6b56">🕊️ 情緒 (7)</text>
+        <rect x="661" y="121" width="73" height="32" rx="6" fill="#fff" stroke="#c5d9cb"/>
+        <text x="697" y="141" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4a6b56">🌾 財富 (7)</text>
+        <text x="656" y="164" text-anchor="middle" font-size="8" font-weight="700" fill="#4a6b56">越認識基督，就越得著果子</text>
+
+        <!-- 底部回溯箭頭：果子 -> 基督；基督 -> 心 -> 愛 -->
+        <path d="M656 172 L656 196 L450 196" stroke="#4a6b56" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+        <polygon points="450,192 442,196 450,200" fill="#4a6b56"/>
+        <text x="553" y="191" text-anchor="middle" font-size="8.1" fill="#4a6b56">果子卡住？回看對應的《基督》原理</text>
+
+        <path d="M430 172 L430 196 L259 196 L259 164" stroke="#b55a38" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+        <polygon points="255,165 259,158 263,165" fill="#b55a38"/>
+        <text x="345" y="191" text-anchor="middle" font-size="8.1" fill="#b55a38">領受不到？先檢視「心」</text>
+
+        <path d="M250 164 L250 196 L99 196 L99 178" stroke="#c88a1e" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+        <polygon points="95,179 99,172 103,179" fill="#c88a1e"/>
+        <text x="175" y="191" text-anchor="middle" font-size="8.1" fill="#9c6a10">心搖擺？回《愛》重新被抱住</text>
+      </svg>
+    </div>
 
     <div class="outline-card">
       <div class="outline-head">
-        <a href="00_Jesus_in_Bible_在聖經中認識耶穌.html">零、引言與陪讀總設計</a>
+        <a href="00_Jesus_in_Bible_在聖經中認識耶穌.html">零、引言與陪讀總設計（起點動機）</a>
         <span class="outline-tag">陪讀前必讀</span>
       </div>
       <ul class="outline-items">
-        <li><strong>核心真理</strong>：神就是話語、就是道、就是靈；只要相信，聖靈就運行神自己（超自然翻轉的源頭）</li>
-        <li><strong>核心負擔</strong>：不靠人撐著或照人的意思改造對方，而是把人引到神面前，在陪讀中深深經歷神</li>
-        <li><strong>帶路人信念</strong>：我不是「給愛的人」，只是「帶路的人」；相信話語本身就是活的神</li>
-        <li><strong>課程週期</strong>：單次 45～55 分鐘；愛（2～3 次打底）→ 基督（13 課不可跳過）→ 果子（4 領域依需要選讀）</li>
+        <li><span class="core-badge">★ 核心動機</span>基督是怎樣的神？越認識祂，就越能得著祂要給你的果子（一切都藉由耶穌基督）</li>
+        <li><span class="core-badge">★ 核心真理</span>神就是話語、就是道、就是靈；只要相信，聖靈就運行神自己（超自然翻轉的源頭）</li>
+        <li><span class="ext-badge">↳ 帶路信念</span>我不是「給愛的人」，只是「帶路的人」；把人引到聖經與神面前，不靠人硬撐</li>
+        <li><span class="ext-badge">↳ 貫穿法則</span>從《愛》到《基督》與《果子》全都是 <em>Agape</em>（無條件的愛），只要相信；單次 45～55 分鐘</li>
       </ul>
     </div>
 
     <div class="outline-card" style="margin-bottom: 0;">
       <div class="outline-head">
-        <a href="01_愛_認識神的愛.html">第一階段：愛 — 認識神各樣面貌的愛（20 篇）</a>
-        <span class="outline-tag">主動認識 · 2～3 次打底</span>
+        <a href="01_愛_認識神的愛.html">第一階段：愛 — 領受 <em>Agape</em> 無條件的愛（20 篇）</a>
+        <span class="outline-tag">一切的土壤 · 2～3 次打底</span>
       </div>
-      <ul class="outline-items" style="font-size: 9.2pt; line-height: 1.72;">
-        <li><strong>獨處指南置前</strong>：自己一個人時，這樣來到神面前（3 分鐘獨處）</li>
-        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--terracotta);">
-          <strong>第一幕｜起初的愛：神一開始就想和人同在</strong>
-        </li>
-        <li>01 最大之愛（起點）：照祂形象造你，只為與你同在、同享美好（創 1:26–31＋2:7–9, 15–18）</li>
-        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--terracotta);">
-          <strong>第二幕｜中間的挽回：撒但破壞後，神極力以不同方式表達愛（按需要選讀）</strong>
-        </li>
-        <li style="list-style: none; margin-left: -10px; color: var(--amber);"><strong>一、當你躲藏、覺得破敗不配時（接納與恢復）</strong>
-        </li>
-        <li>02 遮蓋羞恥、收拾爛攤子的愛：親手為你做衣服（創 3:8–21）</li>
-        <li>03 父親的愛：不問對錯，先跑過來抱住你（路 15:11–32）</li>
-        <li>04 不看破敗、因約定而抬舉的愛：尋找「像死狗一樣」的人（撒下 9:1–13）</li>
-        <li>05 沒有秋後算帳、先為你生火烤魚的愛：失敗後的溫柔恢復（約 21:1–19）</li>
-        <li style="list-style: none; margin-left: -10px; color: var(--amber); margin-top: 4px;">
-          <strong>二、當你疲憊、受苦、覺得被遺忘時（看見與共情）</strong>
-        </li>
-        <li>06 不遺忘邊緣與弱勢的愛：聽見曠野裡最小的哭聲（創 16:1–16）</li>
-        <li>07 母親般不遺忘的愛：把你刻在手掌上（賽 49:8–23）</li>
-        <li>08 有愛而有耐心的愛：不講大道理，先讓你吃飽睡好（王上 19:1–18）</li>
-        <li>09 低調守護、顧及尊嚴的愛：暗中多留給你卻不張揚（得 2:1–18）</li>
-        <li>10 比你還痛、先陪你一起哭的愛：共情同苦（約 11:1–44）</li>
-        <li style="list-style: none; margin-left: -10px; color: var(--amber); margin-top: 4px;">
-          <strong>三、當你覺得神冷冰冰、或曾經離開神時（炙熱與執著）</strong>
-        </li>
-        <li>11 嫉妒的愛：把你當作唯一，容不下你心裡有別人（出 34:1–17）</li>
-        <li>12 夫妻不害羞、露骨熱烈的愛：毫不掩飾的戀慕（歌 2:8–17）</li>
-        <li>13 鬧脾氣的愛：付出卻不被領情，最後還是心軟（何 11:1–9）</li>
-        <li>14 憤怒但骨子裡恨不得人回轉的愛：急切盼你活下來（結 18:21–32）</li>
-        <li>15 背叛後仍重價贖回的愛：超越常理的癡情（何 2:14–3:5）</li>
-        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--terracotta);">
-          <strong>第三幕｜耶穌實現「同在的愛」：永遠愛你、幫助你不分離</strong>
-        </li>
-        <li>16 搬來你家隔壁的愛：道成肉身，支搭帳棚在你中間（約 1:1–18）</li>
-        <li>17 住進你裡面的愛：連面對面還不夠近，要與你合一（約 14:15–27）</li>
-        <li>18 知己朋友的愛：不當你是員工，把心裡秘密都告訴你（約 15:9–17）</li>
-        <li>19 共享家業的愛：不留一手，與基督同作後嗣（羅 8:14–39）</li>
-        <li>20 終極同住的愛：親自為你預備新家，親手擦乾你的眼淚（啟 21:1–7）</li>
-      </ul>
+      <div class="tree-group">
+        <div class="tree-group-title">★ 核心主軸（必讀骨幹）：神從起初到永遠，只為與你同在</div>
+        <ul class="outline-items" style="font-size: 9pt; line-height: 1.66;">
+          <li><span class="ext-badge">↳ 預備</span><strong>獨處與卸防指南置前</strong>：自己一個人時，這樣被神愛（3 分鐘獨處・無感也誠實）</li>
+          <li><span class="core-badge">★ 起點</span><strong>第一幕｜起初的愛：神一開始就想和人同在</strong>
+            <ul class="tree-sublist">
+              <li>01 最大之愛：照祂形象造你，只為與你同在、同享美好（創 1:26–31＋2:7–9, 15–18）</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div style="font-size: 9pt; font-weight: 700; color: var(--amber); margin: 8px 0 4px;">↳ 依你現在的處境選讀（第二幕 02–15）：撒但破壞後，神在各樣傷口裡的愛</div>
+      <div class="love-branches">
+        <div class="sub-set-card">
+          <h4>情境 A｜躲藏、破敗不配時（接納恢復）</h4>
+          <ul>
+            <li>02 遮蓋羞恥：親手為你做衣服（創 3:8–21）</li>
+            <li>03 父親的愛：不問對錯先抱住你（路 15:11–32）</li>
+            <li>04 因約抬舉：尋找像死狗的人（撒下 9:1–13）</li>
+            <li>05 溫柔恢復：先為你生火烤魚（約 21:1–19）</li>
+          </ul>
+        </div>
+        <div class="sub-set-card">
+          <h4>情境 B｜疲憊、受苦、被遺忘時（看見共情）</h4>
+          <ul>
+            <li>06 邊緣弱勢：聽見曠野哭聲（創 16:1–16）</li>
+            <li>07 母親的愛：刻在手掌上（賽 49:8–23）</li>
+            <li>08 耐心照顧：先讓你吃飽睡好（王上 19:1–18）</li>
+            <li>09 顧及尊嚴：暗中多留給你（得 2:1–18）</li>
+            <li>10 共情同苦：先陪你一起哭（約 11:1–44）</li>
+          </ul>
+        </div>
+        <div class="sub-set-card">
+          <h4>情境 C｜覺得神冷漠、曾離開時（炙熱執著）</h4>
+          <ul>
+            <li>11 嫉妒的愛：把你當唯一（出 34:1–17）</li>
+            <li>12 夫妻戀慕：毫不掩飾熱烈（歌 2:8–17）</li>
+            <li>13 鬧脾氣的愛：氣完還是心軟（何 11:1–9）</li>
+            <li>14 急切盼回轉：盼你活下來（結 18:21–32）</li>
+            <li>15 重價贖回：背叛後仍癡情（何 2:14–3:5）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tree-group" style="margin-top: 8px;">
+        <ul class="outline-items" style="font-size: 9pt; line-height: 1.66;">
+          <li><span class="core-badge">★ 實現</span><strong>第三幕｜耶穌實現「同在的愛」：永遠愛你、幫助你不分離</strong>
+            <ul class="tree-sublist">
+              <li>16 搬來你家隔壁的愛：道成肉身，支搭帳棚在你中間（約 1:1–18）</li>
+              <li>17 住進你裡面的愛：連面對面還不夠近，要與你合一（約 14:15–27）</li>
+              <li>18 知己朋友的愛：不當你是員工，把心裡秘密都告訴你（約 15:9–17）</li>
+              <li>19 共享家業的愛：不留一手，與基督同作後嗣（羅 8:14–39）</li>
+              <li>20 終極同住的愛：親自為你預備新家，親手擦乾你的眼淚（啟 21:1–7）</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div style="background: #fff6db; border: 1px solid #e5c780; border-left: 4px solid #d49b27; border-radius: 0 8px 8px 0; padding: 7px 11px; margin-top: 8px; font-size: 8.8pt; color: #5b4616;">
+        <strong>💛 通往下一階段的橋梁：</strong>被 <em>Agape</em> 深愛 → 愛神 → <strong>「心」向著神</strong>（心對了，才能全心領受《基督》）➔
+      </div>
     </div>
   </div>
 
@@ -781,79 +1081,117 @@
     <div class="outline-card">
       <div class="outline-head">
         <a href="02_基督_神運行的原理.html">第二階段：基督 — 神運行的原理（13 課，不可跳過）</a>
-        <span class="outline-tag">主動認識 · 核心引擎</span>
+        <span class="outline-tag">核心引擎 · 同樣無條件</span>
       </div>
-      <ul class="outline-items" style="font-size: 9.2pt; line-height: 1.72;">
-        <li><strong>總綱序言</strong>：敬虔的奧秘（神在肉身顯現，提前 3:16）× 神的兒子顯現除滅魔鬼的作為（約一 3:8）</li>
-        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--terracotta);">
-          <strong>第一幕｜問題與解決：耶穌為何而來，祂解決了什麼</strong>
-        </li>
-        <li>01 耶穌來的目的、如何來、如何成就（約 1:1–34）</li>
-        <li>02 二元世界：不是基督，就是魔鬼（創 3:1–24）</li>
-        <li>03 罪與死透過靈、魂、體破壞人——耶穌除去了罪，也除去了死（羅 5:1–21）</li>
-        <li>04 十架解決過去，復活帶出今天的新生命！（弗 1:15–2:10）</li>
-        <li>05 眼見為憑：耶穌與使徒的實際作為，含人生四方面實證參考（徒 3:1–26）</li>
-        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--terracotta);">
-          <strong>第二幕｜運行的結構：神如何在人裡面動工</strong>
-        </li>
-        <li>06 神如何與人同在？靈、魂、體與受洗的變化——受洗點活靈，神住在裡面（羅 6:1–14）</li>
-        <li>07 生命的切換：從「罪與死」切換進「義與生命」（羅 6:15–7:6）</li>
-        <li>08 神說話（耶穌），聖靈運行實現：創世與禱告的同一法則（約 14:15–31）</li>
-        <li>09 生命的位置交換與完全合一：與耶穌、與父合而為一（約 17:1–26）</li>
-        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--terracotta);">
-          <strong>第三幕｜啟動與活出：從知道變成經歷</strong>
-        </li>
-        <li>10 從靈流進魂與體：拒絕魔鬼謊言，更新你的「魂」（羅 8:1–27）</li>
-        <li>11 主動被聖靈充滿：讓聖靈自由運行（徒 4:1–35）</li>
-        <li>12 超自然的鑰匙：只要相信真理，聖靈就運行神自己（羅 10:1–21）</li>
-        <li>13 活出耶穌的生命：神在肉身顯現（敬虔的奧秘）（提前 3:1–16）</li>
-      </ul>
+      <p style="margin: 0 0 6px; font-size: 8.9pt; color: var(--muted);">
+        <strong>總綱序言：</strong>敬虔的奧秘（神在肉身顯現，提前 3:16）× 神的兒子顯現除滅魔鬼的作為（約一 3:8）
+      </p>
+
+      <div class="tree-group">
+        <div class="tree-group-title">第一層｜問題與解決（Why：耶穌為何而來，祂解決了什麼）</div>
+        <ul class="outline-items" style="font-size: 9pt; line-height: 1.65;">
+          <li><span class="core-badge">★ 核心</span><strong>01 耶穌來的目的、如何來、如何成就</strong>（約 1:1–34）
+            <ul class="tree-sublist">
+              <li><span class="ext-badge">↳ 展開</span>02 二元世界：不是基督，就是魔鬼（創 3:1–24）</li>
+              <li><span class="ext-badge">↳ 展開</span>03 罪與死透過靈、魂、體破壞人——耶穌除去了罪，也除去了死（羅 5:1–21）</li>
+            </ul>
+          </li>
+          <li><span class="core-badge">★ 核心</span><strong>04 十架解決過去，復活帶出今天的新生命！</strong>（弗 1:15–2:10）
+            <ul class="tree-sublist">
+              <li><span class="ext-badge">↳ 展開</span>05 眼見為憑：耶穌與使徒的實際作為，含人生四方面實證參考（徒 3:1–26）</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tree-group">
+        <div class="tree-group-title">第二層｜運行的結構（How：神如何在人裡面動工）</div>
+        <ul class="outline-items" style="font-size: 9pt; line-height: 1.65;">
+          <li><span class="core-badge">★ 核心</span><strong>06 神如何與人同在？靈、魂、體與受洗的變化——受洗點活靈，心是魂的錨</strong>（羅 6:1–14）
+            <ul class="tree-sublist">
+              <li><span class="ext-badge">↳ 展開</span>07 生命的切換：從「罪與死」切換進「義與生命」（羅 6:15–7:6）</li>
+              <li><span class="ext-badge">↳ 展開</span>08 神說話（耶穌），聖靈運行實現：創世與禱告的同一法則（約 14:15–31）</li>
+            </ul>
+          </li>
+          <li><span class="core-badge">★ 核心</span><strong>09 生命的位置交換與完全合一：與耶穌、與父合而為一</strong>（約 17:1–26）</li>
+        </ul>
+      </div>
+
+      <div class="tree-group" style="margin-bottom: 0;">
+        <div class="tree-group-title">第三層｜啟動與活出（Live：從知道變成經歷）</div>
+        <ul class="outline-items" style="font-size: 9pt; line-height: 1.65;">
+          <li><span class="ext-badge">↳ 預備</span>10 從靈流進魂與體：拒絕魔鬼謊言，更新你的「魂」（羅 8:1–27）</li>
+          <li><span class="ext-badge">↳ 預備</span>11 主動被聖靈充滿：讓聖靈自由運行（徒 4:1–35）</li>
+          <li><span class="core-badge">★ 核心</span><strong>12 超自然的鑰匙：只要相信真理，聖靈就運行神自己</strong>（羅 10:1–21）</li>
+          <li><span class="core-badge">★ 核心</span><strong>13 活出耶穌的生命：神在肉身顯現（敬虔的奧秘）</strong>（提前 3:1–16）</li>
+        </ul>
+      </div>
     </div>
 
     <div class="outline-card" style="margin-bottom: 0;">
       <div class="outline-head">
         <a href="03_果子_超自然翻轉人生.html">第三階段：果子 — 站在神的話上的領受手冊（四大領域 × 24 課）</a>
-        <span class="outline-tag">被動自然結出 · 自由選讀</span>
+        <span class="outline-tag">延伸果實 · 被動自然結出</span>
       </div>
-      <ul class="outline-items" style="font-size: 9.1pt; line-height: 1.7;">
-        <li><strong>核心定位</strong>：只有果子是被動的（不靠好行為，只要信靠耶穌自然成就）；十字架解決過去，<strong>復活啟動今天</strong>（腓 3:10）</li>
-        <li><strong>三大依據</strong>：一、身份與權柄（神的兒女）｜二、神的旨意（除滅魔鬼作為）｜三、神的名（奉耶穌的名與神聖名）</li>
-        <li><strong>領受前的準備</strong>：怎麼默想神的話 × 聽見神的聲音（神怎麼說話與分辨方式，詩 119:97–105）</li>
-        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--sage);"><strong>01｜關係（5 課，聖經反常識之道
-            × 權柄次序 × 說神的話鼓勵）</strong></li>
-        <li>01 愛的源頭與聖靈的果子：先被神愛，愛才流出來（約一 4:7–21）</li>
-        <li>02 聖經「奇怪的道」：連乖謬的也順服，把公義交託給父（彼前 2:11–25）</li>
-        <li>03 神國的次序與權柄：家庭與職場裡的彼此順服（弗 5:21–6:9）</li>
-        <li>04 說神的話、相信、鼓勵：用造就人的好話帶出生命（弗 4:17–5:2）</li>
-        <li>05 以善勝惡與合一同行：聽憑主怒，活出基督的身體（羅 12:1–21）</li>
-        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--sage);"><strong>02｜健康（5 課，十架根基 →
-            聖靈充滿、靈化醫治）</strong></li>
-        <li>01 醫治的根基：因祂受的鞭傷，你們已經得了醫治（賽 53:1–12）</li>
-        <li>02 看清敵人：疾病是魔鬼的壓制，耶穌來除滅魔鬼作為（路 13:1–17）</li>
-        <li>03 話語的權柄：只要主說一句話，聖靈就運行醫治（太 8:1–17）</li>
-        <li>04 靈化醫治的核心：身體是聖靈的殿，主動被聖靈充滿（羅 8:1–17）</li>
-        <li>05 反覆用神的話：話語作良藥，聖靈運行話語就是神在運行祂自己（箴 4:1–27）</li>
-        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--sage);"><strong>03｜個人情緒（7 課，靈魂體切換
-            × 清明的心 × 聖靈果子）</strong></li>
-        <li>01 靈裡已經擁有：不是向外苦求，而是看見並釋放靈裡已有的（彼後 1:1–15）</li>
-        <li>02 靈魂體的切換：把「魂」轉向靈裡已有的基督（西 3:1–17）</li>
-        <li>03 恢復清明的心：耶穌能叫失控混亂的魂「心裡明白過來」（可 5:1–20）</li>
-        <li>04 奪回心意與謹守的心：攻破腦中控告營壘，領受清明頭腦（林後 10:1–18）</li>
-        <li>05 聖靈的果子：不靠硬撐正面思考，順著聖靈自然長出喜樂和平（加 5:1–26）</li>
-        <li>06 風暴中的衛兵：一無掛慮，超越理解的平安保守心懷意念（腓 4:1–23）</li>
-        <li>07 低谷裡的托住：聖靈親自替我們禱告，無可隔絕的愛（羅 8:18–39）</li>
-        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--sage);"><strong>04｜財富（7
-            課，以財務管家與給予為主軸）</strong></li>
-        <li>01 打破貧窮思維：基督成為貧窮，叫我們因祂成為富足（林後 8:1–15）</li>
-        <li>02 管家的所有權：萬有都是神的，不事奉瑪門也不必憂慮（太 6:19–34）</li>
-        <li>03 管家的忠心與力量：在託付上忠心，神賜得貨財的力量（太 25:14–30）</li>
-        <li>04 財富的目的就是給予：不是只為自己，神使你充足是為了給予（林後 9:1–15）</li>
-        <li>05 福音的合作夥伴：在授受上有份，領受神榮耀豐富的祝福（腓 4:10–23）</li>
-        <li>06 照神的話經歷倍增：依從主的話下網，看見超自然供應（路 5:1–11）</li>
-        <li>07 危機中的出路：帶著僅有的來到神面前，還清債務並有餘（王下 4:1–17）</li>
-        <li style="margin-top: 6px; list-style: none; margin-left: -18px; color: var(--terracotta);">
-          <strong>結語｜一生追求、認識、活出基督（腓立比書 3:7–14）</strong>
-        </li>
+
+      <div class="fruit-base-box">
+        <div><span class="core-badge">★ 共通底座</span><strong>只有果子是被動的</strong>（同樣無條件、只要信靠自然成就）；十字架解決過去，<strong>復活啟動今天</strong>（腓 3:10）</div>
+        <div><span class="core-badge">★ 三大依據</span>身份與權柄（神的兒女）｜神的旨意（除滅魔鬼作為）｜神的名（奉耶穌的名與神聖名）</div>
+        <div><span class="ext-badge">↳ 領受準備</span>怎麼默想神的話 × 聽見神的聲音（神怎麼說話與分辨方式，詩 119:97–105）</div>
+      </div>
+
+      <div class="fruit-grid">
+        <div class="fruit-domain-card">
+          <h4>01｜關係（5 課，反常識之道 × 權柄 × 鼓勵）</h4>
+          <ul>
+            <li><span class="core-badge">★</span>01 愛的源頭與聖靈的果子：先被神愛，愛才流出來（約一 4:7–21）</li>
+            <li>02 聖經「奇怪的道」：連乖謬的也順服，把公義交託給父（彼前 2:11–25）</li>
+            <li>03 神國的次序與權柄：家庭與職場裡的彼此順服（弗 5:21–6:9）</li>
+            <li>04 說神的話、相信、鼓勵：用造就人的好話帶出生命（弗 4:17–5:2）</li>
+            <li>05 以善勝惡與合一同行：聽憑主怒，活出基督的身體（羅 12:1–21）</li>
+          </ul>
+        </div>
+
+        <div class="fruit-domain-card">
+          <h4>02｜健康（5 課，十架根基 → 聖靈充滿、靈化醫治）</h4>
+          <ul>
+            <li><span class="core-badge">★</span>01 醫治的根基：因祂受的鞭傷，你們已經得了醫治（賽 53:1–12）</li>
+            <li>02 看清敵人：疾病是魔鬼的壓制，耶穌來除滅魔鬼作為（路 13:1–17）</li>
+            <li>03 話語的權柄：只要主說一句話，聖靈就運行醫治（太 8:1–17）</li>
+            <li>04 靈化醫治的核心：身體是聖靈的殿，主動被聖靈充滿（羅 8:1–17）</li>
+            <li>05 反覆用神的話：話語作良藥，聖靈運行話語就是神在運行祂自己（箴 4:1–27）</li>
+          </ul>
+        </div>
+
+        <div class="fruit-domain-card">
+          <h4>03｜個人情緒（7 課，靈魂體切換 × 清明的心）</h4>
+          <ul>
+            <li><span class="core-badge">★</span>01 靈裡已經擁有：看見並釋放靈裡已有的（彼後 1:1–15）</li>
+            <li>02 靈魂體的切換：把「魂」轉向靈裡已有的基督（西 3:1–17）</li>
+            <li>03 恢復清明的心：耶穌能叫失控混亂的魂「心裡明白過來」（可 5:1–20）</li>
+            <li>04 奪回心意與謹守的心：攻破控告營壘，領受清明頭腦（林後 10:1–18）</li>
+            <li>05 聖靈的果子：順著聖靈自然長出喜樂和平（加 5:1–26）</li>
+            <li>06 風暴中的衛兵：超越理解的平安保守心懷意念（腓 4:1–23）</li>
+            <li>07 低谷裡的托住：聖靈親自替我們禱告，無可隔絕的愛（羅 8:18–39）</li>
+          </ul>
+        </div>
+
+        <div class="fruit-domain-card">
+          <h4>04｜財富（7 課，財務管家與給予為主軸）</h4>
+          <ul>
+            <li><span class="core-badge">★</span>01 打破貧窮思維：基督成為貧窮，叫我們因祂成為富足（林後 8:1–15）</li>
+            <li>02 管家的所有權：萬有都是神的，不事奉瑪門也不必憂慮（太 6:19–34）</li>
+            <li>03 管家的忠心與力量：在託付上忠心，神賜得貨財的力量（太 25:14–30）</li>
+            <li>04 財富的目的就是給予：神使你充足是為了給予（林後 9:1–15）</li>
+            <li>05 福音的合作夥伴：在授受上有份，領受神榮耀豐富的祝福（腓 4:10–23）</li>
+            <li>06 照神的話經歷倍增：依從主的話下網，看見超自然供應（路 5:1–11）</li>
+            <li>07 危機中的出路：帶著僅有的來到神面前，還清債務並有餘（王下 4:1–17）</li>
+          </ul>
+        </div>
+      </div>
+
+      <ul class="outline-items" style="font-size: 8.9pt; line-height: 1.65;">
+        <li style="list-style: none; margin-left: -18px; color: var(--terracotta);"><strong>★ 結語｜一生追求、認識、活出基督（腓立比書 3:7–14）</strong></li>
         <li>還沒看見翻轉前，憑信心不憑眼見持守（林後 5:1–10；加 6:1–10）</li>
         <li>解決人生問題只是起點，以認識基督為至寶、一生與祂同行（腓 3:7–14）</li>
       </ul>
@@ -898,15 +1236,16 @@
           firstSheet.querySelector('.top-bar'),
           firstSheet.querySelector('.doc-title'),
           firstSheet.querySelector('.doc-sub'),
+          firstSheet.querySelector('.christ-start'),
           firstSheet.querySelector('.gospel-promise'),
           firstSheet.querySelector('.truth-banner')
-        ], '給你的好消息與核心真理');
+        ], '認識起點與給你的好消息');
         addSlide(slides, sel, deck, [
           firstSheet.querySelector('.top-bar'),
-          firstSheet.querySelector('.know-box'),
           h2s[0],
-          firstSheet.querySelector('.vision-quote')
-        ], '認識耶穌與核心異象');
+          firstSheet.querySelector('.vision-quote'),
+          firstSheet.querySelector('.belief-grid')
+        ], '核心異象與帶路信念');
         const loveNote = firstSheet.querySelector('.diagram')?.nextElementSibling;
         addSlide(slides, sel, deck, [
           firstSheet.querySelector('.top-bar'),
@@ -917,6 +1256,10 @@
           firstSheet.querySelector('.rhythm-list')?.previousElementSibling,
           firstSheet.querySelector('.rhythm-list')
         ], '三階段架構與陪讀節奏');
+      }
+      const archCard = document.querySelector('.arch-map-card');
+      if (archCard) {
+        addSlide(slides, sel, deck, [archCard], '立體架構關聯圖');
       }
       document.querySelectorAll('.outline-card').forEach((card, i) => {
         const title = card.querySelector('.outline-head a')?.textContent?.trim() || `大綱 ${i + 1}`;

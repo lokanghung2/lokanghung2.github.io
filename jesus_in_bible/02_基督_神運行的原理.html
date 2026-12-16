@@ -228,6 +228,54 @@
       border-bottom: 2px dashed var(--line);
     }
 
+    .christ-tier-map {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #dfc8b6;
+    }
+
+    .tier-box {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #e7d8cb;
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 8.3pt;
+      line-height: 1.5;
+    }
+
+    .tier-box strong {
+      display: block;
+      color: var(--terracotta);
+      font-size: 8.6pt;
+      margin-bottom: 2px;
+    }
+
+    .ppt-loc-trail {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      font-size: 7.8pt;
+      color: var(--muted);
+    }
+
+    .ppt-loc-step {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #f5f2ed;
+      border: 1px solid #e3dcd2;
+    }
+
+    .ppt-loc-step.active {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
     .stage-pill {
       display: inline-block;
       background: var(--terracotta-soft);
@@ -491,6 +539,10 @@
       h1.lesson-title {
         font-size: 20px;
       }
+
+      .christ-tier-map {
+        grid-template-columns: 1fr;
+      }
     }
 
     @page {
@@ -538,7 +590,7 @@
   <!-- 序言 + 01 -->
   <div class="sheet">
     <div class="top-bar">
-      <span class="stage-pill">第二階段：基督 · 總綱與第 01 課</span>
+      <span class="stage-pill">第二階段：基督 · 第一層（為何來）· ★ 核心 01</span>
       <span class="check-done">☐ 13 課照順序走，一課不跳過</span>
     </div>
 
@@ -555,6 +607,20 @@
       <p style="margin:6px 0 0; font-size:9pt; color:var(--terracotta);">💛 <strong>橋梁提醒（先問「心」）：</strong>這一切跟
         <em>Agape</em> 一樣是無條件的，只要相信就運行。無論面對任何難題（甚至疾病絕症），先問自己：「我的心現在是否向著神？」如果領受不到，或又想靠表現換取，請先回到<a href="01_愛_認識神的愛.html"
           style="color:var(--terracotta); font-weight:700;">第一階段《愛》</a>——先被神愛才能愛神；愛神的人，心就對了，就能全心領受基督。</p>
+      <div class="christ-tier-map">
+        <div class="tier-box">
+          <strong>第一層｜問題與解決 (01–05)</strong>
+          ★ 核心：01 目的 · 04 十架復活<br />↳ 展開：02 二元 · 03 靈魂體 · 05 實證
+        </div>
+        <div class="tier-box">
+          <strong>第二層｜運行結構 (06–09)</strong>
+          ★ 核心：06 受洗點活 · 09 完全合一<br />↳ 展開：07 切換 · 08 說話運行
+        </div>
+        <div class="tier-box">
+          <strong>第三層｜啟動與活出 (10–13)</strong>
+          ↳ 預備：10 更新魂 · 11 聖靈充滿<br />★ 核心：12 相信運行 · 13 肉身顯現
+        </div>
+      </div>
     </div>
 
     <h1 class="lesson-title">01｜耶穌來的目的、如何來、如何成就</h1>
@@ -618,7 +684,7 @@
   <!-- 02 -->
   <div class="sheet page-break">
     <div class="top-bar">
-      <span class="stage-pill">第二階段：基督 · 第 02 課</span>
+      <span class="stage-pill">第二階段：基督 · 第一層（為何來）· ↳ 展開 02</span>
       <span class="check-done">☐ 今天一起讀完了</span>
     </div>
 
@@ -679,7 +745,7 @@
   <!-- 03 -->
   <div class="sheet page-break">
     <div class="top-bar">
-      <span class="stage-pill">第二階段：基督 · 第 03 課</span>
+      <span class="stage-pill">第二階段：基督 · 第一層（為何來）· ↳ 展開 03</span>
       <span class="check-done">☐ 今天一起讀完了</span>
     </div>
 
@@ -759,7 +825,7 @@
   <!-- 04 -->
   <div class="sheet page-break">
     <div class="top-bar">
-      <span class="stage-pill">第二階段：基督 · 第 04 課</span>
+      <span class="stage-pill">第二階段：基督 · 第一層（為何來）· ★ 核心 04</span>
       <span class="check-done">☐ 今天一起讀完了</span>
     </div>
 
@@ -817,7 +883,7 @@
   <!-- 05 -->
   <div class="sheet page-break">
     <div class="top-bar">
-      <span class="stage-pill">第二階段：基督 · 第 05 課</span>
+      <span class="stage-pill">第二階段：基督 · 第一層（為何來）· ↳ 展開 05</span>
       <span class="check-done">☐ 今天一起讀完了</span>
     </div>
 
@@ -867,7 +933,7 @@
   <!-- 06 -->
   <div class="sheet page-break">
     <div class="top-bar">
-      <span class="stage-pill">第二階段：基督 · 第 06 課</span>
+      <span class="stage-pill">第二階段：基督 · 第二層（運行結構）· ★ 核心 06</span>
       <span class="check-done">☐ 今天一起讀完了</span>
     </div>
 
@@ -875,7 +941,7 @@
 
     <div class="chat-bubble">
       <span class="chat-label">💬 先聊聊</span>
-      我們常聽說「受洗」，很多人以為那只是加入教會的儀式。其實聖經說受洗是生命結構的真實大手術——不只是舊人與基督同死，更是<strong>與基督一同復活</strong>，你的「靈、魂、體」就在這一刻重新接通復活的生命！
+      我們常聽說「受洗」，很多人以為那只是加入教會的儀式。其實聖經說受洗是生命結構的真實大手術——不只是舊人與基督同死，更是<strong>與基督一同復活</strong>，你的「靈、魂、體」就在這一刻重新接通復活的生命！而且<strong>魂的深處就是「心」，那是魂的錨</strong>——只要這顆心向著神、緊貼著靈，表面情緒就算晃動，整個魂也不會漂走。
     </div>
 
     <div class="bible-box">
@@ -893,6 +959,7 @@
       <circle cx="125" cy="87" r="9" fill="#b55a38" />
       <text x="125" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4a6b56">靈</text>
       <text x="125" y="47" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a17426">魂</text>
+      <text x="125" y="65" text-anchor="middle" font-size="8.2" font-weight="700" fill="#9c6a10">⚓ 深處＝心</text>
       <text x="125" y="21" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6c645b">體</text>
       <line x1="153" y1="87" x2="245" y2="34" stroke="#4a6b56" stroke-width="1.5" stroke-dasharray="4 3" />
       <line x1="178" y1="87" x2="245" y2="87" stroke="#a17426" stroke-width="1.5" stroke-dasharray="4 3" />
@@ -901,8 +968,8 @@
       <text x="264" y="31" font-size="11.5" font-weight="700" fill="#4a6b56">① 靈（總電源）：受洗被點活，神住在這裡</text>
       <text x="264" y="47" font-size="10" fill="#5b665e">基督與聖靈直接住在靈裡，成為生命的源頭</text>
       <rect x="250" y="66" width="338" height="42" rx="8" fill="#fdf8eb" stroke="#eadcc0" />
-      <text x="264" y="84" font-size="11.5" font-weight="700" fill="#a17426">② 魂（心思・情感・意志）：對齊真理的通道</text>
-      <text x="264" y="100" font-size="10" fill="#6b5e42">拒絕魔鬼謊言，把想法對準神的話，水流就暢通</text>
+      <text x="264" y="84" font-size="11.5" font-weight="700" fill="#a17426">② 魂（心思・情緒・意志）｜深處＝「心」（魂的錨）</text>
+      <text x="264" y="100" font-size="9.7" fill="#6b5e42">表面情緒會晃，但「心」這個錨向著神貼緊靈，魂就穩了</text>
       <rect x="250" y="119" width="338" height="42" rx="8" fill="#faf8f5" stroke="#ddd5cb" />
       <text x="264" y="137" font-size="11.5" font-weight="700" fill="#2b2723">③ 體（肉身與日常行動）：活出敬虔的奧秘</text>
       <text x="264" y="153" font-size="10" fill="#6c645b">生命從靈流進魂與體，在身體與生活中顯出神自己</text>
@@ -911,7 +978,7 @@
     <div class="talk-title">🔍 我們在剛剛的經文裡看到了什麼？</div>
     <ol class="talk-list">
       <li>把人想像成房子：「靈」是總電源，「魂」是想法情緒，「體」是外牆行動。第 4 節說藉著洗禮與基督同死、同復活，這對你的「靈」代表什麼？</li>
-      <li>第 11 節說「向罪也當看自己是死的；向神在基督耶穌裡，卻當看自己是活的」——你現在怎麼看自己裡面這個「被點活的靈」？</li>
+      <li>第 11 節說「向罪也當看自己是死的；向神在基督耶穌裡，卻當看自己是活的」——當魂表面的情緒在晃動時，你願意讓魂深處的「心」（魂的錨）貼緊裡面這位活的基督嗎？</li>
     </ol>
 
     <div class="pray-box">
@@ -936,7 +1003,7 @@
   <!-- 07 -->
   <div class="sheet page-break">
     <div class="top-bar">
-      <span class="stage-pill">第二階段：基督 · 第 07 課</span>
+      <span class="stage-pill">第二階段：基督 · 第二層（運行結構）· ↳ 展開 07</span>
       <span class="check-done">☐ 今天一起讀完了</span>
     </div>
 
@@ -1002,7 +1069,7 @@
   <!-- 08 -->
   <div class="sheet page-break">
     <div class="top-bar">
-      <span class="stage-pill">第二階段：基督 · 第 08 課</span>
+      <span class="stage-pill">第二階段：基督 · 第二層（運行結構）· ↳ 展開 08</span>
       <span class="check-done">☐ 今天一起讀完了</span>
     </div>
 
@@ -1067,7 +1134,7 @@
   <!-- 09 -->
   <div class="sheet page-break">
     <div class="top-bar">
-      <span class="stage-pill">第二階段：基督 · 第 09 課</span>
+      <span class="stage-pill">第二階段：基督 · 第二層（運行結構）· ★ 核心 09</span>
       <span class="check-done">☐ 今天一起讀完了</span>
     </div>
 
@@ -1127,7 +1194,7 @@
   <!-- 10 -->
   <div class="sheet page-break">
     <div class="top-bar">
-      <span class="stage-pill">第二階段：基督 · 第 10 課</span>
+      <span class="stage-pill">第二階段：基督 · 第三層（啟動活出）· ↳ 預備 10</span>
       <span class="check-done">☐ 今天一起讀完了</span>
     </div>
 
@@ -1135,7 +1202,7 @@
 
     <div class="chat-bubble">
       <span class="chat-label">💬 先聊聊</span>
-      既然基督已經住在靈裡、魔鬼也已經敗了，為什麼生活有時候還是卡在焦慮、自卑或老習慣裡？因為魔鬼最愛在我們的「魂（想法、情緒）」裡放謊言，把靈裡的生命水流堵住！
+      既然基督已經住在靈裡、魔鬼也已經敗了，為什麼生活有時候還是卡在焦慮、自卑或老習慣裡？因為魔鬼最愛在我們的「魂（想法、情緒）」裡放謊言，把靈裡的生命水流堵住！但記得第 06 課說的：<strong>魂的深處就是「心」，那是魂的錨</strong>——只要你的心依然向著神、定錨在靈裡的基督，風浪再大，魂也不會被沖走。
     </div>
 
     <div class="bible-box">
@@ -1153,9 +1220,9 @@
       <path d="M180 47 L225 47" stroke="#4a6b56" stroke-width="2.5" />
       <polygon points="225,42 235,47 225,52" fill="#4a6b56" />
       <rect x="240" y="12" width="155" height="70" rx="10" fill="#fdf8eb" stroke="#eadcc0" />
-      <text x="317" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#a17426">魂（心思濾網）</text>
-      <text x="317" y="55" text-anchor="middle" font-size="9" fill="#6b5e42">✕ 拒絕魔鬼謊言</text>
-      <text x="317" y="70" text-anchor="middle" font-size="9" fill="#4a6b56">✓ 對齊神的話語</text>
+      <text x="317" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#a17426">魂（深處＝心⚓）</text>
+      <text x="317" y="51" text-anchor="middle" font-size="9" fill="#6b5e42">✕ 拒絕魔鬼謊言</text>
+      <text x="317" y="67" text-anchor="middle" font-size="9" fill="#4a6b56">✓ 心定錨於神的話</text>
       <path d="M400 47 L445 47" stroke="#b55a38" stroke-width="2.5" />
       <polygon points="445,42 455,47 445,52" fill="#b55a38" />
       <rect x="460" y="12" width="125" height="70" rx="10" fill="#fcf4ef" stroke="#e6d5cb" />
@@ -1192,7 +1259,7 @@
   <!-- 11 -->
   <div class="sheet page-break">
     <div class="top-bar">
-      <span class="stage-pill">第二階段：基督 · 第 11 課</span>
+      <span class="stage-pill">第二階段：基督 · 第三層（啟動活出）· ↳ 預備 11</span>
       <span class="check-done">☐ 今天一起讀完了</span>
     </div>
 
@@ -1256,7 +1323,7 @@
   <!-- 12 -->
   <div class="sheet page-break">
     <div class="top-bar">
-      <span class="stage-pill">第二階段：基督 · 第 12 課</span>
+      <span class="stage-pill">第二階段：基督 · 第三層（啟動活出）· ★ 核心 12</span>
       <span class="check-done">☐ 今天一起讀完了</span>
     </div>
 
@@ -1319,7 +1386,7 @@
   <!-- 13 -->
   <div class="sheet page-break">
     <div class="top-bar">
-      <span class="stage-pill">第二階段：基督 · 第 13 課（壓軸活出）</span>
+      <span class="stage-pill">第二階段：基督 · 第三層（啟動活出）· ★ 核心 13（壓軸活出）</span>
       <span class="check-done">☐ 今天一起讀完了</span>
     </div>
 
@@ -1405,16 +1472,27 @@
       opt.textContent = `${idx + 1}. ${label}`;
       sel.appendChild(opt);
     }
+    function makeChristLocBar(pillText, tierIdx) {
+      const bar = document.createElement('div');
+      bar.className = 'top-bar';
+      const steps = ['一·為何來', '二·運行結構', '三·啟動活出'];
+      const trailHtml = steps.map((st, i) => {
+        const cls = i === tierIdx ? 'ppt-loc-step active' : 'ppt-loc-step';
+        return `<span class="${cls}">${st}</span>`;
+      }).join('<span>→</span>');
+      bar.innerHTML = `<span class="stage-pill">${pillText}</span><div class="ppt-loc-trail">${trailHtml}</div>`;
+      return bar;
+    }
     function buildPpt() {
       if (pptBuilt) return;
       const deck = document.getElementById('pptDeck');
       const sel = document.getElementById('pptSelect');
       const slides = [];
-      document.querySelectorAll('.sheet').forEach(sheet => {
+      document.querySelectorAll('.sheet').forEach((sheet, idx) => {
         const mystery = sheet.querySelector('.mystery-card');
         if (mystery) {
           addSlide(slides, sel, deck, [
-            sheet.querySelector('.top-bar'),
+            makeChristLocBar('第二階段：基督 · 立體總綱（三層因果階梯）', -1),
             sheet.querySelector('.doc-title'),
             sheet.querySelector('.doc-sub'),
             mystery
@@ -1422,21 +1500,23 @@
         }
         const titleEl = sheet.querySelector('h1.lesson-title');
         const shortTitle = titleEl ? titleEl.textContent.trim().slice(0, 16) : '單元';
-        const topBar = sheet.querySelector('.top-bar');
+        const pillText = sheet.querySelector('.top-bar .stage-pill')?.textContent?.trim() || '第二階段：基督';
+        const lessonNum = idx + 1;
+        const tierIdx = lessonNum <= 5 ? 0 : (lessonNum <= 9 ? 1 : 2);
         addSlide(slides, sel, deck, [
-          topBar,
+          makeChristLocBar(pillText, tierIdx),
           titleEl,
           sheet.querySelector('.chat-bubble'),
           sheet.querySelector('.bible-box')
         ], `${shortTitle} (1/3 聖經)`);
         addSlide(slides, sel, deck, [
-          topBar,
+          makeChristLocBar(pillText, tierIdx),
           sheet.querySelector('svg'),
           sheet.querySelector('.talk-title'),
           sheet.querySelector('.talk-list')
         ], `${shortTitle} (2/3 討論)`);
         addSlide(slides, sel, deck, [
-          topBar,
+          makeChristLocBar(pillText, tierIdx),
           sheet.querySelector('.pray-box'),
           sheet.querySelector('.note-box'),
           sheet.querySelector('.extra-ref')

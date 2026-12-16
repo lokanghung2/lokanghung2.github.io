@@ -242,11 +242,40 @@
     /* 圖二：聖經主線圖 */
     .diagram {
       display: grid;
-      grid-template-columns: 1fr auto 1.15fr auto 1fr;
+      grid-template-columns: 1fr auto 1.25fr auto 1fr auto 0.9fr;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       margin: 8px 0 14px;
       text-align: center;
+    }
+
+    .ppt-loc-trail {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      font-size: 7.8pt;
+      color: var(--muted);
+    }
+
+    .ppt-loc-step {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #f5f2ed;
+      border: 1px solid #e3dcd2;
+    }
+
+    .ppt-loc-step.active {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .ppt-loc-step.heart.active {
+      background: #fff6db;
+      border-color: #d49b27;
+      color: #9c6a10;
     }
 
     .diag-node {
@@ -264,6 +293,15 @@
     .diag-node.end {
       background: var(--sage-soft);
       border-color: #c5d9cb;
+    }
+
+    .diag-node.heart {
+      background: #fff6db;
+      border-color: #e5c780;
+    }
+
+    .diag-node.heart strong {
+      color: #9c6a10;
     }
 
     .diag-node strong {
@@ -330,12 +368,58 @@
       break-after: avoid;
     }
 
+    .role-pill {
+      display: inline-block;
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 7.6pt;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+
+    .role-pill.core {
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      border: 1px solid #e7c8ba;
+    }
+
+    .role-pill.ext {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid #e7d6ae;
+    }
+
     .act-desc {
       font-size: 9.2pt;
       color: var(--muted);
       margin: 0 0 10px;
       page-break-after: avoid;
       break-after: avoid;
+    }
+
+    .role-pill {
+      display: inline-block;
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 7.6pt;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+
+    .role-pill.core {
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      border: 1px solid #e7c8ba;
+    }
+
+    .role-pill.ext {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid #e7d6ae;
     }
 
     h3.sub-cat {
@@ -348,6 +432,29 @@
       margin: 10px 0 8px;
       page-break-after: avoid;
       break-after: avoid;
+    }
+
+    .role-pill {
+      display: inline-block;
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 7.6pt;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+
+    .role-pill.core {
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      border: 1px solid #e7c8ba;
+    }
+
+    .role-pill.ext {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid #e7d6ae;
     }
 
     .unit {
@@ -601,18 +708,23 @@
 
     <div class="diagram">
       <div class="diag-node">
-        <strong>第一幕 · 起初的愛</strong>
+        <strong>★ 核心起點 · 第一幕</strong>
         <span>神起初就極度想同在<br />同享一切美好（01）</span>
       </div>
       <div class="diag-arrow">→</div>
       <div class="diag-node mid">
-        <strong>第二幕 · 中間的挽回</strong>
-        <span>撒但破壞分離之後<br />神用盡各種愛找回你（02–15）</span>
+        <strong>↳ 依處境選讀 · 第二幕</strong>
+        <span>撒但破壞分離之後<br />情境 A 躲藏 · B 遺忘 · C 冷漠（02–15）</span>
       </div>
       <div class="diag-arrow">→</div>
       <div class="diag-node end">
-        <strong>第三幕 · 耶穌實現</strong>
+        <strong>★ 核心實現 · 第三幕</strong>
         <span>徹底打敗隔絕<br />永遠同在不分離（16–20）</span>
+      </div>
+      <div class="diag-arrow">→</div>
+      <div class="diag-node heart">
+        <strong>💛 橋梁 · 心</strong>
+        <span>被愛 → 愛神<br />心向著神</span>
       </div>
     </div>
 
@@ -633,11 +745,10 @@
       </p>
     </div>
 
-    <div
+    <div class="mood-nav"
       style="background: var(--terracotta-soft); border: 1px solid #ead5ca; border-radius: 10px; padding: 9px 13px; margin: 0 0 14px; font-size: 9pt; line-height: 1.65;">
-      <strong>🧭 不知道從哪一篇開始？按你現在的心境直接翻開：</strong><br />
-      覺得羞恥破敗、覺得自己不配 → <strong>02、03、04、05</strong> ｜ 覺得孤單被遺忘、委屈撐不住 → <strong>06、07、08、09、10</strong> ｜ 心裡空虛、沒人真正在乎 →
-      <strong>11、12、15</strong> ｜ 走進死蔭幽谷、急需盼望同在 → <strong>14、17、20</strong>
+      <strong>🧭 快速定位：核心同在必讀 ＋ 依此刻傷口對號選讀</strong><br />
+      <strong>★ 核心同在</strong>（起初到永遠）：01、16～20 ｜ <strong>↳ 情境 A</strong>（躲藏、破敗不配）：02～05 ｜ <strong>↳ 情境 B</strong>（疲憊、受苦、被遺忘）：06～10 ｜ <strong>↳ 情境 C</strong>（覺得神冷漠、曾離開）：11～15
     </div>
 
     <h2 class="act-title">第一幕｜起初的愛：神一開始就想和人同在</h2>
@@ -645,7 +756,7 @@
 
     <article class="unit">
       <div class="unit-head">
-        <h3 class="unit-title">☐ 01｜最大之愛（起點）：照祂形象造你，只為與你同在、同享美好</h3>
+        <h3 class="unit-title"><span class="role-pill core">★ 核心同在</span>☐ 01｜最大之愛（起點）：照祂形象造你，只為與你同在、同享美好</h3>
         <span class="unit-ref">📖 創世記 1:26–31 ＋ 2:7–9, 15–18</span>
       </div>
       <div class="scene-row">
@@ -682,7 +793,7 @@
 
     <article class="unit">
       <div class="unit-head">
-        <h3 class="unit-title">☐ 02｜遮蓋羞恥、收拾爛攤子的愛：親手為你做衣服</h3>
+        <h3 class="unit-title"><span class="role-pill ext">↳ 情境 A</span>☐ 02｜遮蓋羞恥、收拾爛攤子的愛：親手為你做衣服</h3>
         <span class="unit-ref">📖 創世記 3:8–21</span>
       </div>
       <div class="scene-row">
@@ -707,7 +818,7 @@
 
     <article class="unit pair-break">
       <div class="unit-head">
-        <h3 class="unit-title">☐ 03｜父親的愛：不問對錯，先跑過來抱住你</h3>
+        <h3 class="unit-title"><span class="role-pill ext">↳ 情境 A</span>☐ 03｜父親的愛：不問對錯，先跑過來抱住你</h3>
         <span class="unit-ref">📖 路加福音 15:11–32</span>
       </div>
       <div class="scene-row">
@@ -738,7 +849,7 @@
 
     <article class="unit">
       <div class="unit-head">
-        <h3 class="unit-title">☐ 04｜不看破敗、因約定而抬舉的愛：尋找「像死狗一樣」的人</h3>
+        <h3 class="unit-title"><span class="role-pill ext">↳ 情境 A</span>☐ 04｜不看破敗、因約定而抬舉的愛：尋找「像死狗一樣」的人</h3>
         <span class="unit-ref">📖 撒母耳記下 9:1–13</span>
       </div>
       <div class="scene-row">
@@ -766,7 +877,7 @@
 
     <article class="unit pair-break">
       <div class="unit-head">
-        <h3 class="unit-title">☐ 05｜沒有秋後算帳、先為你生火烤魚的愛：失敗後的溫柔恢復</h3>
+        <h3 class="unit-title"><span class="role-pill ext">↳ 情境 A</span>☐ 05｜沒有秋後算帳、先為你生火烤魚的愛：失敗後的溫柔恢復</h3>
         <span class="unit-ref">📖 約翰福音 21:1–19</span>
       </div>
       <div class="scene-row">
@@ -797,7 +908,7 @@
 
     <article class="unit">
       <div class="unit-head">
-        <h3 class="unit-title">☐ 06｜不遺忘邊緣與弱勢的愛：聽見曠野裡最小的哭聲</h3>
+        <h3 class="unit-title"><span class="role-pill ext">↳ 情境 B</span>☐ 06｜不遺忘邊緣與弱勢的愛：聽見曠野裡最小的哭聲</h3>
         <span class="unit-ref">📖 創世記 16:1–16（可連讀 21:8–21）</span>
       </div>
       <div class="scene-row">
@@ -823,7 +934,7 @@
 
     <article class="unit pair-break">
       <div class="unit-head">
-        <h3 class="unit-title">☐ 07｜母親般不遺忘的愛：把你刻在手掌上</h3>
+        <h3 class="unit-title"><span class="role-pill ext">↳ 情境 B</span>☐ 07｜母親般不遺忘的愛：把你刻在手掌上</h3>
         <span class="unit-ref">📖 以賽亞書 49:8–23</span>
       </div>
       <div class="scene-row">
@@ -849,7 +960,7 @@
 
     <article class="unit">
       <div class="unit-head">
-        <h3 class="unit-title">☐ 08｜有愛而有耐心的愛：不講大道理，先讓你吃飽睡好</h3>
+        <h3 class="unit-title"><span class="role-pill ext">↳ 情境 B</span>☐ 08｜有愛而有耐心的愛：不講大道理，先讓你吃飽睡好</h3>
         <span class="unit-ref">📖 列王紀上 19:1–18</span>
       </div>
       <div class="scene-row">
@@ -876,7 +987,7 @@
 
     <article class="unit pair-break">
       <div class="unit-head">
-        <h3 class="unit-title">☐ 09｜低調守護、顧及尊嚴的愛：暗中多留給你卻不張揚</h3>
+        <h3 class="unit-title"><span class="role-pill ext">↳ 情境 B</span>☐ 09｜低調守護、顧及尊嚴的愛：暗中多留給你卻不張揚</h3>
         <span class="unit-ref">📖 路得記 2:1–18</span>
       </div>
       <div class="scene-row">
@@ -904,7 +1015,7 @@
 
     <article class="unit">
       <div class="unit-head">
-        <h3 class="unit-title">☐ 10｜比你還痛、先陪你一起哭的愛：共情同苦</h3>
+        <h3 class="unit-title"><span class="role-pill ext">↳ 情境 B</span>☐ 10｜比你還痛、先陪你一起哭的愛：共情同苦</h3>
         <span class="unit-ref">📖 約翰福音 11:1–44</span>
       </div>
       <div class="scene-row">
@@ -931,7 +1042,7 @@
 
     <article class="unit pair-break">
       <div class="unit-head">
-        <h3 class="unit-title">☐ 11｜嫉妒的愛：把你當作唯一，容不下你心裡有別人</h3>
+        <h3 class="unit-title"><span class="role-pill ext">↳ 情境 C</span>☐ 11｜嫉妒的愛：把你當作唯一，容不下你心裡有別人</h3>
         <span class="unit-ref">📖 出埃及記 34:1–17</span>
       </div>
       <div class="scene-row">
@@ -955,7 +1066,7 @@
 
     <article class="unit">
       <div class="unit-head">
-        <h3 class="unit-title">☐ 12｜夫妻不害羞、露骨熱烈的愛：毫不掩飾的戀慕</h3>
+        <h3 class="unit-title"><span class="role-pill ext">↳ 情境 C</span>☐ 12｜夫妻不害羞、露骨熱烈的愛：毫不掩飾的戀慕</h3>
         <span class="unit-ref">📖 雅歌 2:8–17</span>
       </div>
       <div class="scene-row">
@@ -983,7 +1094,7 @@
 
     <article class="unit pair-break">
       <div class="unit-head">
-        <h3 class="unit-title">☐ 13｜鬧脾氣的愛：付出卻不被領情，最後還是心軟</h3>
+        <h3 class="unit-title"><span class="role-pill ext">↳ 情境 C</span>☐ 13｜鬧脾氣的愛：付出卻不被領情，最後還是心軟</h3>
         <span class="unit-ref">📖 何西阿書 11:1–9</span>
       </div>
       <div class="scene-row">
@@ -1007,7 +1118,7 @@
 
     <article class="unit">
       <div class="unit-head">
-        <h3 class="unit-title">☐ 14｜憤怒但骨子裡恨不得人回轉的愛：急切盼你活下來</h3>
+        <h3 class="unit-title"><span class="role-pill ext">↳ 情境 C</span>☐ 14｜憤怒但骨子裡恨不得人回轉的愛：急切盼你活下來</h3>
         <span class="unit-ref">📖 以西結書 18:21–32</span>
       </div>
       <div class="scene-row">
@@ -1031,7 +1142,7 @@
 
     <article class="unit">
       <div class="unit-head">
-        <h3 class="unit-title">☐ 15｜背叛後仍重價贖回的愛：超越常理的癡情</h3>
+        <h3 class="unit-title"><span class="role-pill ext">↳ 情境 C</span>☐ 15｜背叛後仍重價贖回的愛：超越常理的癡情</h3>
         <span class="unit-ref">📖 何西阿書 2:14–3:5</span>
       </div>
       <div class="scene-row">
@@ -1063,7 +1174,7 @@
 
     <article class="unit">
       <div class="unit-head">
-        <h3 class="unit-title">☐ 16｜搬來你家隔壁的愛：道成肉身，支搭帳棚在你中間</h3>
+        <h3 class="unit-title"><span class="role-pill core">★ 核心同在</span>☐ 16｜搬來你家隔壁的愛：道成肉身，支搭帳棚在你中間</h3>
         <span class="unit-ref">📖 約翰福音 1:1–18</span>
       </div>
       <div class="scene-row">
@@ -1087,7 +1198,7 @@
 
     <article class="unit pair-break">
       <div class="unit-head">
-        <h3 class="unit-title">☐ 17｜住進你裡面的愛：連面對面還不夠近，要與你合一</h3>
+        <h3 class="unit-title"><span class="role-pill core">★ 核心同在</span>☐ 17｜住進你裡面的愛：連面對面還不夠近，要與你合一</h3>
         <span class="unit-ref">📖 約翰福音 14:15–27</span>
       </div>
       <div class="scene-row">
@@ -1112,7 +1223,7 @@
 
     <article class="unit">
       <div class="unit-head">
-        <h3 class="unit-title">☐ 18｜知己朋友的愛：不當你是員工，把心裡秘密都告訴你</h3>
+        <h3 class="unit-title"><span class="role-pill core">★ 核心同在</span>☐ 18｜知己朋友的愛：不當你是員工，把心裡秘密都告訴你</h3>
         <span class="unit-ref">📖 約翰福音 15:9–17</span>
       </div>
       <div class="scene-row">
@@ -1138,7 +1249,7 @@
 
     <article class="unit pair-break">
       <div class="unit-head">
-        <h3 class="unit-title">☐ 19｜共享家業的愛：不留一手，與基督同作後嗣</h3>
+        <h3 class="unit-title"><span class="role-pill core">★ 核心同在</span>☐ 19｜共享家業的愛：不留一手，與基督同作後嗣</h3>
         <span class="unit-ref">📖 羅馬書 8:14–39</span>
       </div>
       <div class="scene-row">
@@ -1164,7 +1275,7 @@
 
     <article class="unit">
       <div class="unit-head">
-        <h3 class="unit-title">☐ 20｜終極同住的愛：親自為你預備新家，親手擦乾你的眼淚</h3>
+        <h3 class="unit-title"><span class="role-pill core">★ 核心同在</span>☐ 20｜終極同住的愛：親自為你預備新家，親手擦乾你的眼淚</h3>
         <span class="unit-ref">📖 啟示錄 21:1–7</span>
       </div>
       <div class="scene-row">
@@ -1226,23 +1337,60 @@
       if (firstSheet) {
         const s0 = document.createElement('div');
         s0.className = 'ppt-slide';
-        ['.top-bar', '.doc-title', '.doc-sub', '.diagram', '.solo-box'].forEach(q => {
+        ['.top-bar', '.doc-title', '.doc-sub', '.diagram', '.mood-nav'].forEach(q => {
           const el = firstSheet.querySelector(q);
           if (el) s0.appendChild(el.cloneNode(true));
         });
-        slides.push({ el: s0, label: '序言與 3 分鐘獨處' });
+        slides.push({ el: s0, label: '第一階段：愛（立體總覽）' });
+
+        const sSolo = document.createElement('div');
+        sSolo.className = 'ppt-slide';
+        ['.top-bar', '.solo-box'].forEach(q => {
+          const el = firstSheet.querySelector(q);
+          if (el) sSolo.appendChild(el.cloneNode(true));
+        });
+        slides.push({ el: sSolo, label: '3 分鐘獨處與卸防指南' });
+      }
+      function makeLocBar(label, stepIdx) {
+        const bar = document.createElement('div');
+        bar.className = 'top-bar';
+        const steps = ['一·起初', '二·情境', '三·實現', '💛 心'];
+        const trailHtml = steps.map((st, idx) => {
+          const cls = ['ppt-loc-step', idx === 3 ? 'heart' : '', idx === stepIdx ? 'active' : ''].filter(Boolean).join(' ');
+          return `<span class="${cls}">${st}</span>`;
+        }).join('<span>→</span>');
+        bar.innerHTML = `<span class="stage-pill">${label}</span><div class="ppt-loc-trail">${trailHtml}</div>`;
+        return bar;
       }
       document.querySelectorAll('.unit').forEach((u, i) => {
         const s = document.createElement('div');
         s.className = 'ppt-slide';
+        const num = i + 1;
+        let locLabel = '第一階段：愛 · 第一幕｜起初的愛';
+        let stepIdx = 0;
+        if (num >= 2 && num <= 5) {
+          locLabel = '第一階段：愛 · 第二幕｜情境 A：躲藏、破敗不配時';
+          stepIdx = 1;
+        } else if (num >= 6 && num <= 10) {
+          locLabel = '第一階段：愛 · 第二幕｜情境 B：疲憊、受苦、被遺忘時';
+          stepIdx = 1;
+        } else if (num >= 11 && num <= 15) {
+          locLabel = '第一階段：愛 · 第二幕｜情境 C：覺得神冷漠、曾離開時';
+          stepIdx = 1;
+        } else if (num >= 16) {
+          locLabel = '第一階段：愛 · 第三幕｜耶穌實現「同在的愛」';
+          stepIdx = 2;
+        }
+        s.appendChild(makeLocBar(locLabel, stepIdx));
         s.appendChild(u.cloneNode(true));
-        const t = u.querySelector('.unit-title')?.textContent?.replace('☐ ', '').trim() || `第 ${i + 1} 篇`;
+        const t = u.querySelector('.unit-title')?.textContent?.replace(/★ 核心同在|↳ 情境 [A-C]/g, '').replace('☐ ', '').trim() || `第 ${num} 篇`;
         slides.push({ el: s, label: t.slice(0, 18) });
       });
       const bridge = document.querySelector('.bridge-box');
       if (bridge) {
         const sb = document.createElement('div');
         sb.className = 'ppt-slide';
+        sb.appendChild(makeLocBar('第一階段：愛 · 通往《基督》的橋梁', 3));
         sb.appendChild(bridge.cloneNode(true));
         slides.push({ el: sb, label: '橋梁：心向著神' });
       }
