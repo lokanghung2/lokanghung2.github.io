@@ -296,9 +296,13 @@
       display: block;
     }
 
+    .arch-mobile-stack {
+      display: none;
+    }
+
     .core-badge, .ext-badge {
       display: inline-block;
-      font-size: 7.6pt;
+      font-size: 9.2pt;
       font-weight: 700;
       padding: 1px 6px;
       border-radius: 4px;
@@ -340,7 +344,7 @@
 
     .tree-sublist li {
       margin-bottom: 2px;
-      font-size: 8.9pt;
+      font-size: 9.6pt;
       color: #4b443c;
     }
 
@@ -362,15 +366,15 @@
 
     .sub-set-card h4 {
       margin: 0 0 4px;
-      font-size: 8.7pt;
+      font-size: 9.6pt;
       color: var(--amber);
     }
 
     .sub-set-card ul {
       margin: 0;
       padding-left: 14px;
-      font-size: 8.4pt;
-      line-height: 1.55;
+      font-size: 9.5pt;
+      line-height: 1.58;
       color: #464039;
     }
 
@@ -380,8 +384,8 @@
       border-radius: 8px;
       padding: 8px 11px;
       margin: 6px 0 10px;
-      font-size: 8.9pt;
-      line-height: 1.6;
+      font-size: 9.6pt;
+      line-height: 1.62;
     }
 
     .fruit-grid {
@@ -403,15 +407,15 @@
 
     .fruit-domain-card h4 {
       margin: 0 0 5px;
-      font-size: 9pt;
+      font-size: 9.8pt;
       color: var(--sage);
     }
 
     .fruit-domain-card ul {
       margin: 0;
       padding-left: 15px;
-      font-size: 8.5pt;
-      line-height: 1.56;
+      font-size: 9.5pt;
+      line-height: 1.58;
     }
 
     .fruit-domain-card li {
@@ -445,7 +449,7 @@
     }
 
     .gospel-promise-ref {
-      font-size: 8.4pt;
+      font-size: 9pt;
       color: var(--muted);
     }
 
@@ -562,7 +566,7 @@
 
     .diag-badge {
       display: inline-block;
-      font-size: 7.8pt;
+      font-size: 8.8pt;
       font-weight: 700;
       padding: 1px 7px;
       border-radius: 999px;
@@ -585,7 +589,7 @@
     }
 
     .diag-node span {
-      font-size: 8.5pt;
+      font-size: 9pt;
       color: var(--muted);
       display: block;
       line-height: 1.45;
@@ -638,7 +642,7 @@
     }
 
     .outline-tag {
-      font-size: 8.5pt;
+      font-size: 9.4pt;
       color: var(--muted);
       background: #faf8f5;
       padding: 2px 8px;
@@ -754,6 +758,56 @@
       .fruit-grid {
         grid-template-columns: 1fr;
       }
+
+      .arch-svg-desktop {
+        display: none !important;
+      }
+
+      .arch-mobile-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 13.5px;
+        line-height: 1.55;
+      }
+
+      .arch-m-box {
+        background: #fff;
+        border: 1.5px solid #e6d5cb;
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+
+      .arch-m-box.heart {
+        background: #fff6db;
+        border-color: #d49b27;
+        text-align: center;
+      }
+
+      .arch-m-box.fruit {
+        background: #f0f5f1;
+        border-color: #4a6b56;
+      }
+
+      .arch-m-arrow {
+        text-align: center;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--terracotta);
+      }
+
+      .sub-set-card ul,
+      .fruit-domain-card ul,
+      .tree-sublist li,
+      .fruit-base-box {
+        font-size: 13.5px !important;
+      }
+
+      .core-badge,
+      .ext-badge,
+      .outline-tag {
+        font-size: 12px !important;
+      }
     }
 
     @page {
@@ -865,79 +919,102 @@
 
     <h2>🗺️ 整體三階段進程（依序推進）</h2>
     <div class="arch-map-card">
-      <div style="font-size: 9.2pt; font-weight: 700; color: var(--terracotta); margin-bottom: 6px;">包住一切的土壤（愛）→ 💛 心（橋梁）→ 核心樹幹（基督）→ 長出來的果實（果子）</div>
-      <svg viewBox="0 0 760 226" xmlns="http://www.w3.org/2000/svg">
+      <div style="font-size: 9.8pt; font-weight: 700; color: var(--terracotta); margin-bottom: 6px;">包住一切的土壤（愛）→ 💛 心（橋梁）→ 核心樹幹（基督）→ 長出來的果實（果子）</div>
+      <svg class="arch-svg-desktop" viewBox="0 0 760 278" xmlns="http://www.w3.org/2000/svg">
         <!-- 外層土壤：01 愛 Agape -->
-        <rect x="6" y="8" width="748" height="210" rx="14" fill="#fdf8eb" stroke="#d8c08c" stroke-width="1.8" stroke-dasharray="6 4"/>
-        <text x="20" y="28" font-size="11" font-weight="700" fill="#a17426">包住一切的土壤與空氣：第一階段《愛》— Agape 無條件的愛（從頭到尾貫穿全部）</text>
+        <rect x="6" y="8" width="748" height="262" rx="14" fill="#fdf8eb" stroke="#d8c08c" stroke-width="1.8" stroke-dasharray="6 4"/>
+        <text x="18" y="32" font-size="13" font-weight="700" fill="#a17426">包住一切的土壤：第一階段《愛》— Agape 無條件的愛（從頭到尾貫穿全部）</text>
 
         <!-- 左側：01 愛 -->
-        <rect x="16" y="40" width="166" height="130" rx="10" fill="#fff" stroke="#e6d5cb" stroke-width="1.5"/>
-        <text x="99" y="59" text-anchor="middle" font-size="10.8" font-weight="700" fill="#b55a38">一、愛（主動 · 2~3次）</text>
-        <text x="99" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#2b2723">★ 核心：神同在（01, 16–20）</text>
-        <rect x="25" y="85" width="148" height="46" rx="6" fill="#fcf4ef" stroke="#ead5ca"/>
-        <text x="99" y="102" text-anchor="middle" font-size="8.5" fill="#6c645b">↳ 3 種傷口情境（02–15）</text>
-        <text x="99" y="118" text-anchor="middle" font-size="8" fill="#6c645b">躲藏(02–05) · 遺忘(06–10) · 冷漠(11–15)</text>
-        <text x="99" y="154" text-anchor="middle" font-size="8.4" font-weight="700" fill="#a17426">先被 Agape 無條件抱住</text>
+        <rect x="14" y="46" width="174" height="162" rx="10" fill="#fff" stroke="#e6d5cb" stroke-width="1.5"/>
+        <text x="101" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#b55a38">一、愛 (主動 2~3次)</text>
+        <text x="101" y="92" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2b2723">★ 核心: 同在(01,16–20)</text>
+        <rect x="22" y="102" width="158" height="58" rx="6" fill="#fcf4ef" stroke="#ead5ca"/>
+        <text x="101" y="124" text-anchor="middle" font-size="11.5" fill="#6c645b">↳ 傷口情境 (02–15)</text>
+        <text x="101" y="146" text-anchor="middle" font-size="11.5" fill="#6c645b">躲藏 · 遺忘 · 冷漠</text>
+        <text x="101" y="188" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a17426">先被 Agape 抱住</text>
 
         <!-- 箭頭：愛 -> 心 -->
-        <line x1="184" y1="105" x2="202" y2="105" stroke="#c88a1e" stroke-width="2.2"/>
-        <polygon points="202,100 210,105 202,110" fill="#c88a1e"/>
+        <line x1="190" y1="127" x2="203" y2="127" stroke="#c88a1e" stroke-width="2.2"/>
+        <polygon points="203,122 211,127 203,132" fill="#c88a1e"/>
 
         <!-- 關鍵橋梁 Block：💛 心 -->
-        <rect x="212" y="54" width="94" height="102" rx="10" fill="#fff6db" stroke="#d49b27" stroke-width="2"/>
-        <text x="259" y="77" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9c6a10">💛 心</text>
-        <text x="259" y="96" text-anchor="middle" font-size="8.6" font-weight="700" fill="#2b2723">是否向著神？</text>
-        <line x1="226" y1="105" x2="292" y2="105" stroke="#e5c780" stroke-width="1"/>
-        <text x="259" y="122" text-anchor="middle" font-size="8.3" font-weight="700" fill="#b55a38">被愛 → 愛神</text>
-        <text x="259" y="138" text-anchor="middle" font-size="8.3" font-weight="700" fill="#b55a38">心就對了</text>
+        <rect x="213" y="64" width="96" height="126" rx="10" fill="#fff6db" stroke="#d49b27" stroke-width="2"/>
+        <text x="261" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#9c6a10">💛 心</text>
+        <text x="261" y="116" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2b2723">是否向著神？</text>
+        <line x1="226" y1="128" x2="296" y2="128" stroke="#e5c780" stroke-width="1"/>
+        <text x="261" y="150" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b55a38">被愛 → 愛神</text>
+        <text x="261" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b55a38">心就對了</text>
 
         <!-- 箭頭：心 -> 基督 -->
-        <line x1="308" y1="105" x2="326" y2="105" stroke="#b55a38" stroke-width="2.2"/>
-        <polygon points="326,100 334,105 326,110" fill="#b55a38"/>
+        <line x1="311" y1="127" x2="324" y2="127" stroke="#b55a38" stroke-width="2.2"/>
+        <polygon points="324,122 332,127 324,132" fill="#b55a38"/>
 
         <!-- 中間：02 基督 核心樹幹 -->
-        <rect x="336" y="40" width="204" height="130" rx="10" fill="#fff" stroke="#b55a38" stroke-width="2"/>
-        <text x="438" y="59" text-anchor="middle" font-size="10.8" font-weight="700" fill="#b55a38">二、基督（主動 · 13 課樹幹）</text>
-        <rect x="346" y="68" width="184" height="24" rx="5" fill="#fcf4ef"/>
-        <text x="438" y="84" text-anchor="middle" font-size="8.2" fill="#2b2723">1. 為何來與復活（核心 01,04＋延伸 02,03,05）</text>
-        <rect x="346" y="96" width="184" height="24" rx="5" fill="#fcf4ef"/>
-        <text x="438" y="112" text-anchor="middle" font-size="8.2" fill="#2b2723">2. 運行結構與合一（核心 06,09＋延伸 07,08）</text>
-        <rect x="346" y="124" width="184" height="24" rx="5" fill="#fcf4ef"/>
-        <text x="438" y="140" text-anchor="middle" font-size="8.2" fill="#2b2723">3. 相信與顯現（核心 12,13＋延伸 10,11）</text>
-        <text x="438" y="163" text-anchor="middle" font-size="8" font-weight="700" fill="#b55a38">同樣無條件，只要相信就運行</text>
+        <rect x="334" y="46" width="212" height="162" rx="10" fill="#fff" stroke="#b55a38" stroke-width="2"/>
+        <text x="440" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#b55a38">二、基督 (主動 13課)</text>
+        <rect x="342" y="82" width="196" height="30" rx="5" fill="#fcf4ef"/>
+        <text x="440" y="102" text-anchor="middle" font-size="11.5" fill="#2b2723">1. 為何來與復活 (01–05)</text>
+        <rect x="342" y="117" width="196" height="30" rx="5" fill="#fcf4ef"/>
+        <text x="440" y="137" text-anchor="middle" font-size="11.5" fill="#2b2723">2. 運行結構與合一 (06–09)</text>
+        <rect x="342" y="152" width="196" height="30" rx="5" fill="#fcf4ef"/>
+        <text x="440" y="172" text-anchor="middle" font-size="11.5" fill="#2b2723">3. 相信與顯現 (10–13)</text>
+        <text x="440" y="198" text-anchor="middle" font-size="11.2" font-weight="700" fill="#b55a38">無條件，只要相信就運行</text>
 
         <!-- 箭頭：基督 -> 果子 -->
-        <line x1="542" y1="105" x2="558" y2="105" stroke="#4a6b56" stroke-width="2.2"/>
-        <polygon points="558,100 566,105 558,110" fill="#4a6b56"/>
+        <line x1="548" y1="127" x2="561" y2="127" stroke="#4a6b56" stroke-width="2.2"/>
+        <polygon points="561,122 569,127 561,132" fill="#4a6b56"/>
 
         <!-- 右側：03 果子 四大果實 -->
-        <rect x="568" y="40" width="176" height="130" rx="10" fill="#f0f5f1" stroke="#4a6b56" stroke-width="1.8"/>
-        <text x="656" y="59" text-anchor="middle" font-size="10.8" font-weight="700" fill="#4a6b56">三、果子（被動結出 · 24課）</text>
-        <text x="656" y="75" text-anchor="middle" font-size="8" font-weight="700" fill="#2b2723">共通底座：身份權柄 × 旨意 × 名 ＋ 默想</text>
-        <rect x="578" y="83" width="73" height="32" rx="6" fill="#fff" stroke="#c5d9cb"/>
-        <text x="614" y="103" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4a6b56">🤝 關係 (5)</text>
-        <rect x="661" y="83" width="73" height="32" rx="6" fill="#fff" stroke="#c5d9cb"/>
-        <text x="697" y="103" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4a6b56">💪 健康 (5)</text>
-        <rect x="578" y="121" width="73" height="32" rx="6" fill="#fff" stroke="#c5d9cb"/>
-        <text x="614" y="141" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4a6b56">🕊️ 情緒 (7)</text>
-        <rect x="661" y="121" width="73" height="32" rx="6" fill="#fff" stroke="#c5d9cb"/>
-        <text x="697" y="141" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4a6b56">🌾 財富 (7)</text>
-        <text x="656" y="164" text-anchor="middle" font-size="8" font-weight="700" fill="#4a6b56">越認識基督，就越得著果子</text>
+        <rect x="571" y="46" width="175" height="162" rx="10" fill="#f0f5f1" stroke="#4a6b56" stroke-width="1.8"/>
+        <text x="658" y="70" text-anchor="middle" font-size="12.8" font-weight="700" fill="#4a6b56">三、果子 (被動 24課)</text>
+        <text x="658" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#2b2723">底座：權柄 × 旨意 × 名</text>
+        <rect x="580" y="100" width="74" height="38" rx="6" fill="#fff" stroke="#c5d9cb"/>
+        <text x="617" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a6b56">🤝 關係 5</text>
+        <rect x="663" y="100" width="74" height="38" rx="6" fill="#fff" stroke="#c5d9cb"/>
+        <text x="700" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a6b56">💪 健康 5</text>
+        <rect x="580" y="144" width="74" height="38" rx="6" fill="#fff" stroke="#c5d9cb"/>
+        <text x="617" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a6b56">🕊️ 情緒 7</text>
+        <rect x="663" y="144" width="74" height="38" rx="6" fill="#fff" stroke="#c5d9cb"/>
+        <text x="700" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a6b56">🌾 財富 7</text>
+        <text x="658" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6b56">越認識基督越得著果子</text>
 
         <!-- 底部回溯箭頭：果子 -> 基督；基督 -> 心 -> 愛 -->
-        <path d="M656 172 L656 196 L450 196" stroke="#4a6b56" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
-        <polygon points="450,192 442,196 450,200" fill="#4a6b56"/>
-        <text x="553" y="191" text-anchor="middle" font-size="8.1" fill="#4a6b56">果子卡住？回看對應的《基督》原理</text>
+        <path d="M658 210 L658 244 L452 244" stroke="#4a6b56" stroke-width="1.6" stroke-dasharray="4 3" fill="none"/>
+        <polygon points="452,240 444,244 452,248" fill="#4a6b56"/>
+        <text x="556" y="236" text-anchor="middle" font-size="11.5" fill="#4a6b56">果子卡住？回看《基督》原理</text>
 
-        <path d="M430 172 L430 196 L259 196 L259 164" stroke="#b55a38" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
-        <polygon points="255,165 259,158 263,165" fill="#b55a38"/>
-        <text x="345" y="191" text-anchor="middle" font-size="8.1" fill="#b55a38">領受不到？先檢視「心」</text>
+        <path d="M432 210 L432 244 L261 244 L261 200" stroke="#b55a38" stroke-width="1.6" stroke-dasharray="4 3" fill="none"/>
+        <polygon points="257,201 261,194 265,201" fill="#b55a38"/>
+        <text x="348" y="236" text-anchor="middle" font-size="11.5" fill="#b55a38">領受不到？先問「心」</text>
 
-        <path d="M250 164 L250 196 L99 196 L99 178" stroke="#c88a1e" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
-        <polygon points="95,179 99,172 103,179" fill="#c88a1e"/>
-        <text x="175" y="191" text-anchor="middle" font-size="8.1" fill="#9c6a10">心搖擺？回《愛》重新被抱住</text>
+        <path d="M251 200 L251 244 L101 244 L101 218" stroke="#c88a1e" stroke-width="1.6" stroke-dasharray="4 3" fill="none"/>
+        <polygon points="97,219 101,212 105,219" fill="#c88a1e"/>
+        <text x="176" y="236" text-anchor="middle" font-size="11.5" fill="#9c6a10">心搖擺？回《愛》被抱住</text>
       </svg>
+
+      <div class="arch-mobile-stack">
+        <div class="arch-m-box" style="background:#fdf8eb; border-color:#d8c08c;">
+          <strong style="color:#a17426;">🌱 包住一切的土壤：《愛》— Agape 無條件的愛</strong><br />
+          一、愛（主動 2～3 次）：★ 核心同在（01, 16–20）＋ ↳ 傷口情境（02–15）
+        </div>
+        <div class="arch-m-arrow">↓</div>
+        <div class="arch-m-box heart">
+          <strong style="color:#9c6a10;">💛 心（關鍵橋梁）</strong><br />
+          是否向著神？被愛 → 愛神，心就對了！
+        </div>
+        <div class="arch-m-arrow">↓</div>
+        <div class="arch-m-box">
+          <strong style="color:#b55a38;">🌳 二、基督（主動 13 課 · 核心樹幹）</strong><br />
+          1. 為何來與復活 (01–05) → 2. 運行結構與合一 (06–09) → 3. 相信與顯現 (10–13)
+        </div>
+        <div class="arch-m-arrow">↓</div>
+        <div class="arch-m-box fruit">
+          <strong style="color:#4a6b56;">🍎 三、果子（被動自然結出 · 24 課）</strong><br />
+          🤝 關係 (5) · 💪 健康 (5) · 🕊️ 情緒 (7) · 🌾 財富 (7)<br />
+          <span style="font-size:12.5px; color:#5b665e;">↺ 卡住時：果子回看《基督》；領受不到先問「心」→ 回《愛》</span>
+        </div>
+      </div>
     </div>
 
     <div
@@ -1133,12 +1210,12 @@
         </div>
 
         <div class="fruit-domain-card">
-          <h4>02｜健康（5 課，十架根基 → 聖靈充滿、靈化醫治）</h4>
+          <h4>02｜健康（5 課，復活根基 → 聖靈充滿、靈化醫治）</h4>
           <ul>
-            <li><span class="core-badge">★</span>01 醫治的根基：因祂受的鞭傷，你們已經得了醫治（賽 53:1–12）</li>
+            <li><span class="core-badge">★</span>01 醫治的根基：耶穌復活，我們也復活得醫治（羅 8:1–17）</li>
             <li>02 看清敵人：疾病是魔鬼的壓制，耶穌來除滅魔鬼作為（路 13:1–17）</li>
             <li>03 話語的權柄：只要主說一句話，聖靈就運行醫治（太 8:1–17）</li>
-            <li>04 靈化醫治的核心：身體是聖靈的殿，主動被聖靈充滿（羅 8:1–17）</li>
+            <li>04 靈化醫治的核心：身體是聖靈的殿，主動被聖靈充滿（林前 6:1–20）</li>
             <li>05 反覆用神的話：話語作良藥，聖靈運行話語就是神在運行祂自己（箴 4:1–27）</li>
           </ul>
         </div>
@@ -1160,8 +1237,8 @@
           <h4>04｜財富（7 課，財務管家與給予為主軸）</h4>
           <ul>
             <li><span class="core-badge">★</span>01 打破貧窮思維：基督成為貧窮，叫我們因祂成為富足（林後 8:1–15）</li>
-            <li>02 管家的所有權：萬有都是神的，不事奉瑪門也不必憂慮（太 6:19–34）</li>
-            <li>03 管家的忠心與力量：在託付上忠心，神賜得貨財的力量（太 25:14–30）</li>
+            <li><span class="core-badge">★</span>02 忠心的財務管家：在小事上忠心，用錢財祝福人（路 16:1–15）</li>
+            <li>03 管家的託付與力量：在託付上忠心，神賜得貨財的力量（太 25:14–30）</li>
             <li>04 財富的目的就是給予：神使你充足是為了給予（林後 9:1–15）</li>
             <li>05 福音的合作夥伴：在授受上有份，領受神榮耀豐富的祝福（腓 4:10–23）</li>
             <li>06 照神的話經歷倍增：依從主的話下網，看見超自然供應（路 5:1–11）</li>
