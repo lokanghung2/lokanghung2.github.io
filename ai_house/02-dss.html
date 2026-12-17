@@ -82,6 +82,11 @@
     .step-title { flex-wrap: wrap; font-size: 16px; }
     .url-box { display: block; max-width: 100%; }
   }
+  .nav-group.nav-tbd { border-top: 1px dashed #334155; padding-top: 12px; margin-top: 16px; }
+  .nav-cat-tbd { color: #fbbf24; }
+  .tbd-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: rgba(251, 191, 36, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); margin-left: 6px; vertical-align: middle; }
+  .nav-link.active .tbd-badge { background: rgba(255, 255, 255, 0.22); color: #fff; border-color: rgba(255, 255, 255, 0.45); }
+  .tbd-banner { margin: 12px 0 18px; padding: 10px 14px; background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; border-radius: 6px; color: #92400e; font-size: 13.5px; }
 </style>
 </head>
 <body>
@@ -93,20 +98,22 @@
 <a class="nav-link" href="index.html">00 總導讀與快速上手</a>
 </div>
 <div class="nav-group"><div class="nav-cat">第一類：系統架構與使用</div>
-<a class="nav-link" href="01_系統_ModularIoTHub.html">01 ModularIoTHub</a>
-<a class="nav-link active" href="02_系統_EventDrivenDSS.html">02 EventDrivenDSS</a>
-<a class="nav-link" href="03_系統_AiHouse.Platform.html">03 AiHouse.Platform</a>
+<a class="nav-link" href="01-hub.html">01 ModularIoTHub</a>
+<a class="nav-link active" href="02-dss.html">02 EventDrivenDSS</a>
+<a class="nav-link" href="03-platform.html">03 AiHouse.Platform</a>
 </div>
 <div class="nav-group"><div class="nav-cat">第二類：專案實作（住宅 BAS）</div>
-<a class="nav-link" href="04_實作_住宅BAS.html">04 住宅 BAS 對接方案</a>
-<a class="nav-link" href="bas_api_gap_report.html">04-1 BAS API 對接落差報告</a>
+<a class="nav-link" href="04-bas.html">04 住宅 BAS 對接方案</a>
+<a class="nav-link" href="04-1-bas-api-gap.html">04-1 BAS API 對接落差報告</a>
 </div>
-<div class="nav-group"><div class="nav-cat">第三類：演進規劃</div>
-<a class="nav-link" href="05_規劃_模組收斂分析.html">05 模組收斂分析</a>
-<a class="nav-link" href="06_規劃_Copilot實現規劃.html">06 Copilot 實現規劃</a>
+<div class="nav-group"><div class="nav-cat">第三類：實戰附錄</div>
+<a class="nav-link" href="05-appendix.html">05 附錄：排錯與範例</a>
 </div>
-<div class="nav-group"><div class="nav-cat">第四類：實戰附錄</div>
-<a class="nav-link" href="07_附錄_排錯與範例.html">07 附錄：排錯與範例</a>
+<div class="nav-group nav-tbd"><div class="nav-cat nav-cat-tbd">TBD 區段（待定案／規劃）</div>
+<a class="nav-link" href="06-tbd-convergence.html">06 模組收斂分析 <span class="tbd-badge">TBD</span></a>
+<a class="nav-link" href="07-tbd-iot-architecture.html">07 IoT 去廠商化架構 <span class="tbd-badge">TBD</span></a>
+<a class="nav-link" href="08-tbd-copilot.html">08 Copilot 實現規劃 <span class="tbd-badge">TBD</span></a>
+<a class="nav-link" href="09-tbd-api-docs-sync.html">09 API 文件同步問題 <span class="tbd-badge">TBD</span></a>
 </div>
 </aside>
 <main>
@@ -180,10 +187,10 @@ flowchart TD
 <p>EDDSS 的 AI 能力採用<strong>三層元件化</strong>與<strong>嚴格安全邊界</strong>：</p>
 <ol>
 <li><strong>第 1 層 — LLM 模組（連線引擎）</strong>：可同時設定多組大模型連線（本機 Ollama、OpenAI 或任何 OpenAI 相容端點），存於 <code>llm-modules.json</code>。</li>
-<li>**第 2 層 — AI Provider（單步推論應用，畫布上稱為 <code>AI Model</code> 節點）**：綁定一個 LLM 模組＋System Prompt＋輸入/輸出格式（<code>branch</code> / <code>score</code> / <code>text</code> / <code>structured</code>），系統預置 15 種情境（如 <code>thermal-branch</code>、<code>iaq-co2</code>、<code>energy-anomaly</code>），存於 <code>ai-providers.json</code>。</li>
-<li>**第 3 層 — Agent 服務源（工具型分析，畫布上稱為 <code>AI Agent</code> 節點）**：結合內建查詢工具（如 <code>builtin.feature.query</code>）與外部 <strong>MCP Server</strong>，<strong>直接選用第 1 層 LLM 模組</strong>（不經過 AI Provider）。</li>
+<li><strong>第 2 層 — AI Provider（單步推論應用，畫布上稱為 <code>AI Model</code> 節點）</strong>：綁定一個 LLM 模組＋System Prompt＋輸入/輸出格式（<code>branch</code> / <code>score</code> / <code>text</code> / <code>structured</code>），系統預置 15 種情境（如 <code>thermal-branch</code>、<code>iaq-co2</code>、<code>energy-anomaly</code>），存於 <code>ai-providers.json</code>。</li>
+<li><strong>第 3 層 — Agent 服務源（工具型分析，畫布上稱為 <code>AI Agent</code> 節點）</strong>：結合內建查詢工具（如 <code>builtin.feature.query</code>）與外部 <strong>MCP Server</strong>，<strong>直接選用第 1 層 LLM 模組</strong>（不經過 AI Provider）。</li>
 </ol>
-<blockquote><strong>安全與效能護欄</strong>：<br>- <strong>唯讀限制</strong>：<code>AI Agent</code> 受限於 <code>AllowedTools ∩ 唯讀政策閘</code>，只能查資料與分析，<strong>不能直接控制設備</strong>；控制必須經下游 <code>iot-action</code> + HITL。<br>- **非同步推論（預設 <code>async</code>）**：避免慢速 LLM 卡住即時 IoT 控制迴圈，評估時優先讀快取（<code>IAiResultStore</code>），特徵指紋變更才排入背景呼叫 LLM。</blockquote>
+<blockquote><strong>安全與效能護欄</strong>：<br>- <strong>唯讀限制</strong>：<code>AI Agent</code> 受限於 <code>AllowedTools ∩ 唯讀政策閘</code>，只能查資料與分析，<strong>不能直接控制設備</strong>；控制必須經下游 <code>iot-action</code> + HITL。<br>- <strong>非同步推論（預設 <code>async</code>）</strong>：避免慢速 LLM 卡住即時 IoT 控制迴圈，評估時優先讀快取（<code>IAiResultStore</code>），特徵指紋變更才排入背景呼叫 LLM。</blockquote>
 <hr>
 <h2>五、系統的 Copilot 助手（⚠️ 未完成 / 原型功能）</h2>
 <ul>
@@ -212,14 +219,23 @@ flowchart TD
 <p><figure class="shot"><img src="./images/02_eddss_home.png" alt="EDDSS 首頁與系統更新狀態（唯讀）" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>EDDSS 首頁與系統更新狀態（唯讀）</figcaption></figure></p>
 <h3>決策流程與參數匯出／匯入（v0.4.4 新增）</h3>
 <ul>
-<li><strong>單一事件匯出／匯入（Web <code>/designer</code> 流程頁）</strong>：每一列工作流的操作欄提供<strong>「匯出」</strong>按鈕（僅下載該事件的節點、連線與監控參數，不含執行歷程與 API 金鑰）；上方「新增流程」區提供<strong>「匯入」</strong>檔案選擇器（<code>workflowId</code> 不存在則新增為草稿，已存在則更新該筆，已上線者更新後會回到草稿需再發布）。</li>
-<li><strong>整份決策與參數設定包（API，需 Reviewer 權限）</strong>：
-  <ul>
-    <li><code>GET /api/v1/config/export</code>：匯出單一 JSON（含 <code>workflows</code>、<code>bindings</code>、<code>llm-*</code>、<code>ai-providers</code>、<code>mcp-settings</code>、<code>agent-service-overrides</code>，每段附 SHA-256，不含執行歷程）。</li>
-    <li><code>POST /api/v1/config/import?mode=replace|merge&amp;dryRun=true|false</code>：驗證校驗和、主版本、ID 唯一與 <code>hubDeviceId</code> 格式；失敗整包拒絕，成功前先備份至 <code>eddss/backup/config-&lt;時間&gt;</code>，並即時更新記憶體快取無需重啟。</li>
-  </ul>
+<li><strong>方式一：Web UI 單一事件匯出／匯入（<code>http://localhost:8091/designer</code>）</strong>：
+  <ol>
+    <li>開啟 <code>http://localhost:8091/designer</code>（流程設計頁）。</li>
+    <li><strong>匯出</strong>：在工作流清單任一列的操作欄點擊<strong>「匯出」</strong>，即可下載該事件的 JSON（含節點、連線與監控參數，不含執行歷程與 API 金鑰）。</li>
+    <li><strong>匯入</strong>：在頁面上方「新增流程」區點擊<strong>「匯入」</strong>檔案選擇器並選取 JSON 檔；<code>workflowId</code> 不存在則新增為草稿，已存在則更新該筆（已上線者更新後會回到草稿，需再送審／發布）。</li>
+  </ol>
+</li>
+<li><strong>方式二：API 整份決策與參數設定包匯出／匯入（可於 <code>http://localhost:8090/scalar</code> 操作，需 Reviewer 權限）</strong>：
+  <ol>
+    <li><strong>匯出整包 JSON</strong>：呼叫 <code>GET http://localhost:8090/api/v1/config/export</code>，取得含 <code>workflows</code>、<code>bindings</code>、<code>llm-*</code>、<code>ai-providers</code>、<code>mcp-settings</code>、<code>agent-service-overrides</code> 的單一 JSON（每段附 SHA-256，不含執行歷程）。</li>
+    <li><strong>預檢（建議）</strong>：呼叫 <code>POST http://localhost:8090/api/v1/config/import?mode=merge&amp;dryRun=true</code>（Body 放入匯出的 JSON），確認校驗和、主版本、ID 唯一與 <code>hubDeviceId</code> 格式無誤。</li>
+    <li><strong>正式匯入</strong>：將 <code>dryRun=false</code>（<code>mode=replace</code> 為整包取代，<code>mode=merge</code> 為同 ID 覆寫其餘保留）；失敗整包拒絕，成功前會先備份至 <code>eddss/backup/config-&lt;時間&gt;</code> 並即時熱更新記憶體快取，無需重啟。</li>
+  </ol>
 </li>
 </ul>
+<p><figure class="shot"><img src="./images/02_eddss_designer_import_export.png" alt="EDDSS 流程設計頁單一事件匯入與匯出按鈕" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>EDDSS Web（/designer）單一事件匯入與匯出操作畫面</figcaption></figure></p>
+<p><figure class="shot"><img src="./images/02_eddss_scalar_config.png" alt="EDDSS Scalar 整包設定匯出與匯入 API 端點" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>EDDSS Scalar（:8090/scalar）整包設定匯出／匯入 API 端點</figcaption></figure></p>
 <ul>
 <li><strong>可選擴充</strong>：</li>
 <li><code>FeatureStore:Provider=timescale</code>：特徵時序可改存 PostgreSQL / TimescaleDB（自動建立 <code>feature_samples</code> 時序表：<code>device_id</code>, <code>property</code>, <code>value</code>, <code>ts</code>, <code>unit</code>, <code>envelope_msg_id</code>）。</li>

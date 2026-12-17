@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>06 模組收斂分析 — AI_House 技術文件</title>
+<style>
+  :root {
+    --bg: #f8fafc; --sidebar: #0f172a; --card: #ffffff; --text: #1e293b;
+    --muted: #64748b; --primary: #2563eb; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+  aside { width: 270px; background: var(--sidebar); color: #e2e8f0; padding: 20px 14px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .brand { font-size: 18px; font-weight: 700; color: #fff; padding: 4px 10px 16px; border-bottom: 1px solid #1e293b; margin-bottom: 14px; }
+  .brand span { font-size: 12px; color: #94a3b8; display: block; font-weight: 400; margin-top: 2px; }
+  .nav-group { margin-bottom: 16px; }
+  .nav-cat { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; padding: 4px 10px; font-weight: 600; }
+  .nav-link { display: block; color: #cbd5e1; text-decoration: none; padding: 7px 10px; border-radius: 6px; font-size: 13.5px; margin: 2px 0; }
+  .nav-link:hover { background: #1e293b; color: #fff; }
+  .nav-link.active { background: var(--primary); color: #fff; font-weight: 600; }
+  main { flex: 1; padding: 32px 40px; max-width: 1060px; margin: 0 auto; background: var(--card); min-height: 100vh; box-shadow: 0 0 24px rgba(15,23,42,0.04); }
+  h1 { font-size: 26px; border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-top: 0; }
+  h2 { font-size: 20px; margin-top: 28px; color: #0f172a; border-left: 4px solid var(--primary); padding-left: 10px; }
+  h3 { font-size: 16px; margin-top: 20px; color: #334155; }
+  p, li { line-height: 1.7; font-size: 15px; }
+  blockquote { margin: 14px 0; padding: 12px 16px; background: #eff6ff; border-left: 4px solid var(--primary); border-radius: 6px; color: #1e3a8a; font-size: 14px; }
+  code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; color: #0f172a; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 600; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  a { color: var(--primary); }
+  .mermaid { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 16px 0; text-align: center; overflow-x: auto; }
+  figure.shot { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
+  figure.shot img { max-width: 100%; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); cursor: zoom-in; }
+  figure.shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .lightbox { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.88); z-index: 999; align-items: center; justify-content: center; flex-direction: column; padding: 24px; cursor: zoom-out; }
+  .lightbox img { max-width: 95%; max-height: 88vh; border-radius: 8px; }
+  .lightbox p { color: #e2e8f0; margin-top: 10px; font-size: 14px; }
+  
+  .mobile-bar { display: none; align-items: center; justify-content: space-between; background: var(--sidebar); color: #fff; padding: 0 16px; height: 52px; position: fixed; top: 0; left: 0; right: 0; z-index: 990; box-shadow: 0 2px 10px rgba(15,23,42,0.18); }
+  .mobile-brand { font-size: 15px; font-weight: 700; letter-spacing: .01em; }
+  .mobile-menu-btn { background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 6px; padding: 6px 12px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .nav-close { display: none; position: absolute; top: 14px; right: 12px; background: #1e293b; color: #cbd5e1; border: 1px solid #334155; border-radius: 6px; width: 30px; height: 30px; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; }
+  .nav-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 1000; }
+  .mermaid-wrap { position: relative; border: 1px solid var(--border); border-radius: 8px; margin: 16px 0; background: #fff; padding: 14px; text-align: center; cursor: zoom-in; transition: box-shadow .18s ease, border-color .18s ease; }
+  .mermaid-wrap:hover { border-color: #93c5fd; box-shadow: 0 2px 12px rgba(37,99,235,0.1); }
+  .mermaid-hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .mermaid-wrap .mermaid { border: none; margin: 0; padding: 0; overflow: visible; }
+  .mermaid-wrap .mermaid svg { max-width: 100% !important; width: auto !important; height: auto !important; display: inline-block; }
+  .mermaid-tools { display: inline-flex; align-items: center; gap: 4px; }
+  .mermaid-tools button { background: #fff; color: var(--text); border: 1px solid var(--border); border-radius: 5px; padding: 4px 10px; font-size: 12px; cursor: pointer; font-weight: 600; }
+  .mermaid-tools button:hover { background: #e2e8f0; }
+  .mermaid-zoom-label { min-width: 44px; text-align: center; font-weight: 600; color: #fff; font-size: 12px; }
+  .mermaid-modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.88); z-index: 1100; flex-direction: column; padding: 14px; }
+  .mermaid-modal.open { display: flex; }
+  .mermaid-modal-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; color: #fff; padding: 8px 12px; background: #1e293b; border-radius: 8px 8px 0 0; font-size: 13px; }
+  .mermaid-modal-body { flex: 1; background: #fff; overflow: auto; padding: 24px; border-radius: 0 0 8px 8px; text-align: center; cursor: grab; -webkit-overflow-scrolling: touch; user-select: none; }
+  .mermaid-modal-body.dragging { cursor: grabbing; }
+  .mermaid-modal-body svg { max-width: none !important; height: auto !important; display: inline-block; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  main { min-width: 0; width: 100%; }
+
+  @media (max-width: 860px) {
+    body { flex-direction: column; padding-top: 52px; }
+    .mobile-bar { display: flex; }
+    .nav-close { display: inline-flex; }
+    .nav-backdrop.open { display: block; }
+    aside { position: fixed; left: 0; top: 0; bottom: 0; width: 270px; height: 100vh; z-index: 1001; transform: translateX(-100%); transition: transform .22s ease; box-shadow: 4px 0 24px rgba(0,0,0,0.3); }
+    aside.open { transform: translateX(0); }
+    .brand { padding-right: 40px; }
+    main { padding: 18px 16px; box-shadow: none; }
+    h1 { font-size: 21px; }
+    h2 { font-size: 18px; }
+    h1, h2, h3, p, li, code, a, .url-box { overflow-wrap: anywhere; word-break: break-word; }
+    table { display: block; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+    .step-section { padding: 14px 12px; }
+    .step-title { flex-wrap: wrap; font-size: 16px; }
+    .url-box { display: block; max-width: 100%; }
+  }
+  .nav-group.nav-tbd { border-top: 1px dashed #334155; padding-top: 12px; margin-top: 16px; }
+  .nav-cat-tbd { color: #fbbf24; }
+  .tbd-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: rgba(251, 191, 36, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); margin-left: 6px; vertical-align: middle; }
+  .nav-link.active .tbd-badge { background: rgba(255, 255, 255, 0.22); color: #fff; border-color: rgba(255, 255, 255, 0.45); }
+  .tbd-banner { margin: 12px 0 18px; padding: 10px 14px; background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; border-radius: 6px; color: #92400e; font-size: 13.5px; }
+</style>
+</head>
+<body>
+<header class="mobile-bar"><span class="mobile-brand">AI_House 文件庫</span><button class="mobile-menu-btn" type="button" onclick="toggleNav(true)">☰ 選單</button></header>
+<div class="nav-backdrop" id="nav-backdrop" onclick="toggleNav(false)"></div>
+<aside>
+  <div class="brand">AI_House 文件庫<span>架構 · 操作 · 實作指南</span><button class="nav-close" type="button" aria-label="關閉選單" onclick="toggleNav(false)">✕</button></div>
+  <div class="nav-group"><div class="nav-cat">入口總覽</div>
+<a class="nav-link" href="index.html">00 總導讀與快速上手</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第一類：系統架構與使用</div>
+<a class="nav-link" href="01-hub.html">01 ModularIoTHub</a>
+<a class="nav-link" href="02-dss.html">02 EventDrivenDSS</a>
+<a class="nav-link" href="03-platform.html">03 AiHouse.Platform</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第二類：專案實作（住宅 BAS）</div>
+<a class="nav-link" href="04-bas.html">04 住宅 BAS 對接方案</a>
+<a class="nav-link" href="04-1-bas-api-gap.html">04-1 BAS API 對接落差報告</a>
+</div>
+<div class="nav-group"><div class="nav-cat">第三類：實戰附錄</div>
+<a class="nav-link" href="05-appendix.html">05 附錄：排錯與範例</a>
+</div>
+<div class="nav-group nav-tbd"><div class="nav-cat nav-cat-tbd">TBD 區段（待定案／規劃）</div>
+<a class="nav-link active" href="06-tbd-convergence.html">06 模組收斂分析 <span class="tbd-badge">TBD</span></a>
+<a class="nav-link" href="07-tbd-iot-architecture.html">07 IoT 去廠商化架構 <span class="tbd-badge">TBD</span></a>
+<a class="nav-link" href="08-tbd-copilot.html">08 Copilot 實現規劃 <span class="tbd-badge">TBD</span></a>
+<a class="nav-link" href="09-tbd-api-docs-sync.html">09 API 文件同步問題 <span class="tbd-badge">TBD</span></a>
+</div>
+</aside>
+<main>
+  <h1>[TBD] AI_House 模組與專案收斂分析</h1>
+<div class="tbd-banner">⚠️ <strong>TBD 區段文件</strong>：本頁屬於待定案／演進規劃草案，僅供架構與功能評估參考，非現行系統已上線規格。</div>
+<blockquote><strong>狀態</strong>：TBD（待住宅 BAS 主線功能穩定後，再評估排程執行重構）<br><strong>目標</strong>：在不破壞三大系統（<code>ModularIoTHub</code> / <code>EventDrivenDSS</code> / <code>AiHouse.Platform</code>）解耦邊界的前提下，減少過多 <code>.csproj</code> 與執行期行程數量，降低維護與啟動複雜度。</blockquote>
+<hr>
+<h2>一、現況盤點</h2>
+<ul>
+<li><strong>編譯期</strong>：共 <strong>34 個專案</strong>（不含測試專案），其中光 <code>AiHouse.Platform</code> 的 <code>Modules/</code> 就佔了 14 個獨立 <code>.csproj</code>。</li>
+<li><strong>執行期</strong>：全套啟動需同時運行 <strong>8 個獨立行程</strong>（<code>5101</code>, <code>5102</code>, <code>8989</code>, <code>8090</code>, <code>8091</code>, <code>8100</code>, <code>8101</code>, <code>8102</code>）。</li>
+</ul>
+<div class="mermaid">
+flowchart LR
+    subgraph BEFORE["收斂前：34 個專案 / 8 個行程"]
+        B_HUB["ModularIoTHub\nTelemetry :5101 / Stream :5102 / Api :8989"]
+        B_DSS["EventDrivenDSS (5 層類別庫)\nApi :8090 / Web :8091"]
+        B_PLAT["AiHouse.Platform (14 個模組 .csproj)\nHost :8100 / Exchange :8101 / Frontend :8102"]
+    end
+
+    subgraph AFTER["收斂後：減少 14 個 .csproj / 7 個行程 (保留三大系統邊界)"]
+        A_HUB["ModularIoTHub (邊界獨立 · 維持 3 行程)\nTelemetry :5101 + Stream :5102 + Api :8989"]
+        A_DSS["EventDrivenDSS (邊界獨立 · 4 層類別庫)\nShared + ComponentModel + Core + Infrastructure\n(移除越界的 Protocol.Adapters)\nApi :8090 + Web :8091"]
+        A_PLAT["AiHouse.Platform (邊界獨立 · 單一 Modules.csproj)\nPlatform.Host :8100 (併入 Exchange /xchg/)\n+ Frontend :8102"]
+
+        A_HUB -->|"REST / SSE"| A_DSS
+        A_HUB -->|"30s 同步 + SSE"| A_PLAT
+        A_DSS -->|"Outbox 歸檔"| A_PLAT
+    end
+
+    B_HUB -.->|"維持原架構\n(接入升級由 07 負責)"| A_HUB
+    B_DSS -.->|"移除 Protocol.Adapters\n(保留 ComponentModel)"| A_DSS
+    B_PLAT -.->|"14→1 專案 + 併入 Exchange"| A_PLAT
+</div>
+<hr>
+<h2>二、建議收斂項目（含原功能說明與原因）</h2>
+<h3>1. [P0 優先] <code>AiHouse.Platform</code>：14 個業務模組 <code>.csproj</code> 收斂為資料夾</h3>
+<ul>
+<li><strong>原本在做什麼</strong>：將數據中台的 14 個業務領域（<code>BLDG</code> 建築空間、<code>CUST</code> 客戶、<code>DECI</code> 決策、<code>DEVC</code> 設備、<code>ENTY</code> 實體、<code>EVNT</code> 事件、<code>I18N</code> 多語系、<code>IAM</code> 帳號權限、<code>LAKE</code> 事件湖、<code>NOTC</code> 通知公告、<code>ORG</code> 組織、<code>QURY</code> 資料產品、<code>SCHM</code> 模型定義、<code>XCHG</code> 標準交換）各自拆成獨立的 <code>.csproj</code> 專案檔。</li>
+<li><strong>舉例與現況問題</strong>：像 <code>CUST</code> 或 <code>NOTC</code> 專案內僅有 1～2 支 <code>.cs</code> 檔，但編譯完後在執行期<strong>仍全部掛在同一個 <code>Platform.Host (:8100)</code></strong> 並共用同一個 <code>PlatformDbContext</code>（<code>platform.db</code>）。</li>
+<li><strong>為何要這樣改（收斂做法）</strong>：
+  <ul>
+    <li>只有當未來要把這 14 個模組「拆成 14 個獨立微服務各自部署」或「單獨發佈成 14 個 NuGet 套件」時，才需要拆成獨立 <code>.csproj</code>；在單體中台架構下，拆成 14 個 <code>.csproj</code> 只會拖慢 Solution 載入與 NuGet 還原。</li>
+    <li>合併為單一專案（<code>Platform.Modules.csproj</code>），內部仍以 14 個資料夾與 <code>namespace</code>（<code>Modules/BLDG/</code>、<code>Modules/DECI/</code>...）區隔，並保留 <code>IModule</code> 註冊機制與獨立 Endpoint 檔案，業務邏輯與路由 <strong>100% 不受影響</strong>。</li>
+  </ul>
+</li>
+<li><strong>預期效益</strong>：直接減少 <strong>13 個 <code>.csproj</code></strong>，編譯與 IDE 載入速度明顯提升。</li>
+</ul>
+<hr>
+<h3>2. [P1 中優先] <code>EventDrivenDSS</code>：移除越界的 <code>Protocol.Adapters</code>，保留 <code>ComponentModel</code>（5 層 → 4 層）</h3>
+<ul>
+<li><strong>原本 5 層各自在做什麼</strong>：底層拆為 <code>Shared</code>（共用模型）、<code>ComponentModel</code>、<code>Core</code>（決策與工作流核心）、<code>Protocol.Adapters</code>、<code>Infrastructure</code>（外部服務與持久化）。</li>
+<li><strong>為什麼「保留」<code>ComponentModel</code></strong>：
+  <ul>
+    <li><strong>原功能</strong>：定義工作流畫布元件規格（<code>ComponentManifest</code>、<code>PortSpec</code>）與執行契約（<code>IComponentExecutor</code>、<code>IStatefulComponentExecutor</code>）。</li>
+    <li><strong>保留原因（舉例）</strong>：它是給外部使用的輕量外掛 SDK。未來若第三方顧問或 SI 團隊要獨立開發「冰水主機 COP 計算節點（<code>HvacCop.Plugin.dll</code>）」或「LINE 告警節點（<code>LineNotify.Plugin.dll</code>）」，他們<strong>只需要引用 <code>ComponentModel</code></strong> 就能編譯出 Plugin DLL 掛進畫布，不需引用整個 <code>Core</code>。</li>
+  </ul>
+</li>
+<li><strong>為什麼「淘汰／移除」<code>Protocol.Adapters</code></strong>：
+  <ul>
+    <li><strong>原功能</strong>：僅有 1 支檔案（<code>ProtocolAdapters.cs</code>，276 行），包含 <code>WotProtocolAdapter</code>（直接拿 TD 的 <code>href</code> 打 HTTP 控制外部 WoT 設備）、<code>Lwm2mProtocolAdapter</code>（組裝 CoAP + SenML 封包）與 Modbus 位元組解碼（<code>DecodeSensorValue</code>）。</li>
+    <li><strong>移除原因</strong>：這屬於<strong>系統邊界越界</strong>。所有 OT 設備連線資訊（URL、Auth、點位映射、協定轉換）都是 <code>ModularIoTHub</code> 的職責（OT SoT）；<code>EDDSS</code> 作為決策大腦，<strong>一律應透過統一的 <code>HubFeedbackAdapter</code> 呼叫 <code>ModularIoTHub</code> 下發標準指令</strong>，不應繞過 Hub 直接對設備發命令（否則 Hub 會失去狀態管控，且與 <a href="07-tbd-iot-architecture.html">07-tbd-iot-architecture.html</a> 的 Hub Driver 層重複）。</li>
+  </ul>
+</li>
+<li><strong>收斂結果與效益</strong>：刪除 <code>Protocol.Adapters</code>（減少 1 個 <code>.csproj</code>；若有可複用的 Modbus/LwM2M 邏輯則移至 <code>07</code> 的 Hub Driver 層），保留 <code>Shared</code> + <code>ComponentModel</code> + <code>Core</code> + <code>Infrastructure</code> 共 4 層，讓 <code>EDDSS</code> 純粹專注於決策與外掛擴充。</li>
+</ul>
+<hr>
+<h3>3. [P2 視需求] 執行期行程整併（8 個行程 → 7 個）</h3>
+<div class="table-wrap"><table><thead><tr><th>項目與原功能說明</th><th>做法與原因</th><th>保留獨立 vs. 整併的判斷條件</th></tr></thead><tbody>
+<tr><td><strong><code>Exchange.Host (:8101)</code> 併入 <code>Platform.Host (:8100)</code></strong><br><em>原功能</em>：<code>Platform</code> 的「通道 B」標準交換入口（<code>/xchg/v1/ingress</code>），接收 <code>EDDSS</code> Outbox 或第三方系統送來的 SenML / WoT / FHIR 標準報文，驗證寫入 <code>platform.db</code>（失敗進死信）。</td><td><code>Platform.Host (:8100)</code> 本來就已引用 <code>Exchange.Core</code> 且共用同一個 <code>platform.db</code>，可直接將 <code>/xchg/v1/ingress</code> 端點掛進 <code>Platform.Host</code>（或由 Nginx 轉發 <code>/exchange/</code> 至 <code>8100</code>），減少維護一個行程與一個 port。</td><td>• <strong>可整併</strong>：一般社區、單機 AIPC 或同網段內網部署。<br>• <strong>應保留獨立</strong>：醫院、大型商辦等資安要求「對外收第三方報文的 <code>:8101</code> 放 DMZ 外網區、管理中台 <code>:8100</code> 放內網區」的網路隔離場景。</td></tr>
+<tr><td><strong><code>ModularIoTHub.Stream (:5102)</code>（不可停用）</strong><br><em>原功能</em>：負責 RTSP 攝影機影像串流轉接（搭配 MediaMTX）。</td><td><strong>維持獨立常駐</strong>，不併入亦不停用，確保影像監控能力隨時可用。</td><td>維持現狀（3 個 Hub 行程：<code>:5101</code>、<code>:5102</code>、<code>:8989</code>）。</td></tr>
+</tbody></table></div>
+<hr>
+<h2>三、與現行三系統架構（<code>01</code> / <code>02</code> / <code>03</code>）變化對照</h2>
+<p>對照現行架構文件，整理執行本收斂規劃後，各系統的具體變化與不變項目：</p>
+<div class="mermaid">
+flowchart LR
+    subgraph NOW["現行架構 (對應 01 / 02 / 03)"]
+        direction TB
+        subgraph NOW_HUB["01 ModularIoTHub (3 行程)"]
+            NH_TEL["Telemetry :5101"]
+            NH_STR["Stream :5102 (RTSP)"]
+            NH_API["Api :8989"]
+        end
+        subgraph NOW_DSS["02 EventDrivenDSS (5 層類別庫 / 2 行程)"]
+            ND_LIB["Shared / ComponentModel / Core / Protocol.Adapters / Infrastructure"]
+            ND_RUN["Api :8090 + Web :8091"]
+        end
+        subgraph NOW_PLAT["03 AiHouse.Platform (14 模組 .csproj / 3 行程)"]
+            NP_EX["Exchange.Host :8101 (通道 B)"]
+            NP_HOST["Platform.Host :8100 (14 個獨立模組 .csproj)"]
+            NP_FE["Platform.Frontend :8102"]
+            NP_DB[("platform.db (29 張表)")]
+        end
+    end
+
+    subgraph NEW["06 收斂後架構 (保留三大系統邊界)"]
+        direction TB
+        subgraph NEW_HUB["ModularIoTHub (維持 3 行程)"]
+            AH_TEL["Telemetry :5101"]
+            AH_STR["Stream :5102 (維持常駐)"]
+            AH_API["Api :8989 (接入升級交由 07)"]
+        end
+        subgraph NEW_DSS["EventDrivenDSS (4 層類別庫 / 2 行程)"]
+            AD_LIB["Shared + ComponentModel + Core + Infrastructure"]
+            AD_RUN["Api :8090 + Web :8091"]
+        end
+        subgraph NEW_PLAT["AiHouse.Platform (1 模組 .csproj / 2 行程)"]
+            AP_HOST["Platform.Host :8100 (併入 /xchg/v1/ingress)"]
+            AP_MOD["Platform.Modules.csproj (14 個資料夾)"]
+            AP_FE["Platform.Frontend :8102"]
+            AP_DB[("platform.db (29 張表)")]
+        end
+    end
+
+    NH_STR -.->|"維持常駐 (不可停用)"| AH_STR
+    ND_LIB -.->|"移除越界的 Protocol.Adapters\n(5 層 → 4 層)"| AD_LIB
+    NP_EX -.->|"併入 :8100"| AP_HOST
+    NP_HOST -.->|"14 .csproj → 1 .csproj"| AP_MOD
+</div>
+<div class="table-wrap"><table><thead><tr><th>系統與現況文件</th><th>現行架構（收斂前）</th><th><code>06</code> 收斂後變化</th><th>維持不變的項目</th></tr></thead><tbody>
+<tr><td><strong><code>ModularIoTHub</code></strong><br>（見 <a href="01-hub.html">01-hub.html</a>）</td><td>• <strong>3 個行程</strong>：<code>Telemetry (:5101)</code>、<code>Stream (:5102)</code>、<code>Api (:8989)</code><br>• 採 <code>config/*.json</code> 與資料根，對外提供 REST / SSE（<code>/api/telemetry/stream</code>）</td><td>• <strong>編譯期專案不變</strong><br>• <strong>執行期不變</strong>：維持 3 個行程（<code>Stream :5102</code> 不可停用，維持常駐）</td><td>• 所有設備接入協定（MQTT / HTTP / RTSP）、<code>/admin/</code> 管理與對外 REST/SSE 介面不變（去廠商化升級交由 <a href="07-tbd-iot-architecture.html">07-tbd-iot-architecture.html</a> 獨立執行）</td></tr>
+<tr><td><strong><code>EventDrivenDSS</code></strong><br>（見 <a href="02-dss.html">02-dss.html</a>）</td><td>• <strong>5 層類別庫</strong>：<code>Shared</code>、<code>ComponentModel</code>、<code>Core</code>、<code>Protocol.Adapters</code>、<code>Infrastructure</code><br>• <strong>2 個行程</strong>：<code>Api (:8090)</code>、<code>Web (:8091)</code></td><td>• <strong>編譯期</strong>：保留 <code>ComponentModel</code>（外掛 SDK），<strong>淘汰 <code>Protocol.Adapters</code></strong>（指令一律經 Hub 下發，協定轉換歸 <a href="07-tbd-iot-architecture.html">07</a>），5 層收斂為 <strong>4 層</strong>（減少 1 個 <code>.csproj</code>）</td><td>• 執行期維持 <code>:8090</code> + <code>:8091</code><br>• 運作閉環（SSE Ingest → SenML/WoT TD → MAPE-K/CEP/AI → CBA + HITL → <code>HubFeedbackAdapter</code> → Outbox）、第三方 Plugin DLL 支援與 <code>Designer</code> / <code>Lab</code> / <code>Copilot</code> 功能全部不變</td></tr>
+<tr><td><strong><code>AiHouse.Platform</code></strong><br>（見 <a href="03-platform.html">03-platform.html</a>）</td><td>• <strong>三環架構 3 個行程</strong>：<code>Exchange.Host (:8101)</code>（通道 B）、<code>Platform.Host (:8100)</code>（通道 A）、<code>Platform.Frontend (:8102)</code><br>• 掛載 <strong>14 個獨立 <code>.csproj</code> 業務模組</strong>（<code>BLDG</code>、<code>CUST</code>、<code>DECI</code>、<code>DEVC</code>、<code>ENTY</code>、<code>EVNT</code>、<code>I18N</code>、<code>IAM</code>、<code>LAKE</code>、<code>NOTC</code>、<code>ORG</code>、<code>QURY</code>、<code>SCHM</code>、<code>XCHG</code>）</td><td>• <strong>編譯期（最大變化）</strong>：14 個模組 <code>.csproj</code> 合併為單一 <code>Platform.Modules.csproj</code>（以資料夾區分），減少 <strong>13 個 <code>.csproj</code></strong><br>• <strong>執行期</strong>：無網路隔離需求時，將 <code>Exchange.Host (:8101)</code> 的 <code>/xchg/v1/ingress</code> 併入 <code>Platform.Host (:8100)</code>（3 行程 → 2 行程），<code>EDDSS</code> Outbox 與 Nginx <code>/exchange/</code> 改導向 <code>:8100</code></td><td>• <code>Platform.Frontend (:8102)</code> 統一門戶與所有路由（<code>/bldg</code>、<code>/deci</code>、<code>/lake</code>、<code>/xchg</code>、<code>/admin</code> 等）不變<br>• <code>platform.db</code>（SQLite 29 張表）、<code>IModule</code> 註冊機制與雙通道標準交換能力不變</td></tr>
+</tbody></table></div>
+<hr>
+<h2>四、架構底線：不可合併的邊界</h2>
+<p>即使進行上述收斂，以下三大系統邊界<strong>必須維持獨立</strong>（不應在程式碼層級互相 <code>ProjectReference</code>）：</p>
+<ol>
+<li><strong><code>ModularIoTHub</code></strong>：專責 OT 硬體協定（MQTT / HTTP BA Gateway / RTSP）與空間／設備權威主檔（SoT）。</li>
+<li><strong><code>EventDrivenDSS</code></strong>：專責規則引擎、MAPE-K 決策、工作流畫布與 HITL。</li>
+<li><strong><code>AiHouse.Platform</code></strong>：專責長期歷程保存、數據湖、資料產品與標準交換。</li>
+</ol>
+<hr>
+<h2>五、TBD 執行前需同步檢查的連動項目</h2>
+<p>若未來正式啟動收斂重構，需一併檢查並更新以下設定：</p>
+<ul>
+<li><input type="checkbox" disabled> Solution 檔：<code>AI_House.slnx</code>、<code>AiHouse.Platform/AiHouse.Platform.slnx</code>、<code>EventDrivenDSS/EventDrivenDSS.slnx</code></li>
+<li><input type="checkbox" disabled> 啟動與維運設定：<code>ai-project.json</code>、<code>Scripts/</code> 啟動腳本、<code>*.slnLaunch</code></li>
+<li><input type="checkbox" disabled> 容器與代理設定：<code>AiHouse.Platform/docker-compose*.yml</code>、<code>Dockerfile</code>、<code>infra/gcp/nginx.conf</code></li>
+<li><input type="checkbox" disabled> 測試專案：<code>tests/*.Tests.csproj</code> 的專案引用路徑</li>
+</ul>
+</main>
+<div class="lightbox" id="lb" onclick="this.style.display='none'">
+  <img id="lb-img" src="">
+  <p id="lb-cap"></p>
+</div>
+<div class="mermaid-modal" id="mermaid-modal">
+  <div class="mermaid-modal-bar">
+    <span>圖表檢視（可拖曳移動、滾輪或按鈕縮放）</span>
+    <div class="mermaid-tools">
+      <button type="button" onclick="zoomModalMermaid(-0.2)">－</button>
+      <span class="mermaid-zoom-label" id="mermaid-modal-zoom">100%</span>
+      <button type="button" onclick="zoomModalMermaid(0.2)">＋</button>
+      <button type="button" onclick="fitModalMermaid()">適寬</button>
+      <button type="button" onclick="resetModalMermaid()">100%</button>
+      <button type="button" onclick="closeMermaidModal()">✕ 關閉</button>
+    </div>
+  </div>
+  <div class="mermaid-modal-body" id="mermaid-modal-body"></div>
+</div>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'default',
+    flowchart: { useMaxWidth: false, htmlLabels: true, nodeSpacing: 55, rankSpacing: 65, padding: 16, curve: 'basis' },
+    er: { useMaxWidth: false, entityPadding: 18, fontSize: 13 },
+    sequence: { useMaxWidth: false },
+    themeVariables: {
+      fontFamily: '"Microsoft JhengHei", "Segoe UI", sans-serif',
+      fontSize: '14px'
+    }
+  });
+
+  async function initMermaidModal() {
+    const blocks = document.querySelectorAll('.mermaid');
+    if (!blocks.length) return;
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
+    await mermaid.run({ nodes: blocks });
+
+    blocks.forEach((el) => {
+      const svg = el.querySelector('svg');
+      if (!svg) return;
+      const vb = svg.viewBox && svg.viewBox.baseVal;
+      const baseW = (vb && vb.width > 0) ? vb.width : (svg.getBoundingClientRect().width || 600);
+      svg.dataset.baseWidth = String(baseW);
+      svg.removeAttribute('width');
+
+      const wrap = document.createElement('div');
+      wrap.className = 'mermaid-wrap';
+      wrap.title = '點擊放大檢視與拖曳';
+      const hint = document.createElement('div');
+      hint.className = 'mermaid-hint';
+      hint.textContent = '🔍 點擊圖表開啟大圖（支援縮放與拖曳移動）';
+
+      el.parentNode.insertBefore(wrap, el);
+      wrap.appendChild(el);
+      wrap.appendChild(hint);
+      wrap.addEventListener('click', () => openMermaidModal(svg));
+    });
+  }
+
+  let modalSvg = null;
+  let modalScale = 1;
+  let modalBaseW = 600;
+  const modalBody = document.getElementById('mermaid-modal-body');
+
+  function applyModalScale(s) {
+    if (!modalSvg) return;
+    modalScale = Math.min(4, Math.max(0.25, s));
+    modalSvg.style.width = Math.round(modalBaseW * modalScale) + 'px';
+    document.getElementById('mermaid-modal-zoom').textContent = Math.round(modalScale * 100) + '%';
+  }
+
+  window.openMermaidModal = (srcSvg) => {
+    const modal = document.getElementById('mermaid-modal');
+    modalBody.innerHTML = '';
+    modalSvg = srcSvg.cloneNode(true);
+    modalBaseW = parseFloat(srcSvg.dataset.baseWidth || '600');
+    modalBody.appendChild(modalSvg);
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    const avail = Math.max(260, modalBody.clientWidth - 48);
+    applyModalScale(modalBaseW > avail ? Math.max(0.4, avail / modalBaseW) : 1);
+  };
+  window.zoomModalMermaid = (delta) => applyModalScale(modalScale + delta);
+  window.resetModalMermaid = () => applyModalScale(1);
+  window.fitModalMermaid = () => {
+    const avail = Math.max(260, modalBody.clientWidth - 48);
+    applyModalScale(Math.min(1.5, avail / modalBaseW));
+  };
+  window.closeMermaidModal = () => {
+    document.getElementById('mermaid-modal').classList.remove('open');
+    document.body.style.overflow = '';
+    modalSvg = null;
+  };
+
+  modalBody.addEventListener('wheel', (e) => {
+    if (!modalSvg) return;
+    e.preventDefault();
+    applyModalScale(modalScale + (e.deltaY < 0 ? 0.15 : -0.15));
+  }, { passive: false });
+
+  let isDown = false, startX = 0, startY = 0, scrollL = 0, scrollT = 0;
+  modalBody.addEventListener('mousedown', (e) => {
+    isDown = true;
+    modalBody.classList.add('dragging');
+    startX = e.pageX;
+    startY = e.pageY;
+    scrollL = modalBody.scrollLeft;
+    scrollT = modalBody.scrollTop;
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    modalBody.scrollLeft = scrollL - (e.pageX - startX);
+    modalBody.scrollTop = scrollT - (e.pageY - startY);
+  });
+  window.addEventListener('mouseup', () => {
+    isDown = false;
+    modalBody.classList.remove('dragging');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') window.closeMermaidModal();
+  });
+
+  initMermaidModal();
+</script>
+<script>
+  function openLightbox(src, alt) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb-cap').textContent = alt;
+    document.getElementById('lb').style.display = 'flex';
+  }
+</script>
+
+
+<script>
+  function toggleNav(force) {
+    const aside = document.querySelector('aside');
+    const backdrop = document.getElementById('nav-backdrop');
+    if (!aside || !backdrop) return;
+    const open = (typeof force === 'boolean') ? force : !aside.classList.contains('open');
+    aside.classList.toggle('open', open);
+    backdrop.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  document.querySelectorAll('aside .nav-link').forEach(link => {
+    link.addEventListener('click', () => toggleNav(false));
+  });
+</script>
+</body>
+</html>

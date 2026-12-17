@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>05 模組收斂分析 — AI_House 技術文件</title>
+<title>09 API 程式與靜態文件同步問題 — AI_House 文件庫</title>
 <style>
   :root {
     --bg: #f8fafc; --sidebar: #0f172a; --card: #ffffff; --text: #1e293b;
@@ -82,6 +82,11 @@
     .step-title { flex-wrap: wrap; font-size: 16px; }
     .url-box { display: block; max-width: 100%; }
   }
+  .nav-group.nav-tbd { border-top: 1px dashed #334155; padding-top: 12px; margin-top: 16px; }
+  .nav-cat-tbd { color: #fbbf24; }
+  .tbd-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: rgba(251, 191, 36, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); margin-left: 6px; vertical-align: middle; }
+  .nav-link.active .tbd-badge { background: rgba(255, 255, 255, 0.22); color: #fff; border-color: rgba(255, 255, 255, 0.45); }
+  .tbd-banner { margin: 12px 0 18px; padding: 10px 14px; background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; border-radius: 6px; color: #92400e; font-size: 13.5px; }
 </style>
 </head>
 <body>
@@ -93,95 +98,65 @@
 <a class="nav-link" href="index.html">00 總導讀與快速上手</a>
 </div>
 <div class="nav-group"><div class="nav-cat">第一類：系統架構與使用</div>
-<a class="nav-link" href="01_系統_ModularIoTHub.html">01 ModularIoTHub</a>
-<a class="nav-link" href="02_系統_EventDrivenDSS.html">02 EventDrivenDSS</a>
-<a class="nav-link" href="03_系統_AiHouse.Platform.html">03 AiHouse.Platform</a>
+<a class="nav-link" href="01-hub.html">01 ModularIoTHub</a>
+<a class="nav-link" href="02-dss.html">02 EventDrivenDSS</a>
+<a class="nav-link" href="03-platform.html">03 AiHouse.Platform</a>
 </div>
 <div class="nav-group"><div class="nav-cat">第二類：專案實作（住宅 BAS）</div>
-<a class="nav-link" href="04_實作_住宅BAS.html">04 住宅 BAS 對接方案</a>
-<a class="nav-link" href="bas_api_gap_report.html">04-1 BAS API 對接落差報告</a>
+<a class="nav-link" href="04-bas.html">04 住宅 BAS 對接方案</a>
+<a class="nav-link" href="04-1-bas-api-gap.html">04-1 BAS API 對接落差報告</a>
 </div>
-<div class="nav-group"><div class="nav-cat">第三類：演進規劃</div>
-<a class="nav-link active" href="05_規劃_模組收斂分析.html">05 模組收斂分析</a>
-<a class="nav-link" href="06_規劃_Copilot實現規劃.html">06 Copilot 實現規劃</a>
+<div class="nav-group"><div class="nav-cat">第三類：實戰附錄</div>
+<a class="nav-link" href="05-appendix.html">05 附錄：排錯與範例</a>
 </div>
-<div class="nav-group"><div class="nav-cat">第四類：實戰附錄</div>
-<a class="nav-link" href="07_附錄_排錯與範例.html">07 附錄：排錯與範例</a>
+<div class="nav-group nav-tbd"><div class="nav-cat nav-cat-tbd">TBD 區段（待定案／規劃）</div>
+<a class="nav-link" href="06-tbd-convergence.html">06 模組收斂分析 <span class="tbd-badge">TBD</span></a>
+<a class="nav-link" href="07-tbd-iot-architecture.html">07 IoT 去廠商化架構 <span class="tbd-badge">TBD</span></a>
+<a class="nav-link" href="08-tbd-copilot.html">08 Copilot 實現規劃 <span class="tbd-badge">TBD</span></a>
+<a class="nav-link active" href="09-tbd-api-docs-sync.html">09 API 文件同步問題 <span class="tbd-badge">TBD</span></a>
 </div>
 </aside>
 <main>
-  <h1>[TBD] AI_House 模組與專案收斂分析</h1>
-<blockquote><strong>狀態</strong>：TBD（待住宅 BAS 主線功能穩定後，再評估排程執行重構）<br><strong>目標</strong>：在不破壞三大系統（<code>ModularIoTHub</code> / <code>EventDrivenDSS</code> / <code>AiHouse.Platform</code>）解耦邊界的前提下，減少過多 <code>.csproj</code> 與執行期行程數量，降低維護與啟動複雜度。</blockquote>
-<hr>
-<h2>一、現況盤點</h2>
-<ul>
-<li><strong>編譯期</strong>：共 <strong>34 個專案</strong>（不含測試專案），其中光 <code>AiHouse.Platform</code> 的 <code>Modules/</code> 就佔了 14 個獨立 <code>.csproj</code>。</li>
-<li><strong>執行期</strong>：全套啟動需同時運行 <strong>8 個獨立行程</strong>（<code>5101</code>, <code>5102</code>, <code>8989</code>, <code>8090</code>, <code>8091</code>, <code>8100</code>, <code>8101</code>, <code>8102</code>）。</li>
-</ul>
-<hr>
-<h2>二、建議收斂項目（依優先順序）</h2>
-<h3>1. [P0 優先] <code>AiHouse.Platform</code>：14 個業務模組 <code>.csproj</code> 收斂為資料夾</h3>
-<ul>
-<li><strong>現況問題</strong>：</li>
-</ul>
-<p>  <code>BLDG</code>、<code>CUST</code>、<code>DECI</code>、<code>DEVC</code>、<code>ENTY</code>、<code>EVNT</code>、<code>I18N</code>、<code>IAM</code>、<code>LAKE</code>、<code>NOTC</code>、<code>ORG</code>、<code>QURY</code>、<code>SCHM</code>、<code>XCHG</code> 共 14 個模組各自獨立成 <code>.csproj</code>，多數僅含 1～2 支 <code>.cs</code> 檔，且在執行期仍全部掛在 <code>Platform.Host</code> 並共用同一個 <code>PlatformDbContext</code>。</p>
-<ul>
-<li><strong>收斂做法</strong>：</li>
-<li>合併為單一專案（例如 <code>Platform.Modules.csproj</code>），內部以資料夾與 <code>namespace</code> 區分 14 個模組（<code>Modules/BLDG/</code>、<code>Modules/DECI/</code>...）。</li>
-<li>保留 <code>IModule</code> 註冊機制與各模組獨立的 Endpoint 檔案，不影響業務邏輯與路由。</li>
-<li><strong>預期效益</strong>：直接減少 **13 個 <code>.csproj</code>**，大幅降低 Solution 載入與 NuGet 還原出錯機率，編譯速度明顯提升。</li>
-</ul>
-<hr>
-<h3>2. [P1 中優先] <code>EventDrivenDSS</code>：精簡過度分層的類別庫（5 層 → 2～3 層）</h3>
-<ul>
-<li><strong>現況問題</strong>：</li>
-</ul>
-<p>  底層拆成 <code>Shared</code>、<code>ComponentModel</code>、<code>Core</code>、<code>Protocol.Adapters</code>、<code>Infrastructure</code> 共 5 個類別庫。</p>
-<ul>
-<li><strong>收斂做法</strong>：</li>
-<li>將 <code>ComponentModel</code> 併入 <code>Core</code>（兩者皆為工作流定義與執行模型）。</li>
-<li>若無獨立發佈協定套件需求，可將 <code>Protocol.Adapters</code> 併入 <code>Infrastructure</code> 或 <code>Core</code>。</li>
-<li>收斂後僅保留 <code>Shared</code> + <code>Core</code> + <code>Infrastructure</code>（甚至 <code>Core</code> + <code>Infrastructure</code>）。</li>
-<li><strong>預期效益</strong>：減少 2～3 個 <code>.csproj</code>，降低跨專案介面跳轉與開發心智負擔。</li>
-</ul>
-<hr>
-<h3>3. [P2 視需求] 執行期行程整併（8 個行程 → 4～5 個）</h3>
-<div class="table-wrap"><table><thead><tr><th>可整併項目</th><th>做法</th><th>前提條件</th></tr></thead><tbody>
-<tr><td>**<code>Exchange.Host (:8101)</code> 併入 <code>Platform.Host (:8100)</code>**</td><td><code>Platform.Host</code> 本來就已引用 <code>Exchange.Core</code> 且共用 <code>platform.db</code>，直接將 <code>/xchg/v1/ingress</code> 端點掛進 <code>Platform.Host</code>（或由 Nginx 轉發 <code>/exchange/</code> 至 <code>8100</code>）。</td><td>案場不需要將對外交換層（通道 B）與內網中台（通道 A）做實體網路隔離。</td></tr>
-<tr><td>**<code>ModularIoTHub.Stream (:5102)</code> 停用或併入**</td><td>若案場無 RTSP 影像攝影機串流需求，啟動設定可預設不啟用此行程。</td><td>無 RTSP 攝影機接入需求。</td></tr>
-</tbody></table></div>
-<hr>
-<h3>4. [P1 簡化] <code>ModularIoTHub</code>：廢除繁瑣的 <code>map.*</code> / <code>cmd.*</code> 轉換，改為直覺式 HTTP 設備接入</h3>
-<ul>
-<li><strong>現況痛點</strong>：</li>
-</ul>
-<p>  目前 HTTP BA Gateway 採用扁平化的自創字典鍵（<code>map.&lt;屬性&gt;.tag</code> / <code>cmd.&lt;動作&gt;.tag</code>），且 <code>TagApiClient.cs</code> 寫死只支援 <code>/tag/get_tag_values</code>。每次對接新廠商 API（如 <code>/api/external/v1/points</code>）都要撰寫轉換腳本產出大量 JSON 與外部中繼器，難維護又不直覺。</p>
-<ul>
-<li><strong>建議重構方向（二擇一或並存）</strong>：</li>
-</ul>
+<h1>TBD：API 程式變更與靜態文件（<code>Docs/</code>、<code>*/docs/</code>）同步問題</h1>
+<div class="tbd-banner">⚠️ <strong>TBD 區段文件</strong>：本頁屬於待定案／討論中規劃草案，僅供架構與功能評估參考，非現行系統已上線規格。</div>
+<h2>問題描述</h2>
+<p>目前倉庫中同時存在三層 API 資訊來源，但程式碼與靜態文件之間沒有自動化同步機制：</p>
 <ol>
-<li><strong>通用 Manifest 自動分組（最推薦）</strong>：在 <code>ModularIoTHub</code> 新增通用 Adapter，直接呼叫 <code>/api/external/v1/points</code> 取回全部點位清單，依 <code>point_code</code> 前綴（如 <code>bas.1f.fa01</code>）自動分組長出設備與讀寫屬性，<strong>徹底省去手動轉換與 53 份靜態 JSON</strong>。</li>
-<li><strong>結構化 URL 設定</strong>：將設備設定中的 <code>connection</code> 改為結構化點位陣列，直接填寫真實的 <code>readUrl</code>、<code>writeUrl</code> 與 <code>rw</code> 權限（與原始點位表 1:1 對應），不再使用點號隔開的扁平字串字典。</li>
-</ol>
-<ul>
-<li><strong>預期效益</strong>：消除「Excel → 轉換腳本 → 扁平 JSON → 中繼器」的多層翻譯損耗，新案場接線與維護成本大幅降低。</li>
+<li><strong>執行期動態規格（與程式完全同步）</strong></li>
+<li>由各服務透過 ASP.NET Core OpenAPI 與 <code>Scalar.AspNetCore</code> 在執行期動態產生 <code>/openapi/v1.json</code> 與 <code>/scalar</code>。</li>
+<li>例：<code>ModularIoTHub/src/ModularIoTHub.Api/Program.cs</code>（<code>MapOpenApi()</code>、<code>MapScalarApiReference()</code>）。</li>
+<li><strong>各子專案 <code>docs/</code>（人工維護）</strong></li>
+<li>存放該子專案較完整的 API 端點表，例如：<ul>
+<li><code>ModularIoTHub/docs/api-reference.md</code></li>
+<li><code>EventDrivenDSS/docs/api-reference.md</code></li>
 </ul>
-<hr>
-<h2>三、架構底線：不可合併的邊界</h2>
-<p>即使進行上述收斂，以下三大系統邊界<strong>必須維持獨立</strong>（不應在程式碼層級互相 <code>ProjectReference</code>）：</p>
-<ol>
-<li>**<code>ModularIoTHub</code>**：專責 OT 硬體協定（MQTT / HTTP BA Gateway / RTSP）與空間／設備權威主檔（SoT）。</li>
-<li>**<code>EventDrivenDSS</code>**：專責規則引擎、MAPE-K 決策、工作流畫布與 HITL。</li>
-<li>**<code>AiHouse.Platform</code>**：專責長期歷程保存、數據湖、資料產品與標準交換。</li>
+</li>
+<li>當後端 API 程式異動時，若開發者未手動同步修改，文件就會過時。</li>
+<li><strong>根目錄 <code>Docs/</code>（人工維護，DocFX 靜態站來源）</strong></li>
+<li>作為整個 <code>AI_House</code> 倉庫的統一對外文件入口，經由 <code>.github/workflows/docs.yml</code> 編譯為 DocFX 靜態站並部署到 GitHub Pages。</li>
+<li>目前主要放摘要與索引（如 <code>Docs/03-hub/api-and-admin.md</code>、<code>Docs/04-eddss/api-reference.md</code>、<code>Docs/08-data-platform/README.md</code>、<code>Docs/09-exchange/README.md</code>），同樣不會隨各專案 API 程式變更而自動更新。</li>
 </ol>
-<hr>
-<h2>四、TBD 執行前需同步檢查的連動項目</h2>
-<p>若未來正式啟動收斂重構，需一併檢查並更新以下設定：</p>
+<h3>核心痛點</h3>
 <ul>
-<li>&lt;input type=&quot;checkbox&quot; disabled&gt; Solution 檔：<code>AI_House.slnx</code>、<code>AiHouse.Platform/AiHouse.Platform.slnx</code>、<code>EventDrivenDSS/EventDrivenDSS.slnx</code></li>
-<li>&lt;input type=&quot;checkbox&quot; disabled&gt; 啟動與維運設定：<code>ai-project.json</code>、<code>Scripts/</code> 啟動腳本、<code>*.slnLaunch</code></li>
-<li>&lt;input type=&quot;checkbox&quot; disabled&gt; 容器與代理設定：<code>AiHouse.Platform/docker-compose*.yml</code>、<code>Dockerfile</code>、<code>infra/gcp/nginx.conf</code></li>
-<li>&lt;input type=&quot;checkbox&quot; disabled&gt; 測試專案：<code>tests/*.Tests.csproj</code> 的專案引用路徑</li>
+<li>API 程式碼異動後，只有執行期的 <code>/scalar</code> 與 <code>/openapi/v1.json</code> 會即時反映變更。</li>
+<li><code>*/docs/api-reference.md</code> 與 <code>Docs/</code> 容易與實際程式實作產生落差，造成開發者、運維或外部協作者查閱到過時資訊。</li>
+</ul>
+<hr />
+<h2>相關檔案參考</h2>
+<ul>
+<li>根目錄文件入口：<code>Docs/README.md</code>、<code>Docs/reference/doc-map.md</code></li>
+<li>DocFX 建置與部署：<code>.github/workflows/docs.yml</code>、<code>Docs/docfx.json</code></li>
+<li>Hub 摘要與完整文件：<code>Docs/03-hub/api-and-admin.md</code>、<code>ModularIoTHub/docs/api-reference.md</code></li>
+<li>EDDSS 摘要與完整文件：<code>Docs/04-eddss/api-reference.md</code>、<code>EventDrivenDSS/docs/api-reference.md</code></li>
+<li>Hub OpenAPI / Scalar 註冊：<code>ModularIoTHub/src/ModularIoTHub.Api/Program.cs</code>、<code>ModularIoTHub/src/ModularIoTHub.Api/OpenApi/OpenApiConfiguration.cs</code></li>
+<li>反向代理路徑設定：<code>infra/gcp/nginx.conf</code>（如 <code>/iots/</code> 轉發至 Hub）</li>
+</ul>
+<hr />
+<h2>待討論解法方向（TBD）</h2>
+<ul>
+<li>☐ <strong>方向 A（自動產生 OpenAPI 並轉檔/嵌入）</strong>：在建置或 CI 流程匯出各服務的 <code>openapi/v1.json</code>，自動產生 Markdown 或直接整合進 DocFX 靜態站（例如 OpenAPI 頁面或自動生成端點表）。</li>
+<li>☐ <strong>方向 B（CI 差異檢查 / Drift Check）</strong>：於 CI 比對程式碼匯出的 OpenAPI 與現有 <code>api-reference.md</code>，若有新增/刪除/異動端點則提醒或阻擋合併。</li>
+<li>☐ <strong>方向 C（單一來源收斂）</strong>：明確規範靜態文件只保留架構、流程與範例，完整端點規格統一以 OpenAPI / Scalar 為主，避免人工重複維護端點清單。</li>
 </ul>
 </main>
 <div class="lightbox" id="lb" onclick="this.style.display='none'">

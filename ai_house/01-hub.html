@@ -82,6 +82,11 @@
     .step-title { flex-wrap: wrap; font-size: 16px; }
     .url-box { display: block; max-width: 100%; }
   }
+  .nav-group.nav-tbd { border-top: 1px dashed #334155; padding-top: 12px; margin-top: 16px; }
+  .nav-cat-tbd { color: #fbbf24; }
+  .tbd-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: rgba(251, 191, 36, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); margin-left: 6px; vertical-align: middle; }
+  .nav-link.active .tbd-badge { background: rgba(255, 255, 255, 0.22); color: #fff; border-color: rgba(255, 255, 255, 0.45); }
+  .tbd-banner { margin: 12px 0 18px; padding: 10px 14px; background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; border-radius: 6px; color: #92400e; font-size: 13.5px; }
 </style>
 </head>
 <body>
@@ -93,20 +98,22 @@
 <a class="nav-link" href="index.html">00 總導讀與快速上手</a>
 </div>
 <div class="nav-group"><div class="nav-cat">第一類：系統架構與使用</div>
-<a class="nav-link active" href="01_系統_ModularIoTHub.html">01 ModularIoTHub</a>
-<a class="nav-link" href="02_系統_EventDrivenDSS.html">02 EventDrivenDSS</a>
-<a class="nav-link" href="03_系統_AiHouse.Platform.html">03 AiHouse.Platform</a>
+<a class="nav-link active" href="01-hub.html">01 ModularIoTHub</a>
+<a class="nav-link" href="02-dss.html">02 EventDrivenDSS</a>
+<a class="nav-link" href="03-platform.html">03 AiHouse.Platform</a>
 </div>
 <div class="nav-group"><div class="nav-cat">第二類：專案實作（住宅 BAS）</div>
-<a class="nav-link" href="04_實作_住宅BAS.html">04 住宅 BAS 對接方案</a>
-<a class="nav-link" href="bas_api_gap_report.html">04-1 BAS API 對接落差報告</a>
+<a class="nav-link" href="04-bas.html">04 住宅 BAS 對接方案</a>
+<a class="nav-link" href="04-1-bas-api-gap.html">04-1 BAS API 對接落差報告</a>
 </div>
-<div class="nav-group"><div class="nav-cat">第三類：演進規劃</div>
-<a class="nav-link" href="05_規劃_模組收斂分析.html">05 模組收斂分析</a>
-<a class="nav-link" href="06_規劃_Copilot實現規劃.html">06 Copilot 實現規劃</a>
+<div class="nav-group"><div class="nav-cat">第三類：實戰附錄</div>
+<a class="nav-link" href="05-appendix.html">05 附錄：排錯與範例</a>
 </div>
-<div class="nav-group"><div class="nav-cat">第四類：實戰附錄</div>
-<a class="nav-link" href="07_附錄_排錯與範例.html">07 附錄：排錯與範例</a>
+<div class="nav-group nav-tbd"><div class="nav-cat nav-cat-tbd">TBD 區段（待定案／規劃）</div>
+<a class="nav-link" href="06-tbd-convergence.html">06 模組收斂分析 <span class="tbd-badge">TBD</span></a>
+<a class="nav-link" href="07-tbd-iot-architecture.html">07 IoT 去廠商化架構 <span class="tbd-badge">TBD</span></a>
+<a class="nav-link" href="08-tbd-copilot.html">08 Copilot 實現規劃 <span class="tbd-badge">TBD</span></a>
+<a class="nav-link" href="09-tbd-api-docs-sync.html">09 API 文件同步問題 <span class="tbd-badge">TBD</span></a>
 </div>
 </aside>
 <main>
@@ -145,7 +152,7 @@ flowchart LR
 </div>
 <hr>
 <h2>二、網頁功能模組一覽（對應 <code>ModularIoTHub.Api :8989</code>）</h2>
-<p>Hub 的網頁全部由 <code>ModularIoTHub.Api/wwwroot/</code> 靜態網頁提供，分為「<strong>前台儀表板</strong>」與「**後台設定管理（<code>/admin/</code>）**」：</p>
+<p>Hub 的網頁全部由 <code>ModularIoTHub.Api/wwwroot/</code> 靜態網頁提供，分為「<strong>前台儀表板</strong>」與「<strong>後台設定管理（<code>/admin/</code>）</strong>」：</p>
 <h3>前台頁面</h3>
 <div class="table-wrap"><table><thead><tr><th>頁面</th><th>路徑</th><th>功能與運作說明</th></tr></thead><tbody>
 <tr><td><strong>營運／訪客儀表板</strong></td><td><code>/</code></td><td>依「建築 → 樓層 → 位置」群組顯示所有設備的即時數值卡片、連線狀態、異常告警、平面圖檢視、手動下發設備指令與一鍵叫修。</td></tr>
@@ -203,14 +210,14 @@ flowchart TD
 <h3>補充：HTTP BA Gateway 的「<code>map.*</code> / <code>cmd.*</code> 解析與呼叫」是由哪些程式負責？</h3>
 <p>許多人第一次看到設備 JSON 裡的 <code>map.&lt;屬性&gt;.tag</code> 與 <code>cmd.&lt;指令&gt;.tag</code> 會好奇背後怎麼跑起來——這套解析與 HTTP 呼叫鏈由以下 <strong>8 個 C# 程式檔案</strong> 分工完成：</p>
 <div class="table-wrap"><table><thead><tr><th>層級 / 檔案</th><th>所屬專案</th><th>負責工作</th></tr></thead><tbody>
-<tr><td>**<code>TagConnectionParser.cs</code>**</td><td><code>ModularIoTHub.Core/BaGateway/</code></td><td>解析設備 JSON <code>connection</code> 字典中的扁平鍵（<code>map.&lt;屬性&gt;.tag/.formula/.unit/.type</code> 與 <code>cmd.&lt;動作&gt;.tag/.writeFormula</code>）以及 <code>baseUrl</code>、<code>dataSource</code>。</td></tr>
-<tr><td>**<code>BaGatewayUrlResolver.cs</code>**</td><td><code>ModularIoTHub.Core/BaGateway/</code></td><td>決定內/外網 <code>baseUrl</code> 連線優先順序，並以 <code>baseUrl</code> 當作批次輪詢的分組鍵（<code>GetGroupKey</code>）。</td></tr>
-<tr><td>**<code>TagFormulaEvaluator.cs</code>**</td><td><code>ModularIoTHub.Core/BaGateway/</code></td><td>執行讀值公式（<code>.formula</code>，如 <code>x*0.1</code>）與寫入反向公式（<code>.writeFormula</code>）換算。</td></tr>
-<tr><td>**<code>TagApiClient.cs</code>**</td><td><code>ModularIoTHub.Api/BaGateway/</code></td><td>實際發送 HTTP 請求的客戶端，<strong>寫死呼叫固定路徑</strong>：<code>GET {baseUrl}/tag/health</code>、<code>GET {baseUrl}/tag/get_tag_values</code>、<code>POST {baseUrl}/tag/set_tag_value/{tag}</code>。</td></tr>
-<tr><td>**<code>BaGatewayPollingBackgroundService.cs</code>**</td><td><code>ModularIoTHub.Api/Services/</code></td><td>當 <code>dataSource: &quot;poll&quot;</code> 時，背景依 <code>baseUrl</code> 分組打 <code>get_tag_values</code> 一次取回全部點位，再依 <code>map.*.tag</code> 對表更新各設備。</td></tr>
-<tr><td>**<code>BaGatewayEndpoints.cs</code> ＋ <code>BaGatewayWebhookService.cs</code>**</td><td><code>ModularIoTHub.Api/Endpoints/</code> &amp; <code>Services/</code></td><td>當 <code>dataSource: &quot;webhook&quot;</code> 時，接收外部推送至 <code>/api/ba-gateway/points</code> 的報文並依 <code>map.*.tag</code> 對表更新。</td></tr>
-<tr><td>**<code>BaGatewayCommandService.cs</code>**</td><td><code>ModularIoTHub.Api/Services/</code></td><td>收到儀表板或 EDDSS 的控制請求後，查找 <code>cmd.&lt;動作&gt;.tag</code> 並透過 <code>TagApiClient.SetTagValueAsync</code> 寫回設備。</td></tr>
-<tr><td>**<code>BaGatewaySnapshotStore.cs</code> ＋ <code>BaGatewaySnapshotBuilder.cs</code>**</td><td><code>ModularIoTHub.Api/Services/</code> &amp; <code>Core/</code></td><td>暫存即時讀值並組裝成統一的 <code>DeviceSnapshot</code> 供儀表板與 SSE 推播使用。</td></tr>
+<tr><td><strong><code>TagConnectionParser.cs</code></strong></td><td><code>ModularIoTHub.Core/BaGateway/</code></td><td>解析設備 JSON <code>connection</code> 字典中的扁平鍵（<code>map.&lt;屬性&gt;.tag/.formula/.unit/.type</code> 與 <code>cmd.&lt;動作&gt;.tag/.writeFormula</code>）以及 <code>baseUrl</code>、<code>dataSource</code>。</td></tr>
+<tr><td><strong><code>BaGatewayUrlResolver.cs</code></strong></td><td><code>ModularIoTHub.Core/BaGateway/</code></td><td>決定內/外網 <code>baseUrl</code> 連線優先順序，並以 <code>baseUrl</code> 當作批次輪詢的分組鍵（<code>GetGroupKey</code>）。</td></tr>
+<tr><td><strong><code>TagFormulaEvaluator.cs</code></strong></td><td><code>ModularIoTHub.Core/BaGateway/</code></td><td>執行讀值公式（<code>.formula</code>，如 <code>x*0.1</code>）與寫入反向公式（<code>.writeFormula</code>）換算。</td></tr>
+<tr><td><strong><code>TagApiClient.cs</code></strong></td><td><code>ModularIoTHub.Api/BaGateway/</code></td><td>實際發送 HTTP 請求的客戶端，<strong>寫死呼叫固定路徑</strong>：<code>GET {baseUrl}/tag/health</code>、<code>GET {baseUrl}/tag/get_tag_values</code>、<code>POST {baseUrl}/tag/set_tag_value/{tag}</code>。</td></tr>
+<tr><td><strong><code>BaGatewayPollingBackgroundService.cs</code></strong></td><td><code>ModularIoTHub.Api/Services/</code></td><td>當 <code>dataSource: &quot;poll&quot;</code> 時，背景依 <code>baseUrl</code> 分組打 <code>get_tag_values</code> 一次取回全部點位，再依 <code>map.*.tag</code> 對表更新各設備。</td></tr>
+<tr><td><strong><code>BaGatewayEndpoints.cs</code> ＋ <code>BaGatewayWebhookService.cs</code></strong></td><td><code>ModularIoTHub.Api/Endpoints/</code> &amp; <code>Services/</code></td><td>當 <code>dataSource: &quot;webhook&quot;</code> 時，接收外部推送至 <code>/api/ba-gateway/points</code> 的報文並依 <code>map.*.tag</code> 對表更新。</td></tr>
+<tr><td><strong><code>BaGatewayCommandService.cs</code></strong></td><td><code>ModularIoTHub.Api/Services/</code></td><td>收到儀表板或 EDDSS 的控制請求後，查找 <code>cmd.&lt;動作&gt;.tag</code> 並透過 <code>TagApiClient.SetTagValueAsync</code> 寫回設備。</td></tr>
+<tr><td><strong><code>BaGatewaySnapshotStore.cs</code> ＋ <code>BaGatewaySnapshotBuilder.cs</code></strong></td><td><code>ModularIoTHub.Api/Services/</code> &amp; <code>Core/</code></td><td>暫存即時讀值並組裝成統一的 <code>DeviceSnapshot</code> 供儀表板與 SSE 推播使用。</td></tr>
 </tbody></table></div>
 <hr>
 <h2>五、資料持久化、程式與設定分離及匯出入機制</h2>
@@ -230,14 +237,23 @@ flowchart TD
 </ul>
 <h3>設定檔案包匯出／匯入（v0.4.4 新增）</h3>
 <ul>
-<li><strong>網頁操作（<code>/admin/</code> 總覽頁「設定檔案包（匯出／匯入）」卡片）</strong>：
+<li><strong>網頁操作步驟（<code>http://localhost:8989/admin/</code>）</strong>：
+  <ol>
+    <li>開啟 <code>http://localhost:8989/admin/</code>（總覽頁），找到<strong>「設定檔案包（匯出／匯入）」</strong>卡片。</li>
+    <li><strong>匯出</strong>：依需求勾選是否「包含叫修工單」，點擊<strong>「下載檔案包」</strong>即可取得含 <code>manifest.json</code>（附 SHA-256 校驗）與所有設定的 <code>.zip</code> 檔。</li>
+    <li><strong>匯入</strong>：選取 <code>.zip</code> 檔並選擇模式（<strong>「取代（以包內容覆蓋對應項目）」</strong>或<strong>「合併（同 ID 覆寫，其餘保留）」</strong>）；建議先點<strong>「驗證檔案包」</strong>進行 <code>dryRun</code> 預檢，通過後再點<strong>「匯入」</strong>。</li>
+    <li><em>補充</em>：若僅需微調既有設備類別的數值門檻（<code>normalRange</code> / <code>warn</code> / <code>critical</code>），可直接前往 <code>http://localhost:8989/admin/categories.html</code> 編輯儲存；若要新增類別或修改中文 <code>label</code>，則需編輯 <code>categories.json</code> 後透過上述檔案包匯入。</li>
+  </ol>
+</li>
+<li><strong>API 端點（可於 <code>http://localhost:8989/scalar/</code> 測試）</strong>：
   <ul>
-    <li><strong>匯出</strong>：勾選是否「包含叫修工單」，點擊<strong>「下載檔案包」</strong>即可取得含 <code>manifest.json</code>（附 SHA-256 校驗）的 zip 檔（對應 <code>GET /api/admin/export/bundle</code>）。</li>
-    <li><strong>匯入</strong>：選擇 zip 檔後選擇模式（<strong>「取代（以包內容覆蓋對應項目）」</strong>或<strong>「合併（同 ID 覆寫，其餘保留）」</strong>），可先點<strong>「驗證檔案包」</strong>做 <code>dryRun</code> 預檢，再點<strong>「匯入」</strong>（對應 <code>POST /api/admin/import</code>）。</li>
+    <li><strong>匯出</strong>：<code>GET /api/admin/export/bundle</code>（可加 <code>?includeServiceRequests=true</code>）</li>
+    <li><strong>匯入</strong>：<code>POST /api/admin/import</code>（<code>multipart/form-data</code>，欄位 <code>file</code>、查詢或表單參數 <code>mode=replace|merge</code>、<code>dryRun=true|false</code>）</li>
   </ul>
 </li>
 <li><strong>安全防護</strong>：匯入前會完整檢查 zip 路徑安全、雜湊、JSON Schema 與位置／類別／平面圖交叉參照；任何錯誤整包拒絕，通過後先自動備份至 <code>{DataRoot}/updates/backup/hub-&lt;時間&gt;</code> 再原子寫入並熱重載 Registry。</li>
 </ul>
+<p><figure class="shot"><img src="./images/01_hub_admin_bundle.png" alt="Hub Admin 設定檔案包匯出與匯入操作畫面" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption>Hub Admin（/admin/）設定檔案包（匯出／匯入）操作畫面</figcaption></figure></p>
 </main>
 <div class="lightbox" id="lb" onclick="this.style.display='none'">
   <img id="lb-img" src="">

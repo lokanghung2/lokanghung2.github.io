@@ -1,0 +1,14 @@
+{
+  "format": "aihouse-hub-config",
+  "formatVersion": 1,
+  "exportedAt": "2026-12-14T07:56:07.517086Z",
+  "sourceVersion": "0.4.4",
+  "includesServiceRequests": false,
+  "files": [
+    {
+      "path": "categories.json",
+      "size": 10591,
+      "sha256": "cb6b73556c4c0c3bf96d599f50c1609a9b35bc574a223fa8d6f91b39067ca149"
+    }
+  ]
+}

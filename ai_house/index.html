@@ -82,6 +82,11 @@
     .step-title { flex-wrap: wrap; font-size: 16px; }
     .url-box { display: block; max-width: 100%; }
   }
+  .nav-group.nav-tbd { border-top: 1px dashed #334155; padding-top: 12px; margin-top: 16px; }
+  .nav-cat-tbd { color: #fbbf24; }
+  .tbd-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: rgba(251, 191, 36, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); margin-left: 6px; vertical-align: middle; }
+  .nav-link.active .tbd-badge { background: rgba(255, 255, 255, 0.22); color: #fff; border-color: rgba(255, 255, 255, 0.45); }
+  .tbd-banner { margin: 12px 0 18px; padding: 10px 14px; background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; border-radius: 6px; color: #92400e; font-size: 13.5px; }
 </style>
 </head>
 <body>
@@ -93,20 +98,22 @@
 <a class="nav-link active" href="index.html">00 總導讀與快速上手</a>
 </div>
 <div class="nav-group"><div class="nav-cat">第一類：系統架構與使用</div>
-<a class="nav-link" href="01_系統_ModularIoTHub.html">01 ModularIoTHub</a>
-<a class="nav-link" href="02_系統_EventDrivenDSS.html">02 EventDrivenDSS</a>
-<a class="nav-link" href="03_系統_AiHouse.Platform.html">03 AiHouse.Platform</a>
+<a class="nav-link" href="01-hub.html">01 ModularIoTHub</a>
+<a class="nav-link" href="02-dss.html">02 EventDrivenDSS</a>
+<a class="nav-link" href="03-platform.html">03 AiHouse.Platform</a>
 </div>
 <div class="nav-group"><div class="nav-cat">第二類：專案實作（住宅 BAS）</div>
-<a class="nav-link" href="04_實作_住宅BAS.html">04 住宅 BAS 對接方案</a>
-<a class="nav-link" href="bas_api_gap_report.html">04-1 BAS API 對接落差報告</a>
+<a class="nav-link" href="04-bas.html">04 住宅 BAS 對接方案</a>
+<a class="nav-link" href="04-1-bas-api-gap.html">04-1 BAS API 對接落差報告</a>
 </div>
-<div class="nav-group"><div class="nav-cat">第三類：演進規劃</div>
-<a class="nav-link" href="05_規劃_模組收斂分析.html">05 模組收斂分析</a>
-<a class="nav-link" href="06_規劃_Copilot實現規劃.html">06 Copilot 實現規劃</a>
+<div class="nav-group"><div class="nav-cat">第三類：實戰附錄</div>
+<a class="nav-link" href="05-appendix.html">05 附錄：排錯與範例</a>
 </div>
-<div class="nav-group"><div class="nav-cat">第四類：實戰附錄</div>
-<a class="nav-link" href="07_附錄_排錯與範例.html">07 附錄：排錯與範例</a>
+<div class="nav-group nav-tbd"><div class="nav-cat nav-cat-tbd">TBD 區段（待定案／規劃）</div>
+<a class="nav-link" href="06-tbd-convergence.html">06 模組收斂分析 <span class="tbd-badge">TBD</span></a>
+<a class="nav-link" href="07-tbd-iot-architecture.html">07 IoT 去廠商化架構 <span class="tbd-badge">TBD</span></a>
+<a class="nav-link" href="08-tbd-copilot.html">08 Copilot 實現規劃 <span class="tbd-badge">TBD</span></a>
+<a class="nav-link" href="09-tbd-api-docs-sync.html">09 API 文件同步問題 <span class="tbd-badge">TBD</span></a>
 </div>
 </aside>
 <main>
@@ -124,23 +131,25 @@ flowchart LR
 <blockquote><strong>入口總覽</strong>：<strong>00 本篇（總導讀與快速上手）</strong> — 三系統總覽、分類閱讀順序、服務埠位、帳密與本機啟動</blockquote>
 <h3>第一類：現有系統架構與使用說明</h3>
 <div class="table-wrap"><table><thead><tr><th>編號</th><th>文件名稱</th><th>適合對象</th><th>內容摘要</th></tr></thead><tbody>
-<tr><td><strong>01</strong></td><td><a href="01_系統_ModularIoTHub.html">01_系統_ModularIoTHub_功能與運作說明.md</a></td><td>設備 / 維運人員</td><td>Hub 儀表板、<code>/admin/</code> 建點位流程、<code>Simulator</code>/<code>Real</code> 與 <code>BaGateway</code> 程式解析</td></tr>
-<tr><td><strong>02</strong></td><td><a href="02_系統_EventDrivenDSS.html">02_系統_EventDrivenDSS_功能與運作說明.md</a></td><td>決策 / AI 開發</td><td>工作流畫布、HITL、三層 AI 外掛、操作流程圖與 Copilot 現況</td></tr>
-<tr><td><strong>03</strong></td><td><a href="03_系統_AiHouse.Platform.html">03_系統_AiHouse.Platform_功能與運作說明.md</a></td><td>平台 / 整合人員</td><td>數據中台、雙通道（CIM / FHIR）、死信排查與 <code>platform.db</code> 29 張表 Schema</td></tr>
+<tr><td><strong>01</strong></td><td><a href="01-hub.html">01_系統_ModularIoTHub_功能與運作說明.md</a></td><td>設備 / 維運人員</td><td>Hub 儀表板、<code>/admin/</code> 建點位流程、<code>Simulator</code>/<code>Real</code> 與 <code>BaGateway</code> 程式解析</td></tr>
+<tr><td><strong>02</strong></td><td><a href="02-dss.html">02_系統_EventDrivenDSS_功能與運作說明.md</a></td><td>決策 / AI 開發</td><td>工作流畫布、HITL、三層 AI 外掛、操作流程圖與 Copilot 現況</td></tr>
+<tr><td><strong>03</strong></td><td><a href="03-platform.html">03_系統_AiHouse.Platform_功能與運作說明.md</a></td><td>平台 / 整合人員</td><td>數據中台、雙通道（CIM / FHIR）、死信排查與 <code>platform.db</code> 29 張表 Schema</td></tr>
 </tbody></table></div>
 <h3>第二類：當前專案實作（住宅 BAS）</h3>
 <div class="table-wrap"><table><thead><tr><th>編號</th><th>文件名稱</th><th>適合對象</th><th>內容摘要</th></tr></thead><tbody>
-<tr><td><strong>04</strong></td><td><a href="04_實作_住宅BAS.html">04_實作_住宅BAS_現場對接方案.md</a></td><td>住宅 BAS 專案</td><td><code>住宅BAS_aipc</code> 53 台設備對接決策與全新系統淨空步驟</td></tr>
-<tr><td><strong>04-1</strong></td><td><a href="bas_api_gap_report.html">bas_api_gap_report.html</a></td><td>給開發者檢視</td><td>現場 BAS API（<code>/api/external/v1/points</code>）與 Hub 0.4.4 落差及 Excel 原始資料</td></tr>
+<tr><td><strong>04</strong></td><td><a href="04-bas.html">04_實作_住宅BAS_現場對接方案.md</a></td><td>住宅 BAS 專案</td><td><code>住宅BAS_aipc</code> 53 台設備對接決策與全新系統淨空步驟</td></tr>
+<tr><td><strong>04-1</strong></td><td><a href="04-1-bas-api-gap.html">bas_api_gap_report.html</a></td><td>給開發者檢視</td><td>現場 BAS API（<code>/api/external/v1/points</code>）與 Hub 0.4.4 落差及 Excel 原始資料</td></tr>
 </tbody></table></div>
-<h3>第三類：未來架構與功能演進（規劃）</h3>
+<h3>第三類：實戰附錄與排錯</h3>
 <div class="table-wrap"><table><thead><tr><th>編號</th><th>文件名稱</th><th>適合對象</th><th>內容摘要</th></tr></thead><tbody>
-<tr><td><strong>05</strong></td><td><a href="05_規劃_模組收斂分析.html">05_規劃_AI_House_模組收斂分析.md</a></td><td>架構重構規劃</td><td>14 個中台模組、執行期行程收斂與簡化 Hub HTTP 接入方案</td></tr>
-<tr><td><strong>06</strong></td><td><a href="06_規劃_Copilot實現規劃.html">06_規劃_EDDSS_Copilot_完整實現規劃.md</a></td><td>AI 演進規劃</td><td>將 Copilot 從範本原型升級為動態生成工作流助手</td></tr>
+<tr><td><strong>05</strong></td><td><a href="05-appendix.html">07_附錄_真實設備串接範例與常見問題排錯.md</a></td><td>實作 / 維運人員</td><td><code>Real</code> 設備設定範例、啟動與連線排錯表、三系統驗收清單</td></tr>
 </tbody></table></div>
-<h3>第四類：實戰附錄與排錯</h3>
-<div class="table-wrap"><table><thead><tr><th>編號</th><th>文件名稱</th><th>適合對象</th><th>內容摘要</th></tr></thead><tbody>
-<tr><td><strong>07</strong></td><td><a href="07_附錄_排錯與範例.html">07_附錄_真實設備串接範例與常見問題排錯.md</a></td><td>實作 / 維運人員</td><td><code>Real</code> 設備設定範例、啟動與連線排錯表、三系統驗收清單</td></tr>
+<h3>TBD 區段：待定案／未來架構與演進規劃</h3>
+<div class="table-wrap"><table><thead><tr><th>編號</th><th>文件名稱</th><th>狀態</th><th>內容摘要</th></tr></thead><tbody>
+<tr><td><strong>06</strong></td><td><a href="06-tbd-convergence.html">05_規劃_AI_House_模組收斂分析.md</a></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#fef3c7;color:#92400e;">TBD</span></td><td>14 個中台模組與執行期行程收斂（減少 <code>.csproj</code> 與行程數）</td></tr>
+<tr><td><strong>07</strong></td><td><a href="07-tbd-iot-architecture.html">iot-vendor-agnostic-architecture.md</a></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#fef3c7;color:#92400e;">TBD</span></td><td>ModularIoTHub 去廠商化、W3C WoT 物模型、Driver/Profile 與多標準匯出架構</td></tr>
+<tr><td><strong>08</strong></td><td><a href="08-tbd-copilot.html">06_規劃_EDDSS_Copilot_完整實現規劃.md</a></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#fef3c7;color:#92400e;">TBD</span></td><td>將 Copilot 從範本原型升級為動態生成工作流助手</td></tr>
+<tr><td><strong>09</strong></td><td><a href="09-tbd-api-docs-sync.html">api-docs-sync-issue.md</a></td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#fef3c7;color:#92400e;">TBD</span></td><td>執行期 OpenAPI/Scalar 與靜態 <code>Docs/</code>、<code>docs/</code> 自動同步問題討論</td></tr>
 </tbody></table></div>
 <hr>
 <h2>二、服務入口與預設帳密一覽</h2>

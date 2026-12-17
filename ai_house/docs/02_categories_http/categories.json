@@ -1,0 +1,406 @@
+{
+  "categories": [
+    {
+      "categoryId": "IP_CAMERA",
+      "categoryCode": "IPCamera",
+      "displayName": "IP 攝影機",
+      "description": "網路影像監控設備，提供 RTSP 串流",
+      "thingModelVersion": "ip-camera.v1",
+      "supportedProtocols": [
+        "RTSP"
+      ],
+      "icon": "📹",
+      "defaultAnomalySemantics": "CommunicationLoss",
+      "defaultAnomalyLabel": "影像中斷"
+    },
+    {
+      "categoryId": "CO2_SENSOR",
+      "categoryCode": "CO2Sensor",
+      "displayName": "CO₂ 感測器",
+      "description": "監測室內二氧化碳濃度",
+      "thingModelVersion": "co2-sensor.v1",
+      "supportedProtocols": [
+        "MQTT",
+        "Http"
+      ],
+      "icon": "💨",
+      "defaultAnomalySemantics": "OutOfRange",
+      "defaultAnomalyLabel": "CO₂ 偏高",
+      "telemetryFields": {
+        "co2": {
+          "label": "CO₂ 濃度",
+          "unit": "ppm",
+          "normalRange": {
+            "min": 400,
+            "max": 1000
+          },
+          "warnAbove": 1000,
+          "criticalAbove": 1500
+        }
+      }
+    },
+    {
+      "categoryId": "HUMAN_RADAR_SENSOR",
+      "categoryCode": "HumanRadarSensor",
+      "displayName": "人體雷達感測器",
+      "description": "偵測空間內人員存在與距離",
+      "thingModelVersion": "human-radar-sensor.v1",
+      "supportedProtocols": [
+        "MQTT",
+        "Http"
+      ],
+      "icon": "📡",
+      "defaultAnomalySemantics": "MeasurementFailure",
+      "defaultAnomalyLabel": "無法偵測",
+      "telemetryFields": {
+        "presence": {
+          "label": "人體偵測"
+        },
+        "distance": {
+          "label": "偵測距離",
+          "unit": "m",
+          "normalRange": {
+            "min": 0,
+            "max": 8
+          }
+        }
+      }
+    },
+    {
+      "categoryId": "TEMPERATURE_SENSOR",
+      "categoryCode": "TemperatureSensor",
+      "displayName": "溫度感測器",
+      "description": "監測環境或設備溫度",
+      "thingModelVersion": "temperature-sensor.v1",
+      "supportedProtocols": [
+        "MQTT",
+        "Http"
+      ],
+      "icon": "🌡️",
+      "defaultAnomalySemantics": "OutOfRange",
+      "defaultAnomalyLabel": "溫度過高",
+      "telemetryFields": {
+        "temperature": {
+          "label": "溫度",
+          "unit": "°C",
+          "normalRange": {
+            "min": 18,
+            "max": 28
+          },
+          "warnAbove": 30,
+          "criticalAbove": 35
+        },
+        "running": {
+          "label": "運轉狀態"
+        }
+      }
+    },
+    {
+      "categoryId": "AIR_QUALITY_SENSOR",
+      "categoryCode": "AirQualitySensor",
+      "displayName": "空氣品質感測器",
+      "description": "監測 AQI 與各項污染物",
+      "thingModelVersion": "air-quality-sensor.v1",
+      "supportedProtocols": [
+        "Http"
+      ],
+      "icon": "🌫️",
+      "defaultAnomalySemantics": "OutOfRange",
+      "defaultAnomalyLabel": "空氣品質異常",
+      "telemetryFields": {
+        "co2": {
+          "label": "AQI",
+          "unit": "AQI",
+          "warnAbove": 100,
+          "criticalAbove": 150
+        },
+        "pm25": {
+          "label": "PM2.5",
+          "unit": "µg/m³",
+          "warnAbove": 35,
+          "criticalAbove": 55
+        },
+        "pm10": {
+          "label": "PM10",
+          "unit": "µg/m³",
+          "warnAbove": 50,
+          "criticalAbove": 100
+        },
+        "o3": {
+          "label": "臭氧",
+          "unit": "ppb"
+        },
+        "no2": {
+          "label": "二氧化氮",
+          "unit": "ppb"
+        },
+        "so2": {
+          "label": "二氧化硫",
+          "unit": "ppb"
+        },
+        "co": {
+          "label": "一氧化碳",
+          "unit": "ppb"
+        }
+      }
+    },
+    {
+      "categoryId": "SMART_METER",
+      "categoryCode": "SmartMeter",
+      "displayName": "智慧電表",
+      "description": "監測用電電壓、電流、功率與累計電量",
+      "thingModelVersion": "smart-meter.v1",
+      "supportedProtocols": [
+        "MQTT",
+        "Http"
+      ],
+      "icon": "⚡",
+      "defaultAnomalySemantics": "MeasurementFailure",
+      "defaultAnomalyLabel": "無法量測",
+      "telemetryFields": {
+        "voltage": {
+          "label": "電壓",
+          "unit": "V",
+          "normalRange": {
+            "min": 210,
+            "max": 240
+          }
+        },
+        "current": {
+          "label": "電流",
+          "unit": "A"
+        },
+        "power": {
+          "label": "功率",
+          "unit": "kW"
+        },
+        "energy": {
+          "label": "累計電量",
+          "unit": "kWh"
+        }
+      }
+    },
+    {
+      "categoryId": "VIBRATION_SENSOR",
+      "categoryCode": "VibrationSensor",
+      "displayName": "震動感測器",
+      "description": "監測設備震動振幅與頻率",
+      "thingModelVersion": "vibration-sensor.v1",
+      "supportedProtocols": [
+        "MQTT"
+      ],
+      "icon": "〰️",
+      "defaultAnomalySemantics": "OutOfRange",
+      "defaultAnomalyLabel": "震動偏高",
+      "telemetryFields": {
+        "amplitude": {
+          "label": "震動振幅",
+          "unit": "mm/s",
+          "warnAbove": 4.5,
+          "criticalAbove": 7.0
+        },
+        "frequency": {
+          "label": "震動頻率",
+          "unit": "Hz"
+        }
+      }
+    },
+    {
+      "categoryId": "ELEVATOR_CONTROL",
+      "categoryCode": "ElevatorControlPanel",
+      "displayName": "電梯控制盤",
+      "description": "監測電梯樓層、方向、門狀態與故障碼",
+      "thingModelVersion": "elevator-control.v1",
+      "supportedProtocols": [
+        "MQTT",
+        "Http"
+      ],
+      "icon": "🛗",
+      "defaultAnomalySemantics": "EquipmentFault",
+      "defaultAnomalyLabel": "停梯異常",
+      "telemetryFields": {
+        "floor": {
+          "label": "運行樓層"
+        },
+        "direction": {
+          "label": "運行方向"
+        },
+        "doorOpen": {
+          "label": "門狀態"
+        },
+        "faultCode": {
+          "label": "故障狀態"
+        }
+      }
+    },
+    {
+      "categoryId": "AC_CURRENT_SENSOR",
+      "categoryCode": "AirConditioningCurrentSensor",
+      "displayName": "空調電流感測器",
+      "description": "監測空調設備運轉電流",
+      "thingModelVersion": "ac-current-sensor.v1",
+      "supportedProtocols": [
+        "MQTT"
+      ],
+      "icon": "❄️",
+      "defaultAnomalySemantics": "OutOfRange",
+      "defaultAnomalyLabel": "電流偏高",
+      "telemetryFields": {
+        "current": {
+          "label": "電流",
+          "unit": "A",
+          "normalRange": {
+            "min": 0,
+            "max": 15
+          },
+          "warnAbove": 12
+        },
+        "running": {
+          "label": "運轉狀態"
+        }
+      }
+    },
+    {
+      "categoryId": "REFRIGERANT_PRESSURE_SENSOR",
+      "categoryCode": "RefrigerantPressureSensor",
+      "displayName": "冷媒壓力感測器",
+      "description": "監測冷媒系統壓力",
+      "thingModelVersion": "refrigerant-pressure-sensor.v1",
+      "supportedProtocols": [
+        "MQTT"
+      ],
+      "icon": "🔧",
+      "defaultAnomalySemantics": "OutOfRange",
+      "defaultAnomalyLabel": "壓力過高",
+      "telemetryFields": {
+        "pressure": {
+          "label": "冷媒壓力",
+          "unit": "bar",
+          "normalRange": {
+            "min": 2,
+            "max": 8
+          },
+          "warnAbove": 8,
+          "criticalAbove": 10
+        }
+      }
+    },
+    {
+      "categoryId": "LIGHT_SENSOR",
+      "categoryCode": "LightSensor",
+      "displayName": "光感測器",
+      "description": "監測環境照度",
+      "thingModelVersion": "light-sensor.v1",
+      "supportedProtocols": [
+        "MQTT",
+        "Http"
+      ],
+      "icon": "💡",
+      "defaultAnomalySemantics": "MeasurementFailure",
+      "defaultAnomalyLabel": "無法量測",
+      "telemetryFields": {
+        "illuminance": {
+          "label": "照度",
+          "unit": "lux",
+          "normalRange": {
+            "min": 100,
+            "max": 500
+          }
+        }
+      }
+    },
+    {
+      "categoryId": "ACCESS_CONTROL",
+      "categoryCode": "AccessControlPanel",
+      "displayName": "門禁控制盤",
+      "description": "監測門禁狀態與開門命令",
+      "thingModelVersion": "access-control.v1",
+      "supportedProtocols": [
+        "Http"
+      ],
+      "icon": "🚪",
+      "defaultAnomalySemantics": "EquipmentFault",
+      "defaultAnomalyLabel": "門禁異常",
+      "telemetryFields": {
+        "doorStatus": {
+          "label": "門狀態"
+        },
+        "openCmd": {
+          "label": "開門命令"
+        }
+      }
+    },
+    {
+      "categoryId": "ENVIRONMENT_SENSOR",
+      "categoryCode": "EnvironmentSensor",
+      "displayName": "環境感測器",
+      "description": "綜合環境溫濕度等數值",
+      "thingModelVersion": "environment-sensor.v1",
+      "supportedProtocols": [
+        "MQTT",
+        "Http"
+      ],
+      "icon": "🌿",
+      "defaultAnomalySemantics": "OutOfRange",
+      "defaultAnomalyLabel": "環境數值異常",
+      "telemetryFields": {
+        "temperature": {
+          "label": "溫度",
+          "unit": "°C",
+          "normalRange": {
+            "min": 18,
+            "max": 28
+          }
+        },
+        "humidity": {
+          "label": "濕度",
+          "unit": "%",
+          "normalRange": {
+            "min": 40,
+            "max": 60
+          }
+        },
+        "windSpeed": {
+          "label": "風速",
+          "unit": "m/s"
+        },
+        "windDirection": {
+          "label": "風向",
+          "unit": "°"
+        },
+        "airPressure": {
+          "label": "氣壓",
+          "unit": "hPa"
+        },
+        "uvIndex": {
+          "label": "紫外線",
+          "unit": "UV"
+        }
+      }
+    },
+    {
+      "categoryId": "FAN_ACTUATOR",
+      "categoryCode": "FanActuator",
+      "displayName": "風扇致動器",
+      "description": "開關型風扇／通風設備（實驗室或邊緣 GPIO 繼電器）",
+      "thingModelVersion": "fan-actuator.v1",
+      "supportedProtocols": [
+        "MQTT",
+        "Http"
+      ],
+      "icon": "🌀",
+      "defaultAnomalySemantics": "EquipmentFault",
+      "defaultAnomalyLabel": "風扇異常",
+      "telemetryFields": {
+        "power": {
+          "label": "電源狀態",
+          "unit": "",
+          "normalRange": {
+            "min": 0,
+            "max": 1
+          }
+        }
+      }
+    }
+  ]
+}
