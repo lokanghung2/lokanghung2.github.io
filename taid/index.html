@@ -1,82 +1,190 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TAID 公會管理系統（#TUMIMS）文件中心</title>
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>00 總導讀與文件中心 — TAID 公會系統文件</title>
+<style>
+  :root {
+    --bg: #f8fafc; --sidebar: #0f172a; --card: #ffffff; --text: #1e293b;
+    --muted: #64748b; --primary: #2563eb; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+  aside { width: 270px; background: var(--sidebar); color: #e2e8f0; padding: 20px 14px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .brand { font-size: 18px; font-weight: 700; color: #fff; padding: 4px 10px 16px; border-bottom: 1px solid #1e293b; margin-bottom: 14px; position: relative; }
+  .brand span { font-size: 12px; color: #94a3b8; display: block; font-weight: 400; margin-top: 2px; }
+  .nav-group { margin-bottom: 16px; }
+  .nav-cat { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; padding: 4px 10px; font-weight: 600; }
+  .nav-link { display: block; color: #cbd5e1; text-decoration: none; padding: 7px 10px; border-radius: 6px; font-size: 13.5px; margin: 2px 0; }
+  .nav-link:hover { background: #1e293b; color: #fff; }
+  .nav-link.active { background: var(--primary); color: #fff; font-weight: 600; }
+  main { flex: 1; min-width: 0; width: 100%; padding: 32px 40px; max-width: 1060px; margin: 0 auto; background: var(--card); min-height: 100vh; box-shadow: 0 0 24px rgba(15,23,42,0.04); }
+  h1 { font-size: 26px; border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-top: 0; }
+  h2 { font-size: 20px; margin-top: 28px; color: #0f172a; border-left: 4px solid var(--primary); padding-left: 10px; }
+  h3 { font-size: 16px; margin-top: 20px; color: #334155; }
+  p, li { line-height: 1.7; font-size: 15px; }
+  blockquote { margin: 14px 0; padding: 12px 16px; background: #eff6ff; border-left: 4px solid var(--primary); border-radius: 6px; color: #1e3a8a; font-size: 14px; }
+  blockquote.warn { background: #fffbeb; border-left-color: #d97706; color: #78350f; }
+  code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; color: #0f172a; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 600; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  a { color: var(--primary); }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 18px 0; }
+  .doc-card { border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; }
+  .doc-card h3 { margin: 0 0 8px; color: #0f172a; font-size: 17px; }
+  .doc-card p { margin: 0 0 14px; color: #475569; font-size: 14px; }
+  .btn { display: inline-block; background: var(--primary); color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 13.5px; font-weight: 600; width: fit-content; }
+  .btn:hover { background: #1d4ed8; }
+  .mobile-bar { display: none; align-items: center; justify-content: space-between; background: var(--sidebar); color: #fff; padding: 0 16px; height: 52px; position: fixed; top: 0; left: 0; right: 0; z-index: 990; box-shadow: 0 2px 10px rgba(15,23,42,0.18); }
+  .mobile-brand { font-size: 15px; font-weight: 700; letter-spacing: .01em; }
+  .mobile-menu-btn { background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 6px; padding: 6px 12px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .nav-close { display: none; position: absolute; top: 14px; right: 12px; background: #1e293b; color: #cbd5e1; border: 1px solid #334155; border-radius: 6px; width: 30px; height: 30px; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; }
+  .nav-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 1000; }
+
+  @media (max-width: 860px) {
+    body { flex-direction: column; padding-top: 52px; }
+    .mobile-bar { display: flex; }
+    .nav-close { display: inline-flex; }
+    .nav-backdrop.open { display: block; }
+    aside { position: fixed; left: 0; top: 0; bottom: 0; width: 270px; height: 100vh; z-index: 1001; transform: translateX(-100%); transition: transform .22s ease; box-shadow: 4px 0 24px rgba(0,0,0,0.3); }
+    aside.open { transform: translateX(0); }
+    .brand { padding-right: 40px; }
+    main { padding: 18px 16px; box-shadow: none; }
+    h1 { font-size: 21px; }
+    h2 { font-size: 18px; }
+    h1, h2, h3, p, li, code, a { overflow-wrap: anywhere; word-break: break-word; }
+    table { display: block; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+  }
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">TAID 公會系統重造專案文件</div>
-      <nav class="nav-links">
-        <a href="index.html" class="active">首頁總覽</a>
-        <a href="architecture.html">系統架構與知識總覽</a>
-        <a href="clone-plan.html">安全克隆與盤點計畫</a>
-      </nav>
-    </div>
-  </header>
+<header class="mobile-bar"><span class="mobile-brand">TAID 公會系統文件庫</span><button class="mobile-menu-btn" type="button" onclick="toggleNav(true)">☰ 選單</button></header>
+<div class="nav-backdrop" id="nav-backdrop" onclick="toggleNav(false)"></div>
+<aside>
+  <div class="brand">TAID 公會系統文件庫<span>架構 · 規格 · 維運計畫</span><button class="nav-close" type="button" aria-label="關閉選單" onclick="toggleNav(false)">✕</button></div>
+  <div class="nav-group"><div class="nav-cat">入口總覽</div>
+    <a class="nav-link active" href="index.html">00 文件中心首頁</a>
+  </div>
+  <div class="nav-group"><div class="nav-cat">第一類：系統知識與規格</div>
+    <a class="nav-link" href="architecture.html">01 系統架構與知識總覽</a>
+  </div>
+  <div class="nav-group"><div class="nav-cat">第二類：環境盤點與重造</div>
+    <a class="nav-link" href="clone-plan.html">02 安全克隆與盤點作業計畫</a>
+  </div>
+</aside>
 
-  <main class="container">
-    <section class="hero">
-      <h1>TAID 公會管理系統（#TUMIMS）文件中心</h1>
-      <p>彙整現有公會系統文件、業務規則與架構知識，以及 AWS 台北區正式環境安全克隆（Sandbox）與系統盤點執行計畫。</p>
-    </section>
+<main>
+  <h1>TAID 公會管理系統（#TUMIMS）文件總導讀</h1>
+  <blockquote>本文件庫為 TAID 公會系統重造專案之技術入口，整理了現有系統知識總覽、業務規則、表單體系，以及 AWS 台北區正式環境的安全克隆（Sandbox）與架構盤點計畫。</blockquote>
 
-    <section class="grid-2">
-      <article class="card">
-        <div>
-          <span class="badge badge-blue">知識彙整 · 業務與系統規格</span>
-          <h2>1. 系統架構與知識總覽</h2>
-          <p>彙整 <code>doc\TAID公會系統案</code> 內之需求分析（v3.3）、後台操作手冊（v1.1）、15 種內部簽核表單、會員/證書編號規則、入會與繳費連動邏輯及最後一期驗收範圍。</p>
-        </div>
-        <a class="btn" href="architecture.html">進入系統架構與知識總覽 →</a>
-      </article>
-
-      <article class="card">
-        <div>
-          <span class="badge badge-amber">決策評估中 · 尚未執行</span>
-          <h2>2. 安全克隆與盤點作業計畫</h2>
-          <p>針對 AWS 台北區（<code>ap-east-2</code>）<code>TUMIMS</code> 正式主機之無停機快照（EBS Snapshot）與分身測試機建立計畫，含對正式站營運影響、AWS 預估費用明細與資安控管說明。</p>
-        </div>
-        <a class="btn" href="clone-plan.html">進入安全克隆與盤點計畫 →</a>
-      </article>
-    </section>
-
-    <section class="card">
-      <h2>正式環境快速參考資訊</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>項目</th>
-            <th>內容</th>
-            <th>備註</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>正式站前台 / 後台</strong></td>
-            <td><code>https://member.taid.org.tw</code><br><code>https://admin.taid.org.tw</code></td>
-            <td>皆正常運作（HTTP 200），經由 AWS ALB <code>taid-alb</code> 轉發</td>
-          </tr>
-          <tr>
-            <td><strong>AWS 部署區域</strong></td>
-            <td><code>ap-east-2</code>（亞太地區－台北）</td>
-            <td>無獨立 RDS 與 S3；資料庫與應用位於 EC2 本機磁碟</td>
-          </tr>
-          <tr>
-            <td><strong>主機資源</strong></td>
-            <td><code>TUMIMS</code>（<code>i-0ac947d18b2d5fd03</code>，<code>t3.large</code>，80 GiB）<br><code>TAIDrive</code>（<code>i-0b29f6c3d5506f290</code>，<code>t3.medium</code>，50+500 GiB）</td>
-            <td>Amazon Linux 2023；目前尚無現成 EBS Snapshot</td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="footer">
-        <span>資料來源：<code>doc\TAID公會系統案_系統架構與知識總覽.md</code>、<code>doc\TAID系統_安全克隆與盤點作業計畫.md</code></span>
-        <span>入口檔：<code>doc\index.html</code></span>
+  <hr>
+  <h2>一、文件導覽地圖</h2>
+  <div class="card-grid">
+    <div class="doc-card">
+      <div>
+        <h3>01 系統架構與知識總覽</h3>
+        <p>彙整 <code>doc\TAID公會系統案</code> 內之需求分析（v3.3）、後台操作手冊（v1.1）、15 種內部簽核表單、編號規則、入會與繳費連動邏輯及最後一期驗收範圍。</p>
       </div>
-    </section>
-  </main>
+      <a class="btn" href="architecture.html">開啟系統架構總覽 →</a>
+    </div>
+    <div class="doc-card">
+      <div>
+        <h3>02 安全克隆與盤點作業計畫</h3>
+        <p>針對 AWS 台北區（<code>ap-east-2</code>）<code>TUMIMS</code> 正式主機之無停機快照（EBS Snapshot）與分身測試機計畫，含對正式站影響、預估費用與資安控管。</p>
+      </div>
+      <a class="btn" href="clone-plan.html">開啟安全克隆計畫 →</a>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>編號</th>
+          <th>文件名稱</th>
+          <th>目前狀態</th>
+          <th>內容摘要</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>01</strong></td>
+          <td><a href="architecture.html">系統架構與知識總覽</a></td>
+          <td>已完成彙整</td>
+          <td>系統邊界、L1–L3 權限、核心模組、會員/證書編號規則、15 種表單、最後一期驗收重點</td>
+        </tr>
+        <tr>
+          <td><strong>02</strong></td>
+          <td><a href="clone-plan.html">安全克隆與盤點作業計畫</a></td>
+          <td>待相關人員確認</td>
+          <td>無停機 EBS Snapshot、SSM 唯讀角色、隔離分身測試機、營運/費用/資安影響評估</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr>
+  <h2>二、正式環境現況一覽（已透過只讀盤點確認）</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>內容</th>
+          <th>狀態 / 備註</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>正式站前台</strong></td>
+          <td><code>https://member.taid.org.tw</code></td>
+          <td><code>HTTP 200 OK</code>（經由 AWS ALB <code>taid-alb</code> 轉發）</td>
+        </tr>
+        <tr>
+          <td><strong>正式站後台</strong></td>
+          <td><code>https://admin.taid.org.tw</code></td>
+          <td><code>HTTP 200 OK</code>（經由 AWS ALB <code>taid-alb</code> 轉發）</td>
+        </tr>
+        <tr>
+          <td><strong>AWS 部署區域</strong></td>
+          <td><code>ap-east-2</code>（亞太地區－台北）</td>
+          <td>無獨立 RDS 與 S3；資料庫與應用位於 EC2 本機磁碟</td>
+        </tr>
+        <tr>
+          <td><strong>正式站主機（<code>TUMIMS</code>）</strong></td>
+          <td><code>i-0ac947d18b2d5fd03</code>（<code>t3.large</code>）</td>
+          <td>Amazon Linux 2023 / 80 GiB <code>gp3</code>（<code>vol-08264d0f465dd88b5</code>）</td>
+        </tr>
+        <tr>
+          <td><strong>檔案主機（<code>TAIDrive</code>）</strong></td>
+          <td><code>i-0b29f6c3d5506f290</code>（<code>t3.medium</code>）</td>
+          <td>Linux/UNIX / 50 + 500 GiB <code>gp3</code>（掛載於 <code>tg-taidrive</code>）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+  function toggleNav(force) {
+    const aside = document.querySelector('aside');
+    const backdrop = document.getElementById('nav-backdrop');
+    if (!aside || !backdrop) return;
+    const open = (typeof force === 'boolean') ? force : !aside.classList.contains('open');
+    aside.classList.toggle('open', open);
+    backdrop.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  document.querySelectorAll('aside .nav-link').forEach(link => {
+    link.addEventListener('click', () => toggleNav(false));
+  });
+</script>
 </body>
 </html>

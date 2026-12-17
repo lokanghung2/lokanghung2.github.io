@@ -1,189 +1,226 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TAID 公會管理系統（TUMIMS）安全克隆與架構盤點作業計畫</title>
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02 安全克隆與盤點作業計畫 — TAID 公會系統文件</title>
+<style>
+  :root {
+    --bg: #f8fafc; --sidebar: #0f172a; --card: #ffffff; --text: #1e293b;
+    --muted: #64748b; --primary: #2563eb; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+  aside { width: 270px; background: var(--sidebar); color: #e2e8f0; padding: 20px 14px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .brand { font-size: 18px; font-weight: 700; color: #fff; padding: 4px 10px 16px; border-bottom: 1px solid #1e293b; margin-bottom: 14px; position: relative; }
+  .brand span { font-size: 12px; color: #94a3b8; display: block; font-weight: 400; margin-top: 2px; }
+  .nav-group { margin-bottom: 16px; }
+  .nav-cat { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; padding: 4px 10px; font-weight: 600; }
+  .nav-link { display: block; color: #cbd5e1; text-decoration: none; padding: 7px 10px; border-radius: 6px; font-size: 13.5px; margin: 2px 0; }
+  .nav-link:hover { background: #1e293b; color: #fff; }
+  .nav-link.active { background: var(--primary); color: #fff; font-weight: 600; }
+  .nav-sub { padding-left: 14px; }
+  .nav-sub a { font-size: 12.5px; padding: 4px 10px; color: #94a3b8; }
+  main { flex: 1; min-width: 0; width: 100%; padding: 32px 40px; max-width: 1060px; margin: 0 auto; background: var(--card); min-height: 100vh; box-shadow: 0 0 24px rgba(15,23,42,0.04); }
+  h1 { font-size: 26px; border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-top: 0; }
+  h2 { font-size: 20px; margin-top: 28px; color: #0f172a; border-left: 4px solid var(--primary); padding-left: 10px; }
+  h3 { font-size: 16px; margin-top: 20px; color: #334155; }
+  p, li { line-height: 1.7; font-size: 15px; }
+  blockquote { margin: 14px 0; padding: 12px 16px; background: #eff6ff; border-left: 4px solid var(--primary); border-radius: 6px; color: #1e3a8a; font-size: 14px; }
+  blockquote.warn { background: #fffbeb; border-left-color: #d97706; color: #78350f; }
+  blockquote.green { background: #f0fdfa; border-left-color: #0d9488; color: #134e4a; }
+  code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; color: #0f172a; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 600; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  a { color: var(--primary); }
+  .checklist { list-style: none; padding-left: 4px; }
+  .checklist li::before { content: "☐ "; font-weight: bold; color: var(--primary); margin-right: 6px; }
+  .page-footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+  .mobile-bar { display: none; align-items: center; justify-content: space-between; background: var(--sidebar); color: #fff; padding: 0 16px; height: 52px; position: fixed; top: 0; left: 0; right: 0; z-index: 990; box-shadow: 0 2px 10px rgba(15,23,42,0.18); }
+  .mobile-brand { font-size: 15px; font-weight: 700; letter-spacing: .01em; }
+  .mobile-menu-btn { background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 6px; padding: 6px 12px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .nav-close { display: none; position: absolute; top: 14px; right: 12px; background: #1e293b; color: #cbd5e1; border: 1px solid #334155; border-radius: 6px; width: 30px; height: 30px; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; }
+  .nav-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 1000; }
+
+  @media (max-width: 860px) {
+    body { flex-direction: column; padding-top: 52px; }
+    .mobile-bar { display: flex; }
+    .nav-close { display: inline-flex; }
+    .nav-backdrop.open { display: block; }
+    aside { position: fixed; left: 0; top: 0; bottom: 0; width: 270px; height: 100vh; z-index: 1001; transform: translateX(-100%); transition: transform .22s ease; box-shadow: 4px 0 24px rgba(0,0,0,0.3); }
+    aside.open { transform: translateX(0); }
+    .brand { padding-right: 40px; }
+    main { padding: 18px 16px; box-shadow: none; }
+    h1 { font-size: 21px; }
+    h2 { font-size: 18px; }
+    h1, h2, h3, p, li, code, a { overflow-wrap: anywhere; word-break: break-word; }
+    table { display: block; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+  }
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">TAID 公會系統重造專案文件</div>
-      <nav class="nav-links">
-        <a href="index.html">首頁總覽</a>
-        <a href="architecture.html">系統架構與知識總覽</a>
-        <a href="clone-plan.html" class="active">安全克隆與盤點計畫</a>
-      </nav>
+<header class="mobile-bar"><span class="mobile-brand">TAID 公會系統文件庫</span><button class="mobile-menu-btn" type="button" onclick="toggleNav(true)">☰ 選單</button></header>
+<div class="nav-backdrop" id="nav-backdrop" onclick="toggleNav(false)"></div>
+<aside>
+  <div class="brand">TAID 公會系統文件庫<span>架構 · 規格 · 維運計畫</span><button class="nav-close" type="button" aria-label="關閉選單" onclick="toggleNav(false)">✕</button></div>
+  <div class="nav-group"><div class="nav-cat">入口總覽</div>
+    <a class="nav-link" href="index.html">00 文件中心首頁</a>
+  </div>
+  <div class="nav-group"><div class="nav-cat">第一類：系統知識與規格</div>
+    <a class="nav-link" href="architecture.html">01 系統架構與知識總覽</a>
+  </div>
+  <div class="nav-group"><div class="nav-cat">第二類：環境盤點與重造</div>
+    <a class="nav-link active" href="clone-plan.html">02 安全克隆與盤點作業計畫</a>
+    <div class="nav-sub">
+      <a class="nav-link" href="#sec-1">1. 正式環境現況</a>
+      <a class="nav-link" href="#sec-2">2. 安全保證原則</a>
+      <a class="nav-link" href="#sec-3">3. 預計執行步驟</a>
+      <a class="nav-link" href="#sec-4">4. 影響評估（營運/費用/資安）</a>
+      <a class="nav-link" href="#sec-5">5. 待確認事項清單</a>
     </div>
-  </header>
+  </div>
+</aside>
 
-  <main class="container">
-    <div class="doc-layout">
-      <aside class="toc">
-        <div class="toc-title">本頁目錄</div>
-        <ul>
-          <li><a href="#sec-1">1. 正式環境現況</a></li>
-          <li><a href="#sec-2">2. 安全保證原則</a></li>
-          <li><a href="#sec-3">3. 預計執行步驟</a></li>
-          <li><a href="#sec-4">4. 影響評估（營運、費用與資安）</a></li>
-          <li><a href="#sec-5">5. 待與相關人員確認事項</a></li>
-        </ul>
-      </aside>
+<main>
+  <h1>TAID 公會管理系統（TUMIMS）安全克隆與架構盤點作業計畫</h1>
+  <blockquote class="warn">
+    <strong>狀態</strong>：規劃中（尚未執行，待相關人員確認後實施）<br>
+    <strong>目的</strong>：在<strong>完全不登入、不重啟、不影響正式站</strong>的前提下，取得一份獨立可驗證的系統分身（沙盒環境），以釐清現有系統架構與資料庫結構（Schema），作為系統重造之設計依據。
+  </blockquote>
 
-      <article class="doc-content">
-        <h1>TAID 公會管理系統（TUMIMS）安全克隆與架構盤點作業計畫</h1>
-        <div class="callout callout-warn">
-          <strong>狀態</strong>：規劃中（尚未執行，待相關人員確認後實施）<br />
-          <strong>目的</strong>：在<strong>完全不登入、不重啟、不影響正式站</strong>的前提下，取得一份獨立可驗證的系統分身（沙盒環境），以釐清現有系統架構與資料庫結構（Schema），作為系統重造之設計依據。
-        </div>
+  <hr>
+  <h2 id="sec-1">1. 正式環境現況（已透過純只讀盤點確認）</h2>
+  <ul>
+    <li><strong>AWS 區域</strong>：<code>ap-east-2</code>（亞太地區－台北）</li>
+    <li><strong>正式站對外服務</strong>：<code>https://admin.taid.org.tw</code>（後台）、<code>https://member.taid.org.tw</code>（前台），經由 ALB（<code>taid-alb</code>）導向 <code>tg-nginx-http-80</code>（Port 80）。</li>
+    <li><strong>正式站主機（<code>TUMIMS</code>）</strong>：
+      <ul>
+        <li>Instance ID：<code>i-0ac947d18b2d5fd03</code></li>
+        <li>規格 / 系統：<code>t3.large</code> / Amazon Linux 2023（<code>al2023-ami-2023.10.20260105.0-kernel-6.1-x86_64</code>）</li>
+        <li>磁碟：<code>vol-08264d0f465dd88b5</code>（80 GiB <code>gp3</code>）</li>
+      </ul>
+    </li>
+    <li><strong>資料庫與儲存位置</strong>：台北區無獨立 RDS 與 S3 Bucket，資料庫與應用程式皆位於 <code>TUMIMS</code> 本機磁碟中（另有一台 <code>TAIDrive</code> 主機 <code>i-0b29f6c3d5506f290</code> 獨立服務檔案硬碟）。</li>
+    <li><strong>目前缺少之項目</strong>：帳號內目前<strong>尚無任何 EBS Snapshot（磁碟快照）</strong>，亦無現成的 IAM SSM Role。</li>
+  </ul>
 
-        <h2 id="sec-1">1. 正式環境現況（已透過純只讀盤點確認）</h2>
-        <ul>
-          <li><strong>AWS 區域</strong>：<code>ap-east-2</code>（亞太地區－台北）</li>
-          <li><strong>正式站對外服務</strong>：<code>https://admin.taid.org.tw</code>（後台）、<code>https://member.taid.org.tw</code>（前台），經由 ALB（<code>taid-alb</code>）導向 <code>tg-nginx-http-80</code>（Port 80）。</li>
-          <li><strong>正式站主機（<code>TUMIMS</code>）</strong>：
-            <ul>
-              <li>Instance ID：<code>i-0ac947d18b2d5fd03</code></li>
-              <li>規格 / 系統：<code>t3.large</code> / Amazon Linux 2023（<code>al2023-ami-2023.10.20260105.0-kernel-6.1-x86_64</code>）</li>
-              <li>磁碟：<code>vol-08264d0f465dd88b5</code>（80 GiB <code>gp3</code>）</li>
-            </ul>
-          </li>
-          <li><strong>資料庫與儲存位置</strong>：台北區無獨立 RDS 與 S3 Bucket，資料庫與應用程式皆位於 <code>TUMIMS</code> 本機磁碟中（另有一台 <code>TAIDrive</code> 主機 <code>i-0b29f6c3d5506f290</code> 獨立服務檔案硬碟）。</li>
-          <li><strong>目前缺少之項目</strong>：帳號內目前<strong>尚無任何 EBS Snapshot（磁碟快照）</strong>，亦無現成的 IAM SSM Role。</li>
-        </ul>
+  <hr>
+  <h2 id="sec-2">2. 安全保證原則</h2>
+  <blockquote class="green">
+    <ol>
+      <li><strong>正式機零接觸</strong>：不登入正式機 <code>TUMIMS</code>、不修改任何設定、不重啟任何服務、不對線上資料庫執行查詢或寫入。</li>
+      <li><strong>不停機快照</strong>：AWS EBS Snapshot 採背景區塊複製，建立快照期間<strong>不需關機、不會中斷正式站運作</strong>，並可同時為正式站補上第一份完整災難復原備份。</li>
+      <li><strong>環境完全隔離</strong>：分身測試機使用獨立的 Security Group，<strong>不加入</strong> <code>taid-alb</code> 負載平衡器，也不綁定任何正式網域。</li>
+    </ol>
+  </blockquote>
 
-        <h2 id="sec-2">2. 安全保證原則</h2>
-        <div class="callout callout-green">
-          <ol>
-            <li><strong>正式機零接觸</strong>：不登入正式機 <code>TUMIMS</code>、不修改任何設定、不重啟任何服務、不對線上資料庫執行查詢或寫入。</li>
-            <li><strong>不停機快照</strong>：AWS EBS Snapshot 採背景區塊複製，建立快照期間<strong>不需關機、不會中斷正式站運作</strong>，並可同時為正式站補上第一份完整災難復原備份。</li>
-            <li><strong>環境完全隔離</strong>：分身測試機使用獨立的 Security Group，<strong>不加入</strong> <code>taid-alb</code> 負載平衡器，也不綁定任何正式網域。</li>
-          </ol>
-        </div>
+  <hr>
+  <h2 id="sec-3">3. 預計執行步驟（取得核准後執行）</h2>
 
-        <h2 id="sec-3">3. 預計執行步驟（取得核准後執行）</h2>
+  <h3>步驟 1：建立正式機磁碟快照（EBS Snapshot）</h3>
+  <ul>
+    <li><strong>對象</strong>：<code>vol-08264d0f465dd88b5</code>（<code>TUMIMS</code> 之 80 GiB 系統與資料磁碟）。</li>
+    <li><strong>動作</strong>：透過 AWS 建立快照（例如命名 <code>tumims-prod-backup-YYYYMMDD</code>），等待快照狀態變為 <code>completed</code>。</li>
+    <li><strong>對正式站影響</strong>：無需停機，背景自動完成；完成後正式機即擁有一份完整時間點備份。</li>
+  </ul>
 
-        <h3>步驟 1：建立正式機磁碟快照（EBS Snapshot）</h3>
-        <ul>
-          <li><strong>對象</strong>：<code>vol-08264d0f465dd88b5</code>（<code>TUMIMS</code> 之 80 GiB 系統與資料磁碟）。</li>
-          <li><strong>動作</strong>：透過 AWS 建立快照（例如命名 <code>tumims-prod-backup-YYYYMMDD</code>），等待快照狀態變為 <code>completed</code>。</li>
-          <li><strong>對正式站影響</strong>：無需停機，背景自動完成；完成後正式機即擁有一份完整時間點備份。</li>
-        </ul>
+  <h3>步驟 2：建立最小權限 SSM Role（僅供分身測試機使用）</h3>
+  <ul>
+    <li><strong>動作</strong>：建立一個僅包含 <code>AmazonSSMManagedInstanceCore</code> 權限的 IAM Role 與 Instance Profile。</li>
+    <li><strong>用途</strong>：因 Amazon Linux 2023 預設已內建 SSM Agent，分身機掛上此 Role 後即可透過 AWS Session Manager 安全連線，<strong>不需對外開放 SSH（22 Port）</strong>。</li>
+  </ul>
 
-        <h3>步驟 2：建立最小權限 SSM Role（僅供分身測試機使用）</h3>
-        <ul>
-          <li><strong>動作</strong>：建立一個僅包含 <code>AmazonSSMManagedInstanceCore</code> 權限的 IAM Role 與 Instance Profile。</li>
-          <li><strong>用途</strong>：因 Amazon Linux 2023 預設已內建 SSM Agent，分身機掛上此 Role 後即可透過 AWS Session Manager 安全連線，<strong>不需對外開放 SSH（22 Port）</strong>。</li>
-        </ul>
+  <h3>步驟 3：從快照還原建立「獨立分身測試機」</h3>
+  <ul>
+    <li><strong>動作</strong>：以步驟 1 的 Snapshot 建立新 EBS Volume（或轉為私有 AMI 後啟動），開出一台隔離的測試用 EC2（例如命名 <code>TUMIMS-Clone-Sandbox</code>，規格 <code>t3.large</code> 或 <code>t3.medium</code>）。</li>
+    <li><strong>隔離設定</strong>：
+      <ul>
+        <li>使用獨立 Security Group（不對外開放 80/443/22，僅保留必要之對外連線供 SSM 通訊）。</li>
+        <li><strong>不掛載</strong>至 <code>taid-alb</code> Target Group。</li>
+        <li>掛載步驟 2 建立的 SSM Role。</li>
+      </ul>
+    </li>
+  </ul>
 
-        <h3>步驟 3：從快照還原建立「獨立分身測試機」</h3>
-        <ul>
-          <li><strong>動作</strong>：以步驟 1 的 Snapshot 建立新 EBS Volume（或轉為私有 AMI 後啟動），開出一台隔離的測試用 EC2（例如命名 <code>TUMIMS-Clone-Sandbox</code>，規格 <code>t3.large</code> 或 <code>t3.medium</code>）。</li>
-          <li><strong>隔離設定</strong>：
-            <ul>
-              <li>使用獨立 Security Group（不對外開放 80/443/22，僅保留必要之對外連線供 SSM 通訊）。</li>
-              <li><strong>不掛載</strong>至 <code>taid-alb</code> Target Group。</li>
-              <li>掛載步驟 2 建立的 SSM Role。</li>
-            </ul>
-          </li>
-        </ul>
+  <h3>步驟 4：分身機啟動後之安全防呆（防止誤發通知）</h3>
+  <ul>
+    <li>透過 SSM 連入<strong>分身測試機</strong>後，第一時間檢查並停用任何背景排程或自動寄信機制（例如 <code>crontab</code> 中的自動催繳/提醒排程、或暫時遮蔽對外 SMTP），確保分身機不會對真實會員發送任何測試或重複通知。</li>
+  </ul>
 
-        <h3>步驟 4：分身機啟動後之安全防呆（防止誤發通知）</h3>
-        <ul>
-          <li>透過 SSM 連入<strong>分身測試機</strong>後，第一時間檢查並停用任何背景排程或自動寄信機制（例如 <code>crontab</code> 中的自動催繳/提醒排程、或暫時遮蔽對外 SMTP），確保分身機不會對真實會員發送任何測試或重複通知。</li>
-        </ul>
+  <h3>步驟 5：只讀盤點與架構逆向分析（僅在分身機上進行）</h3>
+  <p>在完全隔離的分身測試機中，進行以下系統拆解並產出技術文件：</p>
+  <ol>
+    <li><strong>運行架構盤點</strong>：查看 <code>docker ps</code>、<code>systemctl</code> 運作服務、<code>openresty</code> / Nginx 路由設定與應用程式目錄結構。</li>
+    <li><strong>資料庫分析</strong>：確認 DB 引擎與版本，匯出完整 <strong>DB Schema（資料表結構、欄位、主外鍵關聯、索引）</strong>，並抽樣比對資料格式。</li>
+    <li><strong>規格對齊</strong>：將實機結構與 <a href="architecture.html">01 系統架構與知識總覽</a> 交叉驗證，補齊新系統開發規格與舊資料遷移（ETL）對應表。</li>
+  </ol>
 
-        <h3>步驟 5：只讀盤點與架構逆向分析（僅在分身機上進行）</h3>
-        <p>在完全隔離的分身測試機中，進行以下系統拆解並產出技術文件：</p>
-        <ol>
-          <li><strong>運行架構盤點</strong>：查看 <code>docker ps</code>、<code>systemctl</code> 運作服務、<code>openresty</code> / Nginx 路由設定與應用程式目錄結構。</li>
-          <li><strong>資料庫分析</strong>：確認 DB 引擎與版本，匯出完整 <strong>DB Schema（資料表結構、欄位、主外鍵關聯、索引）</strong>，並抽樣比對資料格式。</li>
-          <li><strong>規格對齊</strong>：將實機結構與 <a href="architecture.html">系統架構與知識總覽</a> 交叉驗證，補齊新系統開發規格與舊資料遷移（ETL）對應表。</li>
-        </ol>
+  <hr>
+  <h2 id="sec-4">4. 影響評估（營運、費用與資安）</h2>
 
-        <h2 id="sec-4">4. 影響評估（營運、費用與資安）</h2>
+  <h3>4.1 對正式站營運之影響</h3>
+  <ul>
+    <li><strong>服務不中斷</strong>：EBS Snapshot 採背景非阻塞方式建立，<strong>不需關機或重啟正式機 <code>TUMIMS</code></strong>，<code>admin.taid.org.tw</code> 與 <code>member.taid.org.tw</code> 維持正常運作。</li>
+    <li><strong>極輕微 I/O</strong>：建立快照初期會對 <code>gp3</code> 磁碟有輕微背景讀取，建議安排於離峰時段（如中午或晚間）觸發。</li>
+    <li><strong>不影響外部會員與金流</strong>：分身測試機不接 ALB、不綁正式網域，且開機後第一時間停用自動排程與寄信設定，不會誤發通知或觸發綠界金流。</li>
+  </ul>
 
-        <h3>4.1 對正式站營運之影響</h3>
-        <ul>
-          <li><strong>服務不中斷</strong>：EBS Snapshot 採背景非阻塞方式建立，<strong>不需關機或重啟正式機 <code>TUMIMS</code></strong>，<code>admin.taid.org.tw</code> 與 <code>member.taid.org.tw</code> 維持正常運作。</li>
-          <li><strong>極輕微 I/O</strong>：建立快照初期會對 <code>gp3</code> 磁碟有輕微背景讀取，建議安排於離峰時段（如中午或晚間）觸發。</li>
-          <li><strong>不影響外部會員與金流</strong>：分身測試機不接 ALB、不綁正式網域，且開機後第一時間停用自動排程與寄信設定，不會誤發通知或觸發綠界金流。</li>
-        </ul>
+  <h3>4.2 新增 AWS 費用估算（<code>ap-east-2</code> 台北區，美元未稅估算）</h3>
+  <div class="table-wrap"><table><thead><tr><th>項目</th><th>規格 / 說明</th><th>計費單價參考</th><th>預估費用（USD）</th></tr></thead><tbody>
+    <tr><td><strong>EBS Snapshot</strong></td><td><code>TUMIMS</code> 80 GiB 磁碟快照（<strong>僅依實際已使用空間計費</strong>）</td><td>約 $0.05 / GB-月</td><td><strong>約 $1～$4 / 月</strong>（視實際用量）</td></tr>
+    <tr><td><strong>分身機磁碟（<code>gp3</code>）</strong></td><td>還原出 1 顆 80 GiB 磁碟（僅於測試機存在期間計費）</td><td>約 $0.08～$0.0864 / GB-月</td><td><strong>約 $6.4～$6.9 / 月</strong></td></tr>
+    <tr><td><strong>分身機運算（<code>t3.medium</code>）</strong></td><td>2 vCPU / 4 GiB RAM（盤點與讀 DB 足夠；<strong>關機不計費</strong>）</td><td>約 $0.049 / 小時</td><td>僅開機盤點 8 小時：<strong>約 $0.4</strong><br>（若全月不關機約 $35.8 / 月）</td></tr>
+    <tr><td><strong>分身機運算（<code>t3.large</code>）</strong></td><td>2 vCPU / 8 GiB RAM（與正式機同級；<strong>關機不計費</strong>）</td><td>約 $0.098 / 小時</td><td>僅開機盤點 8 小時：<strong>約 $0.8</strong><br>（若全月不關機約 $71.5 / 月）</td></tr>
+    <tr><td><strong>IAM Role / AWS SSM</strong></td><td>最小權限角色與 Session Manager 連線</td><td>免費</td><td><strong>$0</strong></td></tr>
+  </tbody></table></div>
 
-        <h3>4.2 新增 AWS 費用估算（<code>ap-east-2</code> 台北區，美元未稅估算）</h3>
-        <table>
-          <thead>
-            <tr>
-              <th>項目</th>
-              <th>規格 / 說明</th>
-              <th>計費單價參考</th>
-              <th>預估費用（USD）</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>EBS Snapshot</strong></td>
-              <td><code>TUMIMS</code> 80 GiB 磁碟快照（<strong>僅依實際已使用空間計費</strong>）</td>
-              <td>約 $0.05 / GB-月</td>
-              <td><strong>約 $1～$4 / 月</strong>（視實際用量）</td>
-            </tr>
-            <tr>
-              <td><strong>分身機磁碟（<code>gp3</code>）</strong></td>
-              <td>還原出 1 顆 80 GiB 磁碟（僅於測試機存在期間計費）</td>
-              <td>約 $0.08～$0.0864 / GB-月</td>
-              <td><strong>約 $6.4～$6.9 / 月</strong></td>
-            </tr>
-            <tr>
-              <td><strong>分身機運算（<code>t3.medium</code>）</strong></td>
-              <td>2 vCPU / 4 GiB RAM（盤點與讀 DB 足夠；<strong>關機不計費</strong>）</td>
-              <td>約 $0.049 / 小時</td>
-              <td>僅開機盤點 8 小時：<strong>約 $0.4</strong><br>（若全月不關機約 $35.8 / 月）</td>
-            </tr>
-            <tr>
-              <td><strong>分身機運算（<code>t3.large</code>）</strong></td>
-              <td>2 vCPU / 8 GiB RAM（與正式機同級；<strong>關機不計費</strong>）</td>
-              <td>約 $0.098 / 小時</td>
-              <td>僅開機盤點 8 小時：<strong>約 $0.8</strong><br>（若全月不關機約 $71.5 / 月）</td>
-            </tr>
-            <tr>
-              <td><strong>IAM Role / AWS SSM</strong></td>
-              <td>最小權限角色與 Session Manager 連線</td>
-              <td>免費</td>
-              <td><strong>$0</strong></td>
-            </tr>
-          </tbody>
-        </table>
+  <blockquote>
+    <strong>成本控管建議</strong>：
+    <ol>
+      <li>盤點與匯出 DB Schema 通常可在 <strong>1～2 個工作天內完成</strong>；非操作時段將分身測試機關機（<code>Stop</code>）即可免除 EC2 運算費。</li>
+      <li>若盤點完成後暫不需要雲端測試機，可直接刪除（<code>Terminate</code>）分身測試機及其 80 GiB 磁碟（停止該部分計費），<strong>僅保留 EBS Snapshot（約 $1～$4 / 月）作為正式機的第一份災難復原備份</strong>。</li>
+      <li>若一併納入 <code>TAIDrive</code>（50 GiB + 500 GiB）拍快照，費用同樣依實際已使用容量（約 $0.05 / GB-月）另計。</li>
+    </ol>
+  </blockquote>
 
-        <div class="callout">
-          <strong>成本控管建議</strong>：
-          <ol>
-            <li>盤點與匯出 DB Schema 通常可在 <strong>1～2 個工作天內完成</strong>；非操作時段將分身測試機關機（<code>Stop</code>）即可免除 EC2 運算費。</li>
-            <li>若盤點完成後暫不需要雲端測試機，可直接刪除（<code>Terminate</code>）分身測試機及其 80 GiB 磁碟（停止該部分計費），<strong>僅保留 EBS Snapshot（約 $1～$4 / 月）作為正式機的第一份災難復原備份</strong>。</li>
-            <li>若一併納入 <code>TAIDrive</code>（50 GiB + 500 GiB）拍快照，費用同樣依實際已使用容量（約 $0.05 / GB-月）另計。</li>
-          </ol>
-        </div>
+  <h3>4.3 資安與個資保護影響</h3>
+  <ul>
+    <li><strong>資料不離開原 AWS 帳號</strong>：快照與分身測試機皆保留在公會既有 AWS 帳號的 <code>ap-east-2</code> 內，不外流至外部主機。</li>
+    <li><strong>不開外網入口</strong>：分身機不配置對外 HTTP(S)/SSH 入口，僅透過 AWS IAM 授權之 SSM 通道存取。</li>
+    <li><strong>最小留存原則</strong>：盤點完畢並產出 DB Schema 與架構文件後，即可銷毀測試機磁碟，避免多餘的資料複本長期存在。</li>
+  </ul>
 
-        <h3>4.3 資安與個資保護影響</h3>
-        <ul>
-          <li><strong>資料不離開原 AWS 帳號</strong>：快照與分身測試機皆保留在公會既有 AWS 帳號的 <code>ap-east-2</code> 內，不外流至外部主機。</li>
-          <li><strong>不開外網入口</strong>：分身機不配置對外 HTTP(S)/SSH 入口，僅透過 AWS IAM 授權之 SSM 通道存取。</li>
-          <li><strong>最小留存原則</strong>：盤點完畢並產出 DB Schema 與架構文件後，即可銷毀測試機磁碟，避免多餘的資料複本長期存在。</li>
-        </ul>
+  <hr>
+  <h2 id="sec-5">5. 待與相關人員確認事項</h2>
+  <ul class="checklist">
+    <li>是否同意對正式機 <code>TUMIMS</code> 磁碟（<code>vol-08264d0f465dd88b5</code>）建立 EBS Snapshot？</li>
+    <li>是否同意於 AWS <code>ap-east-2</code>（台北區）暫時建立一台隔離的「分身測試機」與對應的 SSM IAM Role？</li>
+    <li>本次盤點是否同步需要對另一台檔案主機 <code>TAIDrive</code>（<code>i-0b29f6c3d5506f290</code>）建立快照備份？（若新系統需整合檔案管理，後續可比照辦理）</li>
+  </ul>
 
-        <h2 id="sec-5">5. 待與相關人員確認事項</h2>
-        <ul class="checklist">
-          <li>是否同意對正式機 <code>TUMIMS</code> 磁碟（<code>vol-08264d0f465dd88b5</code>）建立 EBS Snapshot？</li>
-          <li>是否同意於 AWS <code>ap-east-2</code>（台北區）暫時建立一台隔離的「分身測試機」與對應的 SSM IAM Role？</li>
-          <li>本次盤點是否同步需要對另一台檔案主機 <code>TAIDrive</code>（<code>i-0b29f6c3d5506f290</code>）建立快照備份？（若新系統需整合檔案管理，後續可比照辦理）</li>
-        </ul>
+  <div class="page-footer">
+    <a href="index.html">← 返回 00 文件中心首頁</a>
+    <a href="architecture.html">前往 01 系統架構與知識總覽 →</a>
+  </div>
+</main>
 
-        <div class="footer">
-          <a href="index.html">← 返回文件中心首頁</a>
-          <a href="architecture.html">查看：系統架構與知識總覽 →</a>
-        </div>
-      </article>
-    </div>
-  </main>
+<script>
+  function toggleNav(force) {
+    const aside = document.querySelector('aside');
+    const backdrop = document.getElementById('nav-backdrop');
+    if (!aside || !backdrop) return;
+    const open = (typeof force === 'boolean') ? force : !aside.classList.contains('open');
+    aside.classList.toggle('open', open);
+    backdrop.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  document.querySelectorAll('aside .nav-link').forEach(link => {
+    link.addEventListener('click', () => toggleNav(false));
+  });
+</script>
 </body>
 </html>
