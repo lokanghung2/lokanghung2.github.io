@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAID 公會管理系統（#TUMIMS）文件中心</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">TAID 公會系統重造專案文件</div>
+      <nav class="nav-links">
+        <a href="index.html" class="active">首頁總覽</a>
+        <a href="architecture.html">系統架構與知識總覽</a>
+        <a href="clone-plan.html">安全克隆與盤點計畫</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>TAID 公會管理系統（#TUMIMS）文件中心</h1>
+      <p>彙整現有公會系統文件、業務規則與架構知識，以及 AWS 台北區正式環境安全克隆（Sandbox）與系統盤點執行計畫。</p>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <div>
+          <span class="badge badge-blue">知識彙整 · 業務與系統規格</span>
+          <h2>1. 系統架構與知識總覽</h2>
+          <p>彙整 <code>doc\TAID公會系統案</code> 內之需求分析（v3.3）、後台操作手冊（v1.1）、15 種內部簽核表單、會員/證書編號規則、入會與繳費連動邏輯及最後一期驗收範圍。</p>
+        </div>
+        <a class="btn" href="architecture.html">進入系統架構與知識總覽 →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge badge-amber">決策評估中 · 尚未執行</span>
+          <h2>2. 安全克隆與盤點作業計畫</h2>
+          <p>針對 AWS 台北區（<code>ap-east-2</code>）<code>TUMIMS</code> 正式主機之無停機快照（EBS Snapshot）與分身測試機建立計畫，含對正式站營運影響、AWS 預估費用明細與資安控管說明。</p>
+        </div>
+        <a class="btn" href="clone-plan.html">進入安全克隆與盤點計畫 →</a>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>正式環境快速參考資訊</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>內容</th>
+            <th>備註</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>正式站前台 / 後台</strong></td>
+            <td><code>https://member.taid.org.tw</code><br><code>https://admin.taid.org.tw</code></td>
+            <td>皆正常運作（HTTP 200），經由 AWS ALB <code>taid-alb</code> 轉發</td>
+          </tr>
+          <tr>
+            <td><strong>AWS 部署區域</strong></td>
+            <td><code>ap-east-2</code>（亞太地區－台北）</td>
+            <td>無獨立 RDS 與 S3；資料庫與應用位於 EC2 本機磁碟</td>
+          </tr>
+          <tr>
+            <td><strong>主機資源</strong></td>
+            <td><code>TUMIMS</code>（<code>i-0ac947d18b2d5fd03</code>，<code>t3.large</code>，80 GiB）<br><code>TAIDrive</code>（<code>i-0b29f6c3d5506f290</code>，<code>t3.medium</code>，50+500 GiB）</td>
+            <td>Amazon Linux 2023；目前尚無現成 EBS Snapshot</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="footer">
+        <span>資料來源：<code>doc\TAID公會系統案_系統架構與知識總覽.md</code>、<code>doc\TAID系統_安全克隆與盤點作業計畫.md</code></span>
+        <span>入口檔：<code>doc\index.html</code></span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

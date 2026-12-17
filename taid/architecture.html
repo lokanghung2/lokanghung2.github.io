@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAID 公會管理系統（#TUMIMS）系統架構與知識總覽</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">TAID 公會系統重造專案文件</div>
+      <nav class="nav-links">
+        <a href="index.html">首頁總覽</a>
+        <a href="architecture.html" class="active">系統架構與知識總覽</a>
+        <a href="clone-plan.html">安全克隆與盤點計畫</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="doc-layout">
+      <aside class="toc">
+        <div class="toc-title">本頁目錄</div>
+        <ul>
+          <li><a href="#sec-1">1. 專案概述與系統架構</a></li>
+          <li><a href="#sec-2">2. 使用者角色與權限架構</a></li>
+          <li><a href="#sec-3">3. 系統核心功能模組</a></li>
+          <li><a href="#sec-4">4. 關鍵業務規則與編碼規範</a></li>
+          <li><a href="#sec-5">5. 表單與範本體系整理</a></li>
+          <li><a href="#sec-6">6. 驗收現況與最後一期規劃</a></li>
+          <li><a href="#sec-7">7. 文件資料夾導覽</a></li>
+        </ul>
+      </aside>
+
+      <article class="doc-content">
+        <h1>TAID 公會管理系統（#TUMIMS）文件學習與知識總覽</h1>
+        <div class="callout">
+          本頁彙整自 <code>doc\TAID公會系統案</code> 內之規劃文件、後台操作與管理手冊（v1.1）、需求清單、表單範本、第一版測試回饋及最後一期作業規劃（2026/07/29 版），作為系統開發、維運與驗收之集中參考索引。
+        </div>
+
+        <h2 id="sec-1">1. 專案概述與系統架構</h2>
+        <h3>1.1 專案定位</h3>
+        <ul>
+          <li><strong>系統名稱</strong>：TAID 公會管理系統（專案代號 <code>#TUMIMS</code>，同業工會會員服務與內部管理系統）</li>
+          <li><strong>建置目標</strong>：整合會員管理、繳費管理、活動管理、公文表單簽核、檔案管理與通知推播，取代舊有分散系統（元欣單機版 <code>.dbf</code>、米樂系統、人工 Excel），降低紙本作業與重工錯誤。</li>
+        </ul>
+
+        <h3>1.2 平台介面與系統邊界</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>平台 / 介面</th>
+              <th>使用對象</th>
+              <th>形式 / 參考位置</th>
+              <th>核心職責</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Web 前台（會員專區）</strong></td>
+              <td>會員、非會員（活動）</td>
+              <td>RWD Web（測試站：<code>taidhub.anode.one</code>；正式站：<code>member.taid.org.tw</code>）</td>
+              <td>線上入會申請、統編登入、資料異動申請、活動查詢與報名、線上繳費、收據與證書下載</td>
+            </tr>
+            <tr>
+              <td><strong>Web 後台（管理平台）</strong></td>
+              <td>公會幹部、秘書處、財務</td>
+              <td>PC Web（測試站：<code>taidadmin.anode.one</code>；正式站：<code>admin.taid.org.tw</code>）</td>
+              <td>會員審核與維護、繳費與對帳、活動與簽到管理、公告發布、表單發起與簽核、系統與權限設定</td>
+            </tr>
+            <tr>
+              <td><strong>第三方 API 串接</strong></td>
+              <td>系統伺服器端</td>
+              <td>API / SMTP</td>
+              <td>接收綠界金流付款結果回傳並更新狀態；透過 Email（SMTP / 第三方）發送系統與通知信件</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p><strong>明確排除（系統邊界）</strong>：</p>
+        <ul>
+          <li>不含會員個別稅務申報功能。</li>
+          <li>不含第三方支付金流後端對帳（僅處理收付款結果回傳）。</li>
+          <li>活動僅可記錄問卷外連網址，不含問卷系統本身。</li>
+          <li>僅提供請假/加班等表單申請與線上簽核，不含完整差假出勤系統。</li>
+        </ul>
+
+        <h3>1.3 資料轉移與系統保護機制</h3>
+        <ul>
+          <li><strong>舊系統轉入</strong>：整合「元欣會員管理系統（<code>.dbf</code>）」與「米樂會員管理系統（Excel）」及現有停權/停業名冊，涵蓋會員基本資料、資料異動紀錄、歷年繳費登記、幹部（理監事）紀錄。</li>
+          <li><strong>備份與稽核</strong>：每日自動雲端備份；重要異動（會員異動、付款紀錄）保留完整歷程；刪除操作進入垃圾桶<strong>保留 30 天</strong>；具備系統錯誤日誌（Log Server）與告警機制。</li>
+        </ul>
+
+        <h2 id="sec-2">2. 使用者角色與權限架構</h2>
+        <h3>2.1 會員端（Web 前台）</h3>
+        <ul>
+          <li>以<strong>公司統一編號＋密碼</strong>登入；<strong>一間公司限申請成為一個會員</strong>。</li>
+          <li>會員分類：<strong>一般會員（本業）</strong>、<strong>贊助會員（本業）</strong>、<strong>贊助會員（廠商）</strong>。</li>
+        </ul>
+
+        <h3>2.2 後台三層權限架構（雙層控制：角色分配 ＋ 模組權限 <code>View</code> / <code>Edit</code> / <code>Approve</code>）</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>權限層級</th>
+              <th>可操作模組範圍</th>
+              <th>角色名稱</th>
+              <th>角色定位與職責</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="6"><strong>L3 管理階層</strong></td>
+              <td rowspan="6">所有模組（含帳號/流程設定）</td>
+              <td><strong>理事長</strong></td>
+              <td>部分流程最終簽核關，不參與日常行政管理</td>
+            </tr>
+            <tr>
+              <td><strong>財務長</strong></td>
+              <td>負責部分財務簽核或知情通知，不處理流程設定</td>
+            </tr>
+            <tr>
+              <td><strong>會務督查</strong></td>
+              <td>與秘書長簽核權限相等</td>
+            </tr>
+            <tr>
+              <td><strong>秘書長</strong></td>
+              <td>負責最終簽核、流程設定、管理其他秘書</td>
+            </tr>
+            <tr>
+              <td><strong>監事會召集人</strong></td>
+              <td>參與部分簽核</td>
+            </tr>
+            <tr>
+              <td><strong>系統管理員</strong></td>
+              <td>帳號設定、簽核流程設定、模組設定（不具最終簽核權責）</td>
+            </tr>
+            <tr>
+              <td rowspan="4"><strong>L2 行政承辦層</strong></td>
+              <td rowspan="4">一般業務模組（不可管理帳號設定，可參與簽核）</td>
+              <td><strong>主委</strong></td>
+              <td>各委員會代表，參與所屬委員會相關表單簽核</td>
+            </tr>
+            <tr>
+              <td><strong>秘書</strong></td>
+              <td>核心行政人員，負責會員/活動/通知/表單操作（實務依「本業會員」與「贊助廠商」分由不同承辦秘書負責）</td>
+            </tr>
+            <tr>
+              <td><strong>庫存承辦人</strong></td>
+              <td>處理物資領用表單最後一關</td>
+            </tr>
+            <tr>
+              <td><strong>會計</strong></td>
+              <td>部分表單末端稽查角色（不可改簽核決策，可加註備註與標記稽查狀態）</td>
+            </tr>
+            <tr>
+              <td><strong>L1 查閱層</strong></td>
+              <td>資料與報表查詢（只讀）</td>
+              <td><strong>查詢人員</strong></td>
+              <td>僅可查詢簽核歷程與報表，不可操作或簽核表單</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="sec-3">3. 系統核心功能模組（對照後台手冊 v1.1）</h2>
+        <ol>
+          <li><strong>會員中心模組</strong>：會員名冊維護與多條件篩選匯出（可自選匯出欄位）、入會申請審核、退會申請審核、資料異動審核、會員分組（供群發通知）、地址名條列印、會員統計分析（性別、年齡、縣市）、歷屆理監事/幹部紀錄。</li>
+          <li><strong>繳費管理模組</strong>：
+            <ul>
+              <li><strong>會費項目配置</strong>：設定會費項目、匯款訊息、會員證書模板、通知與收件設定。</li>
+              <li><strong>防超額金流設計</strong>：先於系統內建立會員繳費項目，<strong>待會員實際選擇超商繳費當下才產生綠界訂單</strong>，避免年底一次產出全體訂單超出綠界額度。</li>
+              <li><strong>多元對帳</strong>：超商繳費（綠界即時回傳自動更新）、匯款（會員前台填報匯款資訊後由人員核對）、現金/支票（後台人工登記並留存紀錄）。</li>
+              <li><strong>紀錄與退費</strong>：支援繳費計畫類型變更與分次付款管理、歷史繳費紀錄查詢/匯入/匯出、會費收據 PDF 列印、退費申請處理。</li>
+            </ul>
+          </li>
+          <li><strong>活動管理模組</strong>：活動建立與編輯、會員前台報名、<strong>非會員報名（需先經 Email 真人驗證）</strong>、後台人工報名、報名清單與簽到表匯出、活動收款與退款處理、活動通知推播。</li>
+          <li><strong>公告管理模組</strong>：公告類型管理、公告列表發布與維護。</li>
+          <li><strong>表單與簽核管理模組</strong>：發起簽核、我的流程（列表/詳情/審批詳情/流程圖/流轉紀錄）、待辦任務、已辦任務、副本參閱。支援職務代理人機制、個人電子簽章（PNG 圖檔自動套印）、簽核進度採<strong>系統內部通知提醒</strong>（不使用 Email）。</li>
+          <li><strong>檔案管理模組</strong>：多層資料夾與自訂排序、權限控管、支援 <code>pdf/doc/docx/xls/xlsx/ppt/pptx/png/jpg</code>（禁止上傳影片與大型檔）、分享連結（可設是否需登入、指定對象、未來有效期限）、版本控管、下載紀錄追蹤、30 天垃圾桶還原。</li>
+          <li><strong>系統與通知管理模組</strong>：帳號管理、角色與選單權限管理、委員會管理（綁定 1 位主委＋1 位秘書，表單自動帶入主委簽核）、職務管理、郵件模板管理（含<strong>每年 12/15 自動全體發送隔年繳會費通知 Email</strong> 及發送紀錄留存）。</li>
+        </ol>
+
+        <h2 id="sec-4">4. 關鍵業務規則與編碼規範</h2>
+        <h3>4.1 會員編號與證書編號規則</h3>
+        <ul>
+          <li><strong>會員編號規則</strong>（自動編碼，但需支援人工編輯以避開忌諱號碼如 <code>004444</code>）：
+            <ul>
+              <li><strong>一般本業會員</strong>：<code>00</code> 開頭共 6 碼（如 <code>005424</code>，新起跳參考 <code>005450</code>）</li>
+              <li><strong>贊助會員－本業</strong>：<code>F8</code> 開頭共 5 碼（如 <code>F8023</code>，新起跳參考 <code>F8030</code>）</li>
+              <li><strong>贊助會員－廠商</strong>：<code>F</code> 開頭共 5 碼（如 <code>F0653</code>，新起跳參考 <code>F0660</code>）</li>
+            </ul>
+          </li>
+          <li><strong>證書編號規則</strong>：<code>2 碼屆次 + 年次 + 會員編號</code>，字號為 <code>設[理事長姓名最後一字]證字第 ... 號</code>（一屆 3 年，例如 114 年為 <code>18-3</code>，115 年為 <code>19-1</code>）。</li>
+          <li><strong>證書版本</strong>：區分為一般會員、贊助會員（本業）、贊助會員（廠商）三種版型。</li>
+        </ul>
+
+        <h3>4.2 入會流程</h3>
+        <ol>
+          <li>申請人於 Web 前台填妥入會資料並送出申請。</li>
+          <li>列印系統產出之「入會申請單」簽名後郵寄紙本至公會。</li>
+          <li>承辦秘書收到紙本後於後台審核通過，系統發送繳費通知。</li>
+          <li>申請人完成付款（綠界超商或匯款），秘書確認款項無誤後核定為正式會員。</li>
+          <li>會員登入前台下載 <strong>繳費收據</strong> 與 <strong>會員證書</strong>。</li>
+        </ol>
+
+        <h3>4.3 新入會收據、有效日與證書連動鏈</h3>
+        <p>最後一期規劃明確定義了三者之間的資料依賴鏈（必須依序計算）：</p>
+<pre>1. 收據項目拆分（新入會拆分為「入會費 3,000 元」與「會員年費 6,000 元（含計費期間）」）
+   ↓ 決定費用歸屬與計費期間
+2. 會費繳費截止日期 ＝ 會員有效日（並顯示溢繳金額）
+   ↓ 決定該年度會費是否已繳滿一年
+3. 年度會員證書生成與更新（繳滿一年始生成該年度證書；資料異動後證書須即時更新以供投標使用）</pre>
+
+        <h2 id="sec-5">5. 表單與範本體系整理</h2>
+        <h3>5.1 外部會員申請表單（6 份現行）</h3>
+        <ul>
+          <li>公會簡介暨入會申請書（含本業、贊助）</li>
+          <li>會員會籍資料異動申請單（新版）</li>
+          <li>會員退費申請單</li>
+          <li>贊助會員退會申請表</li>
+        </ul>
+
+        <h3>5.2 內部行政簽核表單（15 種公版，採用 <code>{{欄位}}</code> 變數套印）</h3>
+        <ul>
+          <li><strong>財務採購類</strong>：請購單（非固定支出適用；採購達新台幣 1 萬元以上須檢附 2 家以上報價單）、請款單、採購驗收單</li>
+          <li><strong>人事行政類</strong>：請假單、加班單、公務外出申請單、會務人員離職交接清單</li>
+          <li><strong>公文會議類</strong>：公文收文處理簽核單、用印申請單、公會請柬處理單、來電記錄處理表、會議議程、會議紀錄</li>
+          <li><strong>資源場地類</strong>：庫存物品申請單、人文講堂場地使用申請表</li>
+        </ul>
+
+        <h3>5.3 標記 <code>[不在規劃內]</code> 之檔案（保留供參考）</h3>
+        <ul>
+          <li><code>TAID檔案管理文件-鑑定案交付聯繫單.doc</code></li>
+          <li><code>TAID檔案管理文件-人事資料表OK.docx</code></li>
+          <li><code>TAID系統報表-付匯款明細報表.docx</code></li>
+          <li><code>TAID系統表單-現金結帳明細報表OK.docx</code></li>
+        </ul>
+
+        <h3>5.4 Email 通知範本</h3>
+        <p>涵蓋：帳號啟用密碼通知、首次登錄、忘記密碼重設、入會審核（不通過 / 通過正式會員 / 通過繳費通知）、資料變更審核（通過 / 不通過）、會費繳費通知與提醒、開會通知、會議記錄通知、活動相關通知（非會員驗證、需繳費報名、繳費成功、不需繳費報名成功、行前通知）。</p>
+
+        <h2 id="sec-6">6. 驗收現況與最後一期規劃重點（2026/07/29 更新版）</h2>
+        <h3>6.1 納入最後一期完成之項目（6 項開發 ＋ 1 項文件）</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>類別</th>
+              <th>項次</th>
+              <th>模組 / 頁面</th>
+              <th>項目說明與處理方式</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="2"><strong>資料整合類</strong></td>
+              <td>4</td>
+              <td>後台－會員管理</td>
+              <td>補齊資本額等欄位，待最終資料到位後清空測試資料並一次性重新匯入</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>後台－繳費歷史紀錄</td>
+              <td>解決分批匯入多出 140 筆紀錄問題，與會員資料同步重新匯入並驗證勾稽</td>
+            </tr>
+            <tr>
+              <td rowspan="3"><strong>連動需求類</strong></td>
+              <td>9</td>
+              <td>後台－會費收據</td>
+              <td>新入會收據拆分為「入會費 3,000 元」與「會員年費 6,000 元（含計費期間）」</td>
+            </tr>
+            <tr>
+              <td>19</td>
+              <td>後台－會員資料細節</td>
+              <td>公司基本資料增加「會費繳費截止日期（＝會員有效日）」並顯示溢繳金額</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>前台－變更會員資料</td>
+              <td>會員證書隨會員資料異動即時更新（依 <code>9 → 19 → 10</code> 順序完成）</td>
+            </tr>
+            <tr>
+              <td><strong>表單列印類</strong></td>
+              <td>29</td>
+              <td>後台－匯出表單（列印）</td>
+              <td>15 種內部表單已完成 8 種，剩餘 7 種公版於最後一期逐張對位微調並一次交付</td>
+            </tr>
+            <tr>
+              <td><strong>新增文件類</strong></td>
+              <td>24</td>
+              <td>後台－會員管理（標籤列印）</td>
+              <td>標籤模板與少量套印範圍功能已完成，待功能定案後補寫操作說明納入使用手冊</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>6.2 不納入本期範圍之項目</h3>
+        <div class="callout callout-warn">
+          <strong>項次 8（後台－會員費用催繳功能）</strong>：不對停權會員發送及批量篩選發送已依原需求完成；但「發送前預覽名單並逐筆勾選取消後分批生成訂單」屬原需求範圍外之額外開發，將於 2026/08/30 結案後另行報價排程。
+        </div>
+
+        <h3>6.3 關鍵時程節點</h3>
+        <ul>
+          <li><strong>2026/07/24</strong>：本期驗收清單提出項目截止基準日。</li>
+          <li><strong>2026/08/03（含）前</strong>：公會提供最終確認版會員資料與繳費歷史紀錄（Excel），作為驗收基準版本（之後至 08/30 期間資料異動由公會結案後自行於系統維護）。</li>
+          <li><strong>2026/08/15</strong>：工程端交付含上述項目之最終測試版本。</li>
+          <li><strong>交付後 5 個工作天內</strong>：公會完成驗收測試並提出測試紀錄。</li>
+          <li><strong>2026/08/28 ～ 08/30</strong>：最終確認、補齊操作說明文件（項次 24）、全案結案與正式上線。</li>
+        </ul>
+
+        <h2 id="sec-7">7. 文件資料夾導覽</h2>
+        <ul>
+          <li><code>doc\TAID公會系統案\</code>（根目錄）：專案文件規劃索引、早期 <code>#TUMIMS</code> 參考資料、以及 <code>延後項目說明與最後一期規劃.pdf</code>。</li>
+          <li><code>規劃文件\</code>：<code>#TUMIMS 需求分析文件</code>（至 <code>v3.3</code>）、<code>#TUMIMS 前後台功能規格書.docx</code>、<code>#TUMIMS專案文件規劃</code>（至 <code>v2</code>）。</li>
+          <li><code>使用手冊\</code>：<code>TAID公會管理系統_後台操作與管理手冊_v1.1.pdf</code>（含 <code>.docx</code>）、<code>TAID系統表單-請購單, 配置說明_260522.zip</code>、及操作影片（地址貼郵遞區號、測試繳費通知信）。</li>
+          <li><code>客戶提供之範本或資料\</code>：
+            <ul>
+              <li>根目錄：元欣轉出之會員名冊（一般/新入會/繳費/異動，分一般會員、贊助本業、贊助廠商）及系統匯出對照檔。</li>
+              <li><code>需求文件\</code>：<code>TAID公會會員管理系統_ 功能需求清單.xlsx</code>、舊系統欄位對照表、社會局新入會報表範本。</li>
+              <li><code>各式表單範例檔\</code>：分 <code>外部表單</code>、<code>內部表單</code>（含 <code>Original</code> / <code>OLD</code>）、<code>公版與範本</code>（Email、收據、證書、編號規則）。</li>
+            </ul>
+          </li>
+          <li><code>第一版測試\</code>：<code>_TAID第一版測試回饋列表_.xlsx</code> 及各日期測試截圖與錄影。</li>
+        </ul>
+
+        <div class="footer">
+          <a href="index.html">← 返回文件中心首頁</a>
+          <a href="clone-plan.html">前往：安全克隆與盤點作業計畫 →</a>
+        </div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
