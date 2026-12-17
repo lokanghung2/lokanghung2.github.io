@@ -78,7 +78,7 @@
     <div class="nav-sub">
       <a class="nav-link" href="#sec-1">1. 正式環境現況</a>
       <a class="nav-link" href="#sec-2">2. 安全保證原則</a>
-      <a class="nav-link" href="#sec-3">3. 預計執行步驟</a>
+      <a class="nav-link" href="#sec-3">3. 執行流程（雙機克隆）</a>
       <a class="nav-link" href="#sec-4">4. 影響評估（營運/費用/資安）</a>
       <a class="nav-link" href="#sec-5">5. 待確認事項清單</a>
     </div>
@@ -86,77 +86,92 @@
 </aside>
 
 <main>
-  <h1>TAID 公會管理系統（TUMIMS）安全克隆與架構盤點作業計畫</h1>
+  <h1>TAID 公會系統（TUMIMS ＋ TAIDrive）安全克隆與盤點作業計畫</h1>
   <blockquote class="warn">
     <strong>狀態</strong>：規劃中（尚未執行，待相關人員確認後實施）<br>
-    <strong>目的</strong>：在<strong>完全不登入、不重啟、不影響正式站</strong>的前提下，取得一份獨立可驗證的系統分身（沙盒環境），以釐清現有系統架構與資料庫結構（Schema），作為系統重造之設計依據。
+    <strong>範圍</strong>：同時涵蓋正式站主機 <code>TUMIMS</code> 與檔案主機 <code>TAIDrive</code>。<br>
+    <strong>目的</strong>：在<strong>完全不登入、不重啟、不影響正式站</strong>的前提下，取得兩台主機的獨立分身（沙盒環境），以釐清系統架構、資料庫結構（Schema）與檔案服務整合方式，作為系統重造之完整依據。
   </blockquote>
 
   <hr>
   <h2 id="sec-1">1. 正式環境現況（已透過純只讀盤點確認）</h2>
+  <div class="table-wrap"><table><thead><tr><th>主機名稱</th><th>Instance ID</th><th>規格 / 作業系統</th><th>掛載磁碟（<code>gp3</code>）</th><th>ALB Target Group / 角色</th></tr></thead><tbody>
+    <tr>
+      <td><strong><code>TUMIMS</code></strong></td>
+      <td><code>i-0ac947d18b2d5fd03</code></td>
+      <td><code>t3.large</code><br>Amazon Linux 2023</td>
+      <td><code>vol-08264d0f465dd88b5</code>（<strong>80 GiB</strong>）</td>
+      <td><code>tg-nginx-http-80</code>（Port 80）<br>負責 <code>admin.taid.org.tw</code> 與 <code>member.taid.org.tw</code> 及本機資料庫</td>
+    </tr>
+    <tr>
+      <td><strong><code>TAIDrive</code></strong></td>
+      <td><code>i-0b29f6c3d5506f290</code></td>
+      <td><code>t3.medium</code><br>Linux/UNIX</td>
+      <td><code>vol-00afb414e546eac45</code>（<strong>50 GiB</strong>）<br><code>vol-05fbda18e92d968ff</code>（<strong>500 GiB</strong>）</td>
+      <td><code>tg-taidrive</code>（Port 80）<br>負責公會檔案硬碟 / 儲存服務</td>
+    </tr>
+  </tbody></table></div>
   <ul>
-    <li><strong>AWS 區域</strong>：<code>ap-east-2</code>（亞太地區－台北）</li>
-    <li><strong>正式站對外服務</strong>：<code>https://admin.taid.org.tw</code>（後台）、<code>https://member.taid.org.tw</code>（前台），經由 ALB（<code>taid-alb</code>）導向 <code>tg-nginx-http-80</code>（Port 80）。</li>
-    <li><strong>正式站主機（<code>TUMIMS</code>）</strong>：
-      <ul>
-        <li>Instance ID：<code>i-0ac947d18b2d5fd03</code></li>
-        <li>規格 / 系統：<code>t3.large</code> / Amazon Linux 2023（<code>al2023-ami-2023.10.20260105.0-kernel-6.1-x86_64</code>）</li>
-        <li>磁碟：<code>vol-08264d0f465dd88b5</code>（80 GiB <code>gp3</code>）</li>
-      </ul>
-    </li>
-    <li><strong>資料庫與儲存位置</strong>：台北區無獨立 RDS 與 S3 Bucket，資料庫與應用程式皆位於 <code>TUMIMS</code> 本機磁碟中（另有一台 <code>TAIDrive</code> 主機 <code>i-0b29f6c3d5506f290</code> 獨立服務檔案硬碟）。</li>
-    <li><strong>目前缺少之項目</strong>：帳號內目前<strong>尚無任何 EBS Snapshot（磁碟快照）</strong>，亦無現成的 IAM SSM Role。</li>
+    <li><strong>AWS 區域</strong>：<code>ap-east-2</code>（亞太地區－台北）；台北區無獨立 RDS 與 S3 Bucket。</li>
+    <li><strong>備註</strong>：另有一顆未掛載之 500 GiB 磁碟（<code>vol-06979123944915f61</code>，狀態 <code>available</code>）本次不納入克隆。</li>
+    <li><strong>目前缺少項目</strong>：帳號內目前<strong>尚無任何 EBS Snapshot（磁碟快照）</strong>，亦無現成的 IAM SSM Role。</li>
   </ul>
 
   <hr>
   <h2 id="sec-2">2. 安全保證原則</h2>
   <blockquote class="green">
     <ol>
-      <li><strong>正式機零接觸</strong>：不登入正式機 <code>TUMIMS</code>、不修改任何設定、不重啟任何服務、不對線上資料庫執行查詢或寫入。</li>
-      <li><strong>不停機快照</strong>：AWS EBS Snapshot 採背景區塊複製，建立快照期間<strong>不需關機、不會中斷正式站運作</strong>，並可同時為正式站補上第一份完整災難復原備份。</li>
-      <li><strong>環境完全隔離</strong>：分身測試機使用獨立的 Security Group，<strong>不加入</strong> <code>taid-alb</code> 負載平衡器，也不綁定任何正式網域。</li>
+      <li><strong>正式機零接觸</strong>：不登入正式機 <code>TUMIMS</code> 與 <code>TAIDrive</code>、不修改任何設定、不重啟任何服務、不對線上資料庫或檔案系統執行讀寫壓力。</li>
+      <li><strong>不停機快照</strong>：AWS EBS Snapshot 採背景區塊複製，建立快照期間<strong>不需關機、不會中斷正式站運作</strong>，並可同時為兩台正式機補上第一份完整災難復原備份。</li>
+      <li><strong>環境完全隔離</strong>：兩台分身測試機使用獨立 Security Group，<strong>不加入</strong> <code>taid-alb</code> 負載平衡器，也不綁定任何正式網域。</li>
     </ol>
   </blockquote>
 
   <hr>
-  <h2 id="sec-3">3. 預計執行步驟（取得核准後執行）</h2>
+  <h2 id="sec-3">3. 執行流程（雙機同步克隆與盤點）</h2>
 
-  <h3>步驟 1：建立正式機磁碟快照（EBS Snapshot）</h3>
+  <h3>步驟 1：建立兩台正式機之磁碟快照（共 3 顆 EBS Snapshot）</h3>
   <ul>
-    <li><strong>對象</strong>：<code>vol-08264d0f465dd88b5</code>（<code>TUMIMS</code> 之 80 GiB 系統與資料磁碟）。</li>
-    <li><strong>動作</strong>：透過 AWS 建立快照（例如命名 <code>tumims-prod-backup-YYYYMMDD</code>），等待快照狀態變為 <code>completed</code>。</li>
-    <li><strong>對正式站影響</strong>：無需停機，背景自動完成；完成後正式機即擁有一份完整時間點備份。</li>
+    <li><strong><code>TUMIMS</code></strong>：對 <code>vol-08264d0f465dd88b5</code>（80 GiB）建立快照（如 <code>tumims-prod-backup-YYYYMMDD</code>）。</li>
+    <li><strong><code>TAIDrive</code></strong>：對 <code>vol-00afb414e546eac45</code>（50 GiB）與 <code>vol-05fbda18e92d968ff</code>（500 GiB）建立快照（如 <code>taidrive-os-YYYYMMDD</code>、<code>taidrive-data-YYYYMMDD</code>）。</li>
+    <li><strong>影響</strong>：無需停機，背景自動複製完成；完成後兩台正式機皆具備時間點備份。</li>
   </ul>
 
-  <h3>步驟 2：建立最小權限 SSM Role（僅供分身測試機使用）</h3>
+  <h3>步驟 2：建立最小權限 SSM Role（兩台分身機共用）</h3>
   <ul>
-    <li><strong>動作</strong>：建立一個僅包含 <code>AmazonSSMManagedInstanceCore</code> 權限的 IAM Role 與 Instance Profile。</li>
-    <li><strong>用途</strong>：因 Amazon Linux 2023 預設已內建 SSM Agent，分身機掛上此 Role 後即可透過 AWS Session Manager 安全連線，<strong>不需對外開放 SSH（22 Port）</strong>。</li>
+    <li>建立 1 組僅包含 <code>AmazonSSMManagedInstanceCore</code> 權限的 IAM Role 與 Instance Profile，供後續兩台分身測試機掛載使用，<strong>不需對外開放 SSH（22 Port）</strong>。</li>
   </ul>
 
-  <h3>步驟 3：從快照還原建立「獨立分身測試機」</h3>
-  <ul>
-    <li><strong>動作</strong>：以步驟 1 的 Snapshot 建立新 EBS Volume（或轉為私有 AMI 後啟動），開出一台隔離的測試用 EC2（例如命名 <code>TUMIMS-Clone-Sandbox</code>，規格 <code>t3.large</code> 或 <code>t3.medium</code>）。</li>
-    <li><strong>隔離設定</strong>：
-      <ul>
-        <li>使用獨立 Security Group（不對外開放 80/443/22，僅保留必要之對外連線供 SSM 通訊）。</li>
-        <li><strong>不掛載</strong>至 <code>taid-alb</code> Target Group。</li>
-        <li>掛載步驟 2 建立的 SSM Role。</li>
-      </ul>
-    </li>
-  </ul>
+  <h3>步驟 3：從快照還原建立兩台「獨立分身測試機」</h3>
+  <div class="table-wrap"><table><thead><tr><th>分身測試機名稱</th><th>建議規格</th><th>還原磁碟</th><th>網路與權限設定</th></tr></thead><tbody>
+    <tr>
+      <td><strong><code>TUMIMS-Clone-Sandbox</code></strong></td>
+      <td><code>t3.medium</code>（或 <code>t3.large</code>）</td>
+      <td>80 GiB（由步驟 1 快照還原）</td>
+      <td rowspan="2">
+        • 獨立 Security Group（關閉外網 80/443/22）<br>
+        • <strong>不掛載</strong>至 <code>taid-alb</code><br>
+        • 掛載步驟 2 之 SSM Role<br>
+        • 兩台之間可透過內網私有 IP 互通驗證串接
+      </td>
+    </tr>
+    <tr>
+      <td><strong><code>TAIDrive-Clone-Sandbox</code></strong></td>
+      <td><code>t3.medium</code></td>
+      <td>50 GiB ＋ 500 GiB（由步驟 1 快照還原）</td>
+    </tr>
+  </tbody></table></div>
 
   <h3>步驟 4：分身機啟動後之安全防呆（防止誤發通知）</h3>
   <ul>
-    <li>透過 SSM 連入<strong>分身測試機</strong>後，第一時間檢查並停用任何背景排程或自動寄信機制（例如 <code>crontab</code> 中的自動催繳/提醒排程、或暫時遮蔽對外 SMTP），確保分身機不會對真實會員發送任何測試或重複通知。</li>
+    <li>透過 SSM 進入兩台分身測試機後，第一時間檢查並停用自動排程（<code>crontab</code>）、對外 SMTP 寄信設定或金流回調設定，確保分身環境不會對真實會員或外部服務發出任何請求。</li>
   </ul>
 
   <h3>步驟 5：只讀盤點與架構逆向分析（僅在分身機上進行）</h3>
-  <p>在完全隔離的分身測試機中，進行以下系統拆解並產出技術文件：</p>
   <ol>
-    <li><strong>運行架構盤點</strong>：查看 <code>docker ps</code>、<code>systemctl</code> 運作服務、<code>openresty</code> / Nginx 路由設定與應用程式目錄結構。</li>
-    <li><strong>資料庫分析</strong>：確認 DB 引擎與版本，匯出完整 <strong>DB Schema（資料表結構、欄位、主外鍵關聯、索引）</strong>，並抽樣比對資料格式。</li>
-    <li><strong>規格對齊</strong>：將實機結構與 <a href="architecture.html">01 系統架構與知識總覽</a> 交叉驗證，補齊新系統開發規格與舊資料遷移（ETL）對應表。</li>
+    <li><strong><code>TUMIMS-Clone</code> 盤點</strong>：查看 <code>docker ps</code>、<code>systemctl</code> 服務、<code>openresty</code> 路由、應用程式目錄，並匯出完整 <strong>DB Schema（資料表、欄位、關聯、索引）</strong>。</li>
+    <li><strong><code>TAIDrive-Clone</code> 盤點</strong>：釐清檔案系統類型（如 Nextcloud / OwnCloud / MinIO / NAS 服務）、500 GiB 資料碟實際用量與目錄結構，以及與 <code>TUMIMS</code> 之間的 API / 儲存整合方式。</li>
+    <li><strong>規格對齊</strong>：將兩台實機結構與 <a href="architecture.html">01 系統架構與知識總覽</a> 交叉驗證，產出新系統架構藍圖與資料遷移（ETL）規格。</li>
   </ol>
 
   <hr>
@@ -164,42 +179,68 @@
 
   <h3>4.1 對正式站營運之影響</h3>
   <ul>
-    <li><strong>服務不中斷</strong>：EBS Snapshot 採背景非阻塞方式建立，<strong>不需關機或重啟正式機 <code>TUMIMS</code></strong>，<code>admin.taid.org.tw</code> 與 <code>member.taid.org.tw</code> 維持正常運作。</li>
-    <li><strong>極輕微 I/O</strong>：建立快照初期會對 <code>gp3</code> 磁碟有輕微背景讀取，建議安排於離峰時段（如中午或晚間）觸發。</li>
-    <li><strong>不影響外部會員與金流</strong>：分身測試機不接 ALB、不綁正式網域，且開機後第一時間停用自動排程與寄信設定，不會誤發通知或觸發綠界金流。</li>
+    <li><strong>服務不中斷</strong>：3 顆磁碟的 EBS Snapshot 皆採背景非阻塞複製，<strong>正式機 <code>TUMIMS</code> 與 <code>TAIDrive</code> 全程不關機、不重啟</strong>。</li>
+    <li><strong>極輕微 I/O</strong>：建立快照初期僅有輕微背景讀取 I/O，建議安排於離峰時段（如中午或晚間）執行。</li>
+    <li><strong>不影響外部會員與金流</strong>：分身測試機與正式 ALB 完全隔離且停用對外排程，零誤發風險。</li>
   </ul>
 
   <h3>4.2 新增 AWS 費用估算（<code>ap-east-2</code> 台北區，美元未稅估算）</h3>
-  <div class="table-wrap"><table><thead><tr><th>項目</th><th>規格 / 說明</th><th>計費單價參考</th><th>預估費用（USD）</th></tr></thead><tbody>
-    <tr><td><strong>EBS Snapshot</strong></td><td><code>TUMIMS</code> 80 GiB 磁碟快照（<strong>僅依實際已使用空間計費</strong>）</td><td>約 $0.05 / GB-月</td><td><strong>約 $1～$4 / 月</strong>（視實際用量）</td></tr>
-    <tr><td><strong>分身機磁碟（<code>gp3</code>）</strong></td><td>還原出 1 顆 80 GiB 磁碟（僅於測試機存在期間計費）</td><td>約 $0.08～$0.0864 / GB-月</td><td><strong>約 $6.4～$6.9 / 月</strong></td></tr>
-    <tr><td><strong>分身機運算（<code>t3.medium</code>）</strong></td><td>2 vCPU / 4 GiB RAM（盤點與讀 DB 足夠；<strong>關機不計費</strong>）</td><td>約 $0.049 / 小時</td><td>僅開機盤點 8 小時：<strong>約 $0.4</strong><br>（若全月不關機約 $35.8 / 月）</td></tr>
-    <tr><td><strong>分身機運算（<code>t3.large</code>）</strong></td><td>2 vCPU / 8 GiB RAM（與正式機同級；<strong>關機不計費</strong>）</td><td>約 $0.098 / 小時</td><td>僅開機盤點 8 小時：<strong>約 $0.8</strong><br>（若全月不關機約 $71.5 / 月）</td></tr>
-    <tr><td><strong>IAM Role / AWS SSM</strong></td><td>最小權限角色與 Session Manager 連線</td><td>免費</td><td><strong>$0</strong></td></tr>
+  <div class="table-wrap"><table><thead><tr><th>項目</th><th>數量 / 規格（兩台合計）</th><th>計費單價參考</th><th>預估費用（USD）</th></tr></thead><tbody>
+    <tr>
+      <td><strong>EBS Snapshot（備份快照）</strong></td>
+      <td>共 3 顆磁碟（80 + 50 + 500 = 630 GiB 上限；<strong>僅依實際已使用空間計費</strong>）</td>
+      <td>約 $0.05 / GB-月</td>
+      <td>若實際使用 100～300 GiB：<strong>約 $5～$15 / 月</strong><br>（即使 630 GiB 全滿上限為 $31.5 / 月）</td>
+    </tr>
+    <tr>
+      <td><strong>分身機磁碟（<code>gp3</code>）</strong></td>
+      <td><code>TUMIMS-Clone</code>（80 GiB）＋ <code>TAIDrive-Clone</code>（550 GiB）＝ <strong>630 GiB</strong><br><em>（依測試機實際存在天數按比例計費）</em></td>
+      <td>約 $0.08～$0.0864 / GB-月</td>
+      <td>若存在整月：<strong>約 $50.4～$54.4 / 月</strong><br>若僅開 <strong>3 天</strong>盤點後刪除：<strong>約 $5.0～$5.5</strong></td>
+    </tr>
+    <tr>
+      <td><strong><code>TUMIMS-Clone</code> 運算</strong></td>
+      <td><code>t3.medium</code>（2 vCPU / 4 GiB）或 <code>t3.large</code>（8 GiB）<br><em>（開機才計費，關機 <code>Stop</code> 不計費）</em></td>
+      <td><code>t3.medium</code>：約 $0.049 / 小時<br><code>t3.large</code>：約 $0.098 / 小時</td>
+      <td>開機盤點 8 小時：<strong>約 $0.4～$0.8</strong><br>（全月不關機約 $35.8～$71.5 / 月）</td>
+    </tr>
+    <tr>
+      <td><strong><code>TAIDrive-Clone</code> 運算</strong></td>
+      <td><code>t3.medium</code>（2 vCPU / 4 GiB）<br><em>（開機才計費，關機 <code>Stop</code> 不計費）</em></td>
+      <td>約 $0.049 / 小時</td>
+      <td>開機盤點 8 小時：<strong>約 $0.4</strong><br>（全月不關機約 $35.8 / 月）</td>
+    </tr>
+    <tr>
+      <td><strong>IAM Role / AWS SSM</strong></td>
+      <td>最小權限角色與 Session Manager 連線</td>
+      <td>免費</td>
+      <td><strong>$0</strong></td>
+    </tr>
   </tbody></table></div>
 
   <blockquote>
-    <strong>成本控管建議</strong>：
-    <ol>
-      <li>盤點與匯出 DB Schema 通常可在 <strong>1～2 個工作天內完成</strong>；非操作時段將分身測試機關機（<code>Stop</code>）即可免除 EC2 運算費。</li>
-      <li>若盤點完成後暫不需要雲端測試機，可直接刪除（<code>Terminate</code>）分身測試機及其 80 GiB 磁碟（停止該部分計費），<strong>僅保留 EBS Snapshot（約 $1～$4 / 月）作為正式機的第一份災難復原備份</strong>。</li>
-      <li>若一併納入 <code>TAIDrive</code>（50 GiB + 500 GiB）拍快照，費用同樣依實際已使用容量（約 $0.05 / GB-月）另計。</li>
-    </ol>
+    <strong>總結算給決策者（兩種使用情境）</strong>：
+    <ul>
+      <li><strong>情境 A：短期盤點（推薦，約 2～3 天完成後刪除分身機）</strong><br>
+        盤點期間兩台分身機磁碟＋運算合計僅約 <strong>$6～$10 美元</strong>（一次性）；盤點結束刪除分身機後，<strong>僅保留 EBS Snapshot 作為兩台正式機的災難復原備份，每月約 $5～$15 美元</strong>（視實際資料量）。</li>
+      <li><strong>情境 B：長期保留兩台分身機作開發測試（平時不用即關機）</strong><br>
+        磁碟固定費用約 <strong>$50.4～$54.4 / 月</strong> ＋ 快照約 <strong>$5～$15 / 月</strong> ＋ 依實際開機時數計費的 EC2 運算費。</li>
+    </ul>
   </blockquote>
 
   <h3>4.3 資安與個資保護影響</h3>
   <ul>
-    <li><strong>資料不離開原 AWS 帳號</strong>：快照與分身測試機皆保留在公會既有 AWS 帳號的 <code>ap-east-2</code> 內，不外流至外部主機。</li>
+    <li><strong>資料不離開原 AWS 帳號</strong>：所有快照與分身測試機皆保留在公會既有 AWS 帳號的 <code>ap-east-2</code> 內，不外流至外部主機。</li>
     <li><strong>不開外網入口</strong>：分身機不配置對外 HTTP(S)/SSH 入口，僅透過 AWS IAM 授權之 SSM 通道存取。</li>
-    <li><strong>最小留存原則</strong>：盤點完畢並產出 DB Schema 與架構文件後，即可銷毀測試機磁碟，避免多餘的資料複本長期存在。</li>
+    <li><strong>最小留存原則</strong>：盤點完畢並產出 DB Schema 與架構文件後，即可銷毀分身機磁碟，避免多餘的資料複本長期存在。</li>
   </ul>
 
   <hr>
   <h2 id="sec-5">5. 待與相關人員確認事項</h2>
   <ul class="checklist">
-    <li>是否同意對正式機 <code>TUMIMS</code> 磁碟（<code>vol-08264d0f465dd88b5</code>）建立 EBS Snapshot？</li>
-    <li>是否同意於 AWS <code>ap-east-2</code>（台北區）暫時建立一台隔離的「分身測試機」與對應的 SSM IAM Role？</li>
-    <li>本次盤點是否同步需要對另一台檔案主機 <code>TAIDrive</code>（<code>i-0b29f6c3d5506f290</code>）建立快照備份？（若新系統需整合檔案管理，後續可比照辦理）</li>
+    <li>是否同意對正式機 <code>TUMIMS</code>（80 GiB）與 <code>TAIDrive</code>（50 GiB ＋ 500 GiB）建立 EBS Snapshot 備份？</li>
+    <li>是否同意於 AWS <code>ap-east-2</code>（台北區）暫時建立兩台隔離的「分身測試機」與共用 SSM IAM Role？</li>
+    <li>盤點完成後採「<strong>情境 A（刪除分身機，僅留 Snapshot 備份）</strong>」還是「<strong>情境 B（保留分身機供後續開發測試）</strong>」？</li>
   </ul>
 
   <div class="page-footer">
