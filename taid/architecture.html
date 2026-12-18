@@ -74,7 +74,9 @@
     <div class="nav-sub">
       <a class="nav-link" href="#sec-1">1. 專案概述與系統架構</a>
       <a class="nav-link" href="#sec-2">2. 使用者角色與權限</a>
-      <a class="nav-link" href="#sec-3">3. 系統核心功能模組</a>
+      <a class="nav-link" href="#sec-3">3. 完整功能清單（前後台）</a>
+      <a class="nav-link" href="#sec-3-admin" style="padding-left:20px;">3.1 Web 後台管理清單</a>
+      <a class="nav-link" href="#sec-3-pc" style="padding-left:20px;">3.2 PC 前台功能清單</a>
       <a class="nav-link" href="#sec-4">4. 關鍵業務與編碼規則</a>
       <a class="nav-link" href="#sec-5">5. 表單與範本體系</a>
       <a class="nav-link" href="#sec-6">6. 驗收現況與最後一期</a>
@@ -83,6 +85,7 @@
   </div>
   <div class="nav-group"><div class="nav-cat">第二類：環境盤點與重造</div>
     <a class="nav-link" href="clone-plan.html">02 安全克隆與盤點作業計畫</a>
+    <a class="nav-link" href="rebuild-plan.html">03 重建分階段規劃與畫面估價</a>
   </div>
 </aside>
 
@@ -143,23 +146,60 @@
   </tbody></table></div>
 
   <hr>
-  <h2 id="sec-3">3. 系統核心功能模組（對照後台手冊 v1.1）</h2>
-  <ol>
-    <li><strong>會員中心模組</strong>：會員名冊維護與多條件篩選匯出（可自選匯出欄位）、入會申請審核、退會申請審核、資料異動審核、會員分組（供群發通知）、地址名條列印、會員統計分析（性別、年齡、縣市）、歷屆理監事/幹部紀錄。</li>
-    <li><strong>繳費管理模組</strong>：
-      <ul>
-        <li><strong>會費項目配置</strong>：設定會費項目、匯款訊息、會員證書模板、通知與收件設定。</li>
-        <li><strong>防超額金流設計</strong>：先於系統內建立會員繳費項目，<strong>待會員實際選擇超商繳費當下才產生綠界訂單</strong>，避免年底一次產出全體訂單超出綠界額度。</li>
-        <li><strong>多元對帳</strong>：超商繳費（綠界即時回傳自動更新）、匯款（會員前台填報匯款資訊後由人員核對）、現金/支票（後台人工登記並留存紀錄）。</li>
-        <li><strong>紀錄與退費</strong>：支援繳費計畫類型變更與分次付款管理、歷史繳費紀錄查詢/匯入/匯出、會費收據 PDF 列印、退費申請處理。</li>
-      </ul>
-    </li>
-    <li><strong>活動管理模組</strong>：活動建立與編輯、會員前台報名、<strong>非會員報名（需先經 Email 真人驗證）</strong>、後台人工報名、報名清單與簽到表匯出、活動收款與退款處理、活動通知推播。</li>
-    <li><strong>公告管理模組</strong>：公告類型管理、公告列表發布與維護。</li>
-    <li><strong>表單與簽核管理模組</strong>：發起簽核、我的流程（列表/詳情/審批詳情/流程圖/流轉紀錄）、待辦任務、已辦任務、副本參閱。支援職務代理人機制、個人電子簽章（PNG 圖檔自動套印）、簽核進度採<strong>系統內部通知提醒</strong>（不使用 Email）。</li>
-    <li><strong>檔案管理模組</strong>：多層資料夾與自訂排序、權限控管、支援 <code>pdf/doc/docx/xls/xlsx/ppt/pptx/png/jpg</code>（禁止上傳影片與大型檔）、分享連結（可設是否需登入、指定對象、未來有效期限）、版本控管、下載紀錄追蹤、30 天垃圾桶還原。</li>
-    <li><strong>系統與通知管理模組</strong>：帳號管理、角色與選單權限管理、委員會管理（綁定 1 位主委＋1 位秘書，表單自動帶入主委簽核）、職務管理、郵件模板管理（含<strong>每年 12/15 自動全體發送隔年繳會費通知 Email</strong> 及發送紀錄留存）。</li>
-  </ol>
+  <h2 id="sec-3">3. 完整功能清單（依據 <code>TAID功能測試列表.xlsx</code>）</h2>
+  <blockquote>本節依據實機驗收用之 <code>doc\TAID功能測試列表.xlsx</code>（「後台管理」與「PC前台」頁籤）整理目前系統完整正確的功能樹與業務邏輯。註：檔案總管功能未列於本系統後台，實機架構由獨立主機 <code>TAIDrive</code> 承擔。</blockquote>
+
+  <h3 id="sec-3-admin">3.1 Web 後台管理功能清單（7 大主模組）</h3>
+  <div class="table-wrap"><table><thead><tr><th>功能架構</th><th>一級功能</th><th>功能明細與業務邏輯</th><th>測試狀態</th></tr></thead><tbody>
+    <tr><td><strong>後台登入 / 項目配置</strong></td><td>忘記密碼 / 樣式設定</td><td>忘記密碼（Email 驗證碼重設）、更改系統樣式（白／黑模式切換）</td><td>已通過</td></tr>
+
+    <tr><td rowspan="6"><strong>會員中心</strong></td><td>會員管理</td><td>列表（僅正式會員）、資料變更（秘書手動）、狀態變更（停權／復權）、活動紀錄、幹部紀錄（含西元／民國日期）、繳費紀錄 Tab、證書與繳費收據下載、會員詳情內容、舊會員資料匯入、資料匯出</td><td>已通過</td></tr>
+    <tr><td>入會申請管理</td><td>紀錄入會申請資訊（統編、公司名稱、電話等）、審核（通過後需繳費確認才轉正式會員）、編輯會員資料</td><td>已通過</td></tr>
+    <tr><td>會員分組</td><td>會員分組管理（多條件篩選儲存群組、指定條件群發通知列為「待討論」）</td><td>已通過 / 待討論</td></tr>
+    <tr><td>退會申請</td><td>會員退會申請審核</td><td>已通過</td></tr>
+    <tr><td>資料變更紀錄</td><td>會員資料變更申請紀錄與審核</td><td>已通過</td></tr>
+    <tr><td>會員地址名條列印</td><td>匯出指定條件會員地址名條，供郵寄使用</td><td>已通過</td></tr>
+
+    <tr><td rowspan="5"><strong>繳費管理</strong></td><td>會費項目配置</td><td>會費項目設定、匯款訊息設定、會員證書模板設定</td><td>已通過</td></tr>
+    <tr><td>會員繳費項目</td><td>建立繳費項目、生成、編輯、刪除（採先建系統項目、選擇超商才建綠界訂單防超額）</td><td>已通過</td></tr>
+    <tr><td>繳費記錄</td><td>紀錄查詢（時間/金額/方式/收據）、篩選欄、單一／批次發送通知、匯出功能；<strong>分期子訂單機制</strong>：前台選母訂單與方式 → 後台輸入分期金額產出子訂單 → 前台顯示未支付子訂單</td><td>已通過</td></tr>
+    <tr><td>歷史繳費記錄</td><td>系統導入前歷史繳費查詢、資料匯入</td><td>已通過</td></tr>
+    <tr><td>退費申請</td><td>退費申請審核</td><td>已通過</td></tr>
+
+    <tr><td rowspan="5"><strong>活動管理</strong></td><td>活動列表 / 創建 / 詳情</td><td>活動一覽、創建活動、活動詳情（名稱、時間、地點、內容等）</td><td>已通過</td></tr>
+    <tr><td>報名清單</td><td>顯示報名資訊（姓名、公司名、繳費狀態）、人工建立報名</td><td>已通過</td></tr>
+    <tr><td>活動繳費管理</td><td>活動繳費紀錄；會員取消報名自動更新狀態並釋放名額；付費活動退費由秘書審核並可編輯金額</td><td>已通過</td></tr>
+    <tr><td>取消與退款</td><td>活動報名取消與退款處理</td><td>已通過</td></tr>
+
+    <tr><td><strong>公告管理</strong></td><td>公告類型 / 公告列表</td><td>建立公告類型、建立與管理新公告項目</td><td>已通過</td></tr>
+
+    <tr><td rowspan="5"><strong>表單管理（BPM 與系統設定）</strong></td><td>簽核通知與流程追蹤</td><td>簽核通知、我的流程、待辦簽核、已辦簽核、副本我的</td><td>已通過 / 待測試</td></tr>
+    <tr><td>發起簽核（14 種內部表單）</td><td><strong>人事（4）</strong>：請假單、加班單、離職交接單、公務外出單<br><strong>財務（3）</strong>：請購單、請款單、採購驗收單<br><strong>行政（7）</strong>：庫存物品申請單、用印申請單、公文處理簽核單、請柬/邀請函處理單、會議議程、會議記錄、來電紀錄處理表</td><td>請假單已通過<br>其餘待測試</td></tr>
+    <tr><td>帳號與權限管理</td><td>帳號列表、篩選、新增、編輯、匯出；權限管理（角色功能權限分配）</td><td>帳號已通過<br>權限待測試</td></tr>
+    <tr><td>組織與系統配置</td><td>字典管理、委員會管理（部門/負責人/狀態）、職務管理（崗位/編號）、郵箱配置</td><td>委員會已通過<br>職務待測試</td></tr>
+    <tr><td>個人中心</td><td>上傳電子簽章、修改個人資訊</td><td>已通過</td></tr>
+  </tbody></table></div>
+
+  <h3 id="sec-3-pc">3.2 PC 前台功能清單（4 大主模組）</h3>
+  <div class="table-wrap"><table><thead><tr><th>功能架構</th><th>一級功能</th><th>功能明細</th><th>測試狀態</th></tr></thead><tbody>
+    <tr><td rowspan="3"><strong>登入 / 註冊</strong></td><td>登入</td><td>一般登入（統編）、忘記密碼、送出申請書後登入</td><td>已通過</td></tr>
+    <tr><td>登出</td><td>會員登出</td><td>已通過</td></tr>
+    <tr><td>註冊</td><td>基本註冊、填寫入會申請書</td><td>已通過</td></tr>
+
+    <tr><td rowspan="5"><strong>會員專區</strong></td><td>會員專區 / 退會</td><td>會員專區首頁、申請退會</td><td>專區已通過</td></tr>
+    <tr><td>會費繳納</td><td>歷史紀錄、超商條碼（綠界）、現金、匯款（含分期子訂單顯示）</td><td>已通過</td></tr>
+    <tr><td>會員資料</td><td>檢視會員資料、資料異動申請</td><td>已通過</td></tr>
+    <tr><td>會員證書</td><td>會員證書檢視與下載</td><td>已通過</td></tr>
+    <tr><td>申請專區</td><td>申請詳情（可查看審核狀態與拒絕原因）</td><td>已通過</td></tr>
+
+    <tr><td><strong>最新公告</strong></td><td>最新公告</td><td>公告列表與內容查看</td><td>已通過</td></tr>
+
+    <tr><td rowspan="3"><strong>我的活動</strong></td><td>活動報名</td><td>會員報名、非會員報名（需 Email 驗證）</td><td>已通過</td></tr>
+    <tr><td>活動繳費</td><td>超商、匯款、現金（報名成功後生成繳費單）</td><td>已通過</td></tr>
+    <tr><td>報名詳情</td><td>報名詳情畫面（含繼續付款）、報名取消</td><td>已通過</td></tr>
+
+    <tr><td><strong>申請</strong></td><td>退費申請</td><td>退費申請提交與狀態/拒絕原因查看</td><td>已通過</td></tr>
+  </tbody></table></div>
 
   <hr>
   <h2 id="sec-4">4. 關鍵業務規則與編碼規範</h2>
