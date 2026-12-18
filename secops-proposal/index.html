@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>資安二級防線規劃、建置比價與年度維護試算</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --sidebar: #0f172a;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --border: #e2e8f0;
+      --green: #16a34a;
+      --red: #dc2626;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    aside {
+      width: 270px;
+      background: var(--sidebar);
+      color: #e2e8f0;
+      padding: 20px 14px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      padding: 4px 10px 16px;
+      border-bottom: 1px solid #1e293b;
+      margin-bottom: 14px;
+    }
+    .brand span {
+      font-size: 12px;
+      color: #94a3b8;
+      display: block;
+      font-weight: 400;
+      margin-top: 3px;
+    }
+    .nav-group { margin-bottom: 16px; }
+    .nav-cat {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: #94a3b8;
+      padding: 4px 10px;
+      font-weight: 600;
+    }
+    .nav-link {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin: 2px 0;
+    }
+    .nav-link:hover { background: #1e293b; color: #fff; }
+    .nav-link.active { background: var(--primary); color: #fff; font-weight: 600; }
+
+    .sidebar-cta {
+      display: block;
+      text-align: center;
+      background: var(--primary);
+      color: #fff !important;
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 12px 6px 0;
+    }
+    .sidebar-cta:hover { background: #1d4ed8; }
+
+    main {
+      flex: 1;
+      padding: 32px 40px;
+      max-width: 1060px;
+      margin: 0 auto;
+      background: var(--card);
+      min-height: 100vh;
+      box-shadow: 0 0 24px rgba(15, 23, 42, 0.04);
+      min-width: 0;
+      width: 100%;
+    }
+
+    @media (max-width: 900px) {
+      body { flex-direction: column; }
+      aside { width: 100%; height: auto; position: static; }
+      main { padding: 20px 18px; }
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 9px 14px;
+      margin-bottom: 18px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: var(--muted); }
+    .breadcrumb strong { color: var(--text); }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff !important;
+      text-decoration: none;
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    h1 { font-size: 26px; border-bottom: 2px solid var(--border); padding-bottom: 10px; margin: 0 0 12px; color: #0f172a; }
+    h2 { font-size: 20px; margin-top: 32px; margin-bottom: 12px; color: #0f172a; border-left: 4px solid var(--primary); padding-left: 10px; }
+    h3 { font-size: 16px; margin-top: 16px; margin-bottom: 8px; color: #1e293b; }
+    p, li { line-height: 1.7; font-size: 14.5px; color: #334155; }
+
+    blockquote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      color: #1e3a8a;
+      font-size: 14px;
+    }
+    blockquote.warn {
+      background: #fffbeb;
+      border-left-color: #d97706;
+      color: #78350f;
+    }
+
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 12.5px;
+      color: #0f172a;
+    }
+
+    .badge-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      margin-bottom: 6px;
+    }
+    .badge-tag.green { background: #dcfce7; color: #166534; }
+    .badge-tag.purple { background: #f3e8ff; color: #6b21a8; }
+    .badge-tag.warn { background: #fef3c7; color: #92400e; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 14px 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0; }
+    .arch-box { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 14px 0; }
+    @media (max-width: 960px) {
+      .grid-3, .grid-2, .grid-4, .arch-box { grid-template-columns: 1fr; }
+    }
+
+    .box-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .box-card.featured {
+      border: 1.5px solid var(--primary);
+      background: #f8fbff;
+    }
+    .box-card ul { margin: 8px 0 0 18px; padding: 0; }
+    .box-card li { font-size: 13.5px; margin-bottom: 5px; }
+
+    .arch-node {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .arch-node.ops { border-style: dashed; border-color: #7c3aed; background: #faf5ff; }
+    .arch-node-title { font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+    .arch-node.ops .arch-node-title { color: #5b21b6; }
+
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+    th { background: #f8fafc; font-weight: 600; color: #0f172a; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .total-row td { font-weight: 700; background: #eff6ff; color: #0f172a; }
+
+    .calc-panel {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+    @media (max-width: 900px) { .calc-panel { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .calc-panel { grid-template-columns: 1fr; } }
+    .ctrl label { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 5px; }
+    .ctrl input, .ctrl select {
+      width: 100%;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      color: var(--text);
+      border-radius: 6px;
+      padding: 7px 9px;
+      font-size: 13.5px;
+    }
+    .check-inline { display: flex; align-items: center; gap: 7px; font-size: 13.5px; margin-top: 6px; cursor: pointer; color: var(--text); }
+    .check-inline input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+    .kpi-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-value { font-size: 20px; font-weight: 800; margin-top: 4px; color: #0f172a; font-variant-numeric: tabular-nums; }
+    .kpi-note { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      🛡️ SecOps 合規提案
+      <span>法規分級・建置估價・年維運試算</span>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-cat">提案章節</div>
+      <a class="nav-link active" href="#tiers">1. 法規一二三級對照</a>
+      <a class="nav-link" href="#why-t2">2. 為何需要到第二級</a>
+      <a class="nav-link" href="#arch">3. 系統標準五層架構</a>
+      <a class="nav-link" href="#build-cost">4. 建置費估價與市場比價</a>
+      <a class="nav-link" href="#maint-cost">5. 第一級 vs 第二級年維運</a>
+      <a class="nav-link" href="#summary">6. 建置＋運維總簡表</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-cat">互動演示工具</div>
+      <a class="sidebar-cta" href="./secops-planner.html" target="_blank">🗺️ 開啟 SecOps Planner Demo</a>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar-nav">
+      <div class="breadcrumb">
+        <span>資安與合規規劃</span>
+        <span>/</span>
+        <strong>二級防線建置與年度維護成本試算</strong>
+      </div>
+      <a class="btn-primary" href="./secops-planner.html" target="_blank">🗺️ 開啟互動式施工圖 &amp; 法規 Mapping</a>
+    </div>
+
+    <h1>系統資安二級防線：法規依據、建置估價與年度維護試算</h1>
+    <p>
+      針對「含會員個資與線上收款」的標準雲端架構，先釐清台灣現行法規的一、二、三級差異，再拆解<strong>為什麼建議做到第二級</strong>、<strong>第二級實際維護成本</strong>、<strong>建置費與外包市場比價</strong>，以及<strong>未防護風險換算成年度成本的比較</strong>。
+    </p>
+
+    <!-- 1. 法規一二三級 -->
+    <h2 id="tiers">1. 台灣資安與個資法規分級對照（一級 / 二級 / 三級）</h2>
+    <div class="grid-3">
+      <div class="box-card">
+        <span class="badge-tag green">第一級：法定最低底線（19 條）</span>
+        <h3>不做會直接違法開罰</h3>
+        <ul>
+          <li><strong>法源</strong>：《個資法》、數發部《數位經濟安維辦法》、《人工智慧基本法》、《電子簽章法》、《刑法》採證實務。</li>
+          <li><strong>重點</strong>：安維計畫與盤點清冊（<code>PD-01</code>）、五大權利（<code>PD-02</code>）、5 年存取軌跡（<code>PD-03</code>）、72h 外洩通報（<code>PD-04</code>）、TLS 與資料加密（<code>SC-03/04</code>）、權限隔離（<code>AC-02</code>）、金流驗簽（<code>BIZ-01</code>）。</li>
+        </ul>
+      </div>
+
+      <div class="box-card featured">
+        <span class="badge-tag">第二級：推薦方案・工程強化（17 條）</span>
+        <h3>低成本把 90% 攻擊擋在門外</h3>
+        <ul>
+          <li><strong>法源</strong>：《資通安全責任等級分級辦法》附表十與 OWASP 最佳實踐。</li>
+          <li><strong>重點</strong>：Cloudflare WAF + Rate Limit（<code>SC-01/02</code>）、Zero Trust（<code>AC-03</code>）、Zod 輸入驗證（<code>SI-01</code>）、錯誤遮罩（<code>SI-02</code>）、Append-Only 日誌（<code>AU-04</code>）、獨立 SecOps 戰情與熔斷（<code>SI-04 / MG-02</code>）、GitHub Secret/SAST/SCA 掃描（<code>SA-01/02/04</code>）。</li>
+        </ul>
+      </div>
+
+      <div class="box-card">
+        <span class="badge-tag purple">第三級：ISO / 政府標案級（5 條）</span>
+        <h3>重制度與高頻取證成本</h3>
+        <ul>
+          <li><strong>法源</strong>：ISO/IEC 27001、政府委外／關鍵基礎設施高階要求。</li>
+          <li><strong>重點</strong>：DB 密碼零停機輪替（<code>AC-06</code>）、第三方滲透測試（<code>SA-03</code>）、跨區 DR 與 5 年 WORM（<code>BC-01</code>）、全員每年 3h 訓練（<code>MG-03</code>）、獨立 PDCA 稽核（<code>MG-04</code>）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 2. 為何需要到第二級 -->
+    <h2 id="why-t2">2. 為什麼有收款與個資的系統，需要做到「第二級」？</h2>
+    <div class="grid-2">
+      <div class="box-card">
+        <h3>① 守住《個資法》第 27 條「適當安全措施」</h3>
+        <ul>
+          <li>民間公司／公會雖未直接受《資安法》納管，不會因為沒裝 WAF 就先挨罰；但《個資法》第 27 條要求必須採行「<strong>適當之安全措施</strong>」。</li>
+          <li>一旦遭 SQL Injection 拖庫或後台被暴力撞破導致個資外洩，新修《個資法》最高可罰 <strong>NT$ 1,500 萬</strong>，且達 100 筆受損／1 萬筆規模即強制 <strong>72 小時通報</strong>。</li>
+          <li>二級的 WAF、Rate Limit、Zod 驗證與錯誤遮罩，就是實務上證明已盡善良管理人義務的關鍵防線。</li>
+        </ul>
+      </div>
+      <div class="box-card">
+        <h3>② 幾乎一次建置、自動運作，不背三級高年費</h3>
+        <ul>
+          <li><strong>多數防線全自動</strong>：WAF、Rate Limit、Zero Trust、GitHub 掃描、Zod 驗證、DB Append-Only 設完即自動防護。</li>
+          <li><strong>具備快速止血能力</strong>：獨立 SecOps 戰情與 <code>system_switches</code> 熔斷，可在異常發生時 1 小時內切換唯讀或局部 503。</li>
+          <li><strong>高 CP 值區間</strong>：避開三級單次 12~25 萬的外部滲透測試與 ISO 輔導費，用合理預算獲得最大防禦力。</li>
+        </ul>
+      </div>
+    </div>
+    <blockquote class="warn">
+      <strong>含收款系統減壓原則：</strong>刷卡頁走第三方金流（如藍新／綠界）跳轉，主機完全不經手卡號與 CVV，即可免除繁重的 PCI-DSS 認證，系統端專注守住 <code>BIZ-01</code> 雙向驗簽與金額核對即可。
+    </blockquote>
+
+    <!-- 3. 系統架構 -->
+    <h2 id="arch">3. 評估基準架構（對齊 SecOps Planner 五大節點）</h2>
+    <p>兩套系統架構基本一致，皆以標準五層架構估算（可直接點擊按鈕開啟互動式施工圖與 44 條法規 Mapping）：</p>
+    <div class="arch-box">
+      <div class="arch-node">
+        <div class="arch-node-title">1. 邊緣防護閘門</div>
+        Cloudflare TLS 1.3、OWASP WAF、Rate Limit、管理介面 Zero Trust。
+      </div>
+      <div class="arch-node">
+        <div class="arch-node-title">2. 前端 Web</div>
+        Next.js / SPA、CSP / HSTS / X-Frame-Options 標頭、無後端機密。
+      </div>
+      <div class="arch-node">
+        <div class="arch-node-title">3. 後端 API 閘道</div>
+        RBAC 權限、Zod 驗證、錯誤遮罩、個資五大權利、金流驗簽、熔斷守衛。
+      </div>
+      <div class="arch-node">
+        <div class="arch-node-title">4. PostgreSQL DB</div>
+        AES-256 加密、<code>audit_logs</code> Append-Only（5 年）、PITR 備份、Canary 誘餌。
+      </div>
+      <div class="arch-node ops">
+        <div class="arch-node-title">5. 獨立 SecOps 中心</div>
+        獨立 DB 與戰情台（不碰業務個資），HMAC 遙控 <code>system_switches</code> 止血。
+      </div>
+    </div>
+    <blockquote>
+      現場演示入口：<a href="./secops-planner.html" target="_blank"><strong>開啟 SecOps Planner（施工地圖 ＋ 法規與功能 Mapping 對照表） ↗</strong></a>
+    </blockquote>
+
+    <!-- 4. 建置費比價 -->
+    <h2 id="build-cost">4. 一次性資安建置費估價與市場外包比價</h2>
+    <div class="calc-panel">
+      <div class="ctrl">
+        <label for="dayRate">資安專業人天單價 (NT$ / 天)</label>
+        <input id="dayRate" type="number" min="4000" max="40000" step="1000" value="16000" />
+      </div>
+      <div class="ctrl">
+        <label for="cloudPlan">雲端／工具年費規格</label>
+        <select id="cloudPlan">
+          <option value="free">極簡方案（CF Free + GitHub Free + 基礎託管）</option>
+          <option value="pro" selected>推薦商用（CF Pro WAF + 獨立監控資源）</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label for="advBuild">一次性資安顧問費 (NT$)</label>
+        <input id="advBuild" type="number" min="0" max="500000" step="5000" value="50000" />
+      </div>
+      <div class="ctrl">
+        <label for="advAnnual">年度顧問＆緊急待命費 (NT$/年)</label>
+        <input id="advAnnual" type="number" min="0" max="500000" step="3000" value="48000" />
+      </div>
+      <div class="ctrl">
+        <label>三級選配</label>
+        <label class="check-inline">
+          <input id="optAc06" type="checkbox" />
+          <span>加選 AC-06 密鑰輪替 (+2 人天)</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="kpi-card">
+        <div class="kpi-label">本方案預估建置＋顧問費</div>
+        <div class="kpi-value" id="kpiBuild" style="color:var(--primary);">NT$ 0</div>
+        <div class="kpi-note" id="kpiBuildNote">含一＋二級工程與顧問輔導</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">外包市場行情參考（含顧問）</div>
+        <div class="kpi-value" id="kpiMarketBuild">NT$ 320,000 ~ 630,000</div>
+        <div class="kpi-note" id="kpiSavePct">約省下 55% 建置預算</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>建置工作模組（對齊 SecOps Planner）</th>
+            <th>主要對應法規</th>
+            <th class="num">本方案工期</th>
+            <th class="num">本方案估價 (NT$)</th>
+            <th class="num">外包市場行情參考 (NT$)</th>
+          </tr>
+        </thead>
+        <tbody id="buildTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- 5. 年度維護試算 -->
+    <h2 id="maint-cost">5. 第一級 vs 第二級「年度維護費用」明細拆解</h2>
+    <p>將第一級與第二級的年度維護明細並排拆解，可清楚看出<strong>升級到第二級每年只多出約 12 小時人工（與選用雲端資源）</strong>，卻能換取完整主動防禦：</p>
+
+    <div class="grid-2">
+      <div class="kpi-card">
+        <div class="kpi-label">第二級年度維運＋顧問費</div>
+        <div class="kpi-value" id="kpiMaint" style="color:var(--green);">NT$ 0 / 年</div>
+        <div class="kpi-note" id="kpiMaintNote">雲端＋定期人工＋常年顧問</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">外部傳統維運＋顧問行情</div>
+        <div class="kpi-value">NT$ 180,000 ~ 390,000</div>
+        <div class="kpi-note">本方案年費約為市價 3~4 折</div>
+      </div>
+    </div>
+
+    <h3>5.1 第一級（最低法定底線）年度維護明細</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>第一級年度維護項目</th>
+            <th>頻率 / 性質</th>
+            <th>對應法規</th>
+            <th class="num">預估年工時</th>
+            <th class="num">年度費用 (NT$)</th>
+          </tr>
+        </thead>
+        <tbody id="maintT1TableBody"></tbody>
+      </table>
+    </div>
+
+    <h3>5.2 第二級（推薦工程強化）年度維護＋顧問明細</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>第二級年度維護項目</th>
+            <th>頻率 / 性質</th>
+            <th>對應法規</th>
+            <th class="num">預估年工時</th>
+            <th class="num">年度費用 (NT$)</th>
+          </tr>
+        </thead>
+        <tbody id="maintTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- 6. 建置＋運維總簡表 -->
+    <h2 id="summary">6. 建置＋年度運維總簡表（單一系統）</h2>
+    <p>彙整單一系統導入「第一級＋第二級」的<strong>一次性建置</strong>、<strong>首年總預算</strong>與<strong>次年起年度維運費</strong>，方便直接用於對外報價或年度預算編列：</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>費用階段 / 項目</th>
+            <th>內容摘要</th>
+            <th class="num">本方案金額 (NT$)</th>
+            <th class="num">外部市場行情參考 (NT$)</th>
+          </tr>
+        </thead>
+        <tbody id="summaryTableBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const fmt = (n) => "NT$ " + Math.round(n).toLocaleString("zh-TW");
+
+    function recalc() {
+      const dayRate = Math.max(1000, Number(document.getElementById("dayRate").value) || 10000);
+      const hourRate = dayRate / 8;
+      const cloudPlan = document.getElementById("cloudPlan").value;
+      const optAc06 = document.getElementById("optAc06").checked;
+      const advBuild = Math.max(0, Number(document.getElementById("advBuild").value) || 0);
+      const advAnnual = Math.max(0, Number(document.getElementById("advAnnual").value) || 0);
+
+      const buildItems = [
+        {
+          name: "1. 邊緣防線與 CI 掃描設定（Cloudflare TLS/WAF/Rate Limit/Zero Trust + 環境隔離 + GitHub Secret/SAST/SCA）",
+          laws: "SC-01/02/03, AC-03, SA-01/02/04/05",
+          days: 1.5,
+          marketMin: 50000,
+          marketMax: 90000
+        },
+        {
+          name: "2. 後端與 DB 合規改造（RBAC、Zod 驗證、錯誤遮罩、個資加密與五大權利、5 年 Append-Only 日誌、金流驗簽、CSP）",
+          laws: "PD-02/03/05, ES-01, AC-02/04, SC-04, AU-01~04, SI-01/02, BIZ-01",
+          days: 4.5,
+          marketMin: 160000,
+          marketMax: 280000
+        },
+        {
+          name: "3. 獨立 SecOps 戰情、熔斷與合規文件（secops 平台 + 獨立 DB + system_switches + Canary/PITR + 安維/盤點/72h 範本）",
+          laws: "PD-01/04, SI-04/05, MG-01/02",
+          days: 2.5,
+          marketMin: 100000,
+          marketMax: 180000
+        },
+        {
+          name: "4. 上線前資安驗收檢測（QA / 資安檢測員執行 IDOR 越權、重放測試 ＋ 放行審查者 Code Review 與 Go-Live 簽核）",
+          laws: "SA-06, AC-02, BIZ-01",
+          days: 1.5,
+          marketMin: 60000,
+          marketMax: 120000
+        }
+      ];
+      if (optAc06) {
+        buildItems.push({
+          name: "6. [選配] 三級憑證零停機輪替（Secret Manager + DB 雙 Role 交錯切換排程）",
+          laws: "AC-06",
+          days: 2.0,
+          marketMin: 35000,
+          marketMax: 60000
+        });
+      }
+
+      let totalDays = 0, techBuildTotal = 0, marketMinSum = 0, marketMaxSum = 0;
+
+      const buildRowsHtml = buildItems.map((item) => {
+        const d = item.days;
+        const cost = d * dayRate;
+        const mMin = item.marketMin;
+        const mMax = item.marketMax;
+        totalDays += d;
+        techBuildTotal += cost;
+        marketMinSum += mMin;
+        marketMaxSum += mMax;
+        return `
+          <tr>
+            <td><strong>${item.name}</strong></td>
+            <td style="color:#475569;font-size:12.5px;">${item.laws}</td>
+            <td class="num">${d} 人天</td>
+            <td class="num">${fmt(cost)}</td>
+            <td class="num" style="color:#64748b;">${fmt(mMin)} ~ ${fmt(mMax)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const advMarketMin = 100000;
+      const advMarketMax = 200000;
+      const totalBuild = techBuildTotal + advBuild;
+      marketMinSum += advMarketMin;
+      marketMaxSum += advMarketMax;
+
+      document.getElementById("buildTableBody").innerHTML = buildRowsHtml + `
+        <tr>
+          <td><strong>5. 資安合規顧問費（法規對照、個資盤點、安維計畫與 72h 應變制度建立）</strong></td>
+          <td style="color:#475569;font-size:12.5px;">PD-01/02/04/06, MG-01/02</td>
+          <td class="num">顧問專案</td>
+          <td class="num">${fmt(advBuild)}</td>
+          <td class="num" style="color:#64748b;">${fmt(advMarketMin)} ~ ${fmt(advMarketMax)}</td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="2">合計（單一系統一次性建置＋顧問費）</td>
+          <td class="num">${totalDays.toFixed(1)} 人天＋顧問</td>
+          <td class="num" style="color:var(--primary);">${fmt(totalBuild)}</td>
+          <td class="num">${fmt(marketMinSum)} ~ ${fmt(marketMaxSum)}</td>
+        </tr>
+      `;
+
+      const maintT1Rows = [
+        { name: "既有雲端基礎設施（無額外 WAF / 獨立 SecOps 監控加購）", freq: "雲端預設（基礎 TLS / DB）", laws: "SC-03, SC-04", hours: 0, cost: 0 },
+        { name: "個資安全維護計畫與盤點清冊年度自檢", freq: "每年 1 次（人工・法定必做）", laws: "PD-01", hours: 4, cost: 4 * hourRate },
+        { name: "基礎套件更新與連線／權限抽檢", freq: "每季／半年例行（人工）", laws: "AC-02, SA-05", hours: 8, cost: 8 * hourRate }
+      ];
+      const totalT1Hours = maintT1Rows.reduce((s, r) => s + r.hours, 0);
+      const totalT1Maint = maintT1Rows.reduce((s, r) => s + r.cost, 0);
+
+      document.getElementById("maintT1TableBody").innerHTML = maintT1Rows.map((r) => `
+        <tr>
+          <td><strong>${r.name}</strong></td>
+          <td style="color:#64748b;">${r.freq}</td>
+          <td style="color:#475569;font-size:12.5px;">${r.laws}</td>
+          <td class="num">${r.hours > 0 ? r.hours + " 小時" : "—"}</td>
+          <td class="num">${r.cost === 0 ? "NT$ 0" : fmt(r.cost)}</td>
+        </tr>
+      `).join("") + `
+        <tr class="total-row">
+          <td colspan="3">第一級合計（法定底線年度維護成本）</td>
+          <td class="num">${totalT1Hours} 小時 / 年</td>
+          <td class="num">${fmt(totalT1Maint)} / 年</td>
+        </tr>
+      `;
+
+      const cfAnnual = cloudPlan === "pro" ? 7800 : 0;
+      const secopsHostAnnual = cloudPlan === "pro" ? 9600 : 0;
+      const maintRows = [
+        { name: "Cloudflare WAF / Rate Limit / Zero Trust（50 人內免費）", freq: "雲端訂閱（自動防護）", laws: "SC-01/02/03, AC-03", hours: 0, cost: cfAnnual },
+        { name: "GitHub Secret Scanning / Dependabot / CI 掃描", freq: "平台內建（自動掃描）", laws: "SA-01/02/04", hours: 0, cost: 0 },
+        { name: "獨立 SecOps 戰情與獨立 DB 託管資源", freq: "雲端資源（監控與熔斷）", laws: "SI-04, MG-02", hours: 0, cost: secopsHostAnnual },
+        { name: "帳號權限清查與異動/離職即時吊銷", freq: "每季 1 次（人工）", laws: "AC-01", hours: 4, cost: 4 * hourRate },
+        { name: "資料庫 PITR 還原實測（驗證備份可用性）", freq: "每年 1~2 次（人工）", laws: "SI-05", hours: 4, cost: 4 * hourRate },
+        { name: "安維清冊自檢 ＋ 簡版 Kill-Switch / 72h 事故通報演練", freq: "每年 1 次（人工）", laws: "PD-01, MG-02", hours: 4, cost: 4 * hourRate },
+        { name: "Dependabot 套件漏洞修補與異常告警巡檢", freq: "每月例行（人工）", laws: "SA-04, SI-05", hours: 12, cost: 12 * hourRate },
+        { name: "常年資安法規顧問與 1 小時緊急應變待命 (Retainer)", freq: "年度顧問合約（含法規更新諮詢與事故協助）", laws: "PD-04, MG-02", hours: 0, cost: advAnnual }
+      ];
+
+      const totalHours = maintRows.reduce((s, r) => s + r.hours, 0);
+      const totalMaint = maintRows.reduce((s, r) => s + r.cost, 0);
+      const techMaint = totalMaint - advAnnual;
+
+      document.getElementById("maintTableBody").innerHTML = maintRows.map((r) => `
+        <tr>
+          <td><strong>${r.name}</strong></td>
+          <td style="color:#64748b;">${r.freq}</td>
+          <td style="color:#475569;font-size:12.5px;">${r.laws}</td>
+          <td class="num">${r.hours > 0 ? r.hours + " 小時" : "—"}</td>
+          <td class="num">${r.cost === 0 ? "NT$ 0" : fmt(r.cost)}</td>
+        </tr>
+      `).join("") + `
+        <tr class="total-row">
+          <td colspan="3">合計（年度總維護成本 = 雲端訂閱 + 定期人工 + 年度顧問）</td>
+          <td class="num">${totalHours} 小時 / 年</td>
+          <td class="num" style="color:var(--green);">${fmt(totalMaint)} / 年</td>
+        </tr>
+      `;
+
+      const midMarket = (marketMinSum + marketMaxSum) / 2;
+      const savePct = Math.max(0, Math.round(((midMarket - totalBuild) / midMarket) * 100));
+      document.getElementById("kpiBuild").textContent = fmt(totalBuild);
+      document.getElementById("kpiBuildNote").textContent = `工程 ${totalDays.toFixed(1)} 人天 ＋ 顧問 ${fmt(advBuild)}`;
+      document.getElementById("kpiMarketBuild").textContent = `${fmt(marketMinSum)} ~ ${fmt(marketMaxSum)}`;
+      document.getElementById("kpiSavePct").textContent = `較市場均價省約 ${savePct}%`;
+      document.getElementById("kpiMaint").textContent = `${fmt(totalMaint)} / 年`;
+      document.getElementById("kpiMaintNote").textContent = `雲端 ${fmt(cfAnnual + secopsHostAnnual)} + 人工 ${totalHours}h + 顧問 ${fmt(advAnnual)}`;
+
+      // 6. 建置＋運維總簡表
+      const year1Total = totalBuild + totalMaint;
+      const marketMaintMin = 180000;
+      const marketMaintMax = 390000;
+      document.getElementById("summaryTableBody").innerHTML = `
+        <tr>
+          <td><strong>一次性資安建置（工程）</strong></td>
+          <td style="color:#64748b;">WAF / Zero Trust、API/DB 合規、SecOps 戰情與熔斷（${totalDays.toFixed(1)} 人天）</td>
+          <td class="num">${fmt(techBuildTotal)}</td>
+          <td class="num" style="color:#64748b;">${fmt(marketMinSum - advMarketMin)} ~ ${fmt(marketMaxSum - advMarketMax)}</td>
+        </tr>
+        <tr>
+          <td><strong>一次性合規顧問輔導</strong></td>
+          <td style="color:#64748b;">法規對照、個資盤點清冊、安維計畫與 72h 應變制度</td>
+          <td class="num">${fmt(advBuild)}</td>
+          <td class="num" style="color:#64748b;">${fmt(advMarketMin)} ~ ${fmt(advMarketMax)}</td>
+        </tr>
+        <tr>
+          <td><strong>年度技術維運（第二級）</strong></td>
+          <td style="color:#64748b;">雲端工具 ${fmt(cfAnnual + secopsHostAnnual)} ＋ 定期人工 ${totalHours} 小時</td>
+          <td class="num">${fmt(techMaint)} / 年</td>
+          <td class="num" style="color:#64748b;">NT$ 120,000 ~ 240,000 / 年</td>
+        </tr>
+        <tr>
+          <td><strong>常年資安顧問與待命</strong></td>
+          <td style="color:#64748b;">法規諮詢、1h 緊急止血與 72h 通報支援</td>
+          <td class="num">${fmt(advAnnual)} / 年</td>
+          <td class="num" style="color:#64748b;">NT$ 60,000 ~ 150,000 / 年</td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="2">首年總預算（建置＋顧問＋第一年維運）</td>
+          <td class="num" style="color:var(--primary);">${fmt(year1Total)}</td>
+          <td class="num">${fmt(marketMinSum + marketMaintMin)} ~ ${fmt(marketMaxSum + marketMaintMax)}</td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="2">次年起年度續約維運（技術維運＋常年顧問）</td>
+          <td class="num" style="color:var(--green);">${fmt(totalMaint)} / 年</td>
+          <td class="num">${fmt(marketMaintMin)} ~ ${fmt(marketMaintMax)} / 年</td>
+        </tr>
+      `;
+    }
+
+    ["dayRate", "cloudPlan", "optAc06", "advBuild", "advAnnual"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", recalc);
+      document.getElementById(id).addEventListener("change", recalc);
+    });
+    recalc();
+  </script>
+</body>
+</html>

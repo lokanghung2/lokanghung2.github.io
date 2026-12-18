@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security-Ops Planner — 全 YAML 資安規劃與施工圖</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xyflow/react@12/dist/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.3.1",
+        "react-dom": "https://esm.sh/react-dom@18.3.1",
+        "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+        "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+        "@xyflow/react": "https://esm.sh/@xyflow/react@12.3.6?external=react,react-dom",
+        "htm": "https://esm.sh/htm@3.1.1",
+        "js-yaml": "https://esm.sh/js-yaml@4.1.0"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131926;
+      --surface-2: #1a2234;
+      --border: #263147;
+      --text: #e5ecf6;
+      --muted: #8b9bb4;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.14);
+      --blue: #3b82f6;
+      --blue-bg: rgba(59, 130, 246, 0.15);
+      --yellow: #eab308;
+      --yellow-bg: rgba(234, 179, 8, 0.15);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.18);
+      --orange: #f97316;
+      --orange-bg: rgba(249, 115, 22, 0.16);
+      --purple: #a855f7;
+      --purple-bg: rgba(168, 85, 247, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body, #root {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    .app-shell { height: 100vh; display: flex; flex-direction: column; }
+
+    .topbar {
+      height: 56px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-title { font-weight: 700; font-size: 14.5px; white-space: nowrap; }
+
+    .mode-switch {
+      display: flex;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      gap: 3px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mode-btn.active { background: var(--blue); color: #fff; }
+
+    .subbar {
+      padding: 8px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .filter-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .chip {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .chip:hover { color: var(--text); border-color: #4b618c; }
+    .chip.active { background: var(--blue-bg); color: #60a5fa; border-color: var(--blue); }
+    .chip.ok { border-color: rgba(34,197,94,0.45); color: #86efac; background: rgba(34,197,94,0.1); }
+    .chip.warn { border-color: rgba(234,179,8,0.45); color: #fde047; background: rgba(234,179,8,0.1); }
+
+    .main { flex: 1; display: flex; min-height: 0; }
+    .flow-wrap { flex: 1; position: relative; min-width: 0; height: 100%; background: var(--bg); }
+
+    .react-flow__controls button { background: var(--surface) !important; border-color: var(--border) !important; color: var(--text) !important; }
+    .react-flow__controls button svg { fill: var(--text) !important; }
+    .react-flow__minimap { background: var(--surface) !important; border: 1px solid var(--border) !important; border-radius: 8px; }
+
+    .rf-node-card {
+      width: 230px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.2s, opacity 0.2s;
+    }
+    .rf-node-card.selected { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(59,130,246,0.28); }
+    .rf-node-card.dimmed { opacity: 0.26; }
+    .rf-node-card.is-ops { border-style: dashed; border-color: rgba(168, 85, 247, 0.65); }
+    .rf-node-name { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+    .rf-node-sub { font-size: 11px; color: var(--muted); margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .progress-bar-bg { width: 100%; height: 6px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+    .progress-bar-fill { height: 100%; background: var(--green); transition: width 0.25s; }
+
+    .drawer {
+      width: 430px;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .drawer-head { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    .drawer-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .drawer-desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+    .section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+
+    .task-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 11px;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      cursor: pointer;
+    }
+    .task-card.done { border-color: rgba(34,197,94,0.45); background: rgba(34,197,94,0.06); }
+    .task-card input { margin-top: 3px; accent-color: var(--green); width: 15px; height: 15px; }
+    .task-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .task-card.done .task-title { text-decoration: line-through; color: var(--muted); }
+    .task-where { font-size: 11.5px; color: #93c5fd; margin-bottom: 4px; }
+    .task-howto { font-size: 11.5px; color: var(--muted); line-height: 1.45; margin-bottom: 6px; }
+    .task-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+
+    .tag, .tag-btn {
+      font-size: 10.5px; padding: 2px 6px; border-radius: 4px; font-weight: 600;
+      background: var(--bg); color: var(--muted); border: 1px solid var(--border);
+    }
+    .tag.batch { color: #93c5fd; border-color: rgba(59,130,246,0.3); }
+    .tag-btn.law { color: #c4b5fd; border-color: rgba(168,85,247,0.35); cursor: pointer; }
+
+    .owner-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .owner-manual { background: rgba(249,115,22,0.16); color: #fdba74; border: 1px solid rgba(249,115,22,0.4); }
+    .owner-ai_token { background: rgba(59,130,246,0.16); color: #93c5fd; border: 1px solid rgba(59,130,246,0.4); }
+    .owner-dev { background: rgba(34,197,94,0.15); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+
+    .tier-badge { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .tier-t1 { background: rgba(34,197,94,0.16); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
+    .tier-t2 { background: rgba(59,130,246,0.16); color: #93c5fd; border: 1px solid rgba(59,130,246,0.4); }
+    .tier-t3 { background: rgba(168,85,247,0.16); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.4); }
+
+    .workspace-pane { flex: 1; overflow-y: auto; padding: 18px 22px; background: var(--bg); }
+    .panel-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+    .panel-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 1024px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .role-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .role-table th, .role-table td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--border); }
+    .role-table th { color: var(--muted); font-size: 11px; }
+    .role-input { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 4px 7px; font-size: 12px; }
+
+    .diff-box { background: rgba(234,179,8,0.08); border: 1px solid rgba(234,179,8,0.4); border-radius: 10px; padding: 11px 13px; margin-bottom: 12px; font-size: 12px; line-height: 1.5; }
+    .diag-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    .law-detail-box {
+      background: rgba(168, 85, 247, 0.1);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .tag-btn.law.selected { background: var(--purple-bg); color: #e9d5ff; border-color: var(--purple); }
+    .mapping-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .mapping-table th, .mapping-table td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .mapping-table th { color: var(--muted); font-size: 11px; position: sticky; top: 0; background: var(--surface); z-index: 1; }
+    .mapping-link {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 6px;
+      background: var(--bg); border: 1px solid var(--border); color: #93c5fd; font-size: 11px;
+      cursor: pointer; margin: 2px 4px 2px 0; text-align: left;
+    }
+    .mapping-link:hover { border-color: var(--blue); color: #fff; }
+    .mapping-link.done { border-color: rgba(34,197,94,0.45); color: #86efac; background: rgba(34,197,94,0.08); }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 900px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .kpi-val { font-size: 20px; font-weight: 700; margin-top: 2px; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: flex; align-items: center; justify-content: center; z-index: 99; }
+    .modal { width: 580px; max-width: 94vw; max-height: 90vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--blue); border-radius: 14px; padding: 18px 20px; }
+    .modal h3 { font-size: 15.5px; margin-bottom: 8px; }
+    .modal textarea { width: 100%; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 11.5px; font-family: ui-monospace, monospace; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+    .btn { padding: 6px 13px; border-radius: 7px; font-size: 12.5px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); }
+    .btn.primary { background: var(--green); border-color: var(--green); color: #052e16; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="module">
+    import React, { useState, useMemo, useEffect } from "react";
+    import { createRoot } from "react-dom/client";
+    import htm from "htm";
+    import jsyaml from "js-yaml";
+    import {
+      ReactFlow,
+      Background,
+      Controls,
+      MiniMap,
+      Handle,
+      Position,
+      MarkerType,
+      useNodesState,
+      useEdgesState
+    } from "@xyflow/react";
+
+    const html = htm.bind(React.createElement);
+
+    // =========================================================================
+    // 1. Laws Catalog, Law Tier Map & Tools Catalog (對齊 10_compliance_laws.md & tools_catalog.yaml)
+    // =========================================================================
+    const LAWS_CATALOG = [
+      // 第一級：台灣民營 SaaS 最低法定底線
+      { code: "PD-01", tier: 1, category: "個資保護", name: "個資安全維護計畫與盤點清冊", source: "《數位經濟安維辦法》/《個資法》第5、19條", stage: "1.規劃採購 / 5.稽核改善", role: "DPO/負責人 ＋ 架構師/PM", summary: "訂定「個人資料檔案安全維護計畫」、建立個資盤點清冊，每年至少自檢一次。" },
+      { code: "PD-02", tier: 1, category: "個資保護", name: "告知義務與當事人五大權利", source: "《個資法》第3、8條", stage: "1.規劃採購 / 4.維運應變", role: "法務/窗口 ＋ 架構師/PM ＋ 軟體工程師", summary: "蒐集前明確告知（第8條），並提供查詢/閱覽、匯出複製本、補充更正、停止利用、去識別化刪除（第3條）。" },
+      { code: "PD-03", tier: 1, category: "個資保護", name: "個資存取軌跡保存 5 年", source: "《數位經濟安維辦法》", stage: "4.維運應變", role: "軟體工程師 ＋ 系統工程師", summary: "個資查詢、匯出、修改、刪除等存取軌跡與安全維護證據強制保存至少 5 年。" },
+      { code: "PD-04", tier: 1, category: "個資保護", name: "外洩事故 72 小時通報", source: "《個資法》新第12條 / 《數位經濟安維辦法》", stage: "4.維運應變", role: "DPO/負責人 ＋ 法務/窗口", summary: "知悉後 72 小時內通知當事人；達門檻（特種個資／系統 1 萬筆／受損 100 筆以上）強制通報個資會／數發部。" },
+      { code: "PD-05", tier: 1, category: "個資保護", name: "備份保護與業務終止徹底銷毀", source: "《數位經濟安維辦法》第11條", stage: "4.維運應變 / 6.除役銷毀", role: "系統工程師 ＋ DPO/負責人 ＋ 法務/窗口", summary: "備份資料須加密與存取控管；業務終止或帳號結束時徹底銷毀個資並留存銷毀紀錄。" },
+      { code: "PD-06", tier: 1, category: "個資保護", name: "國際／跨境傳輸告知與 DPA", source: "《個資法》第21條", stage: "1.規劃採購", role: "法務/窗口 ＋ DPO/負責人", summary: "傳輸個資至境外機房或海外 API，須於條款告知傳輸地區並確認接收方具備 DPA 安全保障。" },
+      { code: "ES-01", tier: 1, category: "個資保護", name: "電子條款、同意書與合約留存", source: "《電子簽章法》", stage: "2.開發建置 / 4.維運應變", role: "法務/窗口 ＋ 軟體工程師", summary: "線上服務條款、個資同意書與電子合約留存須完整呈現、不可否認且記錄同意版本時間戳。" },
+      { code: "AC-02", tier: 1, category: "存取控制", name: "最小權限與多租戶強制隔離", source: "《個資法》第27條", stage: "2.開發建置", role: "軟體工程師 ＋ 系統工程師", summary: "落實最小權限與多租戶（RLS/portal_user_id）強制隔離，防止未授權存取或跨租戶越權（IDOR）。" },
+      { code: "AC-04", tier: 1, category: "存取控制", name: "身分認證與錯誤鎖定", source: "《數位經濟安維辦法》第10條", stage: "2.開發建置", role: "軟體工程師", summary: "帳密複雜度與登入錯誤次數鎖定（或 OAuth / LINE LIFF 後端驗簽），防範暴力破解。" },
+      { code: "SC-03", tier: 1, category: "傳輸與儲存", name: "全鏈路傳輸加密 (HTTPS / TLS)", source: "《數位經濟安維辦法》第11條", stage: "2.開發建置 / 4.維運應變", role: "系統工程師", summary: "網際網路傳輸個資全鏈路強制加密（HTTPS / TLS 1.2 以上，資料庫連線強制 sslmode=require）。" },
+      { code: "SC-04", tier: 1, category: "傳輸與儲存", name: "靜態資料與高敏個資加密", source: "《數位經濟安維辦法》第11條", stage: "2.開發建置", role: "系統工程師 ＋ 軟體工程師", summary: "靜態資料（AES-256）與高敏感個資欄位（如 enc:v1: / DATA_ENCRYPTION_KEY）採取加密或雜湊保護。" },
+      { code: "AU-01", tier: 1, category: "日誌採證", name: "關鍵安全事件採證紀錄", source: "《刑法》第36章採證實務", stage: "2.開發建置 / 4.維運應變", role: "軟體工程師", summary: "記錄關鍵安全事件（登入成敗、權限變更、機敏資料存取），供《刑法》第358–363條報警採證。" },
+      { code: "AU-02", tier: 1, category: "日誌採證", name: "日誌五大要素留存", source: "《刑法》採證 / 《資安法》附表十", stage: "2.開發建置", role: "軟體工程師", summary: "每筆安全日誌須包含五大要素：何人、何時、何地（IP）、何事、結果。" },
+      { code: "AU-03", tier: 1, category: "日誌採證", name: "全系統標準時間同步 (NTP/UTC)", source: "《刑法》採證 / 《資安法》附表十", stage: "2.開發建置 / 4.維運應變", role: "系統工程師", summary: "全系統時鐘與標準時間源（NTP / UTC）同步，確保跨系統稽核時間軸一致。" },
+      { code: "AI-01", tier: 1, category: "AI 與業務", name: "AI 資料最小化、ZDR 與標示", source: "《人工智慧基本法》第4條", stage: "1.規劃採購 / 2.開發建置", role: "架構師/PM ＋ 軟體工程師 ＋ DPO/負責人", summary: "送往外部 AI 前敏感個資去識別化／最小化，選用 Zero Data Retention 協議，AI 輔助內容明確標示。" },
+      { code: "BIZ-01", tier: 1, category: "AI 與業務", name: "金流回呼雙向驗簽與防重放", source: "《數位經濟安維辦法》/ 商務合規", stage: "2.開發建置", role: "軟體工程師", summary: "第三方金流（如藍新）Callback 執行雙向簽章驗證、金額核對與防重放攻擊。" },
+      { code: "BIZ-02", tier: 1, category: "AI 與業務", name: "AI 金鑰保護與單戶配額風控", source: "《人工智慧基本法》第4條", stage: "2.開發建置", role: "軟體工程師", summary: "外部 AI 模型金鑰嚴禁暴露於前端，並具備單戶用量上限與故障備援切換。" },
+      { code: "BIZ-03", tier: 1, category: "AI 與業務", name: "第三方授權登入後端驗簽", source: "《數位經濟安維辦法》/ OAuth 安全", stage: "2.開發建置", role: "軟體工程師", summary: "外部授權登入（LINE LIFF / Google OAuth）由後端向原廠端點驗簽，嚴禁信任前端傳入身分。" },
+      { code: "SA-05", tier: 1, category: "安全開發", name: "Dev / Staging / Prod 實體隔離", source: "《資安法》附表十 SA", stage: "2.開發建置 / 3.測試放行", role: "系統工程師 ＋ 軟體工程師 ＋ 上線放行審查者", summary: "開發/測試與正式環境帳號及資料實體隔離（測試禁放 Prod 真實個資；.env.local 禁放 Prod 機密）。" },
+
+      // 第二級：高 CP 值工程防線
+      { code: "AC-01", tier: 2, category: "存取控制", name: "定期帳號清查與離職吊銷", source: "《資通安全責任等級分級辦法》附表十", stage: "4.維運應變", role: "系統工程師", summary: "建議每季清查帳號權限，人員異動／離職即時吊銷存取憑證。" },
+      { code: "AC-03", tier: 2, category: "存取控制", name: "管理介面來源限制與 Zero Trust", source: "《資安法》附表十 AC", stage: "2.開發建置 / 4.維運應變", role: "系統工程師", summary: "遠端管理介面（Admin / SecOps）掛載來源 IP 限制與 Zero Trust Access（如 Cloudflare Access）。" },
+      { code: "AC-05", tier: 2, category: "存取控制", name: "短效憑證、閒置登出與管理員 MFA", source: "《資安法》附表十 IA/AC", stage: "2.開發建置 / 4.維運應變", role: "軟體工程師 ＋ 系統工程師", summary: "短效憑證、閒置逾時自動鎖定／登出、高權限管理員強制啟用 MFA。" },
+      { code: "AU-04", tier: 2, category: "日誌採證", name: "稽核日誌 Append-Only 防竄改", source: "《資安法》附表十 AU", stage: "2.開發建置 / 4.維運應變", role: "系統工程師", summary: "DB 層剝奪 Runtime Role 對 audit_logs 的 UPDATE/DELETE 權限，確保不可竄改。" },
+      { code: "SA-01", tier: 2, category: "安全開發", name: "SSDLC 與 Secret Scanning 防護", source: "《資安法》附表十 SA", stage: "2.開發建置", role: "軟體工程師 ＋ 系統工程師", summary: "禁止原始碼寫死金鑰，開啟 GitHub Secret Scanning / Push Protection。" },
+      { code: "SA-02", tier: 2, category: "安全開發", name: "SAST 靜態源碼安全掃描", source: "《資安法》附表十 SA", stage: "3.測試放行", role: "軟體工程師 ＋ QA/資安檢測員", summary: "CI/PR 階段自動執行靜態源碼檢測（SAST）與合規檢核。" },
+      { code: "SA-04", tier: 2, category: "安全開發", name: "第三方套件漏洞掃描 (SCA)", source: "《資安法》附表十 SA", stage: "2.開發建置 / 4.維運應變", role: "軟體工程師", summary: "開啟 Dependabot / npm audit 掃描開源套件漏洞並停用 EOL 元件。" },
+      { code: "SA-06", tier: 2, category: "安全開發", name: "Go-Live 上線前安全檢查閘門", source: "《資安法》附表十 SA", stage: "3.測試放行", role: "QA/資安檢測員 ＋ 上線放行審查者 ＋ DPO/負責人", summary: "上線前執行越權/IDOR/重放測試、Code Review 簽核與 Prod 機密獨立注入放行。" },
+      { code: "SC-01", tier: 2, category: "傳輸與儲存", name: "隱藏源站 IP、WAF 與安全標頭", source: "《資安法》附表十 SC", stage: "2.開發建置 / 4.維運應變", role: "系統工程師 ＋ 軟體工程師", summary: "隱藏源站 IP、禁止繞過 WAF 直打源站、前端注入 CSP / X-Frame-Options。" },
+      { code: "SC-02", tier: 2, category: "傳輸與儲存", name: "DDoS、Rate Limit 與費用硬上限", source: "《資安法》附表十 SC", stage: "4.維運應變", role: "系統工程師", summary: "DDoS 清洗、API Rate Limit 與雲端擴展費用硬上限（Max CU）熔斷。" },
+      { code: "SI-01", tier: 2, category: "系統完整", name: "伺服器端強制輸入驗證 (Zod)", source: "《資安法》附表十 SI / OWASP", stage: "2.開發建置", role: "軟體工程師", summary: "伺服器端強制輸入合法性驗證（Zod Schema 防範 SQLi / XSS / 注入攻擊）。" },
+      { code: "SI-02", tier: 2, category: "系統完整", name: "錯誤遮罩與禁露 Stack Trace", source: "《資安法》附表十 SI / OWASP", stage: "2.開發建置", role: "軟體工程師", summary: "統一錯誤處理與敏感資訊揭露限制，嚴禁對外回傳 Stack Trace。" },
+      { code: "SI-03", tier: 2, category: "系統完整", name: "檔案上傳防護與私有簽章儲存", source: "《資安法》附表十 SI", stage: "2.開發建置", role: "軟體工程師", summary: "惡意檔案防護：MIME/副檔名白名單、私有儲存桶與限時簽章存取。" },
+      { code: "SI-04", tier: 2, category: "系統完整", name: "主動異常告警與 Canary 誘餌偵測", source: "《資安法》附表十 SI", stage: "4.維運應變", role: "系統工程師", summary: "異常行為主動告警與資料庫 Canary 誘餌資料列偵測。" },
+      { code: "SI-05", tier: 2, category: "系統完整", name: "定期 PITR 還原測試與漏洞修補", source: "《資安法》附表十 SI", stage: "4.維運應變", role: "系統工程師 ＋ 軟體工程師", summary: "定期實際執行資料庫 PITR 還原演練與高風險漏洞修補時限管理。" },
+      { code: "MG-01", tier: 2, category: "營運與治理", name: "供應鏈認證與禁用危害國家產品", source: "《資安法》2025 修正 / 附表十", stage: "1.規劃採購", role: "DPO/負責人", summary: "雲端與委外選用具備 ISO 27001 / SOC 2 廠商，禁用危害國家資通安全產品。" },
+      { code: "MG-02", tier: 2, category: "營運與治理", name: "1 小時快速止血 Kill-Switch 與演練", source: "《資安事件通報應變及演練辦法》", stage: "4.維運應變", role: "系統工程師 ＋ DPO/負責人", summary: "建立內部 1 小時快速止血 Kill-Switch 熔斷機制與年度簡版事故應變（含 72h 通報）演練。" },
+
+      // 第三級：ISO 27001 / 政府與大型標案級
+      { code: "AC-06", tier: 3, category: "存取控制", name: "長期靜態憑證零停機輪替", source: "《資安法》附表十 / ISO 27001", stage: "2.開發建置 / 4.維運應變", role: "系統工程師", summary: "DB 密碼／Secret 定期零停機輪替（Secret Manager + 雙 Role 交錯切換）。" },
+      { code: "SA-03", tier: 3, category: "安全開發", name: "定期 DAST 與第三方滲透測試", source: "《資安法》附表十 SA / ISO 27001", stage: "3.測試放行", role: "QA/資安檢測員 ＋ 軟體工程師", summary: "定期動態弱點掃描（DAST）與第三方資安公司滲透測試（Pentest）。" },
+      { code: "BC-01", tier: 3, category: "營運與治理", name: "跨區 DR 演練與 5 年 WORM 冷儲存", source: "《資安法》附表十 BC / ISO 27001", stage: "1.規劃採購 / 4.維運應變", role: "系統工程師 ＋ DPO/負責人", summary: "定義嚴格 MTD/RTO/RPO、跨區災難復原切換演練與獨立 5 年 WORM Object Lock 冷儲存。" },
+      { code: "MG-03", tier: 3, category: "營運與治理", name: "全員每年 3 小時資安教育訓練", source: "《資安法》管理應辦 / ISO A.6.3", stage: "5.稽核改善", role: "DPO/負責人 ＋ 全員", summary: "全員每年至少 3 小時正式資安通識與安全開發教育訓練（含簽到與測驗紀錄）。" },
+      { code: "MG-04", tier: 3, category: "營運與治理", name: "獨立 PDCA 內部稽核", source: "《資安法》管理應辦 / ISO 27001", stage: "5.稽核改善", role: "獨立稽核員", summary: "由獨立內部稽核員定期執行 PDCA 內部稽核、抽驗留存證據與缺失追蹤改善。" },
+
+      // 第四級：暫不適用（原生 App）
+      { code: "MAS-01", tier: 4, category: "行動安全", name: "行動裝置敏感資料安全儲存", source: "《行動應用 App 基本資安檢測基準 (MAS)》", stage: "2.開發建置", role: "軟體工程師", summary: "原生 App 敏感資料須存於 Keychain / Keystore，禁止明文儲存（有原生 App 再啟用）。" },
+      { code: "MAS-02", tier: 4, category: "行動安全", name: "行動通訊 SSL Pinning 與強制更新", source: "《MAS 基準》", stage: "2.開發建置", role: "軟體工程師", summary: "伺服器憑證綁定（SSL Pinning）與強制更新閘門（有原生 App 再啟用）。" },
+      { code: "MAS-03", tier: 4, category: "行動安全", name: "防逆向混淆與越獄/Root 偵測", source: "《MAS 基準》", stage: "2.開發建置 / 3.測試放行", role: "軟體工程師 ＋ QA/資安檢測員", summary: "行動 App 防逆向混淆、移除除錯日誌與越獄/Root 偵測（有原生 App 再啟用）。" }
+    ];
+
+    const LAW_TIER_MAP = Object.fromEntries(LAWS_CATALOG.map((l) => [l.code, l.tier]));
+    const LAW_BY_CODE = Object.fromEntries(LAWS_CATALOG.map((l) => [l.code, l]));
+    const LAW_CATEGORIES = ["all", ...Array.from(new Set(LAWS_CATALOG.map((l) => l.category)))];
+
+    const TOOLS_CATALOG = [
+      { id: "host_code_core", tier: 1, cat: "宿主內建程式", name: "RBAC / RLS / audit_logs / 個資遮罩與五大權利 / AI Filter / 金流驗簽", stages: "2.開發 / 4.維運" },
+      { id: "cloud_env_manual", tier: 1, cat: "既有雲端主機", name: "雲端後台環境變數手動隔離 ＋ 儲存加密 ＋ 全鏈路 TLS", stages: "2.開發 / 3.放行" },
+      { id: "dpo_templates", tier: 1, cat: "行政合規範本", name: "安維計畫 / 個資盤點清冊 / 72h 通報與同意書範本", stages: "1.規劃 / 4.維運 / 6.除役" },
+      { id: "edge_waf_zt", tier: 2, cat: "邊緣防線強化", name: "邊緣 OWASP WAF + Rate Limit + Zero Trust Access", stages: "2.開發 / 4.維運" },
+      { id: "secops_plane", tier: 2, cat: "獨立戰情平台", name: "獨立 secops 平台 + 獨立 secops DB + system_switches 熔斷", stages: "3.放行 / 4.維運 / 5.稽核" },
+      { id: "ci_ops_scan", tier: 2, cat: "CI 掃描與維運", name: "Secret Scanning / Dependabot / SAST + 固定維運腳本", stages: "2.開發 / 3.放行 / 4.維運" },
+      { id: "infisical_rot", code: "AC-06", tier: 3, cat: "三級零停機輪替", name: "Secret Manager (Infisical) ＋ 雙 Runtime Role ＋ 輪替排程", stages: "2.開發 / 4.維運" },
+      { id: "pentest_dast", code: "SA-03", tier: 3, cat: "三級滲透測試", name: "DAST 掃描與第三方滲透測試 (Pentest)", stages: "3.放行" },
+      { id: "dr_worm", code: "BC-01", tier: 3, cat: "三級災難復原", name: "跨區 DR 演練與 5 年 WORM Object Lock 冷儲存", stages: "1.規劃 / 4.維運" },
+      { id: "training_pdca", code: "MG-03", tier: 3, cat: "三級治理訓練", name: "全員年度 3 小時資安教育訓練", stages: "5.稽核" },
+      { id: "auditor_pdca", code: "MG-04", tier: 3, cat: "三級獨立稽核", name: "獨立 PDCA 內部稽核與唯讀證據匯出", stages: "5.稽核" }
+    ];
+
+    const TIER3_OPTIONS = [
+      { code: "AC-06", title: "DB 密碼／Secret 零停機輪替（Secret Manager + 雙 Role）" },
+      { code: "SA-03", title: "定期 DAST 與第三方滲透測試 (Pentest)" },
+      { code: "BC-01", title: "跨區 DR 演練與 5 年 WORM Object Lock 冷儲存" },
+      { code: "MG-03", title: "全員每年 3 小時資安教育訓練" },
+      { code: "MG-04", title: "獨立內部資安 PDCA 稽核" }
+    ];
+
+    const ROLES_DEFAULT = [
+      { id: "architect", name: "架構師 / PM", stage: "1.規劃", person: "創辦人 / PM", notify: "Email" },
+      { id: "dev", name: "軟體工程師", stage: "2.開發/4.維運", person: "開發工程師", notify: "LINE / Email" },
+      { id: "sys", name: "系統工程師", stage: "2.開發/4.維運/6.除役", person: "維運工程師", notify: "LINE / Email" },
+      { id: "qa", name: "QA / 資安檢測員", stage: "3.放行", person: "QA / CI 自動化", notify: "GitHub / Email" },
+      { id: "approver", name: "上線放行審查者", stage: "3.放行", person: "Tech Lead / 擁有者", notify: "GitHub PR" },
+      { id: "dpo", name: "DPO / 負責人", stage: "1.規劃/4.維運/5.稽核/6.除役", person: "創辦人（兼任）", notify: "Email / 手機簡訊" },
+      { id: "legal", name: "法務 / 窗口", stage: "1.規劃/4.維運/6.除役", person: "營運 / 客服窗口", notify: "Email" },
+      { id: "auditor", name: "獨立稽核員", stage: "5.稽核", person: "外部稽核 (ISO)", notify: "Email" }
+    ];
+
+    const OWNER_META = {
+      manual: { label: "🖐️ 人工親自設", cls: "owner-manual" },
+      ai_token: { label: "🤖 AI + Token 可協助", cls: "owner-ai_token" },
+      dev: { label: "🧑‍💻 程式實作", cls: "owner-dev" }
+    };
+
+    // =========================================================================
+    // 2. Built-in Default Semantic Topology (可被任何 secops-topology.yaml / host-arch.yaml 覆蓋)
+    // 注意：完全不含像素座標，由 computeAutoLayout 依 layer 自動排版！
+    // =========================================================================
+    const DEFAULT_TOPOLOGY_YAML = `
+version: "1.0"
+project_name: "預設跨環境系統架構 (範例)"
+policy:
+  compliance_tier: tier1_and_tier2
+  enabled_overrides: ["AC-06"]
+  disabled_overrides: []
+
+environments:
+  - key: dev
+    label: "🧪 Dev"
+  - key: staging
+    label: "🚧 Staging"
+  - key: prod
+    label: "🚀 Prod"
+
+nodes:
+  - id: edge_gw
+    layer: edge
+    name: "邊緣防護閘門 ({{shortLabel}})"
+    sub: "TLS 1.3 / WAF / Zero Trust"
+    desc: "負責傳輸加密、WAF 攻擊清洗與管理入口零信任保護。"
+    tasks:
+      - id: t_edge_tls
+        batch: 1
+        owner: ai_token
+        title: "啟用 DNS 代理與全鏈路 Full Strict TLS 1.3"
+        where: "邊緣防護控制台 ({{shortLabel}})"
+        howto: "強制 HTTPS 與 HSTS，隱藏源站真實 IP。"
+        laws: ["SC-03"]
+      - id: t_edge_waf
+        batch: 1
+        owner: ai_token
+        title: "開啟託管 WAF (OWASP) 與 Rate Limiting"
+        where: "邊緣 WAF 規則設定"
+        howto: "攔截 SQLi / XSS 與高頻惡意掃描。"
+        laws: ["SC-02", "SI-01"]
+      - id: t_edge_zt
+        batch: 1
+        owner: manual
+        title: "設定管理後台與 SecOps Zero Trust 入口驗證"
+        where: "Zero Trust Access Policy"
+        howto: "登入管理介面需先通過 Email OTP 或 SSO。"
+        laws: ["AC-03"]
+
+  - id: secops_plane
+    layer: ops
+    is_ops: true
+    name: "獨立 secops 戰情中心"
+    sub: "不碰業務個資｜獨立 secops DB"
+    desc: "僅於二級以上建置；提供健康探測、止血熔斷與演練通知。"
+    tasks:
+      - id: t_ops_build
+        batch: 4
+        owner: dev
+        title: "建置 secops/web + secops/api 與獨立 secops DB"
+        where: "workspace/secops/"
+        howto: "與業務 DB 物理隔離，透過 HMAC 遙控宿主 system_switches。"
+        laws: ["SI-04", "MG-02", "SA-06"]
+
+  - id: host_web
+    layer: web
+    name: "前端 Web ({{shortLabel}})"
+    sub: "Next.js / SPA｜僅含公開變數"
+    desc: "僅存放 NEXT_PUBLIC_* 公開變數，注入安全標頭。"
+    tasks:
+      - id: t_web_csp
+        batch: 3
+        owner: dev
+        title: "注入安全標頭 (CSP / HSTS / X-Frame-Options)"
+        where: "Web 設定檔 / Middleware"
+        howto: "防止 Clickjacking 與惡意腳本注入。"
+        laws: ["SC-01", "SC-03"]
+      - id: t_web_env
+        batch: 1
+        owner: ai_token
+        title: "確認 Web 環境變數未夾帶後端機密"
+        where: "雲端 Web Env 設定"
+        howto: "掃描確認無 DATABASE_URL / JWT_SECRET。"
+        laws: ["SA-05"]
+
+  - id: host_api
+    layer: api
+    name: "後端 API 閘道 ({{shortLabel}})"
+    sub: "/api/[...action]｜RBAC + PII 合規"
+    desc: "集中執行權限檢核、輸入驗證、個資遮罩與五大權利。"
+    tasks:
+      - id: t_api_guard
+        batch: 3
+        owner: dev
+        title: "閘道強制 RBAC、Zod 驗證與 Error 遮罩"
+        where: "API Gateway / Controller"
+        howto: "預設拒絕未授權存取，禁止對外回傳 Stack Trace。"
+        laws: ["AC-02", "SI-01", "SI-02"]
+      - id: t_api_pdpa
+        batch: 3
+        owner: dev
+        title: "實作個資遮罩與五大權利端點 (匯出 / 去識別化刪除)"
+        where: "privacy/* 控制器 & 共用遮罩 Helper"
+        howto: "依藍圖 pii_mask 與 pii_on_delete 自動處理。"
+        laws: ["PD-02", "ES-01", "PD-05"]
+      - id: t_api_env
+        batch: 1
+        owner: manual
+        title: "於雲端 API 後台手動設定隔離環境變數"
+        where: "雲端 API Env (.env.local 禁放 Prod 機密)"
+        howto: "各環境使用獨立連線與金鑰。"
+        laws: ["SA-05"]
+      - id: t_api_switch
+        batch: 3
+        owner: dev
+        title: "閘道接入 system_switches (局部 503 / 全站唯讀)"
+        where: "API 入口 Guard"
+        howto: "支援 secops 透過 HMAC 遠端止血。"
+        laws: ["SI-04", "MG-02"]
+
+  - id: host_db
+    layer: db
+    name: "宿主業務資料庫 ({{shortLabel}})"
+    sub: "PostgreSQL｜AES-256 + RLS"
+    desc: "儲存業務資料、Append-Only audit_logs 與 consent_records。"
+    tasks:
+      - id: t_db_audit
+        batch: 2
+        owner: dev
+        title: "建立 Append-Only audit_logs 與 consent_records"
+        where: "宿主 DB Schema"
+        howto: "剝奪 Runtime 角色 UPDATE/DELETE 權限。"
+        laws: ["AU-01", "AU-02", "AU-04", "ES-01"]
+      - id: t_db_canary
+        batch: 2
+        owner: dev
+        title: "建立 system_switches 與 Canary 誘餌資料列"
+        where: "宿主 DB Seed & 查詢監聽"
+        howto: "讀取假高管誘餌列時 1 秒觸發告警。"
+        laws: ["SI-04", "MG-02"]
+      - id: t_db_dual_role
+        batch: 2
+        owner: manual
+        title: "建立雙 Runtime Role (AC-06 輪替專用)"
+        where: "DB Roles (app_runtime_a / b)"
+        howto: "僅於啟用 AC-06 零停機密碼輪替時建立。"
+        laws: ["AC-06"]
+
+  - id: secret_hub
+    layer: ops
+    name: "Secret Manager (AC-06)"
+    sub: "Infisical / Doppler｜三級輪替專用"
+    desc: "一／二級不強制使用；僅於啟用 AC-06 輪替時導入。"
+    tasks:
+      - id: t_sm_sync
+        batch: 1
+        owner: manual
+        title: "綁定 Secret Manager 自動同步至各 API 環境"
+        where: "Infisical Secret Syncs"
+        howto: "搭配雙 Role 定期輪替寫回。"
+        laws: ["AC-06"]
+
+  - id: ci_runner
+    layer: ops
+    name: "CI / 固定維運腳本"
+    sub: "GitHub Actions (不經 AI)"
+    desc: "二級執行 SAST / PITR 驗證 / 季清查；三級執行 AC-06 輪替。"
+    tasks:
+      - id: t_ci_ops
+        batch: 4
+        owner: manual
+        title: "設定 SAST、Secret Scanning 與 PITR 驗證腳本"
+        where: "GitHub Repository Security & Workflows"
+        howto: "僅限 main 排程與手動觸發，禁印機密 Log。"
+        laws: ["SA-01", "SA-02", "SA-06", "SI-05"]
+      - id: t_ci_rot
+        batch: 4
+        owner: manual
+        title: "設定 Machine Identity 執行 AC-06 自動輪替"
+        where: "GitHub Actions Secrets"
+        howto: "定期交錯輪替 DB Role 密碼並寫回 Secret Manager。"
+        laws: ["AC-06"]
+
+edges:
+  - id: e1
+    source: edge_gw
+    target: host_web
+    label: "HTTPS"
+  - id: e2
+    source: host_web
+    target: host_api
+    label: "RPC / API"
+  - id: e3
+    source: host_api
+    target: host_db
+    label: "SQL (TLS)"
+  - id: e4
+    source: secops_plane
+    target: host_api
+    label: "HMAC 止血"
+    kind: control
+  - id: e5
+    source: ci_runner
+    target: secret_hub
+    label: "AC-06 輪替"
+    kind: control
+  - id: e6
+    source: secret_hub
+    target: host_api
+    label: "Sync Env"
+    kind: control
+`;
+
+    // =========================================================================
+    // 3. Pure Helpers: Auto-Layout, Policy Filter, Host-Arch Converter
+    // =========================================================================
+    const LAYER_Y = {
+      external_entry: 30,
+      edge: 40,
+      web: 200,
+      api: 360,
+      db: 520,
+      external: 520,
+      ops: 200
+    };
+
+    function computeAutoLayout(nodes) {
+      const groups = {};
+      nodes.forEach((n) => {
+        const layer = n.layer || "api";
+        if (!groups[layer]) groups[layer] = [];
+        groups[layer].push(n);
+      });
+      const posMap = {};
+      Object.entries(groups).forEach(([layer, list]) => {
+        const y = LAYER_Y[layer] ?? 300;
+        const isOps = layer === "ops";
+        const startX = isOps ? 760 : Math.max(40, 380 - ((list.length - 1) * 280) / 2);
+        list.forEach((n, idx) => {
+          posMap[n.id] = {
+            x: isOps ? startX : startX + idx * 280,
+            y: isOps ? 40 + idx * 170 : y
+          };
+        });
+      });
+      return posMap;
+    }
+
+    function mapTierValue(val) {
+      if (val === 1 || val === "1" || val === "tier1_only") return 1;
+      if (val === 2 || val === "2" || val === "tier1_and_tier2") return 2;
+      if (val === 3 || val === "3" || val === "iso_27001") return 3;
+      return 2;
+    }
+
+    function tierToSlug(t) {
+      return t === 1 ? "tier1_only" : t === 2 ? "tier1_and_tier2" : "iso_27001";
+    }
+
+    function isPolicyActive(item, tierFilter, enabledList = [], disabledList = []) {
+      if (item.code && disabledList.includes(item.code)) return false;
+      if (item.tier <= tierFilter) return true;
+      return Boolean(item.code && enabledList.includes(item.code));
+    }
+
+    function isTaskPolicyActive(task, tierFilter, enabledList = [], disabledList = []) {
+      const laws = task.laws || [];
+      if (laws.length === 0) return true;
+      const valid = laws.filter((c) => !disabledList.includes(c));
+      if (valid.length === 0) return false;
+      return valid.some((c) => (LAW_TIER_MAP[c] ?? 2) <= tierFilter || enabledList.includes(c));
+    }
+
+    function getTaskTierBadge(task, tierFilter, enabledList = [], disabledList = []) {
+      const laws = (task.laws || []).filter((c) => !disabledList.includes(c));
+      const active = laws.filter((c) => (LAW_TIER_MAP[c] ?? 2) <= tierFilter || enabledList.includes(c));
+      const ov = active.find((c) => (LAW_TIER_MAP[c] ?? 2) === 3 && enabledList.includes(c));
+      const minTier = active.reduce((m, c) => Math.min(m, LAW_TIER_MAP[c] ?? 2), 3);
+      if (minTier === 1) return { cls: "tier-t1", txt: "一級·必做" };
+      if (minTier === 2) return { cls: "tier-t2", txt: "二級·更好" };
+      if (ov) return { cls: "tier-t1", txt: `三級·🟢${ov}` };
+      return { cls: "tier-t3", txt: "三級·ISO" };
+    }
+
+    function convertHostArchToTopology(archObj) {
+      const nodes = [];
+      const edges = [];
+      const edgeName = (archObj.stack?.edge || []).join(", ") || "Edge / TLS";
+      const fwName = (archObj.stack?.frameworks || []).join(", ") || "App";
+      const dbName = (archObj.stack?.database || []).join(", ") || "PostgreSQL";
+      const hostName = (archObj.stack?.hosting || []).join(", ") || "Cloud";
+
+      nodes.push({
+        id: "edge_gw", layer: "edge", name: `邊緣防護 (${edgeName})`, sub: "TLS / WAF / Zero Trust",
+        desc: "自動偵測自 host-arch.yaml。",
+        tasks: [
+          { id: "t_edge_tls", batch: 1, owner: "ai_token", title: "強制全鏈路 TLS 1.3 與安全傳輸", where: edgeName, howto: "確保所有流量經加密邊緣代理。", laws: ["SC-03"] },
+          { id: "t_edge_waf", batch: 1, owner: "ai_token", title: "啟用 WAF 與 Rate Limit", where: edgeName, howto: "阻擋注入與高頻掃描。", laws: ["SC-02", "SI-01"] }
+        ]
+      });
+
+      nodes.push({
+        id: "host_app", layer: "api", name: `主應用服務 (${fwName})`, sub: `${hostName}｜RBAC + 個資保護`,
+        desc: "自動偵測之應用框架層。",
+        tasks: [
+          { id: "t_app_guard", batch: 3, owner: "dev", title: "實作 RBAC、輸入驗證與 Error 遮罩", where: "API 入口層", howto: "預設拒絕並禁回 Stack Trace。", laws: ["AC-02", "SI-01", "SI-02"] },
+          { id: "t_app_env", batch: 1, owner: "manual", title: "於部署平台手動隔離環境變數", where: hostName, howto: ".env.local 禁放 Prod 機密。", laws: ["SA-05"] },
+          { id: "t_app_pdpa", batch: 3, owner: "dev", title: "個資遮罩與五大權利端點", where: "privacy/* 端點", howto: "匯出與去識別化刪除。", laws: ["PD-02", "ES-01"] }
+        ]
+      });
+
+      nodes.push({
+        id: "host_db", layer: "db", name: `資料庫 (${dbName})`, sub: "靜態加密 + audit_logs",
+        desc: "自動偵測之資料庫。",
+        tasks: [
+          { id: "t_db_audit", batch: 2, owner: "dev", title: "建立 Append-Only audit_logs 與 consent_records", where: dbName, howto: "剝奪 UPDATE/DELETE 權限。", laws: ["AU-01", "AU-02", "AU-04"] },
+          { id: "t_db_dual", batch: 2, owner: "manual", title: "建立雙 Runtime Role (AC-06)", where: dbName, howto: "供零停機輪替密碼。", laws: ["AC-06"] }
+        ]
+      });
+
+      if (archObj.integrations?.has_ai) {
+        nodes.push({
+          id: "ai_models", layer: "external", name: `AI 模型 (${(archObj.integrations.ai_providers || []).join(", ")})`, sub: "去識別化 Filter + 配額",
+          desc: "偵測到 AI 整合。",
+          tasks: [
+            { id: "t_ai_filter", batch: 3, owner: "dev", title: "送出前去識別化與單戶用量上限", where: "AI 呼叫層", howto: "保護個資不外洩並防刷爆費用。", laws: ["AI-01", "BIZ-02"] }
+          ]
+        });
+        edges.push({ id: "e_app_ai", source: "host_app", target: "ai_models", label: "AI API" });
+      }
+
+      if (archObj.integrations?.has_payment) {
+        nodes.push({
+          id: "payment_gw", layer: "external", name: `金流 (${(archObj.integrations.payment_providers || []).join(", ")})`, sub: "Callback 驗簽 + 防重放",
+          desc: "偵測到金流整合。",
+          tasks: [
+            { id: "t_pay_cb", batch: 3, owner: "dev", title: "金流 Callback 雙向驗簽與金額核對", where: "金流控制器", howto: "防止偽造回呼重複入帳。", laws: ["BIZ-01"] }
+          ]
+        });
+        edges.push({ id: "e_app_pay", source: "host_app", target: "payment_gw", label: "Callback" });
+      }
+
+      nodes.push({
+        id: "secops_plane", layer: "ops", is_ops: true, name: "獨立 secops 平台", sub: "二級以上才開立獨立 DB",
+        desc: "戰情止血與演練排程（零 PII）。",
+        tasks: [
+          { id: "t_ops_1", batch: 4, owner: "dev", title: "建置獨立 secops/web + api + secops DB", where: "workspace/secops", howto: "二級以上建立。", laws: ["SI-04", "MG-02"] }
+        ]
+      });
+
+      edges.push(
+        { id: "e_edge_app", source: "edge_gw", target: "host_app", label: "HTTPS" },
+        { id: "e_app_db", source: "host_app", target: "host_db", label: "SQL" },
+        { id: "e_ops_app", source: "secops_plane", target: "host_app", label: "HMAC 控制", kind: "control" }
+      );
+
+      return {
+        version: "1.0",
+        project_name: "從 host-arch.yaml 自動推導之架構",
+        policy: { compliance_tier: "tier1_only", enabled_overrides: [], disabled_overrides: [] },
+        environments: archObj.suggested_environments || [{ key: "dev", label: "🧪 Dev" }, { key: "staging", label: "🚧 Staging" }, { key: "prod", label: "🚀 Prod" }],
+        nodes,
+        edges
+      };
+    }
+
+    // =========================================================================
+    // 4. React Flow Custom Node
+    // =========================================================================
+    function PlannerNode({ data }) {
+      const { nodeDef, batchFilter, ownerFilter, checkedTasks, isSelected } = data;
+      const matched = nodeDef.tasks.filter(
+        (t) => (batchFilter === "all" || t.batch === batchFilter) && (ownerFilter === "all" || t.owner === ownerFilter)
+      );
+      let cls = "rf-node-card";
+      if (isSelected) cls += " selected";
+      if (nodeDef.is_ops) cls += " is-ops";
+      if (nodeDef.tasks.length === 0 || ((batchFilter !== "all" || ownerFilter !== "all") && matched.length === 0)) cls += " dimmed";
+
+      const done = matched.filter((t) => checkedTasks[t.id]).length;
+      const total = matched.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      return html`
+        <div class=${cls}>
+          <${Handle} type="target" position=${Position.Top} />
+          <div class="rf-node-name">${nodeDef.name}</div>
+          <div class="rf-node-sub">${nodeDef.sub}</div>
+          <div style=${{ display: "flex", justifyContent: "space-between", fontSize: "11px", color: "#8b9bb4" }}>
+            <span>${nodeDef.tasks.length === 0 ? "目前層級免施工" : "施工進度"}</span>
+            <span style=${{ color: total > 0 && done === total ? "#22c55e" : "#e5ecf6", fontWeight: 600 }}>${done} / ${total}</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style=${{ width: `${pct}%` }}></div>
+          </div>
+          <${Handle} type="source" position=${Position.Bottom} />
+        </div>
+      `;
+    }
+    const nodeTypes = { plannerNode: PlannerNode };
+
+    // =========================================================================
+    // 5. Main App
+    // =========================================================================
+    function App() {
+      const [topology, setTopology] = useState(() => {
+        try {
+          const saved = localStorage.getItem("secops_planner_topo_yaml_v1");
+          if (saved) return jsyaml.load(saved);
+        } catch {}
+        return jsyaml.load(DEFAULT_TOPOLOGY_YAML);
+      });
+
+      const baseTier = mapTierValue(topology?.policy?.compliance_tier);
+      const baseEnabled = topology?.policy?.enabled_overrides || [];
+      const baseDisabled = topology?.policy?.disabled_overrides || [];
+
+      const [mode, setMode] = useState("build"); // build | laws | tools | drills
+      const [envKey, setEnvKey] = useState(() => topology?.environments?.[0]?.key || "dev");
+      const [tierFilter, setTierFilter] = useState(baseTier);
+      const [enabledOverrides, setEnabledOverrides] = useState(baseEnabled);
+      const [disabledOverrides, setDisabledOverrides] = useState(baseDisabled);
+      const [batchFilter, setBatchFilter] = useState("all");
+      const [ownerFilter, setOwnerFilter] = useState("all");
+      const [selectedId, setSelectedId] = useState(() => topology?.nodes?.[0]?.id || "");
+      const [activeLawCode, setActiveLawCode] = useState("");
+      const [mappingView, setMappingView] = useState("by_law"); // by_law | by_node
+      const [lawTierFilter, setLawTierFilter] = useState("active"); // active | all | 1 | 2 | 3 | 4
+      const [lawCatFilter, setLawCatFilter] = useState("all");
+      const [lawSearch, setLawSearch] = useState("");
+      const [showYamlModal, setShowYamlModal] = useState(false);
+      const [yamlInput, setYamlInput] = useState("");
+      const [statusMsg, setStatusMsg] = useState("");
+
+      // Progress state (persisted to localStorage + optional File System Access API write-back to secops-progress.yaml)
+      const [progressHandle, setProgressHandle] = useState(null);
+      const [progressState, setProgressState] = useState(() => {
+        try {
+          return JSON.parse(localStorage.getItem("secops_planner_progress_v1") || "null") || {
+            checked: {},
+            roles: ROLES_DEFAULT,
+            drills: {}
+          };
+        } catch {
+          return { checked: {}, roles: ROLES_DEFAULT, drills: {} };
+        }
+      });
+
+      const persistProgress = async (nextState) => {
+        setProgressState(nextState);
+        localStorage.setItem("secops_planner_progress_v1", JSON.stringify(nextState));
+        if (progressHandle) {
+          try {
+            const writable = await progressHandle.createWritable();
+            const yamlOut = jsyaml.dump({
+              version: "1.0",
+              updated_at: new Date().toISOString(),
+              active_policy: {
+                compliance_tier: tierToSlug(tierFilter),
+                enabled_overrides: enabledOverrides,
+                disabled_overrides: disabledOverrides
+              },
+              checked_tasks: nextState.checked,
+              roles: nextState.roles,
+              drill_logs: nextState.drills
+            }, { lineWidth: 120 });
+            await writable.write(yamlOut);
+            await writable.close();
+            setStatusMsg(`💾 已自動回寫 secops-progress.yaml (${new Date().toTimeString().slice(0, 8)})`);
+          } catch (err) {
+            setStatusMsg(`⚠️ 回寫失敗：${err.message}`);
+          }
+        }
+      };
+
+      const linkProgressYamlFile = async () => {
+        if (!window.showOpenFilePicker) {
+          alert("目前瀏覽器不支援直接寫回本地檔案，請改用「下載 secops-progress.yaml」。");
+          return;
+        }
+        try {
+          const [handle] = await window.showOpenFilePicker({
+            types: [{ description: "YAML Progress File", accept: { "text/yaml": [".yaml", ".yml"] } }]
+          });
+          const file = await handle.getFile();
+          const txt = await file.text();
+          if (txt.trim()) {
+            const parsed = jsyaml.load(txt);
+            if (parsed && typeof parsed === "object") {
+              const merged = {
+                checked: parsed.checked_tasks || progressState.checked,
+                roles: parsed.roles || progressState.roles,
+                drills: parsed.drill_logs || progressState.drills
+              };
+              setProgressState(merged);
+              localStorage.setItem("secops_planner_progress_v1", JSON.stringify(merged));
+            }
+          }
+          setProgressHandle(handle);
+          setStatusMsg(`🔗 已連結 ${file.name}，打勾將自動寫回！`);
+        } catch (err) {
+          if (err.name !== "AbortError") setStatusMsg(`⚠️ 連結取消或失敗：${err.message}`);
+        }
+      };
+
+      const downloadYaml = (filename, obj) => {
+        const content = jsyaml.dump(obj, { lineWidth: 120 });
+        const blob = new Blob([content], { type: "text/yaml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+
+      const exportPlanYaml = () => {
+        downloadYaml("secops-plan.yaml", {
+          version: "1.0",
+          exported_at: new Date().toISOString(),
+          target_policy: {
+            compliance_tier: tierToSlug(tierFilter),
+            enabled_overrides: enabledOverrides,
+            disabled_overrides: disabledOverrides
+          },
+          requires_secops_platform: tierFilter >= 2,
+          requires_secops_db: tierFilter >= 2,
+          requires_secret_manager_rotation: tierFilter === 3 || enabledOverrides.includes("AC-06"),
+          roles: progressState.roles
+        });
+        setStatusMsg("📤 已匯出 secops-plan.yaml（交給 AI 即可推進下一步）");
+      };
+
+      const exportProgressYaml = () => {
+        downloadYaml("secops-progress.yaml", {
+          version: "1.0",
+          updated_at: new Date().toISOString(),
+          checked_tasks: progressState.checked,
+          roles: progressState.roles,
+          drill_logs: progressState.drills
+        });
+      };
+
+      const handleImportTopologyYaml = (rawText) => {
+        try {
+          const obj = jsyaml.load(rawText);
+          if (!obj || typeof obj !== "object") throw new Error("YAML 內容為空");
+          const nextTopo = obj.nodes ? obj : obj.stack ? convertHostArchToTopology(obj) : null;
+          if (!nextTopo) throw new Error("需為 secops-topology.yaml（含 nodes）或 host-arch.yaml（含 stack）");
+          setTopology(nextTopo);
+          localStorage.setItem("secops_planner_topo_yaml_v1", jsyaml.dump(nextTopo));
+          setTierFilter(mapTierValue(nextTopo.policy?.compliance_tier));
+          setEnabledOverrides(nextTopo.policy?.enabled_overrides || []);
+          setDisabledOverrides(nextTopo.policy?.disabled_overrides || []);
+          setEnvKey(nextTopo.environments?.[0]?.key || "dev");
+          setSelectedId(nextTopo.nodes?.[0]?.id || "");
+          setShowYamlModal(false);
+          setStatusMsg(`📥 已載入拓撲：${nextTopo.project_name || "自訂系統"}`);
+        } catch (err) {
+          alert(`解析 YAML 失敗：${err.message}`);
+        }
+      };
+
+      const activeEnv = useMemo(
+        () => (topology?.environments || []).find((e) => e.key === envKey) || { key: envKey, label: envKey },
+        [topology, envKey]
+      );
+
+      const resolvedNodes = useMemo(() => {
+        return (topology?.nodes || []).map((n) => ({
+          ...n,
+          name: (n.name || "").replace(/\{\{shortLabel\}\}/g, activeEnv.label),
+          sub: (n.sub || "").replace(/\{\{shortLabel\}\}/g, activeEnv.label),
+          tasks: (n.tasks || [])
+            .filter((t) => !t.envs || t.envs.includes(envKey))
+            .filter((t) => isTaskPolicyActive(t, tierFilter, enabledOverrides, disabledOverrides))
+            .map((t) => ({
+              ...t,
+              title: (t.title || "").replace(/\{\{shortLabel\}\}/g, activeEnv.label),
+              where: (t.where || "").replace(/\{\{shortLabel\}\}/g, activeEnv.label)
+            }))
+        }));
+      }, [topology, envKey, activeEnv, tierFilter, enabledOverrides, disabledOverrides]);
+
+      const layoutPositions = useMemo(() => computeAutoLayout(resolvedNodes), [resolvedNodes]);
+      const checkedForEnv = useMemo(() => progressState.checked[envKey] || {}, [progressState, envKey]);
+      const allTasks = useMemo(() => resolvedNodes.flatMap((n) => n.tasks), [resolvedNodes]);
+      const doneCount = useMemo(() => allTasks.filter((t) => checkedForEnv[t.id]).length, [allTasks, checkedForEnv]);
+
+      const toggleTask = (taskId) => {
+        const envMap = { ...(progressState.checked[envKey] || {}), [taskId]: !checkedForEnv[taskId] };
+        persistProgress({ ...progressState, checked: { ...progressState.checked, [envKey]: envMap } });
+      };
+
+      const [rfNodes, setRfNodes, onNodesChange] = useNodesState([]);
+      const [rfEdges, setRfEdges, onEdgesChange] = useEdgesState([]);
+
+      useEffect(() => {
+        setRfNodes(
+          resolvedNodes.map((n) => ({
+            id: n.id,
+            type: "plannerNode",
+            position: layoutPositions[n.id] || { x: 100, y: 100 },
+            data: { nodeDef: n, batchFilter, ownerFilter, checkedTasks: checkedForEnv, isSelected: n.id === selectedId }
+          }))
+        );
+      }, [resolvedNodes, layoutPositions, batchFilter, ownerFilter, checkedForEnv, selectedId]);
+
+      useEffect(() => {
+        setRfEdges(
+          (topology?.edges || []).map((e) => ({
+            id: e.id,
+            source: e.source,
+            target: e.target,
+            label: e.label || "",
+            type: "smoothstep",
+            animated: e.kind === "control",
+            style: {
+              stroke: e.kind === "control" ? "#8b5cf6" : "#3b4c6b",
+              strokeWidth: 1.6,
+              strokeDasharray: e.kind === "control" ? "5 5" : undefined
+            },
+            labelStyle: { fill: "#8b9bb4", fontSize: 10.5, fontWeight: 600 },
+            labelBgStyle: { fill: "#0b0f17", fillOpacity: 0.85 },
+            markerEnd: { type: MarkerType.ArrowClosed, color: e.kind === "control" ? "#8b5cf6" : "#3b4c6b", width: 16, height: 16 }
+          }))
+        );
+      }, [topology]);
+
+      // Upgrade / Downgrade Diff
+      const diffItems = useMemo(() => {
+        const items = [];
+        if (baseTier < 2 && tierFilter >= 2) items.push("➕ 升級至二級：需開立獨立 secops DB、建置 workspace/secops、開啟 WAF/Zero Trust 與 CI 掃描。");
+        if (baseTier >= 2 && tierFilter === 1) items.push("➖ 退回一級：可停用獨立 secops 平台與 WAF/CI 腳本（建議確認 Safe Decommission）。");
+        const hadAc06 = baseTier === 3 || baseEnabled.includes("AC-06");
+        const hasAc06 = tierFilter === 3 || enabledOverrides.includes("AC-06");
+        if (!hadAc06 && hasAc06) items.push("➕ 新增 AC-06：需導入 Secret Manager (Infisical) ＋ DB 雙 Runtime Role ＋ 輪替腳本。");
+        if (hadAc06 && !hasAc06) items.push("➖ 移除 AC-06：停用輪替腳本、收回雙 Role 並改回手動管理 Env。");
+        return items;
+      }, [baseTier, baseEnabled, tierFilter, enabledOverrides]);
+
+      const selectedNode = resolvedNodes.find((n) => n.id === selectedId) || resolvedNodes[0] || { name: "-", desc: "", tasks: [] };
+
+      // Merged Laws (支援載入的 YAML 若有自訂 laws: 覆寫)
+      const mergedLaws = useMemo(() => {
+        const custom = Array.isArray(topology?.laws) ? topology.laws : [];
+        if (custom.length === 0) return LAWS_CATALOG;
+        const map = new Map(LAWS_CATALOG.map((l) => [l.code, l]));
+        for (const c of custom) {
+          if (c?.code) map.set(c.code, { ...(map.get(c.code) || {}), ...c });
+        }
+        return Array.from(map.values());
+      }, [topology]);
+
+      const lawMap = useMemo(() => Object.fromEntries(mergedLaws.map((l) => [l.code, l])), [mergedLaws]);
+
+      const isLawEnabled = (law) => {
+        if (disabledOverrides.includes(law.code)) return false;
+        if (enabledOverrides.includes(law.code)) return true;
+        return (law.tier ?? 2) <= tierFilter;
+      };
+
+      // Law <-> Feature Mapping
+      const lawMappingRows = useMemo(() => {
+        const q = lawSearch.trim().toLowerCase();
+        return mergedLaws
+          .map((law) => {
+            const matchedTasks = [];
+            for (const node of resolvedNodes) {
+              for (const task of node.tasks) {
+                if ((task.laws || []).includes(law.code)) {
+                  matchedTasks.push({ nodeId: node.id, nodeName: node.name, task, done: !!checkedForEnv[task.id] });
+                }
+              }
+            }
+            const matchedTools = TOOLS_CATALOG.filter((tc) => {
+              if (!isPolicyActive(tc, tierFilter, enabledOverrides, disabledOverrides)) return false;
+              if (tc.code) return tc.code === law.code;
+              return tc.tier === law.tier && (law.tier <= 2);
+            });
+            const enabled = isLawEnabled(law);
+            const allDone = matchedTasks.length > 0 && matchedTasks.every((m) => m.done);
+            return { law, enabled, matchedTasks, matchedTools, allDone };
+          })
+          .filter(({ law, enabled, matchedTasks }) => {
+            if (lawTierFilter === "active" && !enabled) return false;
+            if (["1", "2", "3", "4"].includes(lawTierFilter) && String(law.tier) !== lawTierFilter) return false;
+            if (lawCatFilter !== "all" && law.category !== lawCatFilter) return false;
+            if (q) {
+              const hay = [
+                law.code, law.name, law.source, law.summary, law.role,
+                ...matchedTasks.map((m) => `${m.nodeName} ${m.task.title} ${m.task.where}`)
+              ].join(" ").toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          });
+      }, [mergedLaws, resolvedNodes, checkedForEnv, tierFilter, enabledOverrides, disabledOverrides, lawTierFilter, lawCatFilter, lawSearch]);
+
+      const jumpToNodeTask = (nodeId) => {
+        setSelectedId(nodeId);
+        setMode("build");
+      };
+
+      const jumpToLawMapping = (code) => {
+        setLawTierFilter("all");
+        setLawCatFilter("all");
+        setLawSearch(code);
+        setMappingView("by_law");
+        setMode("laws");
+      };
+
+      return html`
+        <div class="app-shell">
+          <header class="topbar">
+            <div class="brand">
+              <div class="brand-title">🛡️ SecOps Planner <span style=${{ fontSize: "11px", color: "#8b9bb4", fontWeight: 400 }}>（全 YAML 驅動）</span></div>
+              <div class="mode-switch">
+                ${(topology?.environments || []).map((e) => html`
+                  <button key=${e.key} class="mode-btn ${envKey === e.key ? "active" : ""}" onClick=${() => setEnvKey(e.key)}>${e.label}</button>
+                `)}
+              </div>
+              <span style=${{ fontSize: "12px", color: "#86efac", fontWeight: 600 }}>進度: ${doneCount} / ${allTasks.length}</span>
+            </div>
+
+            <div class="mode-switch">
+              <button class="mode-btn ${mode === "build" ? "active" : ""}" onClick=${() => setMode("build")}>🛠️ 施工地圖</button>
+              <button class="mode-btn ${mode === "laws" ? "active" : ""}" onClick=${() => setMode("laws")}>⚖️ 法規與功能 Mapping</button>
+              <button class="mode-btn ${mode === "tools" ? "active" : ""}" onClick=${() => setMode("tools")}>📦 工具與升降級</button>
+              <button class="mode-btn ${mode === "drills" ? "active" : ""}" onClick=${() => setMode("drills")}>👥 角色指派</button>
+            </div>
+
+            <div class="filter-group">
+              <button class="chip" onClick=${() => setShowYamlModal(true)}>📥 載入 YAML</button>
+              <button class="chip ok" onClick=${linkProgressYamlFile}>${progressHandle ? "🟢 已連結 progress.yaml" : "🔗 連結 progress.yaml"}</button>
+              <button class="chip warn" onClick=${exportPlanYaml}>📤 匯出決策 secops-plan.yaml</button>
+            </div>
+          </header>
+
+          <div class="subbar">
+            <div class="filter-group">
+              <span style=${{ fontSize: "12px", color: "#8b9bb4" }}>目標層級：</span>
+              <button class="chip ${tierFilter === 1 ? "active" : ""}" onClick=${() => setTierFilter(1)}>一級·法定底線</button>
+              <button class="chip ${tierFilter === 2 ? "active" : ""}" onClick=${() => setTierFilter(2)}>一＋二級·工程強化</button>
+              <button class="chip ${tierFilter === 3 ? "active" : ""}" onClick=${() => setTierFilter(3)}>三級·ISO 全開</button>
+              <button
+                class="chip ${enabledOverrides.includes("AC-06") || tierFilter === 3 ? "active" : ""}"
+                onClick=${() => setEnabledOverrides((p) => p.includes("AC-06") ? p.filter((x) => x !== "AC-06") : [...p, "AC-06"])}
+              >+ AC-06 輪替</button>
+            </div>
+            <div class="filter-group">
+              ${statusMsg ? html`<span style=${{ fontSize: "11.5px", color: "#86efac" }}>${statusMsg}</span>` : null}
+              <button class="chip" onClick=${exportProgressYaml}>💾 下載 progress.yaml</button>
+            </div>
+          </div>
+
+          ${mode === "build" ? html`
+            <div class="main">
+              <div class="flow-wrap">
+                <${ReactFlow}
+                  style=${{ width: "100%", height: "100%" }}
+                  nodes=${rfNodes}
+                  edges=${rfEdges}
+                  nodeTypes=${nodeTypes}
+                  onNodesChange=${onNodesChange}
+                  onEdgesChange=${onEdgesChange}
+                  onNodeClick=${(_, node) => setSelectedId(node.id)}
+                  fitView
+                  fitViewOptions=${{ padding: 0.16 }}
+                >
+                  <${Background} color="#1e293b" gap=${22} />
+                  <${Controls} />
+                  <${MiniMap} nodeColor="#263147" maskColor="rgba(11, 15, 23, 0.7)" />
+                </${ReactFlow}>
+              </div>
+
+              <aside class="drawer">
+                <div class="drawer-head">
+                  <div class="drawer-title">${selectedNode.name}</div>
+                  <div class="drawer-desc">${selectedNode.desc}</div>
+                  <div class="filter-group" style=${{ marginTop: "10px" }}>
+                    <button class="chip ${ownerFilter === "all" ? "active" : ""}" onClick=${() => setOwnerFilter("all")}>全部 (${allTasks.length})</button>
+                    <button class="chip ${ownerFilter === "manual" ? "active" : ""}" onClick=${() => setOwnerFilter("manual")}>🖐️ 人工 (${allTasks.filter((t) => t.owner === "manual").length})</button>
+                    <button class="chip ${ownerFilter === "ai_token" ? "active" : ""}" onClick=${() => setOwnerFilter("ai_token")}>🤖 AI (${allTasks.filter((t) => t.owner === "ai_token").length})</button>
+                    <button class="chip ${ownerFilter === "dev" ? "active" : ""}" onClick=${() => setOwnerFilter("dev")}>🧑‍💻 程式 (${allTasks.filter((t) => t.owner === "dev").length})</button>
+                  </div>
+                </div>
+                <div class="drawer-body">
+                  ${(() => {
+                    const list = selectedNode.tasks.filter(
+                      (t) => (batchFilter === "all" || t.batch === batchFilter) && (ownerFilter === "all" || t.owner === ownerFilter)
+                    );
+                    if (list.length === 0) return html`<div class="diag-box">此節點在目前層級／篩選條件下無須施工項目。</div>`;
+                    return list.map((t) => {
+                      const om = OWNER_META[t.owner] || OWNER_META.dev;
+                      const tb = getTaskTierBadge(t, tierFilter, enabledOverrides, disabledOverrides);
+                      return html`
+                        <label key=${t.id} class="task-card ${checkedForEnv[t.id] ? "done" : ""}">
+                          <input type="checkbox" checked=${!!checkedForEnv[t.id]} onChange=${() => toggleTask(t.id)} />
+                          <div style=${{ flex: 1, minWidth: 0 }}>
+                            <div style=${{ display: "flex", gap: "6px", flexWrap: "wrap", marginBottom: "4px" }}>
+                              <span class="owner-badge ${om.cls}">${om.label}</span>
+                              <span class="tier-badge ${tb.cls}">${tb.txt}</span>
+                            </div>
+                            <div class="task-title">${t.title}</div>
+                            <div class="task-where">📍 ${t.where}</div>
+                            <div class="task-howto">${t.howto}</div>
+                            <div class="task-tags">
+                              <span class="tag batch">第 ${t.batch} 批</span>
+                              ${(t.laws || []).map((l) => html`
+                                <button
+                                  type="button"
+                                  key=${l}
+                                  class="tag-btn law ${activeLawCode === l ? "selected" : ""}"
+                                  title=${lawMap[l] ? `${lawMap[l].name}（${lawMap[l].source}）` : l}
+                                  onClick=${(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    setActiveLawCode((prev) => prev === l ? "" : l);
+                                  }}
+                                >${l}</button>
+                              `)}
+                            </div>
+                          </div>
+                        </label>
+                      `;
+                    });
+                  })()}
+                  ${activeLawCode && lawMap[activeLawCode] ? html`
+                    <div class="law-detail-box">
+                      <div style=${{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
+                        <strong style=${{ color: "#e9d5ff" }}>⚖️ ${activeLawCode}｜${lawMap[activeLawCode].name}</strong>
+                        <button class="chip" style=${{ padding: "2px 7px", fontSize: "11px" }} onClick=${() => setActiveLawCode("")}>✕</button>
+                      </div>
+                      <div style=${{ color: "#cbd5e1", fontSize: "11.5px", marginBottom: "4px" }}>
+                        <strong>法源：</strong>${lawMap[activeLawCode].source}（第 ${lawMap[activeLawCode].tier} 級｜${lawMap[activeLawCode].stage}）
+                      </div>
+                      <div style=${{ color: "#94a3b8", fontSize: "11.5px", marginBottom: "8px" }}>${lawMap[activeLawCode].summary}</div>
+                      <button class="chip active" style=${{ fontSize: "11px" }} onClick=${() => jumpToLawMapping(activeLawCode)}>
+                        🔎 在法規 Mapping 表查看全部對應功能
+                      </button>
+                    </div>
+                  ` : null}
+                </div>
+              </aside>
+            </div>
+          ` : mode === "laws" ? html`
+            <div class="workspace-pane">
+              ${(() => {
+                const activeLaws = mergedLaws.filter((l) => isLawEnabled(l));
+                const mappedCount = activeLaws.filter((l) => resolvedNodes.some((n) => n.tasks.some((t) => (t.laws || []).includes(l.code)))).length;
+                const doneLawCount = activeLaws.filter((l) => {
+                  const ts = resolvedNodes.flatMap((n) => n.tasks.filter((t) => (t.laws || []).includes(l.code)));
+                  return ts.length > 0 && ts.every((t) => checkedForEnv[t.id]);
+                }).length;
+                return html`
+                  <div class="kpi-row">
+                    <div class="kpi-card">
+                      <div style=${{ fontSize: "11.5px", color: "#8b9bb4" }}>現行收錄法規總條數</div>
+                      <div class="kpi-val" style=${{ color: "#e5ecf6" }}>${mergedLaws.length} <span style=${{ fontSize: "12px", fontWeight: 400, color: "#8b9bb4" }}>條</span></div>
+                    </div>
+                    <div class="kpi-card">
+                      <div style=${{ fontSize: "11.5px", color: "#8b9bb4" }}>目前政策層級啟用</div>
+                      <div class="kpi-val" style=${{ color: "#60a5fa" }}>${activeLaws.length} <span style=${{ fontSize: "12px", fontWeight: 400, color: "#8b9bb4" }}>條</span></div>
+                    </div>
+                    <div class="kpi-card">
+                      <div style=${{ fontSize: "11.5px", color: "#8b9bb4" }}>已對應系統功能／節點</div>
+                      <div class="kpi-val" style=${{ color: "#c4b5fd" }}>${mappedCount} <span style=${{ fontSize: "12px", fontWeight: 400, color: "#8b9bb4" }}>/ ${activeLaws.length} 條</span></div>
+                    </div>
+                    <div class="kpi-card">
+                      <div style=${{ fontSize: "11.5px", color: "#8b9bb4" }}>該環境 (${activeEnv.label}) 已全數打勾</div>
+                      <div class="kpi-val" style=${{ color: "#86efac" }}>${doneLawCount} <span style=${{ fontSize: "12px", fontWeight: 400, color: "#8b9bb4" }}>/ ${mappedCount} 條</span></div>
+                    </div>
+                  </div>
+                `;
+              })()}
+
+              <div class="panel-card">
+                <div class="panel-title" style=${{ flexWrap: "wrap" }}>
+                  <span>⚖️ 現行法規清單與系統功能 Mapping 對照表（對齊 10_compliance_laws.md & 01_tw_laws_reference.md）</span>
+                  <div class="mode-switch">
+                    <button class="mode-btn ${mappingView === "by_law" ? "active" : ""}" onClick=${() => setMappingView("by_law")}>📋 以法規看功能</button>
+                    <button class="mode-btn ${mappingView === "by_node" ? "active" : ""}" onClick=${() => setMappingView("by_node")}>🧩 以節點功能看法規</button>
+                  </div>
+                </div>
+
+                <div style=${{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center", marginBottom: "12px" }}>
+                  <div class="filter-group">
+                    <button class="chip ${lawTierFilter === "active" ? "active" : ""}" onClick=${() => setLawTierFilter("active")}>僅顯示目前啟用</button>
+                    <button class="chip ${lawTierFilter === "all" ? "active" : ""}" onClick=${() => setLawTierFilter("all")}>全部法規</button>
+                    <button class="chip ${lawTierFilter === "1" ? "active" : ""}" onClick=${() => setLawTierFilter("1")}>一級·法定底線</button>
+                    <button class="chip ${lawTierFilter === "2" ? "active" : ""}" onClick=${() => setLawTierFilter("2")}>二級·工程強化</button>
+                    <button class="chip ${lawTierFilter === "3" ? "active" : ""}" onClick=${() => setLawTierFilter("3")}>三級·ISO</button>
+                    <button class="chip ${lawTierFilter === "4" ? "active" : ""}" onClick=${() => setLawTierFilter("4")}>四級·暫不適用</button>
+                  </div>
+                  <select class="role-input" style=${{ width: "140px" }} value=${lawCatFilter} onChange=${(e) => setLawCatFilter(e.target.value)}>
+                    ${LAW_CATEGORIES.map((cat) => html`<option key=${cat} value=${cat}>${cat === "all" ? "全部領域" : cat}</option>`)}
+                  </select>
+                  <input
+                    class="role-input"
+                    style=${{ width: "220px" }}
+                    placeholder="搜尋條號 / 法規 / 功能 / 位置..."
+                    value=${lawSearch}
+                    onInput=${(e) => setLawSearch(e.target.value)}
+                  />
+                </div>
+
+                ${mappingView === "by_law" ? html`
+                  <div style=${{ overflowX: "auto", maxHeight: "calc(100vh - 340px)" }}>
+                    <table class="mapping-table">
+                      <thead>
+                        <tr>
+                          <th style=${{ width: "130px" }}>條號 / 領域</th>
+                          <th style=${{ width: "260px" }}>法規名稱與法源要求</th>
+                          <th style=${{ width: "95px" }}>層級 / 狀態</th>
+                          <th>對應系統節點與功能施工項（點擊可跳轉施工地圖）</th>
+                          <th style=${{ width: "170px" }}>負責角色與時期</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${lawMappingRows.map(({ law, enabled, matchedTasks, allDone }) => html`
+                          <tr key=${law.code} style=${{ opacity: enabled ? 1 : 0.55 }}>
+                            <td>
+                              <div style=${{ fontWeight: 700, color: "#c4b5fd" }}>${law.code}</div>
+                              <div style=${{ fontSize: "11px", color: "#8b9bb4", marginTop: "2px" }}>${law.category}</div>
+                            </td>
+                            <td>
+                              <div style=${{ fontWeight: 600, marginBottom: "2px" }}>${law.name}</div>
+                              <div style=${{ fontSize: "11px", color: "#93c5fd", marginBottom: "3px" }}>${law.source}</div>
+                              <div style=${{ fontSize: "11px", color: "#8b9bb4", lineHeight: 1.4 }}>${law.summary}</div>
+                            </td>
+                            <td>
+                              <span class="tier-badge ${law.tier === 1 ? "tier-t1" : law.tier === 2 ? "tier-t2" : "tier-t3"}">
+                                第 ${law.tier} 級
+                              </span>
+                              <div style=${{ fontSize: "11px", marginTop: "5px", color: !enabled ? "#64748b" : allDone ? "#86efac" : matchedTasks.length > 0 ? "#fde047" : "#94a3b8" }}>
+                                ${!enabled ? "⚪ 未啟用" : allDone ? "✅ 已全數落實" : matchedTasks.length > 0 ? `⏳ 待完成 (${matchedTasks.filter((m) => m.done).length}/${matchedTasks.length})` : "📄 制度/無對應"}
+                              </div>
+                            </td>
+                            <td>
+                              ${matchedTasks.length === 0 ? html`
+                                <span style=${{ fontSize: "11.5px", color: "#64748b" }}>目前拓撲未掛載此條號之施工節點（可能屬制度文件／未啟用層級）</span>
+                              ` : matchedTasks.map((m) => html`
+                                <button key=${`${m.nodeId}-${m.task.id}`} class="mapping-link ${m.done ? "done" : ""}" onClick=${() => jumpToNodeTask(m.nodeId)}>
+                                  <span>${m.done ? "✅" : "⏳"}</span>
+                                  <span><strong>[${m.nodeName}]</strong> ${m.task.title} <span style=${{ color: "#64748b" }}>（${m.task.where}）</span></span>
+                                </button>
+                              `)}
+                            </td>
+                            <td>
+                              <div style=${{ fontSize: "11.5px" }}>${law.role}</div>
+                              <div style=${{ fontSize: "11px", color: "#8b9bb4", marginTop: "3px" }}>${law.stage}</div>
+                            </td>
+                          </tr>
+                        `)}
+                      </tbody>
+                    </table>
+                  </div>
+                ` : html`
+                  <div style=${{ overflowX: "auto", maxHeight: "calc(100vh - 340px)" }}>
+                    <table class="mapping-table">
+                      <thead>
+                        <tr>
+                          <th style=${{ width: "180px" }}>系統節點 (Node)</th>
+                          <th>功能／施工項目與實作位置</th>
+                          <th style=${{ width: "100px" }}>施工狀態</th>
+                          <th style=${{ width: "360px" }}>覆蓋法規條文</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${resolvedNodes.flatMap((node) =>
+                          node.tasks
+                            .filter((t) => {
+                              if (!lawSearch.trim()) return true;
+                              const q = lawSearch.trim().toLowerCase();
+                              const lawNames = (t.laws || []).map((c) => `${c} ${lawMap[c]?.name || ""}`).join(" ");
+                              return `${node.name} ${t.title} ${t.where} ${lawNames}`.toLowerCase().includes(q);
+                            })
+                            .map((t) => {
+                              const done = !!checkedForEnv[t.id];
+                              return html`
+                                <tr key=${`${node.id}-${t.id}`}>
+                                  <td>
+                                    <button class="mapping-link" onClick=${() => jumpToNodeTask(node.id)}>
+                                      <strong>${node.name}</strong>
+                                    </button>
+                                  </td>
+                                  <td>
+                                    <div style=${{ fontWeight: 600 }}>${t.title}</div>
+                                    <div style=${{ fontSize: "11px", color: "#93c5fd", marginTop: "2px" }}>📍 ${t.where}</div>
+                                  </td>
+                                  <td>
+                                    <span style=${{ color: done ? "#86efac" : "#fde047", fontWeight: 600 }}>
+                                      ${done ? "✅ 已完成" : "⏳ 待施工"}
+                                    </span>
+                                  </td>
+                                  <td>
+                                    ${(t.laws || []).length === 0 ? html`<span style=${{ color: "#64748b" }}>—</span>` : (t.laws || []).map((c) => html`
+                                      <div key=${c} style=${{ marginBottom: "3px", fontSize: "11.5px" }}>
+                                        <span class="tag-btn law" style=${{ marginRight: "5px" }} onClick=${() => jumpToLawMapping(c)}>${c}</span>
+                                        <span>${lawMap[c]?.name || c}</span>
+                                      </div>
+                                    `)}
+                                  </td>
+                                </tr>
+                              `;
+                            })
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                `}
+              </div>
+            </div>
+          ` : mode === "tools" ? html`
+            <div class="workspace-pane">
+              ${diffItems.length > 0 ? html`
+                <div class="diff-box">
+                  <strong>⚡ 偵測到合規目標變更（升降級差異分析）：</strong>
+                  <ul style=${{ marginLeft: "18px", marginTop: "4px" }}>
+                    ${diffItems.map((d, i) => html`<li key=${i}>${d}</li>`)}
+                  </ul>
+                </div>
+              ` : null}
+              <div class="panel-card">
+                <div class="panel-title">
+                  <span>📦 當前層級選用工具組合（對齊 tools_catalog.yaml）</span>
+                  <span style=${{ color: "#86efac", fontSize: "12px" }}>啟用 ${TOOLS_CATALOG.filter((tc) => isPolicyActive(tc, tierFilter, enabledOverrides, disabledOverrides)).length} 類</span>
+                </div>
+                <div style=${{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                  ${TOOLS_CATALOG.filter((tc) => isPolicyActive(tc, tierFilter, enabledOverrides, disabledOverrides)).map((tc) => html`
+                    <div key=${tc.id} style=${{ background: "#0b0f17", border: "1px solid #263147", borderRadius: "8px", padding: "7px 10px", fontSize: "12px" }}>
+                      <strong style=${{ color: "#93c5fd" }}>[${tc.cat}]</strong> ${tc.name}
+                      <span style=${{ color: "#64748b", marginLeft: "6px" }}>（${tc.stages}）</span>
+                    </div>
+                  `)}
+                </div>
+              </div>
+            </div>
+          ` : html`
+            <div class="workspace-pane">
+              <div class="panel-card">
+                <div class="panel-title"><span>👥 8 角色 ↔ 團隊人員指派（同步存入 progress.yaml）</span></div>
+                <table class="role-table">
+                  <thead><tr><th>角色</th><th>主要時期</th><th>指派人員</th><th>通知管道</th></tr></thead>
+                  <tbody>
+                    ${progressState.roles.map((r) => html`
+                      <tr key=${r.id}>
+                        <td style=${{ fontWeight: 600 }}>${r.name}</td>
+                        <td style=${{ color: "#8b9bb4" }}>${r.stage}</td>
+                        <td><input class="role-input" value=${r.person} onInput=${(e) => {
+                          const roles = progressState.roles.map((x) => x.id === r.id ? { ...x, person: e.target.value } : x);
+                          persistProgress({ ...progressState, roles });
+                        }} /></td>
+                        <td><input class="role-input" value=${r.notify} onInput=${(e) => {
+                          const roles = progressState.roles.map((x) => x.id === r.id ? { ...x, notify: e.target.value } : x);
+                          persistProgress({ ...progressState, roles });
+                        }} /></td>
+                      </tr>
+                    `)}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `}
+
+          ${showYamlModal ? html`
+            <div class="modal-backdrop" onClick=${() => setShowYamlModal(false)}>
+              <div class="modal" onClick=${(e) => e.stopPropagation()}>
+                <h3>📥 載入系統架構或拓撲 YAML</h3>
+                <p style=${{ fontSize: "12px", color: "#8b9bb4", marginBottom: "10px" }}>
+                  支援載入 Stage 1 產出的 <code>host-arch.yaml</code>（自動推導圖形）或 Stage 2 產出的 <code>secops-topology.yaml</code>。
+                </p>
+                <div style=${{ marginBottom: "10px" }}>
+                  <label class="chip ok">
+                    📂 選擇 .yaml 檔案
+                    <input type="file" accept=".yaml,.yml" style=${{ display: "none" }} onChange=${(e) => {
+                      const f = e.target.files?.[0];
+                      if (!f) return;
+                      const reader = new FileReader();
+                      reader.onload = () => handleImportTopologyYaml(String(reader.result || ""));
+                      reader.readAsText(f);
+                    }} />
+                  </label>
+                </div>
+                <textarea rows="8" placeholder="或貼上 secops-topology.yaml / host-arch.yaml 內容..." value=${yamlInput} onInput=${(e) => setYamlInput(e.target.value)}></textarea>
+                <div class="modal-actions">
+                  <button class="btn" onClick=${() => setShowYamlModal(false)}>取消</button>
+                  <button class="btn primary" onClick=${() => handleImportTopologyYaml(yamlInput)}>套用 YAML</button>
+                </div>
+              </div>
+            </div>
+          ` : null}
+        </div>
+      `;
+    }
+
+    createRoot(document.getElementById("root")).render(html`<${App} />`);
+  </script>
+</body>
+</html>
