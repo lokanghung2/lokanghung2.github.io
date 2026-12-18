@@ -388,8 +388,12 @@
         <input id="advBuild" type="number" min="0" max="500000" step="5000" value="50000" />
       </div>
       <div class="ctrl">
-        <label for="advAnnual">年度顧問＆緊急待命費 (NT$/年)</label>
+        <label for="advAnnual">年度顧問＆法規追蹤費 (NT$/年)</label>
         <input id="advAnnual" type="number" min="0" max="500000" step="3000" value="48000" />
+      </div>
+      <div class="ctrl">
+        <label for="onCallMonthly">7×24 監控輪值待命 (NT$/月，2~3人)</label>
+        <input id="onCallMonthly" type="number" min="0" max="50000" step="1000" value="4000" />
       </div>
       <div class="ctrl">
         <label>三級選配</label>
@@ -439,9 +443,9 @@
         <div class="kpi-note" id="kpiMaintNote">雲端＋定期人工＋常年顧問</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">外部傳統維運＋顧問行情</div>
-        <div class="kpi-value">NT$ 180,000 ~ 390,000</div>
-        <div class="kpi-note">本方案年費約為市價 3~4 折</div>
+        <div class="kpi-label">外部傳統 7×24 監控＋維運＋顧問行情</div>
+        <div class="kpi-value">NT$ 300,000 ~ 600,000</div>
+        <div class="kpi-note">含 7×24 SOC 告警處置與顧問約為市價 4 折</div>
       </div>
     </div>
 
@@ -506,6 +510,8 @@
       const optAc06 = document.getElementById("optAc06").checked;
       const advBuild = Math.max(0, Number(document.getElementById("advBuild").value) || 0);
       const advAnnual = Math.max(0, Number(document.getElementById("advAnnual").value) || 0);
+      const onCallMonthly = Math.max(0, Number(document.getElementById("onCallMonthly").value) || 0);
+      const onCallAnnual = onCallMonthly * 12;
 
       const buildItems = [
         {
@@ -625,7 +631,9 @@
         { name: "資料庫 PITR 還原實測（驗證備份可用性）", freq: "每年 1~2 次（人工）", laws: "SI-05", hours: 4, cost: 4 * hourRate },
         { name: "安維清冊自檢 ＋ 簡版 Kill-Switch / 72h 事故通報演練", freq: "每年 1 次（人工）", laws: "PD-01, MG-02", hours: 4, cost: 4 * hourRate },
         { name: "Dependabot 套件漏洞修補與異常告警巡檢", freq: "每月例行（人工）", laws: "SA-04, SI-05", hours: 12, cost: 12 * hourRate },
-        { name: "常年資安法規顧問與 1 小時緊急應變待命 (Retainer)", freq: "年度顧問合約（含法規更新諮詢與事故協助）", laws: "PD-04, MG-02", hours: 0, cost: advAnnual }
+        { name: "SecOps Dashboard 告警收信研判與平台操作（切換熔斷／止血處置）", freq: "每週巡檢 ＋ 告警即時處置（人工）", laws: "SI-04, MG-02", hours: 24, cost: 24 * hourRate },
+        { name: "2~3 人 7×24 戰情監控輪值待命（On-Call Rotation）", freq: onCallAnnual > 0 ? "全年輪值待命（1h 內進戰情台處置，0=僅上班日）" : "未啟用（僅上班時間處置）", laws: "SI-04, MG-02", hours: 0, cost: onCallAnnual },
+        { name: "常年資安法規顧問（法規修訂追蹤、72h 通報指導與諮詢）", freq: "年度顧問合約", laws: "PD-04, MG-02", hours: 0, cost: advAnnual }
       ];
 
       const totalHours = maintRows.reduce((s, r) => s + r.hours, 0);
@@ -655,12 +663,12 @@
       document.getElementById("kpiMarketBuild").textContent = `${fmt(marketMinSum)} ~ ${fmt(marketMaxSum)}`;
       document.getElementById("kpiSavePct").textContent = `較市場均價省約 ${savePct}%`;
       document.getElementById("kpiMaint").textContent = `${fmt(totalMaint)} / 年`;
-      document.getElementById("kpiMaintNote").textContent = `雲端 ${fmt(cfAnnual + secopsHostAnnual)} + 人工 ${totalHours}h + 顧問 ${fmt(advAnnual)}`;
+      document.getElementById("kpiMaintNote").textContent = `雲端 ${fmt(cfAnnual + secopsHostAnnual)} + 人工 ${totalHours}h + 輪值 ${fmt(onCallAnnual)} + 顧問 ${fmt(advAnnual)}`;
 
       // 6. 建置＋運維總簡表
       const year1Total = totalBuild + totalMaint;
-      const marketMaintMin = 180000;
-      const marketMaintMax = 390000;
+      const marketMaintMin = 300000;
+      const marketMaintMax = 600000;
       document.getElementById("summaryTableBody").innerHTML = `
         <tr>
           <td><strong>一次性資安建置（工程）</strong></td>
@@ -675,10 +683,10 @@
           <td class="num" style="color:#64748b;">${fmt(advMarketMin)} ~ ${fmt(advMarketMax)}</td>
         </tr>
         <tr>
-          <td><strong>年度技術維運（第二級）</strong></td>
-          <td style="color:#64748b;">雲端工具 ${fmt(cfAnnual + secopsHostAnnual)} ＋ 定期人工 ${totalHours} 小時</td>
+          <td><strong>年度技術維運＋戰情監控輪值（第二級）</strong></td>
+          <td style="color:#64748b;">雲端 ${fmt(cfAnnual + secopsHostAnnual)} ＋ 定期與戰情處置 ${totalHours}h ＋ 7×24 輪值 ${fmt(onCallAnnual)}</td>
           <td class="num">${fmt(techMaint)} / 年</td>
-          <td class="num" style="color:#64748b;">NT$ 120,000 ~ 240,000 / 年</td>
+          <td class="num" style="color:#64748b;">NT$ 240,000 ~ 450,000 / 年</td>
         </tr>
         <tr>
           <td><strong>常年資安顧問與待命</strong></td>
@@ -699,7 +707,7 @@
       `;
     }
 
-    ["dayRate", "cloudPlan", "optAc06", "advBuild", "advAnnual"].forEach((id) => {
+    ["dayRate", "cloudPlan", "optAc06", "advBuild", "advAnnual", "onCallMonthly"].forEach((id) => {
       document.getElementById(id).addEventListener("input", recalc);
       document.getElementById(id).addEventListener("change", recalc);
     });
