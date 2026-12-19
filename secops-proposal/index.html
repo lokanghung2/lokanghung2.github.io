@@ -388,12 +388,19 @@
         <input id="advBuild" type="number" min="0" max="500000" step="5000" value="50000" />
       </div>
       <div class="ctrl">
-        <label for="advAnnual">年度顧問＆法規追蹤費 (NT$/年)</label>
-        <input id="advAnnual" type="number" min="0" max="500000" step="3000" value="48000" />
+        <label for="upgradePlan">法規升級與合規保固</label>
+        <select id="upgradePlan">
+          <option value="auto" selected>自動依法規升級（含 10h 實作＋顧問）</option>
+          <option value="advisory">僅法規追蹤顧問（修法改版另計）</option>
+          <option value="none">不加購（僅基礎維運）</option>
+        </select>
       </div>
       <div class="ctrl">
-        <label for="onCallMonthly">7×24 監控輪值待命 (NT$/月，2~3人)</label>
-        <input id="onCallMonthly" type="number" min="0" max="50000" step="1000" value="4000" />
+        <label for="slaPlan">緊急應變人力時段</label>
+        <select id="slaPlan">
+          <option value="oncall" selected>7×24 全年輪值（1h 內止血）</option>
+          <option value="bizhours">僅上班時間處置（無夜間假日輪值）</option>
+        </select>
       </div>
       <div class="ctrl">
         <label>三級選配</label>
@@ -433,19 +440,19 @@
     </div>
 
     <!-- 5. 年度維護試算 -->
-    <h2 id="maint-cost">5. 第一級 vs 第二級「年度維護費用」明細拆解</h2>
-    <p>將第一級與第二級的年度維護明細並排拆解，可清楚看出<strong>升級到第二級每年只多出約 12 小時人工（與選用雲端資源）</strong>，卻能換取完整主動防禦：</p>
+    <h2 id="maint-cost">5. 第一級 vs 第二級「年度維護費用」與可選模組拆解</h2>
+    <p>將年度維護拆分為<strong>「必選基礎底座（雲端＋20h 例行維運，只比一級多 8 小時）」</strong>與<strong>「可選方案模組（自動依法規升級、7×24 輪值）」</strong>；預算調整時以服務範圍對應價格，不靠無條件殺價：</p>
 
     <div class="grid-2">
       <div class="kpi-card">
-        <div class="kpi-label">第二級年度維運＋顧問費</div>
+        <div class="kpi-label">第二級年度維運＋自動法規升級</div>
         <div class="kpi-value" id="kpiMaint" style="color:var(--green);">NT$ 0 / 年</div>
-        <div class="kpi-note" id="kpiMaintNote">雲端＋定期人工＋常年顧問</div>
+        <div class="kpi-note" id="kpiMaintNote">基礎底座＋可選升級／輪值模組</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">外部傳統 7×24 監控＋維運＋顧問行情</div>
         <div class="kpi-value">NT$ 300,000 ~ 600,000</div>
-        <div class="kpi-note">含 7×24 SOC 告警處置與顧問約為市價 4 折</div>
+        <div class="kpi-note">含 7×24 SOC 告警處置與顧問約為市價 2.5~5 折</div>
       </div>
     </div>
 
@@ -465,11 +472,12 @@
       </table>
     </div>
 
-    <h3>5.2 第二級（推薦工程強化）年度維護＋顧問明細</h3>
+    <h3>5.2 第二級（推薦工程強化）年度維護＋自動法規升級明細</h3>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
+            <th>所屬方案模組</th>
             <th>第二級年度維護項目</th>
             <th>頻率 / 性質</th>
             <th>對應法規</th>
@@ -481,18 +489,40 @@
       </table>
     </div>
 
+    <blockquote>
+      <strong>「自動依法規升級」保固範圍說明：</strong><br />
+      ・<strong>包含</strong>：第一、二級既有架構下之法規微調（《個資法》、數發部安維辦法、72h 通報格式）、WAF / CSP / Rate Limit 規則調校、安維計畫與盤點清冊更新、依賴套件漏洞修補（免另收改版專案費）。<br />
+      ・<strong>不包含（需另行報價）</strong>：因法規強制跨級至第三級（如第三方滲透測試 <code>SA-03</code>、ISO 27001 外部稽核 <code>MG-04</code>、異地 WORM 備份 <code>BC-01</code>），或涉及新業務流程之功能開發。
+    </blockquote>
+
     <!-- 6. 建置＋運維總簡表 -->
     <h2 id="summary">6. 建置＋年度運維總簡表（單一系統）</h2>
-    <p>彙整單一系統導入「第一級＋第二級」的<strong>一次性建置</strong>、<strong>首年總預算</strong>與<strong>次年起年度維運費</strong>，方便直接用於對外報價或年度預算編列：</p>
+    <p>將<strong>一次性建置（工程＋顧問）</strong>與<strong>年度續約方案階梯</strong>分表呈現，隨上方試算器即時連動，方便直接用於對外報價或年度預算編列：</p>
 
+    <h3>6.1 一次性建置＋顧問（單一系統）</h3>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>費用階段 / 項目</th>
+            <th>一次性項目</th>
             <th>內容摘要</th>
             <th class="num">本方案金額 (NT$)</th>
             <th class="num">外部市場行情參考 (NT$)</th>
+          </tr>
+        </thead>
+        <tbody id="summaryBuildBody"></tbody>
+      </table>
+    </div>
+
+    <h3>6.2 次年起年度續約方案（四種可選方案階梯）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>方案組合</th>
+            <th>包含維運模組</th>
+            <th class="num">次年起年度續約</th>
+            <th>適用情境</th>
           </tr>
         </thead>
         <tbody id="summaryTableBody"></tbody>
@@ -509,9 +539,9 @@
       const cloudPlan = document.getElementById("cloudPlan").value;
       const optAc06 = document.getElementById("optAc06").checked;
       const advBuild = Math.max(0, Number(document.getElementById("advBuild").value) || 0);
-      const advAnnual = Math.max(0, Number(document.getElementById("advAnnual").value) || 0);
-      const onCallMonthly = Math.max(0, Number(document.getElementById("onCallMonthly").value) || 0);
-      const onCallAnnual = onCallMonthly * 12;
+      const upgradePlan = document.getElementById("upgradePlan").value;
+      const slaPlan = document.getElementById("slaPlan").value;
+      const onCallAnnual = slaPlan === "oncall" ? 36000 : 0;
 
       const buildItems = [
         {
@@ -624,24 +654,52 @@
       const cfAnnual = cloudPlan === "pro" ? 7800 : 0;
       const secopsHostAnnual = cloudPlan === "pro" ? 9600 : 0;
       const maintRows = [
-        { name: "Cloudflare WAF / Rate Limit / Zero Trust（50 人內免費）", freq: "雲端訂閱（自動防護）", laws: "SC-01/02/03, AC-03", hours: 0, cost: cfAnnual },
-        { name: "GitHub Secret Scanning / Dependabot / CI 掃描", freq: "平台內建（自動掃描）", laws: "SA-01/02/04", hours: 0, cost: 0 },
-        { name: "獨立 SecOps 戰情與獨立 DB 託管資源", freq: "雲端資源（監控與熔斷）", laws: "SI-04, MG-02", hours: 0, cost: secopsHostAnnual },
-        { name: "帳號權限清查與異動/離職即時吊銷", freq: "每季 1 次（人工）", laws: "AC-01", hours: 4, cost: 4 * hourRate },
-        { name: "資料庫 PITR 還原實測（驗證備份可用性）", freq: "每年 1~2 次（人工）", laws: "SI-05", hours: 4, cost: 4 * hourRate },
-        { name: "安維清冊自檢 ＋ 簡版 Kill-Switch / 72h 事故通報演練", freq: "每年 1 次（人工）", laws: "PD-01, MG-02", hours: 4, cost: 4 * hourRate },
-        { name: "Dependabot 套件漏洞修補與異常告警巡檢", freq: "每月例行（人工）", laws: "SA-04, SI-05", hours: 12, cost: 12 * hourRate },
-        { name: "SecOps Dashboard 告警收信研判與平台操作（切換熔斷／止血處置）", freq: "每週巡檢 ＋ 告警即時處置（人工）", laws: "SI-04, MG-02", hours: 24, cost: 24 * hourRate },
-        { name: "2~3 人 7×24 戰情監控輪值待命（On-Call Rotation）", freq: onCallAnnual > 0 ? "全年輪值待命（1h 內進戰情台處置，0=僅上班日）" : "未啟用（僅上班時間處置）", laws: "SI-04, MG-02", hours: 0, cost: onCallAnnual },
-        { name: "常年資安法規顧問（法規修訂追蹤、72h 通報指導與諮詢）", freq: "年度顧問合約", laws: "PD-04, MG-02", hours: 0, cost: advAnnual }
+        { module: "基礎底座（必選）", badge: "green", name: "Cloudflare WAF / Rate Limit / Zero Trust（50 人內免費）", freq: "雲端訂閱（自動防護）", laws: "SC-01/02/03, AC-03", hours: 0, cost: cfAnnual },
+        { module: "基礎底座（必選）", badge: "green", name: "GitHub Secret Scanning / Dependabot / CI 掃描", freq: "平台內建（自動掃描）", laws: "SA-01/02/04", hours: 0, cost: 0 },
+        { module: "基礎底座（必選）", badge: "green", name: "獨立 SecOps 戰情與獨立 DB 託管資源", freq: "雲端資源（監控與熔斷）", laws: "SI-04, MG-02", hours: 0, cost: secopsHostAnnual },
+        { module: "基礎底座（必選）", badge: "green", name: "帳號權限清查與異動/離職即時吊銷", freq: "每季 1 次（人工）", laws: "AC-01", hours: 4, cost: 4 * hourRate },
+        { module: "基礎底座（必選）", badge: "green", name: "資料庫 PITR 還原實測（驗證備份可用性）", freq: "每年 1~2 次（人工）", laws: "SI-05", hours: 4, cost: 4 * hourRate },
+        { module: "基礎底座（必選）", badge: "green", name: "安維清冊自檢 ＋ 簡版 Kill-Switch / 72h 事故通報演練", freq: "每年 1 次（人工）", laws: "PD-01, MG-02", hours: 4, cost: 4 * hourRate },
+        { module: "基礎底座（必選）", badge: "green", name: "Dependabot 漏洞修補與 SecOps 告警例行巡檢", freq: "每月例行（人工）", laws: "SA-04, SI-04, SI-05", hours: 8, cost: 8 * hourRate }
       ];
+
+      let advAnnual = 0;
+      if (upgradePlan === "auto") {
+        advAnnual = 36000;
+        maintRows.push(
+          { module: "自動依法規升級", badge: "", name: "法規修訂自動升級工程實作（一、二級控制項調校與範本更新）", freq: "依修法滾動實作（預留工時）", laws: "PD-01/04, SC/SI/AU", hours: 10, cost: 10 * hourRate },
+          { module: "自動依法規升級", badge: "", name: "法規追蹤與合規保固（修法評估、72h 通報指導、免專案改版費）", freq: "年度合規保固", laws: "PD-04, MG-02", hours: 0, cost: advAnnual }
+        );
+      } else if (upgradePlan === "advisory") {
+        advAnnual = 24000;
+        maintRows.push(
+          { module: "僅法規追蹤（改版另計）", badge: "warn", name: "法規追蹤與年度安維檢視（不含程式與規則改版實作）", freq: "年度顧問（改版另計）", laws: "PD-01/04, MG-02", hours: 0, cost: advAnnual }
+        );
+      } else {
+        maintRows.push(
+          { module: "未選配升級與顧問", badge: "warn", name: "法規追蹤與自動升級保固", freq: "未加購（修法與諮詢另計）", laws: "PD-04, MG-02", hours: 0, cost: 0 }
+        );
+      }
+
+      maintRows.push({
+        module: slaPlan === "oncall" ? "7×24 全年輪值" : "僅上班時間處置",
+        badge: slaPlan === "oncall" ? "purple" : "warn",
+        name: slaPlan === "oncall" ? "2~3 人 7×24 戰情監控輪值待命（On-Call Rotation）" : "僅上班時間告警處置（無 7×24 輪值）",
+        freq: slaPlan === "oncall" ? "全年輪值待命（1h 內進戰情台止血）" : "夜間/假日靠自動熔斷，次工作日 4h 內處理",
+        laws: "SI-04, MG-02",
+        hours: 0,
+        cost: onCallAnnual
+      });
 
       const totalHours = maintRows.reduce((s, r) => s + r.hours, 0);
       const totalMaint = maintRows.reduce((s, r) => s + r.cost, 0);
-      const techMaint = totalMaint - advAnnual;
+      const upgradeEngCost = upgradePlan === "auto" ? 10 * hourRate : 0;
+      const compliancePackTotal = advAnnual + upgradeEngCost;
+      const techMaint = totalMaint - compliancePackTotal;
 
       document.getElementById("maintTableBody").innerHTML = maintRows.map((r) => `
         <tr>
+          <td style="white-space:nowrap;"><span class="badge-tag ${r.badge}" style="margin-bottom:0;">${r.module}</span></td>
           <td><strong>${r.name}</strong></td>
           <td style="color:#64748b;">${r.freq}</td>
           <td style="color:#475569;font-size:12.5px;">${r.laws}</td>
@@ -650,7 +708,7 @@
         </tr>
       `).join("") + `
         <tr class="total-row">
-          <td colspan="3">合計（年度總維護成本 = 雲端訂閱 + 定期人工 + 年度顧問）</td>
+          <td colspan="4">合計（年度總維護成本 = 基礎底座 ＋ 所選升級與輪值方案）</td>
           <td class="num">${totalHours} 小時 / 年</td>
           <td class="num" style="color:var(--green);">${fmt(totalMaint)} / 年</td>
         </tr>
@@ -663,13 +721,47 @@
       document.getElementById("kpiMarketBuild").textContent = `${fmt(marketMinSum)} ~ ${fmt(marketMaxSum)}`;
       document.getElementById("kpiSavePct").textContent = `較市場均價省約 ${savePct}%`;
       document.getElementById("kpiMaint").textContent = `${fmt(totalMaint)} / 年`;
-      document.getElementById("kpiMaintNote").textContent = `雲端 ${fmt(cfAnnual + secopsHostAnnual)} + 人工 ${totalHours}h + 輪值 ${fmt(onCallAnnual)} + 顧問 ${fmt(advAnnual)}`;
+      document.getElementById("kpiMaintNote").textContent = `雲端 ${fmt(cfAnnual + secopsHostAnnual)} + 例行 ${fmt(40000 * (hourRate / 2000))} + 輪值 ${fmt(onCallAnnual)} + 法規升級 ${fmt(compliancePackTotal)}`;
 
-      // 6. 建置＋運維總簡表
-      const year1Total = totalBuild + totalMaint;
+      // 6. 建置＋年度運維總簡表（四種方案預算階梯）
+      const baseMaint = cfAnnual + secopsHostAnnual + 20 * hourRate;
+      const autoUpgradeCost = 10 * hourRate + 36000;
+      const advisoryCost = 24000;
       const marketMaintMin = 300000;
       const marketMaintMax = 600000;
-      document.getElementById("summaryTableBody").innerHTML = `
+
+      const summaryTiers = [
+        {
+          match: upgradePlan === "auto" && slaPlan === "oncall",
+          title: "① 完整推薦版",
+          badges: `<span class="badge-tag green" style="margin-bottom:0;">基礎底座（必選）</span> ＋ <span class="badge-tag" style="margin-bottom:0;">自動依法規升級</span> ＋ <span class="badge-tag purple" style="margin-bottom:0;">7×24 全年輪值</span>`,
+          maint: baseMaint + autoUpgradeCost + 36000,
+          desc: "含收款與個資之主力系統，兼顧 1h 止血與修法免再付費。"
+        },
+        {
+          match: upgradePlan === "auto" && slaPlan === "bizhours",
+          title: "② 標準合規升級版",
+          badges: `<span class="badge-tag green" style="margin-bottom:0;">基礎底座（必選）</span> ＋ <span class="badge-tag" style="margin-bottom:0;">自動依法規升級</span> ＋ <span class="badge-tag warn" style="margin-bottom:0;">僅上班時間處置</span>`,
+          maint: baseMaint + autoUpgradeCost,
+          desc: "預算優先考量，夜間／假日靠自動熔斷，保留修法自動升級。"
+        },
+        {
+          match: upgradePlan === "advisory" && slaPlan === "bizhours",
+          title: "③ 精簡顧問版",
+          badges: `<span class="badge-tag green" style="margin-bottom:0;">基礎底座（必選）</span> ＋ <span class="badge-tag warn" style="margin-bottom:0;">僅法規追蹤（改版另計）</span> ＋ <span class="badge-tag warn" style="margin-bottom:0;">僅上班時間處置</span>`,
+          maint: baseMaint + advisoryCost,
+          desc: "不預付修法改版工時，未來遇修法時依人天實報實銷。"
+        },
+        {
+          match: upgradePlan === "none" && slaPlan === "bizhours",
+          title: "④ 最低維護地板",
+          badges: `<span class="badge-tag green" style="margin-bottom:0;">基礎底座（必選）</span> <span style="color:#64748b;font-size:12.5px;">（雲端＋20h 巡檢演練，無顧問無升級）</span>`,
+          maint: baseMaint,
+          desc: "僅維持系統基本安全不腐化，法規與突發事件全數另計。"
+        }
+      ];
+
+      document.getElementById("summaryBuildBody").innerHTML = `
         <tr>
           <td><strong>一次性資安建置（工程）</strong></td>
           <td style="color:#64748b;">WAF / Zero Trust、API/DB 合規、SecOps 戰情與熔斷（${totalDays.toFixed(1)} 人天）</td>
@@ -682,32 +774,34 @@
           <td class="num">${fmt(advBuild)}</td>
           <td class="num" style="color:#64748b;">${fmt(advMarketMin)} ~ ${fmt(advMarketMax)}</td>
         </tr>
-        <tr>
-          <td><strong>年度技術維運＋戰情監控輪值（第二級）</strong></td>
-          <td style="color:#64748b;">雲端 ${fmt(cfAnnual + secopsHostAnnual)} ＋ 定期與戰情處置 ${totalHours}h ＋ 7×24 輪值 ${fmt(onCallAnnual)}</td>
-          <td class="num">${fmt(techMaint)} / 年</td>
-          <td class="num" style="color:#64748b;">NT$ 240,000 ~ 450,000 / 年</td>
-        </tr>
-        <tr>
-          <td><strong>常年資安顧問與待命</strong></td>
-          <td style="color:#64748b;">法規諮詢、1h 緊急止血與 72h 通報支援</td>
-          <td class="num">${fmt(advAnnual)} / 年</td>
-          <td class="num" style="color:#64748b;">NT$ 60,000 ~ 150,000 / 年</td>
-        </tr>
         <tr class="total-row">
-          <td colspan="2">首年總預算（建置＋顧問＋第一年維運）</td>
-          <td class="num" style="color:var(--primary);">${fmt(year1Total)}</td>
-          <td class="num">${fmt(marketMinSum + marketMaintMin)} ~ ${fmt(marketMaxSum + marketMaintMax)}</td>
+          <td colspan="2">合計（一次性建置＋顧問）</td>
+          <td class="num" style="color:var(--primary);">${fmt(totalBuild)}</td>
+          <td class="num">${fmt(marketMinSum)} ~ ${fmt(marketMaxSum)}</td>
         </tr>
-        <tr class="total-row">
-          <td colspan="2">次年起年度續約維運（技術維運＋常年顧問）</td>
-          <td class="num" style="color:var(--green);">${fmt(totalMaint)} / 年</td>
-          <td class="num">${fmt(marketMaintMin)} ~ ${fmt(marketMaintMax)} / 年</td>
+      `;
+
+      document.getElementById("summaryTableBody").innerHTML = summaryTiers.map((t) => {
+        const activeTag = t.match ? ` <span class="badge-tag" style="margin-bottom:0;">目前試算</span>` : "";
+        return `
+          <tr class="${t.match ? "total-row" : ""}">
+            <td><strong>${t.title}</strong>${activeTag}</td>
+            <td>${t.badges}</td>
+            <td class="num" style="color:var(--green);">${fmt(t.maint)} / 年</td>
+            <td style="color:#475569;">${t.desc}</td>
+          </tr>
+        `;
+      }).join("") + `
+        <tr>
+          <td><strong>外部市場行情參考</strong></td>
+          <td style="color:#64748b;">傳統外包 7×24 SOC 託管＋年度法規顧問</td>
+          <td class="num" style="color:#64748b;">${fmt(marketMaintMin)} ~ ${fmt(marketMaintMax)} / 年</td>
+          <td style="color:#64748b;">供對比本方案年度續約性價比與預算節省幅度</td>
         </tr>
       `;
     }
 
-    ["dayRate", "cloudPlan", "optAc06", "advBuild", "advAnnual", "onCallMonthly"].forEach((id) => {
+    ["dayRate", "cloudPlan", "optAc06", "advBuild", "upgradePlan", "slaPlan"].forEach((id) => {
       document.getElementById(id).addEventListener("input", recalc);
       document.getElementById(id).addEventListener("change", recalc);
     });
