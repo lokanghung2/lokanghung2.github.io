@@ -638,6 +638,48 @@
       margin: 16mm 18mm;
     }
 
+    .sheet.is-core {
+      border-left: 5px solid var(--terracotta);
+    }
+
+    .sheet.is-core .stage-pill {
+      background: var(--terracotta);
+      color: #fff;
+      border-color: var(--terracotta);
+    }
+
+    .fast-track-bar {
+      margin-top: 8px;
+      background: var(--terracotta-soft);
+      border: 1px solid #e7c8ba;
+      border-left: 4px solid var(--terracotta);
+      border-radius: 0 8px 8px 0;
+      padding: 7px 11px;
+      font-size: 8.8pt;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .fast-track-bar a {
+      color: var(--terracotta);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .fast-track-bar a:hover {
+      text-decoration: underline;
+    }
+
+    body.core-only .sheet:not(.is-core) {
+      display: none;
+    }
+
+    .btn-mode.active-core {
+      background: var(--terracotta) !important;
+      color: #fff !important;
+      border-color: var(--terracotta) !important;
+    }
+
     @media print {
       body {
         background: #fff;
@@ -669,6 +711,7 @@
       <a href="03_fruit.html" class="active">03 果子</a>
     </nav>
     <div class="toolbar-actions" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <button class="btn-mode" id="btnCoreOnly" onclick="toggleCoreOnly()">★ 只看核心骨幹</button>
       <button class="btn-mode" id="btnShare" onclick="copyShareUrl()">🔗 複製分享</button>
       <button class="btn-mode" id="btnMode" onclick="togglePptMode()">🖥️ 簡報模式</button>
       <button class="btn-print" onclick="window.print()">列印 / 存為 A4 PDF</button>
@@ -676,7 +719,7 @@
   </div>
 
   <!-- 總綱頁 -->
-  <div class="sheet">
+  <div class="sheet is-core">
     <div class="top-bar">
       <span class="stage-pill">第三階段：果子（站在神的話上的領受手冊）</span>
       <span class="check-done">按最迫切的需要選讀</span>
@@ -725,10 +768,15 @@
       <span class="chat-label">💬 怎麼使用這本領受手冊？</span>
       這 24 課不是要你全部走完的進度表，而是先從下一頁的<strong>「領受準備：怎麼默想神的話 × 聽見神的聲音」</strong>開始，再按此刻最需要的領域選讀（每領域第 01 課為領域根基，其餘為延伸應用）。桌上正中間打開的是<strong>聖經</strong>，拿著剛剛聖經裡亮起來的那句話直接跟神說，並親手抄寫下來！
     </div>
+    <div class="fast-track-bar">
+      <strong style="color:var(--terracotta);">⚡ 3 個月骨幹路線（★ 核心直達）：</strong>
+      <a href="#fruit-prep">領受準備（默想×聽聲音）</a> → 選急需領域根基：
+      <a href="#fruit-rel-01">關係 01</a> ／ <a href="#fruit-health-01">健康 01</a> ／ <a href="#fruit-emo-01">情緒 01</a> ／ <a href="#fruit-wealth-01">財富 01</a>（<a href="#fruit-wealth-02">02</a>） → <a href="#fruit-end">結語</a>
+    </div>
   </div>
 
   <!-- 默想與聽見神的聲音 -->
-  <div class="sheet page-break">
+  <div class="sheet page-break is-core" id="fruit-prep">
     <div class="top-bar">
       <span class="stage-pill">第三階段：果子 · 領受前的準備</span>
       <span class="check-done">☐ 學會從聖經聽見神說話</span>
@@ -788,7 +836,7 @@
 
   <!-- 01 關係（5 課） -->
   <!-- 關係 01 -->
-  <div class="sheet page-break">
+  <div class="sheet page-break is-core" id="fruit-rel-01">
     <div class="top-bar">
       <span class="stage-pill">第三階段：果子 · 01 關係 · ★ 領域根基 01</span>
       <span class="check-done">☐ 今天一起讀完了</span>
@@ -1060,7 +1108,7 @@
 
   <!-- 02 健康（5 課） -->
   <!-- 健康 01 -->
-  <div class="sheet page-break">
+  <div class="sheet page-break is-core" id="fruit-health-01">
     <div class="top-bar">
       <span class="stage-pill">第三階段：果子 · 02 健康 · ★ 領域根基 01</span>
       <span class="check-done">☐ 今天一起讀完了</span>
@@ -1332,7 +1380,7 @@
 
   <!-- 03 個人情緒（5 課） -->
   <!-- 情緒 01 -->
-  <div class="sheet page-break">
+  <div class="sheet page-break is-core" id="fruit-emo-01">
     <div class="top-bar">
       <span class="stage-pill">第三階段：果子 · 03 個人情緒 · ★ 領域根基 01</span>
       <span class="check-done">☐ 今天一起讀完了</span>
@@ -1712,7 +1760,7 @@
 
   <!-- 04 財富（5 課，以財務管家為主軸） -->
   <!-- 財富 01 -->
-  <div class="sheet page-break">
+  <div class="sheet page-break is-core" id="fruit-wealth-01">
     <div class="top-bar">
       <span class="stage-pill">第三階段：果子 · 04 財富 · ★ 領域根基 01</span>
       <span class="check-done">☐ 今天一起讀完了</span>
@@ -1767,7 +1815,7 @@
   </div>
 
   <!-- 財富 02 -->
-  <div class="sheet page-break">
+  <div class="sheet page-break is-core" id="fruit-wealth-02">
     <div class="top-bar">
       <span class="stage-pill">第三階段：果子 · 04 財富 · ★ 管家核心 02</span>
       <span class="check-done">☐ 今天一起讀完了</span>
@@ -2091,7 +2139,7 @@
   </div>
 
   <!-- 結語頁 -->
-  <div class="sheet page-break">
+  <div class="sheet page-break is-core" id="fruit-end">
     <div class="top-bar">
       <span class="stage-pill">全書結語 · 一生認識基督</span>
       <span class="check-done">☐ 走完一輪，繼續一生同行</span>
@@ -2338,6 +2386,17 @@
       syncLinksMode(modeStr);
       try { localStorage.setItem('jesus_in_bible_mode', modeStr); } catch (e) {}
     })();
+    function toggleCoreOnly() {
+      const on = document.body.classList.toggle('core-only');
+      if (on && document.body.classList.contains('ppt-mode') && typeof togglePptMode === 'function') {
+        togglePptMode();
+      }
+      const btn = document.getElementById('btnCoreOnly');
+      if (btn) {
+        btn.classList.toggle('active-core', on);
+        btn.textContent = on ? '★ 顯示全部 (26頁)' : '★ 只看核心骨幹';
+      }
+    }
     function copyShareUrl() {
       const shareUrl = window.location.href;
       const btn = document.getElementById('btnShare');
