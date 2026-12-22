@@ -326,7 +326,8 @@
         <button class="tab-btn active" data-target="doc-onboarding" data-hash="onboarding">1. 申請方式、角色與開通流程</button>
         <button class="tab-btn" data-target="doc-reference" data-hash="reference">2. 三大 API 總覽與報表組合</button>
         <button class="tab-btn" data-target="doc-webhook" data-hash="webhook">3. API 選型與 Webhook 決策（給管理人）</button>
-        <button class="copy-link-btn" id="copy-page-url" type="button" title="複製目前分頁連結">🔗 複製此頁連結</button>
+        <a class="copy-link-btn" href="./foodpanda-api-email.html" target="_blank" rel="noopener" style="text-decoration: none; margin-left: auto;">✉️ 申請信（Google Docs 版）</a>
+        <button class="copy-link-btn" id="copy-page-url" type="button" title="複製目前分頁連結" style="margin-left: 8px;">🔗 複製此頁連結</button>
       </nav>
     </div>
   </header>
@@ -335,8 +336,16 @@
     <!-- ==================== DOC 1: Onboarding Guide ==================== -->
     <section id="doc-onboarding" class="doc-panel active">
       <h1>foodpanda API 申請方式、角色與開通流程指南</h1>
+      <div class="callout callout-ok">
+        <strong>📌 本案已拍板規格（2026-12-22 確認）：</strong>
+        <ul style="margin: 6px 0 0;">
+          <li><strong>僅申請 Partner API（純唯讀 Read-Only）</strong>：不做 POS 接單系統、<strong>絕對不影響現有門市 foodpanda 平板接單</strong>。</li>
+          <li><strong>同步方式（T+1 手動／重新整理補齊）</strong>：<strong>不需要 Webhook、不需即時資料</strong>，只需支援查詢「前一天（含）以前」的所有歷史資料（如 12/22 查 12/21 前資料）。</li>
+          <li><strong>✉️ 正式申請信（含完整品牌／分店代碼表）：</strong><a href="./foodpanda-api-email.html" target="_blank" rel="noopener"><strong>點此開啟 foodpanda-api-email.html（可直接一鍵複製到 Google Docs）</strong></a></li>
+        </ul>
+      </div>
       <div class="callout callout-info">
-        <strong>核心邏輯：</strong>foodpanda 官方提供三套不同用途的 API（<strong>Partner API</strong>、<strong>POS Middleware API</strong>、<strong>pandago API</strong>）。申請前必須先依管理人需求確認「要啟用哪一套」，因為三者的申請窗口、必備技術條件與對門市平板的影響完全不同。
+        <strong>核心邏輯：</strong>foodpanda 官方提供三套不同用途的 API（<strong>Partner API</strong>、<strong>POS Middleware API</strong>、<strong>pandago API</strong>）。本案已明確鎖定 <strong>1. Partner API（唯讀）</strong>，以下保留三者對照供參考與避坑。
       </div>
 
       <h2>⚠️ 申請前必看：三大 API 申請路線對照</h2>
@@ -444,31 +453,63 @@
         <li><strong>產生 Public PGP Key（POS Middleware 必備）：</strong>用於加密接收 foodpanda 寄來的測試／正式憑證（可用本地 <code>gpg</code> 指令產生，私鑰絕對不可外流）。</li>
       </ol>
 
-      <h3>階段 2：提出官方申請（Partner Portal 工單 ＋ 業務經理）</h3>
+      <h3>階段 2：提出官方申請（Step-by-Step 實戰操作）</h3>
+      <div class="callout callout-warn">
+        <strong>先做 10 秒自我檢查：</strong>登入 Partner Portal 後，先到 <code>All Settings</code> 找找看有沒有 <code>Shop Integrations Plugin</code> 或 <code>Secret Management</code>。如果有，代表帳號已開通部分整合權限，可先試著產生 <code>client_id</code> / <code>client_secret</code>；<strong>如果完全沒看到</strong>，代表帳號尚未開通 API 權限，請依下方<strong>三個管道並進</strong>操作：
+      </div>
+
       <ol>
-        <li><strong>若目標為「總部跨店報表（Partner API）」：</strong>
+        <li>
+          <strong>管道 1｜聯絡你們品牌的 foodpanda 業務經理（Account Manager）⭐ 最優先</strong>
           <ul>
-            <li>強烈建議<strong>同步聯繫貴品牌的 foodpanda 業務經理（Account Manager）</strong>，並於 Partner Portal → <strong>Help</strong> 提交技術工單。</li>
-            <li>明確指明需要 <strong>Partner API</strong> 權限（特別是 <code>GET /v2/chains/{chain_id}/vendors/{vendor_id}/orders</code>），並強調「<strong>保留門市現有平板接單</strong>」。</li>
-            <li><em>備案提醒：</em>若窗口回覆台灣區餐飲端僅提供 POS Middleware API，則改走下方情境 B（並務必搭配 Webhook 或每日定時同步，避免超過 24 小時漏單）。</li>
+            <li><strong>為什麼最有效：</strong>特別是申請 <strong>Partner API</strong>（60 天歷史訂單查詢＋跨店報表、不動門市平板）時，需要業務經理協助評估連鎖資格並啟動 <strong>NDA（保密協議）</strong> 簽署，這關單靠一般客服工單通常無法直接核發。</li>
+            <li><strong>操作方式：</strong>直接複製下方「<strong>範本 A</strong>」（或要取代平板則用「<strong>範本 B</strong>」）傳給業務經理，請他協助向內部 <strong>Partner / POS Integration 團隊</strong> 開通權限與 Sandbox 測試環境。</li>
           </ul>
         </li>
-        <li><strong>若目標為「自研 POS 取代平板（POS Middleware API）」：</strong>於 Partner Portal 點擊右上角 <strong>Help</strong> → 選擇 <strong>POS Integration</strong> 分類提交工單。</li>
-        <li><strong>若目標為「自有官網叫外送員（pandago API）」：</strong>另行透過 foodpanda 商業窗口或 pandago 頁面申請物流服務帳號，不與門市報表混在同一張工單。</li>
+        <li>
+          <strong>管道 2｜在 Partner Portal 的 Help Center 提交工單留紀錄</strong>
+          <ul>
+            <li><strong>操作路徑：</strong>登入 Partner Portal → 點擊右上角 <strong>Help</strong> → 選擇 <strong><code>foodpanda Inquiry</code></strong> → 選擇 <strong><code>Manage my outlet</code></strong>（或在 Help 搜尋框輸入 <code>POS</code> / <code>API</code> 確認有無專屬表單）。</li>
+            <li><strong>⚠️ 避坑提醒：</strong>清單內的 <strong><code>POSM Application</code> 不是 POS API</strong>（POSM 指的是門市海報、貼紙、立牌等宣傳物），請勿選錯。</li>
+            <li><strong>送出內容：</strong>貼上對應的申請範本，並註明「<em>請協助轉交給台灣區 Partner / POS Integration 技術整合團隊對接</em>」。</li>
+          </ul>
+        </li>
+        <li>
+          <strong>管道 3｜官方技術信箱備援與整合入口</strong>
+          <ul>
+            <li><strong>技術信箱：</strong>若業務窗口回覆較慢，可直接寄信至 Delivery Hero / foodpanda POS 技術支援信箱 <code>pos-support@deliveryhero.com</code>，信中附上品牌名稱、分店 <code>Vendor Code</code> 清單與串接目的（報表或 POS），詢問台灣區對接窗口與申請表單。</li>
+            <li><strong>官方開發者與整合文件：</strong>
+              <ul>
+                <li><a href="https://developer.foodpanda.com/" target="_blank" rel="noopener">developer.foodpanda.com</a>（Partner API 文件入口，權限開通後可登入檢視完整規格與憑證）</li>
+                <li><a href="https://integration.foodpanda.com/" target="_blank" rel="noopener">integration.foodpanda.com</a>（POS Middleware API 入口；若最後改走此路線，需依其 Getting Started 準備 <strong>Public PGP Key</strong> 並填寫 <em>Aggregator Credential Request Form</em>）</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>（獨立服務）若只需「pandago API」自有官網叫外送員：</strong>直接在 Help 第一層選單點選 <strong><code>pandago</code></strong> 或透過商業窗口另行申請物流帳號，不需與門市報表混在同一張工單。
+        </li>
       </ol>
 
-      <h3>階段 3：取得測試憑證與沙盒開發（Sandbox / Staging）</h3>
+      <h3>階段 3：取得測試憑證與沙盒開發（Sandbox）</h3>
       <p>審核通過後，官方會提供測試憑證、測試店代碼與該區域對應的 <strong>OpenAPI / Swagger 規格書</strong>：</p>
       <ul>
-        <li><strong>Partner API 開發重點：</strong>實作 <code>POST /v2/oauth/token</code> 換發 Token、呼叫 <code>GET /v2/chains/{chain_id}/vendors/{vendor_id}/orders</code>（測試 <code>start_time</code> / <code>end_time</code> 與分頁拉取 60 天資料）及 <code>catalog</code> 目錄讀取。</li>
-        <li><strong>POS Middleware API 開發重點：</strong>實作 <code>POST /v2/login</code>、Webhook 端點驗證 JWT/HMAC 簽章並於 <strong>3～5 秒內</strong>回傳 <code>HTTP 200 OK</code>，以及接單／拒單／出餐回傳與 24 小時內 <code>GET /orders/ids</code> 補漏。</li>
+        <li><strong>本案開發重點（Partner API 純唯讀 T+1 報表）：</strong>
+          <ul>
+            <li>實作 <code>POST /v2/oauth/token</code> 換發與快取 Token。</li>
+            <li>實作手動點擊「重新整理／同步」時，呼叫 <code>GET /v2/chains/{chain_id}/vendors/{vendor_id}/orders</code>（帶入 <code>start_time</code> / <code>end_time</code> 與分頁參數）補齊至前一天（T-1）為止的所有訂單明細並寫入內部資料庫。</li>
+            <li>（選用）呼叫 <code>catalog</code> 讀取 API 取得品項分類與 SKU，豐富銷售報表維度。</li>
+            <li><strong>⛔ 安全紅線：</strong>系統端嚴禁實作任何 POS 接單、拒單或修改門市狀態的寫入 API，確保 100% 不會干擾門市平板。</li>
+          </ul>
+        </li>
+        <li><em>（不採用項目）</em>本案不開發 POS Middleware Webhook、也不串接接單／拒單／出餐回傳功能。</li>
       </ul>
 
       <h3>階段 4：驗收與切換正式環境（Go-Live）</h3>
       <ol>
-        <li>在測試環境完成多店 <code>vendorCode</code> 路由與數據核對。</li>
-        <li>申請核發 <strong>Production（正式環境）</strong> 憑證，建議先指定 <strong>1～2 家示範店</strong> 驗證報表數據與後台完全一致後，再批次掛載全部分店。</li>
-        <li><strong>⚠️ POS API 特別注意：</strong>正式切換瞬間，該示範店的現場平板會停止響鈴，務必提前通知門市人員。</li>
+        <li>在 Sandbox 環境驗證多品牌（<code>Chain Code</code>）與多分店（<code>Vendor Code</code>）的 T+1 歷史訂單拉取與金額對帳無誤。</li>
+        <li>申請核發 <strong>Production（正式環境）</strong> 憑證，先比對 1～2 家示範店的報表數據與 Partner Portal 後台（<code>Order History</code> / <code>Reports</code>）完全一致。</li>
+        <li><strong>✅ 零營運風險：</strong>因本案為純唯讀 Partner API、未啟用 POS 模式，<strong>正式環境上線時不會影響任何門市平板的接單與響鈴</strong>。</li>
       </ol>
 
       <h3>階段 5：未來新開分店擴充流程</h3>
@@ -519,6 +560,9 @@
     <!-- ==================== DOC 2: API Reference ==================== -->
     <section id="doc-reference" class="doc-panel">
       <h1>foodpanda 三大官方 API 總覽與報表組合手冊</h1>
+      <div class="callout callout-ok">
+        <strong>📌 本案唯讀使用範圍（2026-12-22 拍板）：</strong>本專案<strong>僅使用 Partner API 的「唯讀查詢（GET）」端點</strong>來做 T+1 重新整理報表。<strong>⛔ 嚴禁／不採用：</strong>POS Middleware 接單／拒單／出餐 API、即時 Webhook、任何修改菜單或門市開關店的寫入端點，以及 pandago 物流 API。
+      </div>
       <div class="callout callout-info">
         <strong>重要備註：</strong>foodpanda（Delivery Hero 體系）依合作方案分為 <strong>Partner API</strong>、<strong>POS Integration Middleware API</strong> 與 <strong>pandago API</strong>；不同區域與版本的實際端點與欄位細節，須以申請通過後官方核發的 <strong>OpenAPI / Swagger 規格書</strong> 為最終準據。
       </div>
@@ -760,8 +804,11 @@
     <!-- ==================== DOC 3: Decision Guide ==================== -->
     <section id="doc-webhook" class="doc-panel">
       <h1>foodpanda API 選型與 Webhook 決策指南（給管理人）</h1>
+      <div class="callout callout-ok">
+        <strong>✅ 專案決策已定案（2026-12-22）：</strong>經團隊確認，本專案<strong>僅申請 Partner API（純唯讀報表）</strong>，<strong>不啟用 Webhook</strong>、<strong>不做 POS 系統</strong>、<strong>絕對保留門市現有 foodpanda 平板接單流程</strong>，資料採 <strong>T+1 重新整理</strong>（例如 12/22 查詢 12/21 及之前所有資料）。
+      </div>
       <div class="callout callout-pink">
-        <strong>文件用途：</strong>給 <strong>foodpanda 營運管理人</strong> 快速判斷「我們到底要申請哪一套 API」以及「需不需要接即時通報（Webhook）」。管理人只需依實際營運需求勾選下方檢查表，工程端與申請窗口就能立刻對齊。
+        <strong>文件用途：</strong>保留給管理人與團隊留存對照「為何選擇 Partner API 且不接 Webhook」的完整評估依據。
       </div>
 
       <h2>一、 先認識 foodpanda 三套官方 API（白話對照）</h2>
@@ -870,7 +917,7 @@
       <h3>Step 1：決定要申請哪一套 API（可複選）</h3>
       <ul class="checklist">
         <li>
-          <input type="checkbox" id="api1" />
+          <input type="checkbox" id="api1" checked />
           <label for="api1">
             <strong>【我要這個】只做總部跨店報表、對帳、菜單／價格稽核，門市原本的平板要繼續留著用。</strong><br />
             👉 對應申請：<strong>Partner API</strong>（優先向 foodpanda 爭取這套，可查 60 天歷史訂單且不動平板）。
@@ -895,7 +942,7 @@
       <h3>Step 2：決定是否要啟用 Webhook（即時自動通報）與定時檢查</h3>
       <ul class="checklist">
         <li>
-          <input type="checkbox" id="wh1" />
+          <input type="checkbox" id="wh1" checked />
           <label for="wh1">
             <strong>我只需要「昨天／上週／上個月」的營收與商品銷售報表，不需要看「此刻這一分鐘」各店接了幾張單。</strong><br />
             👉 <strong>不需要 Webhook</strong>（若順利申請到 Partner API，事後可補查 60 天；若只拿到 POS API，建議每天自動備份一次）。

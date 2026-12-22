@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>foodpanda Partner API 申請信（Google Docs 複製用）</title>
+  <style>
+    body {
+      margin: 0;
+      background: #f1f5f9;
+      font-family: "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+      color: #1e293b;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 10;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    .toolbar-info {
+      font-size: 14px;
+      color: #475569;
+    }
+    .copy-btn {
+      background: #d70f64;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 9px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      background: #b80c55;
+    }
+    .page {
+      max-width: 860px;
+      margin: 28px auto 60px;
+      background: #ffffff;
+      padding: 44px 52px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-info">點擊右側按鈕複製，再到 Google Docs 按 <strong>Ctrl + V</strong> 貼上即可完整保留表格與格式。</div>
+    <button class="copy-btn" id="copy-rich-btn" type="button">📋 一鍵複製到 Google Docs</button>
+  </div>
+
+  <div class="page">
+    <div id="email-content" style="font-family: Arial, 'Microsoft JhengHei', sans-serif; font-size: 11pt; line-height: 1.65; color: #1e293b;">
+      <p style="margin: 0 0 6px;"><strong>收件人：</strong>dabby.chen@foodpanda.tw</p>
+      <p style="margin: 0 0 6px;"><strong>副本（CC）：</strong>lokanghung@gmail.com、pos-support@deliveryhero.com（技術信箱選填）</p>
+      <p style="margin: 0 0 16px;"><strong>主旨：</strong>【Partner API 唯讀報表串接申請】多品牌跨店 T+1 歷史訂單對帳（保留門市平板／不做 POS 接單）</p>
+
+      <hr style="border: none; border-top: 1px solid #cbd5e1; margin: 16px 0;" />
+
+      <p style="margin: 0 0 12px;">Dabby 您好：</p>
+      <p style="margin: 0 0 16px;">我們目前在貴司 Partner Portal（partner.foodpanda.com）管理多個品牌與門市（共 29 家），因總部財務對帳與營運分析需求，希望能申請串接 foodpanda <strong>「Partner API（純唯讀查詢）」</strong>，作為內部「跨店報表重新整理」使用。</p>
+      <p style="margin: 0 0 16px;">為避免誤解並確保門市營運完全不受影響，以下先明確說明我們的串接範圍與原則：</p>
+
+      <h3 style="font-size: 13pt; color: #0f172a; margin: 20px 0 8px;">一、 串接規格與絕對原則</h3>
+      <ol style="margin: 0 0 16px; padding-left: 22px;">
+        <li style="margin-bottom: 6px;"><strong>僅做「唯讀（Read-Only）」報表查詢：</strong>我們<strong>不會</strong>開發 POS 接單系統，也<strong>不會</strong>透過 API 接管或處理現場訂單。</li>
+        <li style="margin-bottom: 6px;"><strong>門市現有平板必須 100% 照常運作：</strong>請務必維持所有門市現有的 foodpanda 平板與接單流程，<strong>絕對不可切換為 POS 接單模式</strong>，以免影響門市收單。</li>
+        <li style="margin-bottom: 6px;"><strong>不需要即時推播（不需要 Webhook）：</strong>我們僅需在總部報表系統按「重新整理」時，透過 API 補齊前一天（T-1）及之前的歷史訂單資料（例如 12/22 查詢 12/21 及之前的所有訂單）。</li>
+        <li style="margin-bottom: 6px;"><strong>期望申請的 API 權限（Partner API — Sandbox 測試環境與 OpenAPI 規格文件）：</strong>
+          <ul style="margin: 6px 0 0; padding-left: 20px;">
+            <li style="margin-bottom: 4px;"><strong>歷史訂單唯讀查詢：</strong><code>GET /v2/chains/{chain_id}/vendors/{vendor_id}/orders</code></li>
+            <li style="margin-bottom: 4px;"><strong>（選用）菜單目錄唯讀查詢：</strong>Catalog 讀取權限（用於報表品項與分類對照）</li>
+            <li><em>（※ 因本帳號涵蓋多個 Brand 與獨立門市，請協助確認是否能以單一總部 API 憑證跨品牌／跨店唯讀查詢；若台灣區針對此類「純報表、不動平板」需求有對應的授權方案，也請協助指導申請方式。）</em></li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3 style="font-size: 13pt; color: #0f172a; margin: 20px 0 8px;">二、 總部管理員帳號與技術窗口資訊</h3>
+      <ul style="margin: 0 0 16px; padding-left: 22px;">
+        <li style="margin-bottom: 4px;"><strong>Partner Portal 管理帳號（具下列門市 Admin 權限之店家管理夥伴）：</strong>sasafan328@gmail.com</li>
+        <li style="margin-bottom: 4px;"><strong>API 技術整合工程師（後續主要技術聯繫窗口）：</strong>羅康鴻</li>
+        <li style="margin-bottom: 4px;"><strong>技術窗口 Email：</strong>lokanghung@gmail.com</li>
+        <li><strong>技術窗口聯絡電話：</strong>0925519860</li>
+      </ul>
+
+      <h3 style="font-size: 13pt; color: #0f172a; margin: 20px 0 10px;">三、 預計查詢之品牌與分店清單</h3>
+      <table style="width: 100%; border-collapse: collapse; margin: 0 0 20px; font-size: 10pt;">
+        <thead>
+          <tr>
+            <th style="border: 1px solid #cbd5e1; background-color: #f1f5f9; padding: 8px 10px; text-align: left; font-weight: bold;">類型</th>
+            <th style="border: 1px solid #cbd5e1; background-color: #f1f5f9; padding: 8px 10px; text-align: left; font-weight: bold;">品牌名稱（Brand）</th>
+            <th style="border: 1px solid #cbd5e1; background-color: #f1f5f9; padding: 8px 10px; text-align: left; font-weight: bold;">Chain Code</th>
+            <th style="border: 1px solid #cbd5e1; background-color: #f1f5f9; padding: 8px 10px; text-align: left; font-weight: bold;">分店名稱（Store）</th>
+            <th style="border: 1px solid #cbd5e1; background-color: #f1f5f9; padding: 8px 10px; text-align: left; font-weight: bold;">Vendor Code</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">品牌群組</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">周師傅燒肉飯</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">cf4mm</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">周師傅燒肉飯 (冬山廣興店)</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">sivl</td></tr>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">品牌群組</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">WARUNG KEDAI ISAN FORTUNE 怡珊印尼美食</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">cc4co</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">WARUNG KEDAI ISAN FORTUNE 怡珊印尼美食</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">r63l</td></tr>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">品牌群組</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">WARUNG KEDAI ISAN FORTUNE 怡珊印尼美食</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">cc4co</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">WARUNG KEDAI ISAN FORTUNE 怡珊印尼美食 (竹南店)</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">zirr</td></tr>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">品牌群組</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">悠畝Umuu</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">cy7st</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">悠畝Umuu (寶山雲門市)</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">bci9</td></tr>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">品牌群組</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">悠畝Umuu</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">cy7st</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">悠畝Umuu (竹科金山門市)</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">ed36</td></tr>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">品牌群組</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">老杜正宗宜蘭蔥餅</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">co8ok</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">老杜正宗宜蘭蔥餅</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">lrmp</td></tr>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">品牌群組</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">老杜正宗宜蘭蔥餅</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">co8ok</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">老杜正宗宜蘭蔥餅 (鶯歌中正店)</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">aspr</td></tr>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">品牌群組</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">吃烤鴨</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">cs5fq</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">吃烤鴨</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">yd4e</td></tr>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">品牌群組</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">鴨滷霸</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">ck4kk</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">鴨滷霸</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">qmab</td></tr>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">品牌群組</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">協力旺</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">cz8mq</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">協力旺 (梧棲民和店)</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">z0r9</td></tr>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">品牌群組</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">月見山沙威瑪</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">cj9xx</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">月見山沙威瑪 (新竹竹東店)</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">dmyq</td></tr>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">品牌群組</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">嚐百炒</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">ce0xv</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">嚐百炒</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">dmtm</td></tr>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">品牌群組</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">鬧天Lu加熱滷味</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">cc1cy</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">鬧天Lu加熱滷味</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">fvy0</td></tr>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">品牌群組</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">粥神</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">ca4rw</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">粥神</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">okyh</td></tr>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">品牌群組</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">上榮新疆烤肉串</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">cc4wu</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">上榮新疆烤肉 (台南大同店)</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">a1qz</td></tr>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">品牌群組</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">台中麥司特現烤麵包</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">cr4sg</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">台中麥司特現烤麵包</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">pw3w</td></tr>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">獨立門市</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">（Other stores）</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">—</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">一婉越</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">guth</td></tr>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">獨立門市</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">（Other stores）</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">—</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">不倒翁芭樂</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">b53z</td></tr>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">獨立門市</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">（Other stores）</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">—</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">京炭燒肉飯</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">nrea</td></tr>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">獨立門市</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">（Other stores）</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">—</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">克里希納印度餐廳</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">wvzh</td></tr>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">獨立門市</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">（Other stores）</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">—</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">嘟賀燒烤 (苑裡店)</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">pobh</td></tr>
+          <tr><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">獨立門市</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">（Other stores）</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">—</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">【補上其餘第 22～29 家門市】</td><td style="border: 1px solid #cbd5e1; padding: 7px 10px;">【代碼】</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin: 0 0 16px;">若後續需要簽署保密協議（NDA）或填寫官方申請表單，再請不吝告知並提供對應文件或窗口聯繫方式，謝謝您！</p>
+      <p style="margin: 0;">羅康鴻 ／ API 串接工程師（主要技術聯繫人）<br />Email：lokanghung@gmail.com<br />電話：0925519860</p>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('copy-rich-btn');
+    btn.addEventListener('click', async () => {
+      const target = document.getElementById('email-content');
+      try {
+        if (navigator.clipboard && window.ClipboardItem) {
+          const htmlBlob = new Blob([target.innerHTML], { type: 'text/html' });
+          const textBlob = new Blob([target.innerText], { type: 'text/plain' });
+          await navigator.clipboard.write([
+            new ClipboardItem({ 'text/html': htmlBlob, 'text/plain': textBlob })
+          ]);
+        } else {
+          const range = document.createRange();
+          range.selectNodeContents(target);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          document.execCommand('copy');
+          sel.removeAllRanges();
+        }
+        btn.textContent = '✅ 已複製！可直接去 Google Docs 貼上';
+        setTimeout(() => { btn.textContent = '📋 一鍵複製到 Google Docs'; }, 2500);
+      } catch (e) {
+        const range = document.createRange();
+        range.selectNodeContents(target);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        document.execCommand('copy');
+        sel.removeAllRanges();
+        btn.textContent = '✅ 已複製！可直接去 Google Docs 貼上';
+        setTimeout(() => { btn.textContent = '📋 一鍵複製到 Google Docs'; }, 2500);
+      }
+    });
+  </script>
+</body>
+</html>
