@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>0 酒精酒香咖啡（熟齡健康樂趣版）｜商業戰略總覽簡報</title>
+  <title>0 酒精酒香咖啡（熟齡健康樂趣版）｜全案戰略總覽與執行系統</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -20,6 +20,8 @@
       --green-soft: #f0fdf4;
       --red: #b91c1c;
       --red-soft: #fef2f2;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -96,7 +98,7 @@
     main {
       flex: 1;
       padding: 30px 42px 60px;
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 0 auto;
       background: var(--card);
       min-height: 100vh;
@@ -120,10 +122,13 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 13px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
     }
     .breadcrumb { color: var(--muted); }
     .breadcrumb strong { color: var(--text); }
-    .topbar-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .topbar-links { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn-outline {
       display: inline-flex;
       align-items: center;
@@ -138,6 +143,7 @@
       font-weight: 600;
       cursor: pointer;
     }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
     .btn-solid {
       display: inline-flex;
       align-items: center;
@@ -149,11 +155,14 @@
       text-decoration: none;
       font-size: 12.5px;
       font-weight: 600;
+      border: none;
+      cursor: pointer;
     }
     h1 { font-size: 26px; line-height: 1.3; margin: 0 0 10px; color: #0f172a; border-bottom: 2px solid var(--border); padding-bottom: 12px; }
     .subtitle { font-size: 15px; color: var(--muted); margin: 0 0 20px; line-height: 1.6; }
     h2 { font-size: 19px; margin-top: 38px; margin-bottom: 14px; color: #0f172a; border-left: 4px solid var(--primary); padding-left: 12px; }
     h3 { font-size: 15.5px; margin: 0 0 8px; color: #0f172a; }
+    h4 { font-size: 14.5px; margin: 14px 0 8px; color: #0f172a; }
     p, li { line-height: 1.65; font-size: 14.5px; color: #334155; }
     ul { padding-left: 20px; margin: 8px 0; }
     blockquote.amber {
@@ -184,16 +193,18 @@
     .badge-tag.green { background: #dcfce7; color: #166534; }
     .badge-tag.amber { background: #fef3c7; color: #92400e; }
     .badge-tag.red { background: #fee2e2; color: #991b1b; }
+    .badge-tag.purple { background: var(--purple-soft); color: var(--purple); }
     .table-wrap { overflow-x: auto; margin: 14px 0; }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff; }
     th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.55; }
     th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
     tr:nth-child(even) td { background: #fafcff; }
     .num { font-variant-numeric: tabular-nums; font-weight: 700; }
-    details.drawer { margin: 14px 0 6px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); padding: 10px 16px; }
-    details.drawer[open] { background: #fff; border-color: #cbd5e1; padding-bottom: 16px; }
+    details.drawer { margin: 14px 0 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); padding: 11px 16px; }
+    details.drawer[open] { background: #fff; border-color: #cbd5e1; padding-bottom: 18px; }
     details.drawer summary { cursor: pointer; font-size: 13.5px; font-weight: 700; color: var(--primary); list-style: none; }
     details.drawer[open] summary { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .script-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 10px 0; font-size: 14px; line-height: 1.7; }
     .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; align-items: center; }
     .filter-btn { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; }
     .filter-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
@@ -220,7 +231,7 @@
       <a class="nav-link" href="#sec-validation">6. 短影音打法、測謊與落地</a>
     </div>
     <div class="sidebar-actions">
-      <a class="sidebar-btn primary" href="docs.html">📚 查閱完整附錄文件</a>
+      <a class="sidebar-btn primary" href="docs.html">📚 查閱 28 份原始文件</a>
       <a class="sidebar-btn secondary" href="store.html">🛍️ 預覽消費者銷售頁</a>
     </div>
   </aside>
@@ -229,11 +240,13 @@
     <div class="topbar-nav">
       <div class="breadcrumb">專案總覽 / <strong>infused_coffee2（熟齡健康生活樂趣版）</strong></div>
       <div class="topbar-links">
-        <a class="btn-outline" href="docs.html">📚 完整戰略文件庫</a>
+        <button class="btn-outline" id="toggle-all-btn" onclick="toggleAllDrawers()">📂 展開全部細節</button>
+        <a class="btn-outline" href="docs.html">📚 原始文件庫 (28 份)</a>
         <a class="btn-solid" href="store.html">🛍️ 開啟顧客落地頁</a>
       </div>
     </div>
 
+    <!-- Section 1 -->
     <section id="sec-positioning">
       <h1>0 酒精酒香咖啡：讓 110 萬「因健康戒酒」的熟齡族，戒酒不戒香</h1>
       <p class="subtitle">
@@ -241,18 +254,19 @@
       </p>
       <blockquote class="amber">
         <strong>一句話定位（語言釘子）：</strong>「醫生叫你戒酒，沒叫你戒掉酒香的樂趣！」<br>
-        <strong>國民類比橋樑：</strong>「就像煮燒酒雞、麻油雞把酒精煮掉一樣，我們用 200°C 慢火烘焙把乙醇揮發光，只留醇厚酒香、零酒精不傷身。」
+        <strong>國民類比橋樑：</strong>「就像煮燒酒雞、麻油雞把酒精煮掉一樣，我們用 200°C 慢火烘焙把乙醇揮發光，只留醇厚酒香、零酒精不傷身。」<br>
+        <strong>孝親送禮金句：</strong>「送真酒害他不能喝？送這盒 0 酒精酒香咖啡，讓他每天都能安心享受！」
       </blockquote>
       <div class="grid-4">
         <div class="kpi-card">
-          <div class="kpi-label">核心灘頭堡受眾</div>
+          <div class="kpi-label">核心灘頭堡受眾 (SAM)</div>
           <div class="kpi-value accent">110 萬人</div>
           <div class="kpi-sub">40+ 歲因健康減酒／戒酒但懷念酒香族</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">自飲 ＋ 孝親年容量</div>
-          <div class="kpi-value">NT$ 73.48 億</div>
-          <div class="kpi-sub">純居家自飲 38.72 億（1~3 年 SOM 1.1~3.3 億）</div>
+          <div class="kpi-value">NT$ 70.3~73.5 億</div>
+          <div class="kpi-sub">純居家自飲 38.72 億 ＋ 送禮 31.60 億</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">主力產品毛利率</div>
@@ -267,28 +281,53 @@
       </div>
 
       <details class="drawer">
-        <summary>▸ 展開戰略邊界（不做什麼）與 3 大物理信任狀 (RTB)</summary>
+        <summary>▸ 展開完整細節：去骨審計對照表、跨界能力評估 (4.9/5.0) 與法規邊界</summary>
+        <h4>1. 去骨審計：從抽象話術純化為「燒酒雞級」物理證據 (RTB)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>無效行銷雜音（禁止使用）</th><th>去骨後真實物理資產 (RTB)</th><th>對熟齡減負客群的說服力</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>❌「喝了護肝、降三高」（違法醫療宣稱）</td>
+                <td><strong>SGS 檢驗 0.00% 酒精殘留 ＋ 200°C 慢火烘焙氣化乙醇</strong>（沸點 78.37°C，比燒酒雞 100°C 滾煮更徹底；酒測 0.00 mg/L）</td>
+                <td>用「煮燒酒雞去酒精」常識一秒打消三高、痛風、吃藥能不能喝的恐懼。</td>
+              </tr>
+              <tr>
+                <td>❌「雙重厭氧橡木桶處理法」（聽不懂）</td>
+                <td><strong>72 小時真酒低溫物理浸漬（零化學香精）</strong>：SCA 88+ 阿拉比卡深度吸收橡木桶與麥芽香，耐沖 3 次仍有回甘</td>
+                <td>過去喝過好酒的老饕舌頭極挑，真酒浸漬才能經得起三次沖泡檢驗。</td>
+              </tr>
+              <tr>
+                <td>❌「大人系微醺偷渡」（熟齡族不吃摸魚梗）</td>
+                <td><strong>SCA 88+ 中焙溫潤曲線 ＋ 雙載體</strong>：中焙不酸不刮胃，晨間餐後或午後茶敘皆宜；濾掛 ($880) ＋ 木盒 ($1,580)</td>
+                <td>符合 40~65 歲腸胃舒適度，且送給戒酒長輩／主管極度體面。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <div class="grid-2">
           <div class="box-card">
-            <span class="badge-tag">3 大物理信任狀</span>
+            <span class="badge-tag">跨界能力整合評估：4.9 / 5.0 分</span>
             <ul>
-              <li><strong>比煮燒酒雞更徹底的高溫去醇</strong>：乙醇沸點 78.37°C，200°C+ 烘焙完全氣化，SGS 檢驗 0.00% 酒精殘留。</li>
-              <li><strong>72h 真酒物理浸漬</strong>：非化學香精噴霧，耐沖三次仍有溫潤橡木桶與麥芽回甘。</li>
-              <li><strong>中焙溫潤不刮胃</strong>：SCA 88+ 中焙阿拉比卡，去除尖銳果酸，適合熟齡晨間與午後茶敘。</li>
+              <li><strong>高溫去醇安全能力 (5.0)</strong>：200°C 烘焙徹底氣化乙醇，SGS 0.00% 殘留。</li>
+              <li><strong>真酒物理鎖香能力 (5.0)</strong>：72h 物理浸漬不加香精，滿足老饕味蕾。</li>
+              <li><strong>中焙溫潤口感能力 (4.8)</strong>：SCA 88+ 中焙，不酸澀、不刮胃。</li>
             </ul>
           </div>
           <div class="box-card danger">
-            <span class="badge-tag red">跨界能力整合 4.9/5.0 ‧ 絕不越界紅線</span>
+            <span class="badge-tag red">營運現實約束與法規邊界</span>
             <ul>
-              <li><strong>❌ 絕不宣稱醫療或保健療效</strong>（不講治三高護肝，嚴守一般食品合規）</li>
-              <li><strong>❌ 絕不開實體門市或酒館</strong>（專注線上宅配與節慶禮盒）</li>
-              <li><strong>❌ 絕不涉足含酒精產品線</strong>（死守 0.00% 零酒精純淨防線）</li>
+              <li><strong>❌ 絕不宣稱醫療功效</strong>：嚴守《食安法》一般食品規範，不講治三高護肝。</li>
+              <li><strong>❌ 禁止印製酒類警語</strong>：不可放「未滿 18 歲請勿飲酒」，避免嚇跑忌酒長輩。</li>
+              <li><strong>❌ 絕不開實體門市或酒館</strong>：專注線上宅配與節慶禮盒模式。</li>
+              <li><strong>⏰ 飲用時段引導</strong>：建議早晨餐後或午後茶敘飲用，不鼓勵睡前飲用。</li>
             </ul>
           </div>
         </div>
       </details>
     </section>
 
+    <!-- Section 2 -->
     <section id="sec-market">
       <h2>2. 市場規模與目標客群輪廓</h2>
       <div class="grid-3">
@@ -310,21 +349,37 @@
       </div>
 
       <details class="drawer">
-        <summary>▸ 展開台灣熟齡戒酒人口漏斗明細 (1,180 萬 ➔ 110 萬)</summary>
+        <summary>▸ 展開完整數據：台灣官方健康／飲酒統計漏斗與 TAM / SAM / SOM 算式</summary>
+        <h4>1. 台灣官方健康與飲酒數據漏斗（內政部 ✕ 國健署 ✕ 健保署 ✕ 肝基會）</h4>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>漏斗層級</th><th>人口規模</th><th>推導依據</th></tr></thead>
+            <thead><tr><th>漏斗層級</th><th>人口規模</th><th>官方數據來源與推導依據</th><th>關鍵消費特徵</th></tr></thead>
             <tbody>
-              <tr><td>L1. 台灣 40 歲以上中壯年與熟齡人口</td><td class="num">1,180 萬人</td><td>內政部人口統計基底</td></tr>
-              <tr><td>L2. 曾有品酒經驗且日常喝咖啡/茶者</td><td class="num">420 萬人</td><td>具備黑咖啡或茶敘日常習慣之熟齡層</td></tr>
-              <tr style="background:#f0fdf4;"><td><strong>L3. 核心灘頭堡：因健康減酒但愛酒香者 (SAM)</strong></td><td class="num" style="color:var(--green);">110 萬人</td><td>國健署三高與慢性病減酒推估（約佔 26%）</td></tr>
-              <tr><td>L4. 孝親與長輩健康送禮買盤</td><td class="num">250 萬人</td><td>年節與父親節需送禮給不能喝酒長輩之子女/親友</td></tr>
+              <tr><td>L1. 台灣 40 歲以上熟齡人口</td><td class="num">1,180 萬人</td><td>內政部戶政司：台灣總人口約 2,340 萬，40 歲以上佔比逾半</td><td>掌握家庭主要經濟資源，成人健檢核心年齡層</td></tr>
+              <tr><td>L2. 熟齡曾飲酒 × 咖啡/茶日常族</td><td class="num">420 萬人</td><td>國健署：18 歲以上飲酒率 24.4%（男 32%、女 17.1%，逾 800 萬人）疊加 40+ 咖啡/茶日常滲透率</td><td>有品酒經驗，味蕾成熟，喝過真正的威士忌、高粱或餐酒</td></tr>
+              <tr><td>L3. 面臨健康警訊之盛行率</td><td class="num">極高交叉比</td><td>• <strong>40+ 三高（國健署）</strong>：高血壓 <strong>38.3%</strong>、高血脂 <strong>34.1%</strong>、高血糖 <strong>16.4%</strong><br>• <strong>脂肪肝（國健署/肝基會）</strong>：成人 <strong>33.3%~55%</strong>（逼近 700 萬人）<br>• <strong>痛風（健保署）</strong>：每年就醫逼近 <strong>100 萬人</strong>（75%~90% 為男性）</td><td>只要健檢紅字、服慢性病處方箋或痛風發作，醫囑第一句就是「戒酒」</td></tr>
+              <tr style="background:#f0fdf4;"><td><strong>L4. 核心灘頭堡：戒酒不戒香族 (SAM)</strong></td><td class="num" style="color:var(--green);">110 萬人</td><td>L2（420 萬）中約 26% 因健康或醫囑嚴格戒酒／減酒者</td><td><strong>「生理上不能喝，但心裡還想念那股酒香與生活樂趣。」</strong></td></tr>
+              <tr><td>L5. 孝親與長輩健康送禮買盤</td><td class="num">250 萬人</td><td>年節與父親節需為「不能喝酒的長輩／主管」挑禮之子女與商務人士</td><td>解決「送酒害他破戒、送甜食怕血糖高」的送禮焦慮</td></tr>
             </tbody>
           </table>
+        </div>
+        <h4>2. TAM / SAM / SOM 完整財務推導算式</h4>
+        <div class="box-card">
+          <ul>
+            <li><strong>TAM（台灣熟齡咖啡 ＋ 養生飲品與節慶禮品大盤）</strong>：<strong>NT$ 1,850 億元 / 年</strong>。</li>
+            <li><strong>SAM（可服務市場總額，NT$ 70.32 億 ~ 73.48 億 / 年）</strong>：
+              <ul>
+                <li>純居家自飲容量：110 萬人 × 年均 4 盒（每季 1 盒 NT$ 880 = NT$ 3,520/年）＝ <strong>NT$ 38.72 億元 / 年</strong>。</li>
+                <li>孝親與節慶送禮容量：每年約 200 萬盒級禮盒需求（NT$ 1,580/盒）＝ <strong>NT$ 31.60 億元 / 年</strong>。</li>
+              </ul>
+            </li>
+            <li><strong>SOM（1~3 年務實營收目標）</strong>：第 1 年保守滲透 0.5% 核心受眾（5,500 人回購 ＋ 禮盒）約 <strong>NT$ 3,500 萬</strong>；第 3 年滲透 2.5%~4.5% 達 <strong>NT$ 1.10 億 ~ 3.30 億元</strong>。</li>
+          </ul>
         </div>
       </details>
     </section>
 
+    <!-- Section 3 -->
     <section id="sec-pain">
       <h2>3. 痛點切角與戰略抉擇</h2>
       <div class="grid-2">
@@ -348,15 +403,66 @@
       </div>
 
       <details class="drawer">
-        <summary>▸ 展開紅隊 3 大質疑攻防（傷胃睡眠 / 燒酒雞類比 / 熟齡定價）</summary>
+        <summary>▸ 展開完整論證：4 大替代方案結構性失敗、三階梯合流、四維假說評分、前進四力與紅隊攻防</summary>
+        <h4>1. 現有 4 大替代方案為什麼都失敗？（空白判決核心）</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>市場現有選項</th><th>為什麼熟齡戒酒族不買單？</th><th>留給我們的戰略空白</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. 傳統酒商（威士忌/高粱）</strong></td><td>受限菸酒法規，客戶一旦被下禁酒令，酒商就永久失去這位老客戶。</td><td>承接「被迫離開酒桌、但味蕾還在」的高消費力熟齡客群。</td></tr>
+              <tr><td><strong>2. 無酒精啤酒 / 氣泡麥汁</strong></td><td>冰冷、脹氣、甜膩像汽水，缺乏陳年烈酒木質層次，不適合溫熱飲用。</td><td>提供「溫熱、醇厚、無糖無脹氣」的單一麥芽橡木桶香氣。</td></tr>
+              <tr><td><strong>3. 市售「化學香精」酒香豆</strong></td><td>表面噴人工香精，第一沖刺鼻死甜，第二沖剩焦苦水，容易口乾心悸。</td><td>堅持 100% 真酒物理浸漬 72 小時，耐沖三次仍有回甘。</td></tr>
+              <tr><td><strong>4. 煮燒酒雞 / 麻油雞湯</strong></td><td>雖懂「大火煮掉酒精留酒香」，但熱量油脂與普林太高，無法每天早上喝。</td><td>把「去酒精留酒香」的智慧濃縮進每天早上的 0 負擔咖啡杯。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>2. 熟齡族三階梯合流 ＆ 四維定位假說評分對決</h4>
+        <div class="grid-2">
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead><tr><th>三條心智階梯</th><th>現況與斷裂點</th></tr></thead>
+              <tbody>
+                <tr><td><strong>🍷 昔日品酒階梯</strong></td><td>開瓶聞香儀式感，但因健康紅字與服藥禁忌被迫中斷</td></tr>
+                <tr><td><strong>🍲 廚房去醇階梯</strong></td><td>燒酒雞／麻油雞大火去醇留香，但無法當日常飲料</td></tr>
+                <tr><td><strong>☕ 日常咖啡階梯</strong></td><td>白開水、老人茶、普通黑咖啡風味單調，缺乏酒香樂趣</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead><tr><th>定位假說</th><th>核心切角</th><th>評分</th></tr></thead>
+              <tbody>
+                <tr style="background:#f0fdf4;"><td><strong>👑 H2 戒酒不戒香・生活樂趣</strong></td><td>「醫生叫你戒酒，沒叫你戒掉酒香的樂趣！」</td><td class="num" style="color:var(--green);">9.6</td></tr>
+                <tr><td><strong>H3 熟齡健康孝親送禮型</strong></td><td>「送真酒害他破戒？送這盒讓他每天安心喝！」</td><td class="num">9.4</td></tr>
+                <tr><td><strong>H1 燒酒雞去醇類比型</strong></td><td>「就像煮燒酒雞把酒精煮掉，只留真酒醇香」</td><td class="num">9.2</td></tr>
+                <tr><td>H4 傳統精品處理法豆商</td><td>「72h 低溫橡木桶浸漬中焙豆」（淘汰）</td><td class="num">6.1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h4>3. 前進四力精算 (9.5 vs 3.1) ＆ 紅隊 3 大質疑攻防</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>動力維度</th><th>具體心理現實</th><th>權重</th><th>破解與放大戰術</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Push 推力</strong></td><td>健檢紅字被迫戒酒後，只能喝白開水／無糖茶，覺得生活像服養生苦役</td><td class="num">4.9</td><td>直擊心聲：「醫生叫你戒酒，沒叫你戒掉生活的樂趣！」</td></tr>
+              <tr><td><strong>Pull 拉力</strong></td><td>燒酒雞級「去醇留香」國民常識，零酒精卻有真酒香，吃藥痛風皆無負擔</td><td class="num">4.9</td><td>「煮麻油雞 100°C 去酒氣，我們 200°C 更徹底」</td></tr>
+              <tr><td><strong>Habit 習慣</strong></td><td>早晨習慣泡烏龍茶或喝普通濾掛咖啡</td><td class="num">2.8</td><td>不改變作息，直接升級原本那杯無聊的黑咖啡</td></tr>
+              <tr><td><strong>Anxiety 焦慮</strong></td><td>怕殘留酒精影響慢性病用藥，或買到刺鼻假香精豆</td><td class="num">3.0</td><td>隨盒附 SGS 0.00% 報告 ＋ 中焙溫潤不刮胃實測</td></tr>
+            </tbody>
+          </table>
+        </div>
         <ul>
-          <li><strong>Q1：喝咖啡不會傷胃或睡不著嗎？</strong> ➔ 採用 SCA 88+ 中焙不酸不刮胃，建議於早晨餐後或午後茶敘飲用，不鼓勵睡前喝。</li>
-          <li><strong>Q2：講燒酒雞會不會讓產品顯得不夠高級？</strong> ➔ 「燒酒雞」是解釋物理去醇原理的信任橋樑，包裝依然維持曜石黑金與水晶杯老錢質感。</li>
-          <li><strong>Q3：長輩捨得花 $880 嗎？</strong> ➔ 由「子女送禮 ($1,580 木盒)」帶動體驗，長輩喝習慣後自然回購（且比以前買一瓶好酒便宜得多）。</li>
+          <li><strong>紅隊 Q1：喝咖啡不會傷胃或睡不著嗎？</strong> ➔ 採用 SCA 88+ 中焙不酸不刮胃，建議早晨餐後或午後茶敘飲用，不鼓勵睡前喝。</li>
+          <li><strong>紅隊 Q2：講燒酒雞會不會顯得不夠高級？</strong> ➔ 「燒酒雞」是解釋物理去醇原理的信任橋樑，包裝依然維持曜石黑金與水晶杯老錢質感。</li>
+          <li><strong>紅隊 Q3：長輩捨得花 $880 嗎？</strong> ➔ 由「子女送禮 ($1,580 木盒)」帶動體驗，長輩喝習慣後自然回購（且比以前買一瓶好酒 $2,000~$5,000 便宜得多）。</li>
         </ul>
       </details>
     </section>
 
+    <!-- Section 4 -->
     <section id="sec-economics">
       <h2>4. 產品定價與單元經濟模型</h2>
       <div class="table-wrap">
@@ -373,8 +479,23 @@
       </div>
 
       <details class="drawer">
-        <summary>▸ 開啟互動式 CAC / 年複購利潤試算器</summary>
-        <div class="box-card highlight">
+        <summary>▸ 展開完整明細：單單成本拆解、互動式 CAC / LTV 試算器 ＆ 短影音投放及格線</summary>
+        <h4>1. 完整單單成本拆解明細</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>成本拆解細項</th><th>軌道 A：濾掛盒 ($880)</th><th>軌道 B：典藏木盒 ($1,580)</th><th>備註說明</th></tr></thead>
+            <tbody>
+              <tr><td>1. SCA 88+ 中焙阿拉比卡生豆</td><td>NT$ 110 (120g)</td><td>NT$ 160 (200g 原豆)</td><td>不酸不刮胃之中焙莊園豆</td></tr>
+              <tr><td>2. 蘇格蘭單一麥芽物理浸漬損耗</td><td>NT$ 45</td><td>NT$ 60</td><td>72h 低溫浸漬真實原酒成本</td></tr>
+              <tr><td>3. 包裝與禮盒材</td><td>NT$ 55</td><td>NT$ 150 (水晶杯+實木盒)</td><td>充氮鋁箔鎖鮮 / 燙金實木禮盒</td></tr>
+              <tr><td>4. 200°C+ 烘焙與品管</td><td>NT$ 30</td><td>NT$ 30</td><td>徹底氣化乙醇並充氮封裝</td></tr>
+              <tr><td>5. 免運物流 ＋ 2.5% 金流費</td><td>NT$ 82</td><td>NT$ 120</td><td>全台常溫免運宅配到府</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>2. 互動式 CAC / 年複購利潤試算器（軌道 A）</h4>
+        <div class="box-card highlight" style="margin-bottom:14px;">
           <div class="grid-2">
             <div>
               <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">單客獲客成本 (CAC)：<span id="cac-val" style="color:var(--primary);">NT$ 300</span></label>
@@ -391,16 +512,23 @@
             <div class="kpi-card" style="background:#fff;"><div class="kpi-label">LTV / CAC</div><div class="kpi-value green" id="ratio-val">11.16 倍</div><div class="kpi-sub">健康標竿 ≥ 3.0 倍</div></div>
           </div>
         </div>
+
+        <h4>3. 禮盒轉自飲飛輪 ＆ 短影音投放保本卡尺</h4>
+        <ul>
+          <li><strong>禮盒轉自飲飛輪</strong>：子女購買 $1,580 木盒送長輩，長輩喝習慣後由自己或子女持續回購 $880 濾掛或原豆，大幅攤低整體 CAC。</li>
+          <li><strong>短影音投放及格線</strong>：CTR <strong>≥ 2.5%</strong>、前 3 秒留存率 <strong>≥ 38%</strong>、試飲索取成本 CPL <strong>≤ NT$ 320</strong>、落地頁轉化率 CVR <strong>≥ 3.2%</strong>。</li>
+        </ul>
       </details>
     </section>
 
+    <!-- Section 5 -->
     <section id="sec-moat">
       <h2>5. 護城河與避坑紅線</h2>
       <div class="grid-2">
         <div class="box-card success">
           <span class="badge-tag green">反向定位壁壘</span>
           <h3>連鎖巨頭抄不來的熟齡信任</h3>
-          <p>大廠受限低價只能噴化學香精，但曾喝過好酒的熟齡老饕一聞就唾棄；若改採 72h 真酒浸漬則成本直接擊穿平價模式。</p>
+          <p>大廠受限低價只能噴化學香精，但曾喝過好酒的熟齡老饕一聞就唾棄；若改採 72h 真酒浸漬則成本直接擊穿平價模式。巨頭跟風反而替我們免費教育市場。</p>
         </div>
         <div class="box-card danger">
           <span class="badge-tag red">5 大一票否決紅線</span>
@@ -415,11 +543,46 @@
       </div>
 
       <details class="drawer">
-        <summary>▸ 展開供應鏈 TOC 瓶頸（72h 浸漬槽月產 1,200 盒 ➔ 10,000 盒方案）</summary>
-        <p>目前最大瓶頸在 72 小時低溫物理浸漬槽（單月上限 1,200 盒），放量前須配置 300L 食品級水冷不鏽鋼滾筒槽，將月產能拉升至 10,000 盒。</p>
+        <summary>▸ 展開完整細節：5 大地雷防禦守則、5 大直球答辯話術 ＆ 供應鏈 4 節點 TOC 壓力測試</summary>
+        <h4>1. 5 大一票否決地雷防禦守則</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>地雷編號</th><th>為什麼會踩雷？</th><th>鋼鐵防禦守則</th></tr></thead>
+            <tbody>
+              <tr><td><strong>地雷 1：宣稱醫療療效</strong></td><td>違法《食安法》，且讓受眾覺得像誇大直銷</td><td>只強調「0.00% 酒精殘留、無酒精健康負擔」</td></tr>
+              <tr><td><strong>地雷 2：年輕人偷渡話術</strong></td><td>40~65+ 歲重視養生與體面，不吃摸魚梗</td><td>主打「戒酒不戒香、煮燒酒雞的智慧、孝親禮」</td></tr>
+              <tr><td><strong>地雷 3：化學香精或苦豆</strong></td><td>老饕一喝穿幫，喝了反胃心悸</td><td>100% 真酒物理浸漬 72h，SCA 88+ 中焙不刮胃</td></tr>
+              <tr><td><strong>地雷 4：印製酒類警語</strong></td><td>看到「未滿 18 歲請勿飲酒」會嚇跑戒酒族群</td><td>外盒明確標示「一般食品 ‧ SGS 0.00% 酒精未檢出」</td></tr>
+              <tr><td><strong>地雷 5：只賣原豆或只賣濾掛</strong></td><td>居家手沖與晨間便利／送禮需求並存</td><td>自飲推充氮濾掛 ($880) 與原豆；送禮推水晶杯木盒 ($1,580)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>2. 5 大熟齡直球異議答辯話術</h4>
+        <ul>
+          <li><strong>「醫生叫我戒酒，喝這個真的沒關係嗎？」</strong> ➔ 「就像煮麻油雞、燒酒雞把酒精煮揮發一樣，200°C 烘焙把乙醇燒光了，SGS 0.00% 酒精，只留天然酒香！」</li>
+          <li><strong>「為什麼聞起來這麼香？是不是加香精？」</strong> ➔ 「假香精沖一次就沒了還會口乾；我們用真酒泡 72 小時，像老滷汁入味一樣，連沖三次還有回甘。」</li>
+          <li><strong>「我平常不喝咖啡，會不會睡不著？」</strong> ➔ 「建議早上餐後或下午泡茶時喝一杯，用中焙溫潤咖啡取代日常飲品，晚上安心好睡。」</li>
+          <li><strong>「一盒 880 元會不會太貴？」</strong> ➔ 「以前一瓶好酒兩三千，現在一杯 88 元天天享受酒香、零健康負擔，反而划算。」</li>
+          <li><strong>「適合送給長輩或主管嗎？」</strong> ➔ 「最適合送給以前愛喝酒、現在被醫生禁酒的爸爸或長官，比送真酒貼心一百倍！」</li>
+        </ul>
+
+        <h4>3. 供應鏈 4 節點 TOC 壓力測試</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>供應鏈節點</th><th>當前月產能</th><th>風險評估</th><th>擴容履約 SOP</th></tr></thead>
+            <tbody>
+              <tr><td>1. 單一麥芽原酒採購</td><td class="num">300L / 月</td><td><span class="badge-tag amber">報關週期 4~6 週</span></td><td>與總代理簽訂常備安全庫存合約</td></tr>
+              <tr style="background:#fef2f2;"><td><strong>2. 72h 低溫物理浸漬槽</strong></td><td class="num" style="color:var(--red);">1,200 盒 / 月</td><td><span class="badge-tag red">💥 最大 TOC 瓶頸</span></td><td><strong>提前配置 300L 食品級水冷不鏽鋼滾筒槽，月產直上 10,000 盒</strong></td></tr>
+              <tr><td>3. 200°C 慢火去醇烘焙</td><td class="num">6,000 盒 / 月</td><td><span class="badge-tag green">安全</span></td><td>自動化標準烘焙曲線，確保每鍋乙醇徹底揮發</td></tr>
+              <tr><td>4. 充氮鋁箔與木盒包裝</td><td class="num">15,000 盒 / 月</td><td><span class="badge-tag green">安全</span></td><td>通用黑金底袋預印 ＋ 實木禮盒常備安全庫存</td></tr>
+            </tbody>
+          </table>
+        </div>
       </details>
     </section>
 
+    <!-- Section 6 -->
     <section id="sec-validation">
       <h2>6. 短影音打法、測謊與落地</h2>
       <div class="grid-2" style="margin-bottom:16px;">
@@ -447,6 +610,31 @@
       </div>
 
       <details class="drawer">
+        <summary>▸ 展開執行實拍手冊：5 大實拍型態、3 大敘事模型、CTA 積木與 1~4 週開機 SOP</summary>
+        <div class="grid-2">
+          <div class="box-card">
+            <span class="badge-tag">五大基礎實拍發射載體 (P-1 ~ P-5)</span>
+            <ul>
+              <li><strong>P-1 廚房對比實拍</strong>：左邊灶台煮麻油雞/燒酒雞揮發酒精 ➔ 右邊 200°C 烘豆出爐。</li>
+              <li><strong>P-2 雙機實測測謊</strong>：手沖大口喝完直接對警用酒測器吹氣，特寫綠燈 `0.00 mg/L` 與 SGS 報告。</li>
+              <li><strong>P-3 溫馨孝親開箱</strong>：子女把典藏木盒遞給曾被禁酒的父親，特寫父親聞香微笑。</li>
+              <li><strong>P-4 耐沖三次物理實證</strong>：左杯香精豆（二沖變苦水）vs 右杯真酒浸漬（三沖仍有油脂回甘）。</li>
+              <li><strong>P-5 晨間雅趣 ASMR</strong>：早晨陽光餐桌、熱水注下蒸氣升起，溫潤旁白。</li>
+            </ul>
+          </div>
+          <div class="box-card">
+            <span class="badge-tag purple">三大高完播敘事 ＋ CTA ＋ 1~4 週 SOP</span>
+            <ul>
+              <li><strong>敘事模型</strong>：《家庭飯桌的禁酒令》微短劇、《老饕的戒酒告白》對談、《有三種人不要買》負向勸退。</li>
+              <li><strong>三大欄目角色</strong>：主理人（《燒酒雞實驗室》）、熟齡生活家（《戒酒不戒香》）、子女手模（《不踩雷孝親禮》）。</li>
+              <li><strong>開機檢核</strong>：字幕放大 20% 讓長輩免老花眼鏡也能看清 `0.00%`；嚴禁醫療宣稱。</li>
+              <li><strong>1~4 週 SOP</strong>：W1 主攻 S1-01/S3-01/S2-01 測認知與 CPL ➔ W2 測 S5-01/S4-02 木盒 ➔ W3~4 贏家加碼並導入 Line 回購提醒。</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <details class="drawer">
         <summary>▸ 展開 60 條短影音完整標題工作台（支援 6 大主題篩選、搜尋與一鍵複製）</summary>
         <div class="filter-bar">
           <input type="text" id="title-search" class="search-mini" placeholder="🔍 搜尋標題或主題..." oninput="renderTitles()" />
@@ -466,10 +654,41 @@
         </div>
       </details>
 
+      <details class="drawer">
+        <summary>▸ 展開 6 篇四層認知遞進大師口播完整逐字稿（直接照唸開拍）</summary>
+        <div class="script-box">
+          <strong>深稿 01｜【S1-01 燒酒雞去醇類比】</strong><br>
+          <strong>【第 1 層：國民常識引爆】</strong>你一定看過家裡煮燒酒雞或麻油雞吧？整瓶米酒倒下去，大火滾沸點火把酒精燒掉——最後湯裡半點酒精都沒了，喝了不會醉，但滿鍋都是濃郁的酒香。<br>
+          <strong>【第 2 層：痛點共鳴】</strong>很多以前愛喝威士忌、高粱的朋友，現在過了 45 歲，因為健檢紅字、三高、脂肪肝或吃藥，醫生規定一滴酒都不能碰。戒酒之後，每天只能喝白開水或普通黑咖啡，總覺得生活少了一味樂趣。<br>
+          <strong>【第 3 層：物理解法】</strong>我們把煮燒酒雞「去酒精、留酒香」的智慧，放進每天早上的咖啡裡！拿真正的蘇格蘭單一麥芽威士忌浸泡 SCA 88+ 精品生豆 72 小時，再用超過 200 度高溫慢火烘焙。乙醇 78 度就沸騰揮發光了，比水煮 100 度更徹底！第三方 SGS 檢驗 0.00% 酒精殘留，喝完吹酒測器也是 0，只把天然橡木桶酒香鎖進豆子裡。<br>
+          <strong>【第 4 層：行動指令】</strong>別再把養生過成苦行僧了！點擊下方連結，付 99 元運費就能領取 2 入體驗包，隨盒附 SGS 零酒精報告，回家親自沖一杯試試！
+        </div>
+        <div class="script-box">
+          <strong>深稿 02｜【S2-01 戒酒不戒香・生活樂趣】</strong><br>
+          醫生叫你戒酒，是為了你的肝跟三高指標；但醫生從來沒叫你戒掉生活的樂趣！過去習慣餐後或週末倒一杯好酒聞香放鬆的人，突然被下禁酒令，最難受的不是沒有酒精麻痺，而是失去那股熟悉的開瓶儀式感。這杯「0 酒精酒香咖啡」，採用中焙阿拉比卡豆，溫潤不酸不刮胃；72 小時真酒浸漬、200 度高溫去醇，吹酒測器是 0.00，不傷肝、不引發痛風，也不會像無酒精啤酒那樣冰冷脹氣。把早上或午後那杯無聊的黑咖啡換掉吧！點下方連結，把「戒酒不戒香」的快樂安全帶回家。
+        </div>
+        <div class="script-box">
+          <strong>深稿 03｜【S3-01 健康 SGS 測謊實測】</strong><br>
+          三高、痛風、吃藥不能碰酒？今天我當場泡一杯威士忌咖啡大口喝下去，直接拿警用酒測器吹給你看！很多人聽到「真酒浸泡」就怕：這真的沒酒精嗎？喝了會不會臉紅心悸、跟藥物起衝突？看清楚螢幕——0.00 mg/L！因為酒精在 78.37 度就汽化了，我們烘焙超過 200 度，乙醇早就徹底揮發光。這張是 SGS 官方檢驗報告，酒精濃度未檢出 0.00%，依法屬於一般食品，只留橡木桶與麥芽香氣，零酒精負擔。想親自驗證嗎？點下方領取 2 入體驗包，附贈 SGS 報告卡，讓家人也放心！
+        </div>
+        <div class="script-box">
+          <strong>深稿 04｜【S4-02 反化學香精三沖實證】</strong><br>
+          喝過真正好酒的人，一聞就知道哪杯是化學香精！左邊這杯是市售便宜酒香豆，右邊是我們泡了 72 小時真酒的豆子，我們連續沖三次給你看。第一沖左邊香氣刺鼻死甜，到了第二沖直接變回廉價焦苦水，喝完喉嚨還乾乾的——這就是表面噴化學香精的破綻。再看右邊我們用蘇格蘭單一麥芽浸泡 72 小時的豆子，就像老滷汁滷進骨髓裡，沖到第三次杯底依然有溫潤的麥芽糖蜜與黑巧克力回甘！別讓假香精侮辱你幾十年的品酒味蕾，點下方試喝真正的物理浸漬酒香咖啡！
+        </div>
+        <div class="script-box">
+          <strong>深稿 05｜【S5-01 孝親健康送禮】</strong><br>
+          爸爸被醫生禁酒之後，今年過年或父親節你還在煩惱要送什麼嗎？送洋酒害他破戒，送月餅蛋捲又怕他血糖高！其實長輩懷念的，往往不是喝醉，而是聞到那股醇厚酒香的生活樂趣。這盒「熟齡典藏實木禮盒」，曜石黑燙金木盒搭配進口雕花水晶品飲杯，裡面裝的是 SGS 0.00% 零酒精的真酒浸漬咖啡。讓他每天早上都能光明正大、無負擔地享受 18 年單一麥芽香氣。點下方預訂典藏木盒，今年送一份讓他每天早上都想念你的貼心好禮！
+        </div>
+        <div class="script-box">
+          <strong>深稿 06｜【S6-01 居家茶敘待客】</strong><br>
+          老朋友來家裡泡茶聊天，大家年紀到了都不能喝太多酒，端出這杯讓全場驚豔！不用磨豆機、不用複雜手沖壺，撕開這包充氮黑金濾掛，熱水一注 30 秒，整間客廳都是濃郁的橡木桶威士忌香。每個人都問你是不是偷偷開了哪支 18 年好酒，結果大家大口喝完完全清醒、開車回家也沒問題，一盒 10 入只要 880 元，平均一杯 88 元。點下方把這盒客廳裡的話題神器帶回家，下次老友聚會就靠它！
+        </div>
+      </details>
+
       <div class="footer-note">
-        <span>需要查閱完整 17 份戰略報告與口播逐字稿？</span>
+        <span>所有核心論證、算式與腳本均已整合於本頁；如需查閱原始 YAML 與完整 Markdown 檔案：</span>
         <div>
-          <a class="btn-outline" href="docs.html">📚 進入完整戰略附錄</a>
+          <a class="btn-outline" href="docs.html">📚 進入原始文件庫 (28 份)</a>
           <a class="btn-solid" href="store.html" style="margin-left:8px;">🛍️ 前往消費者銷售落地頁</a>
         </div>
       </div>
@@ -477,6 +696,13 @@
   </main>
 
   <script>
+    let allExpanded = false;
+    function toggleAllDrawers() {
+      allExpanded = !allExpanded;
+      document.querySelectorAll('details.drawer').forEach(d => d.open = allExpanded);
+      document.getElementById('toggle-all-btn').textContent = allExpanded ? '📁 全部收合' : '📂 展開全部細節';
+    }
+
     function calcLtv() {
       const cac = parseInt(document.getElementById('cac-slider').value, 10);
       const freq = parseInt(document.getElementById('freq-slider').value, 10);
