@@ -1,18 +1,23 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>0 酒精酒香咖啡｜戒酒不戒香・健康無負擔的生活樂趣</title>
+  <title>0 酒精酒香咖啡｜戒酒不戒香・像煮燒酒雞一樣只留醇香、零酒精不傷身</title>
+  <meta name="description" content="專為重視健康、不能喝酒卻依然喜愛酒香的您打造。100% 蘇格蘭單一麥芽威士忌低溫浸漬精品生豆 72 小時，經 200°C 慢火烘焙徹底氣化乙醇，SGS 檢驗 0.00% 酒精未檢出。" />
   <style>
     :root {
       --bg: #faf7f2;
-      --card: #ffffff;
-      --text: #1c1917;
+      --surface: #ffffff;
+      --dark: #1c1917;
+      --text: #292524;
       --muted: #57534e;
       --amber: #b45309;
+      --amber-light: #fef3c7;
       --amber-dark: #78350f;
       --green: #15803d;
+      --green-soft: #f0fdf4;
+      --red: #b91c1c;
       --border: #e7e5e4;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -22,27 +27,45 @@
       color: var(--text);
       line-height: 1.7;
     }
-    .topbar {
+    .announcement {
       background: #1c1917;
       color: #fef3c7;
       text-align: center;
       padding: 10px 16px;
       font-size: 13px;
       font-weight: 600;
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
-    .container { max-width: 980px; margin: 0 auto; padding: 36px 20px 64px; }
+    nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-size: 19px; font-weight: 800; color: var(--dark); text-decoration: none; }
+    .logo span { color: var(--amber); }
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .nav-links a:hover { color: var(--amber); }
+    .nav-cta { background: var(--amber); color: #fff !important; padding: 8px 16px; border-radius: 8px; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px 72px; }
     .hero {
-      background: #ffffff;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 40px 32px;
+      border-radius: 18px;
+      padding: 48px 36px;
       text-align: center;
-      margin-bottom: 32px;
-      box-shadow: 0 8px 30px rgba(28, 25, 23, 0.05);
+      margin: 10px 0 40px;
+      box-shadow: 0 12px 32px rgba(28, 25, 23, 0.05);
     }
     .pill {
       display: inline-block;
-      background: #fef3c7;
+      background: var(--amber-light);
       color: var(--amber-dark);
       font-size: 12.5px;
       font-weight: 700;
@@ -50,103 +73,292 @@
       border-radius: 999px;
       margin-bottom: 16px;
     }
-    h1 { font-size: 32px; line-height: 1.3; margin-bottom: 14px; color: #0c0a09; }
-    .hero p { font-size: 16px; color: var(--muted); max-width: 680px; margin: 0 auto 24px; }
-    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    h1 { font-size: 36px; line-height: 1.28; color: #0c0a09; margin-bottom: 16px; }
+    .hero-sub { font-size: 17px; color: var(--muted); max-width: 720px; margin: 0 auto 28px; }
+    .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
     .btn-primary {
       background: var(--amber);
       color: #fff;
-      padding: 13px 26px;
+      padding: 14px 28px;
       border-radius: 10px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 15.5px;
+      border: none;
+      cursor: pointer;
     }
-    .btn-secondary {
-      background: #f5f5f4;
-      color: var(--text);
-      padding: 13px 22px;
+    .btn-primary:hover { background: var(--amber-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--dark);
+      padding: 14px 24px;
       border-radius: 10px;
       text-decoration: none;
       font-weight: 600;
-      font-size: 15px;
+      font-size: 15.5px;
       border: 1px solid var(--border);
     }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 32px; }
-    @media (max-width: 768px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } h1 { font-size: 24px; } }
+    .trust-badges {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    section { margin-bottom: 48px; }
+    .sec-title { font-size: 24px; color: #0c0a09; margin-bottom: 8px; text-align: center; }
+    .sec-desc { font-size: 15px; color: var(--muted); text-align: center; max-width: 660px; margin: 0 auto 26px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    @media (max-width: 820px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } h1 { font-size: 26px; } .nav-links { display: none; } }
+
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-    }
-    .card h3 { font-size: 17px; margin-bottom: 8px; color: #0c0a09; }
-    .card p { font-size: 14.5px; color: var(--muted); }
-    .price { font-size: 26px; font-weight: 800; color: var(--amber-dark); margin: 10px 0; }
-    .trust-box {
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 24px;
-      margin-bottom: 32px;
     }
-    .trust-box h2 { font-size: 20px; color: var(--green); margin-bottom: 10px; }
+    .card h3 { font-size: 17.5px; margin-bottom: 10px; color: #0c0a09; }
+    .card p { font-size: 14.5px; color: var(--muted); }
+
+    /* Interactive Proof Simulator */
+    .sim-box {
+      background: #1c1917;
+      color: #fafaf9;
+      border-radius: 16px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 820px) { .sim-box { grid-template-columns: 1fr; } }
+    .meter {
+      background: #292524;
+      border: 2px solid #44403c;
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+    }
+    .meter-val { font-family: monospace; font-size: 42px; font-weight: 800; color: #4ade80; margin: 8px 0; }
+    .meter-status { font-size: 13px; color: #bbf7d0; font-weight: 600; }
+
+    /* Comparison Table */
+    .table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--border); border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: #f5f5f4; font-weight: 700; color: #0c0a09; }
+    tr:last-child td { border-bottom: none; }
+
+    .price { font-size: 28px; font-weight: 800; color: var(--amber-dark); margin: 12px 0; }
+    .check-list { list-style: none; margin: 14px 0 22px; }
+    .check-list li { padding: 5px 0; font-size: 14.5px; color: var(--text); }
+
+    details.faq {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+    details.faq summary { font-weight: 700; font-size: 15.5px; cursor: pointer; color: #0c0a09; }
+    details.faq p { margin-top: 10px; font-size: 14.5px; color: var(--muted); }
   </style>
 </head>
 <body>
-  <div class="topbar">SGS 官方檢驗 0.00% 酒精未檢出 ｜ 一般食品 ‧ 安心無酒精負擔</div>
+  <div class="announcement">SGS 官方檢驗 0.00% 酒精未檢出 ｜ 一般食品 ‧ 像煮燒酒雞一樣只留醇香、零酒精負擔</div>
+  <nav>
+    <a href="#" class="logo">醇韻 <span>0酒精酒香咖啡</span></a>
+    <div class="nav-links">
+      <a href="#principle">去醇原理</a>
+      <a href="#compare">與舊方案對比</a>
+      <a href="#reviews">真實口碑</a>
+      <a href="#faq">常見問題</a>
+      <a href="#products" class="nav-cta">挑選體驗/禮盒</a>
+    </div>
+  </nav>
+
   <div class="container">
     <section class="hero">
-      <span class="pill">給過去愛喝好酒、現在重視健康的你</span>
+      <span class="pill">獻給過去愛喝好酒、現在把健康放第一位的您</span>
       <h1>醫生叫你戒酒，沒叫你戒掉酒香的樂趣</h1>
-      <p>
-        就像我們煮燒酒雞、麻油雞時會倒進真酒，再用大火把酒精徹底煮揮發——我們以 100% 蘇格蘭單一麥芽威士忌浸泡精品生豆 72 小時，經 200°C 慢火烘焙把乙醇完全氣化，只留下醇厚酒香，零酒精、不傷身。
+      <p class="hero-sub">
+        就像台灣家庭煮燒酒雞、麻油雞時會倒進真酒，再用大火把酒精徹底煮揮發——我們以 100% 蘇格蘭單一麥芽威士忌浸泡精品生豆 72 小時，經 200°C 慢火烘焙把乙醇完全氣化，只留下溫潤醇厚的橡木桶酒香，零酒精、不傷身。
       </p>
       <div class="cta-row">
         <a href="#products" class="btn-primary">立即挑選自飲／孝親禮盒</a>
-        <a href="#how" class="btn-secondary">看「去酒精留酒香」原理</a>
+        <a href="#simulator" class="btn-outline">實測 0.00% 酒精真相</a>
+      </div>
+      <div class="trust-badges">
+        <span>✓ SGS 檢驗 0.00% 酒精未檢出</span>
+        <span>✓ 100% 真酒物理浸漬 72 小時（零香精）</span>
+        <span>✓ SCA 88+ 中焙阿拉比卡不刮胃</span>
       </div>
     </section>
 
-    <section id="how" class="grid-3">
-      <div class="card">
-        <h3>🍲 煮燒酒雞的物理智慧</h3>
-        <p>乙醇在 78.37°C 就沸騰揮發，200°C+ 高溫烘焙比煮湯更徹底，酒精完全散去，只把天然橡木桶與麥芽香氣鎖進豆心。</p>
-      </div>
-      <div class="card">
-        <h3>🛡️ SGS 0.00% 酒精殘留</h3>
-        <p>喝完立即吹警用酒測器數值為 0.00 mg/L，不醉、不臉紅、不宿醉，吃藥或健檢控管期間也能安心享受。</p>
-      </div>
-      <div class="card">
-        <h3>☕ 中焙溫潤不刮胃</h3>
-        <p>嚴選 SCA 88+ 莊園阿拉比卡豆中焙處理，去除尖銳果酸，早晨餐後或午後茶敘喝一杯，溫潤回甘。</p>
+    <section id="principle">
+      <h2 class="sec-title">為什麼「真酒浸泡」卻能做到 0.00% 酒精？</h2>
+      <p class="sec-desc">不用記複雜的化學名詞，這就是台灣人廚房裡最熟悉的「去酒精、留酒香」智慧。</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. 真酒浸漬 72 小時</h3>
+          <p>嚴選 100% 蘇格蘭單一麥芽威士忌浸泡莊園級阿拉比卡生豆，讓橡木桶、麥芽與焦糖香氣深層滲透進豆心，絕不噴灑人工化學香精。</p>
+        </div>
+        <div class="card">
+          <h3>2. 比燒酒雞更徹底的 200°C 去醇</h3>
+          <p>酒精（乙醇）在 78.37°C 就沸騰汽化。煮燒酒雞約 100°C 就能讓酒氣散去；我們的烘焙溫度高達 200°C 以上，確保每一滴酒精完全揮發。</p>
+        </div>
+        <div class="card">
+          <h3>3. 中焙溫潤不酸不刮胃</h3>
+          <p>專為熟齡味蕾與腸胃調校的中焙曲線，去除尖銳果酸，早晨餐後或午後泡茶聊天喝一杯，溫潤回甘、耐沖三次仍有酒香。</p>
+        </div>
       </div>
     </section>
 
-    <section class="trust-box">
-      <h2>為什麼不能用化學香精？</h2>
-      <p style="font-size:15px;color:#14532d;">
-        喝過真正好酒的人，一聞就知道是不是人工香精！市售廉價酒香咖啡常噴灑化學香精，第一口刺鼻死甜、第二沖只剩苦水。我們堅持真酒浸泡 72 小時，熱水連沖三次依然有溫潤麥芽與黑巧克力回甘。
-      </p>
+    <section id="simulator">
+      <div class="sim-box">
+        <div>
+          <span class="pill">安心眼見為憑</span>
+          <h2 style="font-size:24px;margin-bottom:12px;color:#fff;">吃藥、痛風、三高忌酒期間，喝完酒測器真的顯示 0.00？</h2>
+          <p style="color:#d6d3d1;font-size:14.5px;margin-bottom:18px;">
+            本產品依法屬於一般食品（非酒類），經 SGS 第三方實驗室檢測酒精濃度未檢出（0.00%）。點擊右側按鈕，模擬大口喝完一杯 0 酒精酒香咖啡後的酒測數值。
+          </p>
+          <button class="btn-primary" onclick="runBreathTest()">模擬大口喝完 ➔ 吹氣實測</button>
+        </div>
+        <div class="meter">
+          <div style="font-size:12px;color:#a8a29e;letter-spacing:0.08em;">酒精測試儀模擬讀數 (mg/L)</div>
+          <div class="meter-val" id="meter-num">0.00</div>
+          <div class="meter-status" id="meter-msg">🟢 零酒精殘留 ‧ 安心飲用無負擔</div>
+        </div>
+      </div>
     </section>
 
-    <section id="products" class="grid-2">
-      <div class="card">
-        <span class="pill">日常居家自飲首選</span>
-        <h3>日常雅趣・黑金充氮濾掛盒（10 入裝）</h3>
-        <div class="price">NT$ 880 <span style="font-size:13px;font-weight:500;color:var(--muted);">（平均單杯 $88 ‧ 免運）</span></div>
-        <p style="margin-bottom:14px;">無需磨豆機，撕開濾掛熱水一沖，30 秒滿室橡木桶酒香。隨盒附 SGS 0.00% 酒精檢驗說明卡。</p>
-        <a href="#" class="btn-primary" style="display:inline-block;">領取 $99 雙入體驗包 / 購買正裝</a>
+    <section id="compare">
+      <h2 class="sec-title">戒酒之後，為什麼其他替代品總是少一味？</h2>
+      <p class="sec-desc">比較市面上常見的飲品選擇，看看哪一種最符合健康與生活樂趣。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>0 酒精酒香咖啡（本產品）</th>
+              <th>市售化學香精酒香豆</th>
+              <th>無酒精啤酒 / 氣泡麥汁</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>酒精含量</strong></td>
+              <td style="color:var(--green);font-weight:700;">SGS 0.00%（200°C 徹底氣化）</td>
+              <td>0%（但含人工香精）</td>
+              <td>0.00% ~ 0.5% 不等</td>
+            </tr>
+            <tr>
+              <td><strong>香氣來源</strong></td>
+              <td><strong>100% 蘇格蘭單一麥芽真酒浸漬 72 小時</strong></td>
+              <td>出爐後噴灑人工合成香精</td>
+              <td>麥芽發酵氣泡飲料</td>
+            </tr>
+            <tr>
+              <td><strong>飲用體感與耐沖度</strong></td>
+              <td>溫熱順口不刮胃，<strong>熱水連沖三次仍有回甘</strong></td>
+              <td>第一沖刺鼻死甜，第二沖變焦苦水</td>
+              <td>冰冷容易脹氣、甜膩熱量高</td>
+            </tr>
+            <tr>
+              <td><strong>適合日常與送禮</strong></td>
+              <td>早晨餐桌、老友茶敘、孝親健康送禮首選</td>
+              <td>喝完容易口乾心悸，老饕一喝就穿幫</td>
+              <td>偏年輕派對飲品，長輩較少當日常熱飲</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <div class="card" style="border:2px solid var(--amber);">
-        <span class="pill">送給戒酒長輩 / 主管最貼心</span>
-        <h3>熟齡典藏・200g 原豆水晶杯木盒組</h3>
-        <div class="price">NT$ 1,580 <span style="font-size:13px;font-weight:500;color:var(--muted);">（含實木燙金盒 + 進口水晶品飲杯）</span></div>
-        <p style="margin-bottom:14px;">送真酒怕他不能喝、送甜點怕他血糖高？這盒「零酒精酒香咖啡」讓他每天早上都能開心聞酒香。</p>
-        <a href="#" class="btn-primary" style="display:inline-block;">預訂熟齡典藏木盒禮盒</a>
+    </section>
+
+    <section id="reviews">
+      <h2 class="sec-title">真實飲用者心聲：找回生活的儀式感</h2>
+      <p class="sec-desc">來自曾經喜愛品酒、現在重視健康的顧客與子女回饋。</p>
+      <div class="grid-3">
+        <div class="card">
+          <p style="font-style:italic;margin-bottom:12px;">「去年健檢脂肪肝跟血壓紅字，醫生叫我戒威士忌。原本早上喝普通黑咖啡覺得很無聊，這款用熱水一沖整個客廳都是單一麥芽香，喝完完全沒負擔，老婆也放心！」</p>
+          <strong>— 陳先生 ‧ 54 歲 ‧ 製造業主管</strong>
+        </div>
+        <div class="card">
+          <p style="font-style:italic;margin-bottom:12px;">「爸爸痛風戒酒好幾年，以前過年送補品他都放到過期。今年送這盒附水晶杯的實木禮盒，他每天早上配吐司泡一杯，還跟鄰居炫耀這是『燒酒雞做法的零酒精咖啡』！」</p>
+          <strong>— 林小姐 ‧ 36 歲 ‧ 買給父親的孝親禮</strong>
+        </div>
+        <div class="card">
+          <p style="font-style:italic;margin-bottom:12px;">「以前買過別家號稱酒香的濾掛，聞起來像糖漿化學味。這家真酒浸漬的喝起來很溫潤，中焙不酸不傷胃，老朋友來家裡泡茶聊天的時候端出來超有面子。」</p>
+          <strong>— 張大哥 ‧ 61 歲 ‧ 退休建築師</strong>
+        </div>
       </div>
+    </section>
+
+    <section id="products">
+      <h2 class="sec-title">選擇您的日常雅趣或孝親禮盒</h2>
+      <p class="sec-desc">全台常溫免運宅配到府，隨盒均附 SGS 0.00% 酒精未檢出說明卡。</p>
+      <div class="grid-2">
+        <div class="card">
+          <span class="pill">日常居家自飲首選</span>
+          <h3>日常雅趣・黑金充氮濾掛盒（10 入裝）</h3>
+          <div class="price">NT$ 880 <span style="font-size:13px;font-weight:500;color:var(--muted);">（平均單杯 $88 ‧ 全台免運）</span></div>
+          <ul class="check-list">
+            <li>✓ 無需磨豆機，熱水一沖 30 秒滿室橡木桶酒香</li>
+            <li>✓ 高氣密充氮鎖鮮，打開像剛開一瓶陳年威士忌</li>
+            <li>✓ 另提供「NT$ 99 運費雙入體驗包」先試喝再買整盒</li>
+          </ul>
+          <button class="btn-primary" style="width:100%;" onclick="alert('已加入購物車：日常雅趣黑金濾掛盒 (NT$ 880)')">立即選購（NT$ 880）</button>
+        </div>
+        <div class="card" style="border:2px solid var(--amber);">
+          <span class="pill">送給戒酒長輩 / 主管最體面</span>
+          <h3>熟齡典藏・200g 原豆水晶杯木盒組</h3>
+          <div class="price">NT$ 1,580 <span style="font-size:13px;font-weight:500;color:var(--muted);">（含實木燙金盒 + 進口水晶品飲杯）</span></div>
+          <ul class="check-list">
+            <li>✓ 送真酒怕他破戒、送月餅怕血糖高？這盒體面又健康</li>
+            <li>✓ 附贈德國進口雕花水晶品飲杯，保留完整品酒儀式感</li>
+            <li>✓ 200g 中焙原豆（可備註代客研磨，方便直接沖泡）</li>
+          </ul>
+          <button class="btn-primary" style="width:100%;" onclick="alert('已加入購物車：熟齡典藏木盒組 (NT$ 1,580)')">預訂典藏禮盒（NT$ 1,580）</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 class="sec-title">購買前常見問題</h2>
+      <details class="faq">
+        <summary>Q1：三高、痛風、脂肪肝或正在吃慢性病藥物的人，真的可以喝嗎？</summary>
+        <p>本產品依法屬於一般食品，經 200°C 以上高溫烘焙後，SGS 檢驗酒精殘留為 0.00%（未檢出），不含酒精也不會引發酒精相關反應。若您對咖啡因本身有特殊醫囑限制，建議可與您的主治醫師確認每日咖啡因攝取量。</p>
+      </details>
+      <details class="faq">
+        <summary>Q2：建議什麼時間點喝比較不會影響睡眠？</summary>
+        <p>建議在「早晨早餐後」或「下午 3 點前」的茶敘時間享用，既能享受溫潤酒香與提振精神，又不會干擾夜晚睡眠品質。</p>
+      </details>
+      <details class="faq">
+        <summary>Q3：家裡沒有磨豆機或手沖壺怎麼辦？</summary>
+        <p>建議直接選擇「黑金充氮濾掛盒（10 入裝）」，只要有熱水與馬克杯，30 秒就能沖出一杯香醇酒香咖啡；若購買 200g 原豆木盒組，下單時也可備註由我們為您代客研磨。</p>
+      </details>
     </section>
   </div>
+
+  <script>
+    function runBreathTest() {
+      const num = document.getElementById('meter-num');
+      const msg = document.getElementById('meter-msg');
+      num.textContent = '...';
+      msg.textContent = '⏳ 正在進行吹氣檢測...';
+      setTimeout(() => {
+        num.textContent = '0.00';
+        msg.textContent = '🟢 檢測通過！0.00% 酒精殘留，安心無負擔';
+      }, 650);
+    }
+  </script>
 </body>
 </html>
