@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>0 酒精酒香咖啡（熟齡健康樂趣版）｜商業戰略總覽簡報</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --sidebar: #0f172a;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --border: #e2e8f0;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+    aside {
+      width: 260px;
+      background: var(--sidebar);
+      color: #e2e8f0;
+      padding: 20px 14px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .brand {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      padding: 4px 10px 16px;
+      border-bottom: 1px solid #1e293b;
+      margin-bottom: 16px;
+    }
+    .brand span { font-size: 12px; color: #94a3b8; display: block; font-weight: 400; margin-top: 4px; }
+    .nav-group { margin-bottom: 18px; }
+    .nav-cat {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: #94a3b8;
+      padding: 4px 10px;
+      font-weight: 600;
+    }
+    .nav-link {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin: 2px 0;
+    }
+    .nav-link:hover { background: #1e293b; color: #fff; }
+    .nav-link.active { background: var(--primary); color: #fff; font-weight: 600; }
+    .sidebar-actions {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sidebar-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .sidebar-btn.primary { background: var(--primary); color: #fff; }
+    .sidebar-btn.secondary { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+
+    main {
+      flex: 1;
+      padding: 30px 42px 60px;
+      max-width: 1080px;
+      margin: 0 auto;
+      background: var(--card);
+      min-height: 100vh;
+      box-shadow: 0 0 24px rgba(15, 23, 42, 0.04);
+      min-width: 0;
+    }
+    @media (max-width: 920px) {
+      body { flex-direction: column; }
+      aside { width: 100%; height: auto; position: static; }
+      main { padding: 20px 18px; }
+    }
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      margin-bottom: 24px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .breadcrumb { color: var(--muted); }
+    .breadcrumb strong { color: var(--text); }
+    .topbar-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-solid {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    h1 { font-size: 26px; line-height: 1.3; margin: 0 0 10px; color: #0f172a; border-bottom: 2px solid var(--border); padding-bottom: 12px; }
+    .subtitle { font-size: 15px; color: var(--muted); margin: 0 0 20px; line-height: 1.6; }
+    h2 { font-size: 19px; margin-top: 38px; margin-bottom: 14px; color: #0f172a; border-left: 4px solid var(--primary); padding-left: 12px; }
+    h3 { font-size: 15.5px; margin: 0 0 8px; color: #0f172a; }
+    p, li { line-height: 1.65; font-size: 14.5px; color: #334155; }
+    ul { padding-left: 20px; margin: 8px 0; }
+    blockquote.amber {
+      margin: 16px 0;
+      padding: 14px 18px;
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber);
+      border-radius: 6px;
+      color: #78350f;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 14px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0; }
+    @media (max-width: 960px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+    .kpi-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    .kpi-value { font-size: 24px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+    .kpi-value.accent { color: var(--primary); }
+    .kpi-value.green { color: var(--green); }
+    .kpi-sub { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+    .box-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+    .box-card.highlight { border: 1.5px solid var(--primary); background: #f8fbff; }
+    .box-card.danger { border-color: #fecaca; background: var(--red-soft); }
+    .box-card.success { border-color: #bbf7d0; background: var(--green-soft); }
+    .badge-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #dbeafe; color: #1d4ed8; margin-bottom: 8px; }
+    .badge-tag.green { background: #dcfce7; color: #166534; }
+    .badge-tag.amber { background: #fef3c7; color: #92400e; }
+    .badge-tag.red { background: #fee2e2; color: #991b1b; }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.55; }
+    th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+    tr:nth-child(even) td { background: #fafcff; }
+    .num { font-variant-numeric: tabular-nums; font-weight: 700; }
+    details.drawer { margin: 14px 0 6px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); padding: 10px 16px; }
+    details.drawer[open] { background: #fff; border-color: #cbd5e1; padding-bottom: 16px; }
+    details.drawer summary { cursor: pointer; font-size: 13.5px; font-weight: 700; color: var(--primary); list-style: none; }
+    details.drawer[open] summary { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; align-items: center; }
+    .filter-btn { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .filter-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .search-mini { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 13px; min-width: 210px; }
+    .footer-note { margin-top: 42px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      0 酒精酒香咖啡 2.0
+      <span>熟齡健康減負 × 生活樂趣（台灣市場）</span>
+    </div>
+    <div class="nav-group">
+      <div class="nav-cat">戰略核心</div>
+      <a class="nav-link active" href="#sec-positioning">1. 一句話定位與主張</a>
+      <a class="nav-link" href="#sec-market">2. 市場規模與目標客群</a>
+      <a class="nav-link" href="#sec-pain">3. 痛點切角與戰略抉擇</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-cat">商業與財務</div>
+      <a class="nav-link" href="#sec-economics">4. 產品定價與單元經濟</a>
+      <a class="nav-link" href="#sec-moat">5. 護城河與避坑紅線</a>
+      <a class="nav-link" href="#sec-validation">6. 短影音打法、測謊與落地</a>
+    </div>
+    <div class="sidebar-actions">
+      <a class="sidebar-btn primary" href="docs.html">📚 查閱完整附錄文件</a>
+      <a class="sidebar-btn secondary" href="store.html">🛍️ 預覽消費者銷售頁</a>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar-nav">
+      <div class="breadcrumb">專案總覽 / <strong>infused_coffee2（熟齡健康生活樂趣版）</strong></div>
+      <div class="topbar-links">
+        <a class="btn-outline" href="docs.html">📚 完整戰略文件庫</a>
+        <a class="btn-solid" href="store.html">🛍️ 開啟顧客落地頁</a>
+      </div>
+    </div>
+
+    <section id="sec-positioning">
+      <h1>0 酒精酒香咖啡：讓 110 萬「因健康戒酒」的熟齡族，戒酒不戒香</h1>
+      <p class="subtitle">
+        不講酒吧偷渡，而是用台灣人最熟悉的「煮燒酒雞、麻油雞把酒精煮掉、只留酒香」的智慧，為因三高、痛風、脂肪肝或吃藥被迫戒酒的族群，找回健康無負擔的生活樂趣。
+      </p>
+      <blockquote class="amber">
+        <strong>一句話定位（語言釘子）：</strong>「醫生叫你戒酒，沒叫你戒掉酒香的樂趣！」<br>
+        <strong>國民類比橋樑：</strong>「就像煮燒酒雞、麻油雞把酒精煮掉一樣，我們用 200°C 慢火烘焙把乙醇揮發光，只留醇厚酒香、零酒精不傷身。」
+      </blockquote>
+      <div class="grid-4">
+        <div class="kpi-card">
+          <div class="kpi-label">核心灘頭堡受眾</div>
+          <div class="kpi-value accent">110 萬人</div>
+          <div class="kpi-sub">40+ 歲因健康減酒／戒酒但懷念酒香族</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">自飲 ＋ 孝親年容量</div>
+          <div class="kpi-value">NT$ 73.48 億</div>
+          <div class="kpi-sub">純居家自飲 38.72 億（1~3 年 SOM 1.1~3.3 億）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">主力產品毛利率</div>
+          <div class="kpi-value green">72.7% ~ 78.5%</div>
+          <div class="kpi-sub">濾掛盒 $880（單杯 $88）／典藏木盒 $1,580</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">首年 LTV / CAC</div>
+          <div class="kpi-value green">8.58 倍</div>
+          <div class="kpi-sub">單盒邊際貢獻 $558，CAC 上限 ≤ $390</div>
+        </div>
+      </div>
+
+      <details class="drawer">
+        <summary>▸ 展開戰略邊界（不做什麼）與 3 大物理信任狀 (RTB)</summary>
+        <div class="grid-2">
+          <div class="box-card">
+            <span class="badge-tag">3 大物理信任狀</span>
+            <ul>
+              <li><strong>比煮燒酒雞更徹底的高溫去醇</strong>：乙醇沸點 78.37°C，200°C+ 烘焙完全氣化，SGS 檢驗 0.00% 酒精殘留。</li>
+              <li><strong>72h 真酒物理浸漬</strong>：非化學香精噴霧，耐沖三次仍有溫潤橡木桶與麥芽回甘。</li>
+              <li><strong>中焙溫潤不刮胃</strong>：SCA 88+ 中焙阿拉比卡，去除尖銳果酸，適合熟齡晨間與午後茶敘。</li>
+            </ul>
+          </div>
+          <div class="box-card danger">
+            <span class="badge-tag red">跨界能力整合 4.9/5.0 ‧ 絕不越界紅線</span>
+            <ul>
+              <li><strong>❌ 絕不宣稱醫療或保健療效</strong>（不講治三高護肝，嚴守一般食品合規）</li>
+              <li><strong>❌ 絕不開實體門市或酒館</strong>（專注線上宅配與節慶禮盒）</li>
+              <li><strong>❌ 絕不涉足含酒精產品線</strong>（死守 0.00% 零酒精純淨防線）</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section id="sec-market">
+      <h2>2. 市場規模與目標客群輪廓</h2>
+      <div class="grid-3">
+        <div class="box-card">
+          <span class="badge-tag">受眾輪廓</span>
+          <h3>42~68 歲熟齡養生與減負族</h3>
+          <p>過去有應酬或居家品酒習慣，現因健檢紅字、三高、痛風、睡眠或用藥被醫生建議戒酒／減酒，經濟自主且重視生活品質。</p>
+        </div>
+        <div class="box-card">
+          <span class="badge-tag amber">關鍵生活洞察</span>
+          <h3>「燒酒雞」的去醇日常</h3>
+          <p>他們平常煮燒酒雞、麻油雞、藥補湯時會放很多真酒再大火煮掉酒精，證明他們貪的是「酒香樂趣」而非酒精本身。</p>
+        </div>
+        <div class="box-card">
+          <span class="badge-tag green">價格與送禮優勢</span>
+          <h3>昔日好酒 $3,000 ➔ 單杯 $88</h3>
+          <p>過去買一瓶單一麥芽動輒數千元；單杯 $88 對熟齡族極具親和力，更是子女送給戒酒長輩「不踩雷」的首選伴手禮。</p>
+        </div>
+      </div>
+
+      <details class="drawer">
+        <summary>▸ 展開台灣熟齡戒酒人口漏斗明細 (1,180 萬 ➔ 110 萬)</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>漏斗層級</th><th>人口規模</th><th>推導依據</th></tr></thead>
+            <tbody>
+              <tr><td>L1. 台灣 40 歲以上中壯年與熟齡人口</td><td class="num">1,180 萬人</td><td>內政部人口統計基底</td></tr>
+              <tr><td>L2. 曾有品酒經驗且日常喝咖啡/茶者</td><td class="num">420 萬人</td><td>具備黑咖啡或茶敘日常習慣之熟齡層</td></tr>
+              <tr style="background:#f0fdf4;"><td><strong>L3. 核心灘頭堡：因健康減酒但愛酒香者 (SAM)</strong></td><td class="num" style="color:var(--green);">110 萬人</td><td>國健署三高與慢性病減酒推估（約佔 26%）</td></tr>
+              <tr><td>L4. 孝親與長輩健康送禮買盤</td><td class="num">250 萬人</td><td>年節與父親節需送禮給不能喝酒長輩之子女/親友</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section id="sec-pain">
+      <h2>3. 痛點切角與戰略抉擇</h2>
+      <div class="grid-2">
+        <div class="box-card">
+          <span class="badge-tag amber">被迫戒酒後的痛點</span>
+          <h3>戒了酒，生活好像少了一味樂趣</h3>
+          <ul>
+            <li><strong>生活失落感</strong>：聚會或午後只能喝白開水、無糖茶，覺得像在「服養生苦役」。</li>
+            <li><strong>替代品失望</strong>：無酒精啤酒冰冷脹氣像甜麥汁；不可能天天煮燒酒雞當飲料喝。</li>
+            <li><strong>健康顧慮</strong>：最怕標示不清含殘留酒精影響吃藥，或買到化工香精刺鼻豆。</li>
+          </ul>
+        </div>
+        <div class="box-card highlight">
+          <span class="badge-tag">與原版專案的差異抉擇</span>
+          <h3>從「工位偷渡」切換為「居家健康雅趣」</h3>
+          <ul>
+            <li><strong>溝通核心</strong>：不講「上班摸魚偷渡酒吧」，改講「戒酒不戒香、煮燒酒雞的智慧」。</li>
+            <li><strong>雙階推進火箭（自飲 × 送禮）</strong>：日常自飲靠「10 入濾掛盒 ($880)」打高頻複購；節慶送禮靠「典藏木盒 ($1,580)」拉高客單——解決買家「送洋酒怕對方不喝被轉送、送月餅怕發胖」的尷尬，送人人能喝的微醺新物種體面又有話題。</li>
+          </ul>
+        </div>
+      </div>
+
+      <details class="drawer">
+        <summary>▸ 展開紅隊 3 大質疑攻防（傷胃睡眠 / 燒酒雞類比 / 熟齡定價）</summary>
+        <ul>
+          <li><strong>Q1：喝咖啡不會傷胃或睡不著嗎？</strong> ➔ 採用 SCA 88+ 中焙不酸不刮胃，建議於早晨餐後或午後茶敘飲用，不鼓勵睡前喝。</li>
+          <li><strong>Q2：講燒酒雞會不會讓產品顯得不夠高級？</strong> ➔ 「燒酒雞」是解釋物理去醇原理的信任橋樑，包裝依然維持曜石黑金與水晶杯老錢質感。</li>
+          <li><strong>Q3：長輩捨得花 $880 嗎？</strong> ➔ 由「子女送禮 ($1,580 木盒)」帶動體驗，長輩喝習慣後自然回購（且比以前買一瓶好酒便宜得多）。</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="sec-economics">
+      <h2>4. 產品定價與單元經濟模型</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>財務項目</th><th>軌道 A：日常雅趣濾掛盒 (10 入)</th><th>軌道 B：熟齡典藏木盒組</th></tr></thead>
+          <tbody>
+            <tr><td><strong>終端零售價</strong></td><td class="num">NT$ 880（單杯 $88）</td><td class="num">NT$ 1,580</td></tr>
+            <tr><td><strong>變動成本 (COGS)</strong></td><td class="num">NT$ 240 (27.3%)</td><td class="num">NT$ 340 (21.5%)</td></tr>
+            <tr><td><strong>單單毛利</strong></td><td class="num" style="color:var(--green);">NT$ 640 (72.7%)</td><td class="num" style="color:var(--green);">NT$ 1,240 (78.5%)</td></tr>
+            <tr><td><strong>邊際貢獻 (CM)</strong></td><td class="num" style="color:var(--primary);">NT$ 558 (63.4%)</td><td class="num" style="color:var(--primary);">NT$ 1,120 (70.9%)</td></tr>
+            <tr><td><strong>CAC 上限</strong></td><td class="num" style="color:var(--red);">≤ NT$ 390</td><td class="num" style="color:var(--red);">≤ NT$ 784</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="drawer">
+        <summary>▸ 開啟互動式 CAC / 年複購利潤試算器</summary>
+        <div class="box-card highlight">
+          <div class="grid-2">
+            <div>
+              <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">單客獲客成本 (CAC)：<span id="cac-val" style="color:var(--primary);">NT$ 300</span></label>
+              <input type="range" id="cac-slider" min="150" max="550" step="10" value="300" style="width:100%;" oninput="calcLtv()" />
+            </div>
+            <div>
+              <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">年均複購盒數：<span id="freq-val" style="color:var(--primary);">6 盒 / 年</span></label>
+              <input type="range" id="freq-slider" min="1" max="12" step="1" value="6" style="width:100%;" oninput="calcLtv()" />
+            </div>
+          </div>
+          <div class="grid-3" style="margin-top:14px;margin-bottom:0;">
+            <div class="kpi-card" style="background:#fff;"><div class="kpi-label">首單淨利</div><div class="kpi-value" id="first-profit">NT$ 258</div><div class="kpi-sub" id="first-status">🟢 安全獲利區</div></div>
+            <div class="kpi-card" style="background:#fff;"><div class="kpi-label">1 年 LTV</div><div class="kpi-value accent" id="ltv-val">NT$ 3,348</div><div class="kpi-sub">$558 × 年複購盒數</div></div>
+            <div class="kpi-card" style="background:#fff;"><div class="kpi-label">LTV / CAC</div><div class="kpi-value green" id="ratio-val">11.16 倍</div><div class="kpi-sub">健康標竿 ≥ 3.0 倍</div></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section id="sec-moat">
+      <h2>5. 護城河與避坑紅線</h2>
+      <div class="grid-2">
+        <div class="box-card success">
+          <span class="badge-tag green">反向定位壁壘</span>
+          <h3>連鎖巨頭抄不來的熟齡信任</h3>
+          <p>大廠受限低價只能噴化學香精，但曾喝過好酒的熟齡老饕一聞就唾棄；若改採 72h 真酒浸漬則成本直接擊穿平價模式。</p>
+        </div>
+        <div class="box-card danger">
+          <span class="badge-tag red">5 大一票否決紅線</span>
+          <ul>
+            <li><strong>禁宣稱醫療療效</strong>（不講治三高護肝）</li>
+            <li><strong>禁用年輕人摸魚偷渡話術</strong></li>
+            <li><strong>嚴禁化工香精造假</strong></li>
+            <li><strong>禁止放酒類警語造成誤會</strong>（明確標示 0.00% 食品）</li>
+            <li><strong>不可只賣原豆忽略濾掛便利性</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <details class="drawer">
+        <summary>▸ 展開供應鏈 TOC 瓶頸（72h 浸漬槽月產 1,200 盒 ➔ 10,000 盒方案）</summary>
+        <p>目前最大瓶頸在 72 小時低溫物理浸漬槽（單月上限 1,200 盒），放量前須配置 300L 食品級水冷不鏽鋼滾筒槽，將月產能拉升至 10,000 盒。</p>
+      </details>
+    </section>
+
+    <section id="sec-validation">
+      <h2>6. 短影音打法、測謊與落地</h2>
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="box-card">
+          <span class="badge-tag amber">核心視覺錘</span>
+          <h3>「廚房煮燒酒雞 ➔ 200°C 烘焙鎖香」</h3>
+          <p style="margin-bottom:0;">左邊灶台大火把酒精煮揮發、右邊 200°C 烘豆出爐，搭配 SGS 0.00% 報告與酒測器吹氣 `0.00`，1 秒打消所有健康顧慮。</p>
+        </div>
+        <div class="box-card">
+          <span class="badge-tag">三大內容欄目</span>
+          <h3>熟齡生活與孝親切角</h3>
+          <p style="margin-bottom:0;">① 《燒酒雞實驗室》（去醇實測）<br>② 《戒酒不戒香・生活館》（熟齡雅趣）<br>③ 《不踩雷孝親禮》（子女送長輩）</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>信號燈</th><th>量化判決門檻</th><th>處決動作</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge-tag red">🔴 紅燈</span></td><td>CTR &lt; 1.5% 或 CPL &gt; NT$ 450</td><td>立即停投，改以「燒酒雞類比」或「送爸爸禮盒」重測</td></tr>
+            <tr><td><span class="badge-tag amber">🟡 黃燈</span></td><td>CTR ≥ 3.0% 但留資率 &lt; 2.5%</td><td>置頂 SGS 0.00% 報告與中焙不刮胃說明</td></tr>
+            <tr><td><span class="badge-tag green">🟢 綠燈</span></td><td>CPL ≤ NT$ 300 且試飲轉正裝 ≥ 22%</td><td>啟動 300L 浸漬槽擴容與孝親禮盒放量</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="drawer">
+        <summary>▸ 展開 30 條短影音精選標題工作台（支援主題篩選、搜尋與一鍵複製）</summary>
+        <div class="filter-bar">
+          <input type="text" id="title-search" class="search-mini" placeholder="🔍 搜尋標題或主題..." oninput="renderTitles()" />
+          <button class="filter-btn active" onclick="setTheme('all', this)">全部 (30)</button>
+          <button class="filter-btn" onclick="setTheme('①', this)">① 燒酒雞類比</button>
+          <button class="filter-btn" onclick="setTheme('②', this)">② 戒酒不戒香</button>
+          <button class="filter-btn" onclick="setTheme('③', this)">③ 健康 SGS</button>
+          <button class="filter-btn" onclick="setTheme('④', this)">④ 反香精</button>
+          <button class="filter-btn" onclick="setTheme('⑤', this)">⑤ 孝親送禮</button>
+          <button class="filter-btn" onclick="setTheme('⑥', this)">⑥ 居家茶敘</button>
+        </div>
+        <div class="table-wrap" style="max-height:380px;overflow-y:auto;">
+          <table>
+            <thead><tr><th style="width:72px;">編號</th><th style="width:115px;">主題</th><th>短影音標題</th><th style="width:70px;">複製</th></tr></thead>
+            <tbody id="titles-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="footer-note">
+        <span>需要查閱完整 17 份戰略報告與口播逐字稿？</span>
+        <div>
+          <a class="btn-outline" href="docs.html">📚 進入完整戰略附錄</a>
+          <a class="btn-solid" href="store.html" style="margin-left:8px;">🛍️ 前往消費者銷售落地頁</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function calcLtv() {
+      const cac = parseInt(document.getElementById('cac-slider').value, 10);
+      const freq = parseInt(document.getElementById('freq-slider').value, 10);
+      const cm = 558;
+      const firstProfit = cm - cac;
+      const ltv = cm * freq;
+      const ratio = (ltv / cac).toFixed(2);
+      document.getElementById('cac-val').textContent = 'NT$ ' + cac;
+      document.getElementById('freq-val').textContent = freq + ' 盒 / 年';
+      document.getElementById('first-profit').textContent = 'NT$ ' + firstProfit;
+      document.getElementById('ltv-val').textContent = 'NT$ ' + ltv.toLocaleString();
+      document.getElementById('ratio-val').textContent = ratio + ' 倍';
+      const statusEl = document.getElementById('first-status');
+      const profitEl = document.getElementById('first-profit');
+      if (cac <= 280) { statusEl.textContent = '🟢 安全獲利區'; profitEl.style.color = 'var(--green)'; }
+      else if (cac <= 390) { statusEl.textContent = '🟡 保本容忍區'; profitEl.style.color = 'var(--amber)'; }
+      else if (cac <= 558) { statusEl.textContent = '🟠 超過 CAC Cap $390'; profitEl.style.color = 'var(--amber)'; }
+      else { statusEl.textContent = '🔴 破產紅線！'; profitEl.style.color = 'var(--red)'; }
+    }
+
+    const TITLES = [
+      ["S1-01","① 燒酒雞類比","《煮燒酒雞會把酒精煮掉只留酒香，這杯咖啡也是這樣做的！》"],
+      ["S1-02","① 燒酒雞類比","《為什麼真酒泡過的咖啡豆，檢驗出來卻是 0.00% 酒精？》"],
+      ["S1-03","① 燒酒雞類比","《麻油雞 100 度就把酒氣煮光了，我們用 200 度慢火烘焙更徹底！》"],
+      ["S1-04","① 燒酒雞類比","《阿嬤廚房早就教過我們：去酒精、留酒香的智慧》"],
+      ["S1-05","① 燒酒雞類比","《給戒酒老饕看懂的物理課：只把 18 年真酒的香氣鎖進豆心》"],
+      ["S2-01","② 戒酒不戒香","《醫生叫你戒酒，沒叫你戒掉酒香的樂趣！》"],
+      ["S2-02","② 戒酒不戒香","《健檢紅字被迫戒酒之後，每天喝白開水覺得人生好無聊？》"],
+      ["S2-03","② 戒酒不戒香","《不是為了喝醉，我們只是想念那股老橡木桶的酒香》"],
+      ["S2-04","② 戒酒不戒香","《戒酒不戒香：找回每天早上那 15 分鐘的優雅生活情調》"],
+      ["S2-05","② 戒酒不戒香","《不用再對著酒櫃嘆氣！這杯 0 酒精酒香咖啡讓你安心喝》"],
+      ["S3-01","③ 健康 SGS","《三高、痛風、吃藥不能碰酒？現場測給你看這杯真的 0.00% 酒精！》"],
+      ["S3-02","③ 健康 SGS","《大口喝完吹警用酒測器：數值真的顯示 0.00 嗎？》"],
+      ["S3-03","③ 健康 SGS","《不傷肝、不宿醉、不刮胃：專為熟齡養生族打造的中焙酒香咖啡》"],
+      ["S3-04","③ 健康 SGS","《公開 SGS 檢驗報告：零酒精殘留，才能天天安心享受》"],
+      ["S3-05","③ 健康 SGS","《為什麼我們敢說「零酒精健康負擔」？看 78 度乙醇沸點真相》"],
+      ["S4-01","④ 反香精","《喝過真正好酒的人，一聞就知道是不是化學香精噴霧！》"],
+      ["S4-02","④ 反香精","《假香精沖一次就變苦水；72 小時真酒浸漬耐沖三次依然回甘》"],
+      ["S4-03","④ 反香精","《別讓死甜刺鼻的香精咖啡，侮辱了你幾十年的品酒味蕾》"],
+      ["S4-04","④ 反香精","《老滷汁入味 vs 表面噴香精：帶你看生豆浸泡 72 小時的秘密》"],
+      ["S4-05","④ 反香精","《SCA 88+ 中焙阿拉比卡：為什麼它不酸不澀、特別溫潤順口？》"],
+      ["S5-01","⑤ 孝親送禮","《爸爸被醫生禁酒後，今年父親節/中秋節你還要送他洋酒嗎？》"],
+      ["S5-02","⑤ 孝親送禮","《送真酒害他破戒、送月餅怕他血糖高？這盒 0 酒精酒香咖啡被誇一整年》"],
+      ["S5-03","⑤ 孝親送禮","《開箱 NT$ 1,580 熟齡典藏木盒：送給愛喝酒卻不能喝的長輩》"],
+      ["S5-04","⑤ 孝親送禮","《讓戒酒的長官每天早上都能聞到酒香：職場最高情商的健康伴手禮》"],
+      ["S5-05","⑤ 孝親送禮","《我爸喝完第一口問我：「這真的沒有酒精？怎麼跟以前喝的一樣香！」》"],
+      ["S6-01","⑥ 居家茶敘","《老朋友來家裡泡茶聊天，撕開這包黑金濾掛全場驚豔！》"],
+      ["S6-02","⑥ 居家茶敘","《不用磨豆機、不用複雜器具：熱水一沖 30 秒滿室威士忌香》"],
+      ["S6-03","⑥ 居家茶敘","《早晨餐桌上的小確幸：配一塊烤吐司、聞著橡木桶酒香開啟一天》"],
+      ["S6-04","⑥ 居家茶敘","《以前買一瓶好酒三千塊，現在一杯 88 元天天享受零負擔》"],
+      ["S6-05","⑥ 居家茶敘","《戒了酒之後，這是唯一讓我期待下午三點的日常飲品》"]
+    ];
+    let activeTheme = 'all';
+    function setTheme(theme, btn) {
+      activeTheme = theme;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTitles();
+    }
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent; btn.textContent = '✓';
+        setTimeout(() => btn.textContent = old, 1000);
+      });
+    }
+    function renderTitles() {
+      const q = document.getElementById('title-search').value.trim().toLowerCase();
+      const tbody = document.getElementById('titles-tbody');
+      tbody.innerHTML = '';
+      TITLES.forEach(([id, theme, title]) => {
+        if (activeTheme !== 'all' && !theme.startsWith(activeTheme)) return;
+        if (q && !(id + theme + title).toLowerCase().includes(q)) return;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td class="num">${id}</td><td><span class="badge-tag" style="margin:0;">${theme}</span></td><td><strong>${title}</strong></td><td><button class="btn-outline" style="padding:3px 8px;font-size:12px;" onclick='copyText(${JSON.stringify(title)}, this)'>複製</button></td>`;
+        tbody.appendChild(tr);
+      });
+    }
+    calcLtv();
+    renderTitles();
+  </script>
+</body>
+</html>

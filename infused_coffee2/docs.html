@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>infused_coffee2 ｜ 商業戰略定位全案知識庫</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- Markdown & Syntax & Mermaid Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/languages/yaml.min.js"></script>
+
+  <style>
+    :root {
+      --font-sans: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, Monaco, monospace;
+      
+      /* Dark Theme (Default) */
+      --bg-body: #090a0d;
+      --bg-sidebar: #0f1117;
+      --bg-card: #151821;
+      --bg-surface: #1a1e2a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-focus: #e2b857;
+      --gold-primary: #e2b857;
+      --gold-light: #f6d88b;
+      --gold-dark: #b88d30;
+      --blue-accent: #38bdf8;
+      --green-accent: #4ade80;
+      --sidebar-width: 280px;
+      --toc-width: 220px;
+    }
+
+    body.theme-light {
+      --bg-body: #f8fafc;
+      --bg-sidebar: #ffffff;
+      --bg-card: #ffffff;
+      --bg-surface: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-focus: #b88d30;
+      --gold-primary: #b88d30;
+      --gold-light: #927021;
+      --gold-dark: #745615;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    #sidebar {
+      width: var(--sidebar-width);
+      min-width: var(--sidebar-width);
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      z-index: 20;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-header {
+      padding: 20px 18px 14px 18px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .project-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .project-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      font-weight: 900;
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      box-shadow: 0 0 15px rgba(226, 184, 87, 0.25);
+    }
+
+    .project-title-group {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .project-name {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .project-badge {
+      font-size: 0.72rem;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    /* Search Box */
+    .search-container {
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 12px 8px 34px;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold-primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      pointer-events: none;
+    }
+
+    /* Sidebar Navigation Tree */
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px;
+    }
+
+    .nav-category {
+      margin-bottom: 18px;
+    }
+
+    .category-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      margin: 2px 0;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-surface);
+      color: var(--text-main);
+    }
+
+    .nav-item.active {
+      background: rgba(226, 184, 87, 0.12);
+      color: var(--gold-primary);
+      font-weight: 600;
+      border-left: 3px solid var(--gold-primary);
+    }
+
+    .nav-item-icon {
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .theme-toggle-btn {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--gold-primary);
+    }
+
+    /* Main Content Area */
+    #main {
+      flex: 1;
+      height: 100vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Top Action Bar */
+    .top-bar {
+      height: 52px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      background: var(--bg-body);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+    }
+
+    .doc-breadcrumbs {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .doc-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .action-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+    }
+
+    /* Document Viewer Container */
+    .content-layout {
+      display: flex;
+      flex: 1;
+      position: relative;
+    }
+
+    .markdown-container {
+      flex: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 32px 100px 32px;
+      overflow-wrap: break-word;
+      line-height: 1.75;
+      font-size: 1.02rem;
+    }
+
+    /* Right Table of Contents (TOC) */
+    #toc-container {
+      width: var(--toc-width);
+      min-width: var(--toc-width);
+      padding: 30px 20px 40px 10px;
+      border-left: 1px solid var(--border-color);
+      overflow-y: auto;
+      font-size: 0.82rem;
+      position: sticky;
+      top: 52px;
+      height: calc(100vh - 52px);
+    }
+
+    .toc-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      padding-left: 8px;
+    }
+
+    .toc-list {
+      list-style: none;
+    }
+
+    .toc-item {
+      margin: 4px 0;
+    }
+
+    .toc-link {
+      display: block;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      line-height: 1.4;
+      transition: all 0.15s;
+    }
+
+    .toc-link:hover {
+      color: var(--text-main);
+      background: var(--bg-surface);
+    }
+
+    .toc-link.active {
+      color: var(--gold-primary);
+      font-weight: 600;
+      border-left: 2px solid var(--gold-primary);
+      background: rgba(226, 184, 87, 0.08);
+    }
+
+    .toc-item.depth-3 .toc-link {
+      padding-left: 20px;
+      font-size: 0.78rem;
+    }
+
+    /* Markdown Typography & Styling */
+    .markdown-body h1 {
+      font-size: 2.1rem;
+      font-weight: 900;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 14px;
+      margin-top: 10px;
+      margin-bottom: 24px;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .markdown-body h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+      margin-top: 38px;
+      margin-bottom: 18px;
+      color: var(--text-main);
+    }
+
+    .markdown-body h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 28px;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .markdown-body p {
+      margin-bottom: 16px;
+    }
+
+    .markdown-body strong {
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    body.theme-light .markdown-body strong {
+      color: #92400e;
+    }
+
+    .markdown-body blockquote {
+      border-left: 4px solid var(--gold-primary);
+      background: rgba(226, 184, 87, 0.06);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 18px 0;
+      color: var(--text-muted);
+    }
+
+    .markdown-body code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #f472b6;
+    }
+
+    .markdown-body pre {
+      background: #111318 !important;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      overflow-x: auto;
+      margin: 18px 0;
+    }
+
+    .markdown-body pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: 0.88rem;
+    }
+
+    /* Tables */
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 0.92rem;
+    }
+
+    .markdown-body table th,
+    .markdown-body table td {
+      border: 1px solid var(--border-color);
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    .markdown-body table th {
+      background: var(--bg-surface);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .markdown-body table tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    body.theme-light .markdown-body table tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    /* Mermaid Card, Viewport & Interactive Zoom */
+    .mermaid-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      margin: 24px 0;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .mermaid-card:hover {
+      border-color: rgba(226, 184, 87, 0.4);
+      box-shadow: 0 6px 28px rgba(226, 184, 87, 0.12);
+    }
+
+    .mermaid-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .mermaid-badge {
+      font-weight: 700;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+    }
+
+    .mermaid-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mermaid-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 4px 9px;
+      border-radius: 5px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+
+    .mermaid-btn:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+      background: rgba(226, 184, 87, 0.08);
+    }
+
+    .mermaid-btn.primary {
+      background: rgba(226, 184, 87, 0.18);
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .mermaid-btn.primary:hover {
+      background: var(--gold-primary);
+      color: #000;
+    }
+
+    .mermaid-viewport {
+      min-height: 180px;
+      max-height: 520px;
+      overflow: auto;
+      padding: 24px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: zoom-in;
+      position: relative;
+      background: radial-gradient(circle at center, rgba(226, 184, 87, 0.02) 0%, transparent 70%);
+    }
+
+    .mermaid-canvas {
+      display: inline-block;
+      transform-origin: center center;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mermaid-canvas svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Mermaid Fullscreen Lightbox Modal */
+    .mermaid-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(4, 5, 8, 0.92);
+      backdrop-filter: blur(14px);
+      z-index: 9999;
+      padding: 24px;
+      box-sizing: border-box;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mermaid-modal.active {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 95vw;
+      height: 92vh;
+      background: #0d0f15;
+      border: 1px solid var(--gold-primary);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.9), 0 0 30px rgba(226, 184, 87, 0.25);
+    }
+
+    .modal-header {
+      height: 54px;
+      background: #141721;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+
+    .modal-title {
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    .modal-scale-indicator {
+      background: rgba(226, 184, 87, 0.18);
+      color: var(--gold-primary);
+      padding: 2px 10px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      border: 1px solid rgba(226, 184, 87, 0.3);
+    }
+
+    .modal-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-btn {
+      background: #1a1e2a;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+
+    .modal-btn:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+      background: rgba(226, 184, 87, 0.08);
+    }
+
+    .modal-btn.close-btn {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      font-weight: 700;
+    }
+
+    .modal-btn.close-btn:hover {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    .modal-body {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(30, 36, 52, 0.6) 0%, #08090d 100%);
+      cursor: grab;
+      user-select: none;
+    }
+
+    .modal-body:active {
+      cursor: grabbing;
+    }
+
+    .modal-canvas {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      transition: transform 0.04s ease-out;
+      will-change: transform;
+    }
+
+    .modal-canvas svg {
+      display: block;
+      filter: drop-shadow(0 12px 36px rgba(0, 0, 0, 0.7));
+    }
+
+    .modal-hint {
+      position: absolute;
+      bottom: 16px;
+      background: rgba(15, 17, 23, 0.85);
+      border: 1px solid rgba(226, 184, 87, 0.25);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: var(--gold-light);
+      pointer-events: none;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Callout Alerts */
+    .callout {
+      border-left: 4px solid #38bdf8;
+      background: rgba(56, 189, 248, 0.08);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 18px 0;
+    }
+
+    .callout.important {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .callout.warning {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .callout.tip {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    /* YAML Formatter */
+    .yaml-viewer {
+      background: #111318;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 1024px) {
+      #toc-container {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #sidebar {
+        position: absolute;
+        left: -320px;
+      }
+      #sidebar.open {
+        transform: translateX(320px);
+      }
+    }
+  </style>
+</head>
+<body class="theme-light">
+
+  <!-- Left Sidebar Document Tree -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <div class="project-brand">
+        <div class="project-icon">IN</div>
+        <div class="project-title-group">
+          <div class="project-name">infused_coffee2</div>
+          <div class="project-badge">商業戰略全案門戶</div>
+        </div>
+      </div>
+      <div class="search-container">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="search-box" placeholder="搜尋全案文件與關鍵字...">
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="nav-tree">
+      <!-- Generated Dynamically -->
+    </nav>
+
+    <div class="sidebar-footer">
+      <span>28 份核心文檔</span>
+      <button class="theme-toggle-btn" onclick="toggleTheme()">
+        <span id="theme-icon">☀️</span> <span id="theme-text">淺色模式</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content Viewer -->
+  <main id="main">
+    <div class="top-bar">
+      <div class="doc-breadcrumbs" id="breadcrumbs">
+        <span>文檔</span> / <strong id="current-doc-title">載入中...</strong>
+      </div>
+      <div class="doc-actions">
+        <a class="action-btn" href="index.html" style="text-decoration:none;">📊 總覽簡報</a>
+        <a class="action-btn" href="store.html" style="text-decoration:none;">🛍️ 顧客落地頁</a>
+        <button class="action-btn" onclick="copyMarkdown()">📋 複製原始 MD</button>
+        <button class="action-btn" onclick="window.print()">🖨️ 列印 / 轉 PDF</button>
+      </div>
+    </div>
+
+    <div class="content-layout">
+      <div class="markdown-container">
+        <article class="markdown-body" id="article-content">
+          <!-- Rendered by marked.js -->
+        </article>
+      </div>
+      <aside id="toc-container">
+        <div class="toc-title">📌 本頁目錄 (TOC)</div>
+        <ul class="toc-list" id="toc-list">
+          <!-- Rendered dynamically -->
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Mermaid Fullscreen Interactive Lightbox Modal -->
+  <div id="mermaid-modal" class="mermaid-modal" onclick="onModalBackdropClick(event)">
+    <div class="modal-dialog" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span>🔍 Mermaid 架構圖檢視器</span>
+          <span class="modal-scale-indicator" id="modal-zoom-text">100%</span>
+        </div>
+        <div class="modal-controls">
+          <button class="modal-btn" onclick="zoomModal(1.2)" title="放大 (亦可滾動滑鼠滾輪)">➕ 放大</button>
+          <button class="modal-btn" onclick="zoomModal(0.8)" title="縮小 (亦可滾動滑鼠滾輪)">➖ 縮小</button>
+          <button class="modal-btn" onclick="resetModalZoom()" title="重設為 100%">↺ 重設</button>
+          <button class="modal-btn close-btn" onclick="closeMermaidModal()" title="關閉 (Esc)">✕ 關閉</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modal-viewport">
+        <div class="modal-canvas" id="modal-canvas"></div>
+        <div class="modal-hint">💡 滾動滑鼠滾輪縮放 ｜ 按住滑鼠左鍵任意拖曳平移 ｜ 雙擊居中重設 ｜ 按 Esc 關閉</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Embedded SSOT Documents Store (Zero-CORS Offline) -->
+  <script id="project-docs-payload" type="application/json">
+{
+  "projectName": "infused_coffee2",
+  "defaultDoc": "README.md",
+  "files": {
+    "00_core_positioning/01_asset_audit.md": {
+      "path": "00_core_positioning/01_asset_audit.md",
+      "title": "階段 1：資產解構與去骨審計報告 (Asset Audit & RTB Deconstruction)",
+      "shortTitle": "階段 1：資產解構與去骨審計報告",
+      "name": "01_asset_audit.md",
+      "isYaml": false,
+      "raw": "# 階段 1：資產解構與去骨審計報告 (Asset Audit & RTB Deconstruction)\n## 專案：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (`infused_coffee2`) ｜ 地理邊界：台灣 (TW)\n\n> **👑 戰略核心**：  \n> 針對**「因健康原因被迫戒酒、但過去喜愛酒香與生活樂趣」**的熟齡與養生族群，將技術事實去骨純化為零教育成本的物理證據 (RTB)。\n\n---\n\n## 1. 去骨審計：從專業術語翻譯成「燒酒雞級」國民常識\n\n| 原始行銷話術（抽象雜音） | 去骨後真實物理資產 (RTB - Reason to Believe) | 對熟齡減負客群的說服力 |\n| :--- | :--- | :--- |\n| ❌ *「雙重厭氧橡木桶發酵處理」* | **72 小時真酒低溫物理浸漬 ＋ 200°C 慢火烘焙**：就像煮燒酒雞、麻油雞下重本倒真酒再用大火把酒精煮掉，生豆深度吸收天然酒香分子，耐沖 3 次仍有回甘。 | 台灣人從小看過煮燒酒雞去酒精，1 秒聽懂「真酒下去煮（烘），只留酒香不留酒精」。 |\n| ❌ *「大人系微醺偷渡」* | **SGS 檢驗 0.00% 酒精殘留**：乙醇沸點 78.37°C，200°C 烘焙比水煮 100°C 更徹底氣化乙醇；喝完酒測為 `0.00 mg/L`。 | 徹底解除三高、痛風、脂肪肝、吃藥忌酒族群的生理與健康顧慮。 |\n| ❌ *「文青頂級手沖」* | **SCA 88+ 中焙阿拉比卡 ＋ 充氮黑金濾掛 ($880) / 典藏木盒 ($1,580)**：中焙不酸不刮胃，居家晨間與親友茶敘皆宜。 | 不傷胃、不造成負擔，且送給愛喝酒卻不能喝的長輩/主管極度體面。 |\n\n---\n\n## 2. 核心不可撼動物理證據 (Core RTB Arsenal)\n\n1. **RTB 1：比煮燒酒雞更徹底的高溫去醇安全**\n   * 煮燒酒雞沸點約 100°C 就能讓酒精大量揮發；我們的烘焙溫度達 **200°C 以上**，確保乙醇完全氣化，經第三方 **SGS 檢驗 0.00% 酒精未檢出**。\n2. **RTB 2：100% 真酒物理浸漬，絕無化學香精**\n   * 過去喝過好酒的老饕舌頭極其挑剔，一喝到噴香精的假酒香豆立刻反胃。堅持真酒浸漬 72 小時，呈現溫潤橡木桶、焦糖與麥芽糖蜜回甘。\n3. **RTB 3：雙載體覆蓋居家自飲與孝親送禮**\n   * 日常自飲用「充氮濾掛包（10 入 NT$ 880）」方便早晨與午後沖泡；「典藏原豆水晶杯木盒（NT$ 1,580）」專攻孝親、探病與節慶健康送禮。\n"
+    },
+    "00_core_positioning/02_mental_ladder.md": {
+      "path": "00_core_positioning/02_mental_ladder.md",
+      "title": "階段 2：心智階梯與生活樂趣真空帶 (Mental Ladder & Lifestyle Gap)",
+      "shortTitle": "階段 2：心智階梯與生活樂趣真空帶",
+      "name": "02_mental_ladder.md",
+      "isYaml": false,
+      "raw": "# 階段 2：心智階梯與生活樂趣真空帶 (Mental Ladder & Lifestyle Gap)\n## 專案：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (`infused_coffee2`)\n\n> **核心觀察**：  \n> 這群人並不是「不喜歡酒香」，而是**身體健康不允許再喝含酒精的酒**。他們早就在廚房裡用「煮燒酒雞、麻油雞、藥燉補湯」實踐「去酒精、留酒香」的智慧，卻還沒發現每天喝的咖啡也能做到一樣的事。\n\n---\n\n## 1. 目標受眾腦中的雙重階梯\n\n| 階梯系統 | 過去的享受 | 現實的限制與痛點 | 心智階梯的斷裂點 |\n| :--- | :--- | :--- | :--- |\n| **🍷 昔日品酒階梯** | 單一麥芽威士忌、陳年高粱、餐桌小酌 | **三高、痛風、脂肪肝、吃藥忌酒、醫生叮囑戒酒**，被迫徹底戒斷 | 戒了酒之後，生活少了一種成熟放鬆的儀式感與樂趣，聚會只能乾瞪眼 |\n| **🍲 廚房去醇階梯** | 煮燒酒雞、麻油雞、四物補湯放大量真酒，用大火把酒精煮揮發 | 只有冬天進補或煮大菜時才能聞到那股醇厚酒香，沒辦法每天當日常飲料 | 「為什麼料理可以把酒精煮掉只留酒香，平常喝的飲料卻不行？」 |\n| **☕ 日常咖啡階梯** | 普通黑咖啡、無糖茶、白開水 | 提神解渴但風味單調，缺乏昔日品酒的深層愉悅感 | 渴望一杯**「零酒精、無健康負擔，卻有真酒醇香」**的日常雅趣飲品 |\n\n---\n\n## 2. 終極合流：戒酒不戒香的健康生活樂趣\n\n把廚房裡「大火煮掉酒精、只留酒香」的智慧，搬進每天早晨與午後的咖啡杯：\n* **健康零負擔**：0.00% 酒精、不傷肝、不引發痛風或宿醉，醫生也放心。\n* **保留生活樂趣**：每天花幾分鐘手沖或沖泡一杯酒香咖啡，聞著橡木桶與麥芽香氣，找回昔日品酒的雅興與儀式感。\n"
+    },
+    "00_core_positioning/02_white_space_verdict.md": {
+      "path": "00_core_positioning/02_white_space_verdict.md",
+      "title": "階段 2 延伸：心智空白判決報告 (White Space Verdict)",
+      "shortTitle": "階段 2 延伸：心智空白判決報告",
+      "name": "02_white_space_verdict.md",
+      "isYaml": false,
+      "raw": "# 階段 2 延伸：心智空白判決報告 (White Space Verdict)\n## 專案：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (`infused_coffee2`)\n\n> **空白判定結論**：**台灣熟齡與健康減負族群「戒酒不戒香」市場存在高達 110 萬人的巨大心智空白！**\n\n---\n\n## 1. 為什麼這是一個無人佔領的心智空白？\n\n1. **酒商只能賣含酒精產品**：受限於菸酒法規與品類本位，酒商無法服務「因健康被迫戒酒」的老客戶——這群人一旦收到紅檢字或醫囑，就從酒商的客戶名單上永遠消失。\n2. **無酒精啤酒／假調酒口感不對**：市售 0.00% 啤酒多半偏向氣泡麥汁，既無法提供陳年烈酒的深沉木質醇香，冰冷氣泡也不符合熟齡養生族群溫熱飲用的習慣。\n3. **傳統精品咖啡只講產區酸香**：精品豆商整天在談「衣索比亞花果酸、水洗日曬」，跟「昔日愛喝酒的熟齡大叔/長輩」完全不在同一個對話頻道上。\n\n---\n\n## 2. 搶佔空白的第一直球座標\n\n我們不跟酒商搶「喝醉」，也不跟精品豆搶「果酸」，而是直接定義一個全新的生活樂趣品類空白：\n* **品類座標**：**【0 酒精酒香咖啡】（戒酒不戒香的健康日常飲品）**\n* **國民類比**：**「就像煮燒酒雞把酒精煮掉一樣，只留真酒香、零酒精不傷身。」**\n"
+    },
+    "00_core_positioning/03_landmines_report.md": {
+      "path": "00_core_positioning/03_landmines_report.md",
+      "title": "階段 2 延伸：戰略避坑死穴與地雷排查報告 (Landmines & Guardrails)",
+      "shortTitle": "階段 2 延伸：戰略避坑死穴與地雷排查報告",
+      "name": "03_landmines_report.md",
+      "isYaml": false,
+      "raw": "# 階段 2 延伸：戰略避坑死穴與地雷排查報告 (Landmines & Guardrails)\n## 專案：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (`infused_coffee2`)\n\n> **避坑總則**：面對重視健康、養生與體面的熟齡族群，溝通語氣必須「溫暖、誠實、零誇大」，以下 5 大地雷一票否決。\n\n---\n\n## 🚫 5 大一票否決戰略地雷\n\n| 地雷編號 | 致命錯誤行為 | 為什麼會踩雷？ | 鋼鐵防禦守則 (Guardrail) |\n| :---: | :--- | :--- | :--- |\n| **地雷 1** | **宣稱醫療或保健療效** | 不可說「喝了降三高、護肝、治痛風」，既違法《食安法》又會讓受眾覺得像誇大直銷。 | **嚴守食品合規**：只強調「0.00% 酒精殘留、無酒精健康負擔、不影響正常作息」。 |\n| **地雷 2** | **照搬年輕人「上班偷渡摸魚」話術** | 40~65+ 歲族群重視生活品質、家庭與養生體面，不吃「辦公室偷渡酒吧」這套。 | **切換生活樂趣語境**：主打「戒酒不戒香」、「早晨與午後的優雅獨酌」、「健康孝親禮」。 |\n| **地雷 3** | **使用化學香精或次級苦豆** | 昔日懂酒的老饕味覺極敏銳，化工香精一沖就穿幫，而且喝了會反胃心悸。 | **物理浸漬鐵律**：100% 真酒低溫浸漬 72 小時，SCA 88+ 中焙不酸不刮胃。 |\n| **地雷 4** | **酒精殘留標示不清或放酒類警語** | 看到「未滿 18 歲請勿飲酒」會以為真的含酒精，直接嚇跑吃藥忌酒或戒酒族群。 | **清楚標示零酒精**：外盒明確標示「一般食品 ‧ SGS 檢驗 0.00% 酒精未檢出」。 |\n| **地雷 5** | **只賣原豆或只賣濾掛** | 熟齡居家常有手沖習慣，但也需要濾掛給出遊或晨間快速沖泡，以及體面禮盒送長輩。 | **雙軌並進**：日常自飲推充氮濾掛 ($880) 與原豆，送禮推水晶杯木盒組 ($1,580)。 |\n"
+    },
+    "00_core_positioning/04_positioning_hypotheses.md": {
+      "path": "00_core_positioning/04_positioning_hypotheses.md",
+      "title": "階段 3：四維戰略定位假說收斂 (Positioning Hypotheses)",
+      "shortTitle": "階段 3：四維戰略定位假說收斂",
+      "name": "04_positioning_hypotheses.md",
+      "isYaml": false,
+      "raw": "# 階段 3：四維戰略定位假說收斂 (Positioning Hypotheses)\n## 專案：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (`infused_coffee2`)\n\n---\n\n## 假說矩陣對決\n\n| 假說編號 | 定位路線 | 核心語言釘子 | 優勢與受眾共鳴度 | 評分 |\n| :---: | :--- | :--- | :--- | :---: |\n| **假說 H1** | **【燒酒雞去醇類比型】** | 「就像煮燒酒雞把酒精煮掉一樣，只留 18 年真酒香、零酒精不傷身。」 | 台灣人零教育成本，一秒消除「真酒泡怎麼可能沒酒精」的懷疑。 | 9.2 |\n| **假說 H2** | **👑【戒酒不戒香・生活樂趣型】（主推拍板）** | **「醫生叫你戒酒，沒叫你戒掉酒香的樂趣！0 酒精酒香咖啡，健康無負擔。」** | 直擊被迫戒酒後的心理失落，把產品定位為「重新找回生活樂趣的日常雅趣」。 | **9.6** |\n| **假說 H3** | **【熟齡健康孝親送禮型】** | 「送真酒害他不能喝？送這盒 0 酒精酒香咖啡，讓他每天都能安心享受！」 | 精準打中子女/下屬送禮給愛酒長輩或主管的剛需，客單高、裂變強。 | **9.4** |\n| **假說 H4** | **【傳統精品處理法豆商型】** | 「72 小時低溫橡木桶浸漬中焙精品豆。」 | 缺乏情緒與生活場景共鳴，容易被當成普通貴價咖啡豆。 | 6.1 |\n\n---\n\n## 收斂決策：H2 為主釘 ＋ H1 為原理橋樑 ＋ H3 為禮盒引擎\n\n* **對外第一句鉤子 (H2)**：「醫生叫你戒酒，沒叫你戒掉酒香的樂趣！」\n* **一秒解釋原理 (H1)**：「就像台灣人煮燒酒雞、麻油雞把酒精煮揮發掉一樣，只留醇厚酒香、零酒精無負擔。」\n* **高客單變現 (H3)**：「送給愛喝酒卻不能喝的爸爸、長輩或主管，最貼心的健康伴手禮。」\n"
+    },
+    "00_core_positioning/05_red_team_debate.md": {
+      "path": "00_core_positioning/05_red_team_debate.md",
+      "title": "階段 4：雙軌殘酷紅隊博弈審判 (Red Team Debate)",
+      "shortTitle": "階段 4：雙軌殘酷紅隊博弈審判",
+      "name": "05_red_team_debate.md",
+      "isYaml": false,
+      "raw": "# 階段 4：雙軌殘酷紅隊博弈審判 (Red Team Debate)\n## 專案：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (`infused_coffee2`)\n\n> **審判原則**：模擬最挑剔的養生熟齡買家與醫師家屬視角，對核心假說進行壓力測試。\n\n---\n\n## 1. 紅隊 3 大尖銳質疑與反殺\n\n### 質疑 1：「既然因為健康不能喝酒，那喝咖啡本身不會傷胃或睡不著嗎？」\n* **紅隊攻擊**：很多三高或熟齡族腸胃敏感、怕睡不著，會不會連咖啡都不敢喝？\n* **正方反殺**：我們的受眾本身就「有喝咖啡或泡茶的日常習慣」，採用 **SCA 88+ 中焙阿拉比卡豆**（不走極淺焙果酸，降低胃酸刺激），並明確建議作為**早晨餐後或午後茶敘飲品**（不建議睡前喝），取代原本無聊的黑咖啡，而不是強迫不喝咖啡的人睡前喝。\n\n### 質疑 2：「用『燒酒雞、麻油雞』來比喻精品咖啡，會不會把產品講得太台、失去高級感？」\n* **紅隊攻擊**：賣一盒 880~1,580 元的東西，講燒酒雞會不會顯得廉價？\n* **正方反殺**：**『燒酒雞／麻油雞』是解釋「去酒精留酒香」物理原理的信任橋樑，而不是產品包裝風格！** 包裝與視覺依然維持老錢風質感（曜石黑金、水晶品飲杯）；但在說明「為什麼真酒浸漬卻 0 酒精」時，一句「就像煮燒酒雞大火把酒精煮掉一樣」，比講十句「乙醇沸點 78.37 度」更有說服力一百倍！\n\n### 質疑 3：「長輩平常很節儉，會自己花 $880 買濾掛咖啡嗎？」\n* **紅隊攻擊**：熟齡族不像年輕人習慣網購高單價濾掛。\n* **正方反殺**：雙軌並進！第一批破圈靠**「子女/晚輩買來送給戒酒的爸爸或長輩（孝親禮盒 $1,580）」**＋**「退休高資產品味族自購（$880 濾掛或原豆）」**。這群人過去買一瓶威士忌動輒 $2,000~$5,000，單杯 $88 對有經濟基礎的熟齡族來說完全不貴。\n\n---\n\n## 2. 紅隊審判結論\n通過壓力測試！拍板以**「戒酒不戒香・生活樂趣（H2）」為主軸**，**「燒酒雞去醇留香（H1）」為核心類比**，**「健康孝親與體面送禮（H3）」為高毛利推進器**。\n"
+    },
+    "00_core_positioning/HUMAN_DECISION_GATE.md": {
+      "path": "00_core_positioning/HUMAN_DECISION_GATE.md",
+      "title": "階段 5：人類決策閘門 (Human Decision Gate)",
+      "shortTitle": "階段 5：人類決策閘門",
+      "name": "HUMAN_DECISION_GATE.md",
+      "isYaml": false,
+      "raw": "# 階段 5：人類決策閘門 (Human Decision Gate)\n## 專案代號：`infused_coffee2` (0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣)\n\n---\n\n## 🏛️ 60 秒一屏戰略對決盤\n\n| 決策維度 | 軌道 A：原版年輕酒吧上班族路線 (`infused_coffee`) | 👑 軌道 B：熟齡健康減負與生活樂趣路線 (`infused_coffee2`) |\n| :--- | :--- | :--- |\n| **核心客群** | 26~42 歲酒吧上班族（85 萬人） | **40~65+ 歲因健康戒酒但懷念酒香之熟齡族（110 萬人）＋ 孝親送禮族** |\n| **核心痛點** | 上班與開車「規則上不能喝」 | 身體健康與醫囑「生理上不能喝」，生活少了一味樂趣 |\n| **語言釘子** | 「把 18 年威士忌，做成上班能喝的咖啡。」 | **「醫生叫你戒酒，沒叫你戒掉酒香的樂趣！」** |\n| **原理類比** | 乙醇沸點 78.37°C、200°C 烘焙揮發 | **「就像煮燒酒雞、麻油雞把酒精煮掉一樣，只留醇香、零酒精不傷身！」** |\n| **主力場景** | 週一下午三點辦公室工位 | **居家晨間、午後獨酌、餐後茶敘、孝親健康送禮** |\n| **定價與毛利** | 黑金濾掛 $880 ／ 典藏木盒 $1,580（毛利 72.7%~78.5%） | **黑金濾掛 $880 ／ 典藏木盒 $1,580（毛利 72.7%~78.5%）** |\n\n---\n\n## 🔍 一鍵事實查證沙盒\n\n* **健康飲食習慣洞察**：台灣家庭在煮燒酒雞、麻油雞、藥燉補湯時，普遍會倒入大量米酒/花雕/烈酒再用大火煮沸去醇，證明「去酒精、留酒香」是台灣人最熟悉且高度信任的生活智慧。\n* **安全與法規事實**：乙醇沸點 78.37°C，經 200°C+ 烘焙完全揮發，SGS 檢驗 0.00% 酒精殘留，屬於一般精品食品，不宣稱醫療療效，主打「無酒精健康負擔」。\n"
+    },
+    "_thinking/00_core/01_assets.yaml": {
+      "path": "_thinking/00_core/01_assets.yaml",
+      "title": "🧠 01_assets (SSOT 母體)",
+      "shortTitle": "01_assets.yaml",
+      "name": "01_assets.yaml",
+      "isYaml": true,
+      "raw": "project_id: \"infused_coffee2\"\nassets:\n  physical_infusion:\n    fact: \"100% 蘇格蘭單一麥芽威士忌（及雪莉/陳釀酒款）低溫物理浸漬精品生豆 72 小時\"\n    value: \"非化學香精噴霧，熱水沖泡三次依然有溫潤橡木桶與麥芽回甘\"\n  thermal_dealcoholization:\n    fact: \"乙醇沸點 78.37°C，經 200°C+ 梅納反應慢火烘焙完全氣化揮發\"\n    value: \"就像煮燒酒雞、麻油雞用大火把酒精煮掉，只留醇厚酒香、不醉不傷身\"\nrtb:\n  - id: \"RTB-1\"\n    name: \"SGS 0.00% 酒精零檢出\"\n    evidence: \"第三方 SGS 檢測酒精殘留 0.00%，酒測器吹氣 0.00 mg/L，不與藥物衝突、不引發痛風或宿醉\"\n  - id: \"RTB-2\"\n    name: \"72 小時真酒物理浸漬（零化學香精）\"\n    evidence: \"SCA 88+ 阿拉比卡莊園豆深度吸收天然酒香分子，不刺鼻、不死甜、不刮胃\"\n  - id: \"RTB-3\"\n    name: \"居家零門檻沖煮與體面禮盒\"\n    evidence: \"充氮黑金濾掛 (10入 $880) 免器具 30 秒沖泡；典藏木盒 (200g 原豆+水晶杯 $1,580) 適合孝親與健康送禮\"\n"
+    },
+    "_thinking/00_core/02_ladder_landmines.yaml": {
+      "path": "_thinking/00_core/02_ladder_landmines.yaml",
+      "title": "🧠 02_ladder_landmines (SSOT 母體)",
+      "shortTitle": "02_ladder_landmines.yaml",
+      "name": "02_ladder_landmines.yaml",
+      "isYaml": true,
+      "raw": "project_id: \"infused_coffee2\"\nladder:\n  daily_coffee_ladder:\n    - \"掛耳/三合一咖啡（方便但風味單調）\"\n    - \"手沖莊園豆（講究產區酸香，但缺乏酒香微醺樂趣）\"\n  nostalgia_alcohol_ladder:\n    - \"過去喜愛的威士忌 / 高粱 / 餐酒（因健康紅字被迫戒斷）\"\n    - \"料理去醇（煮燒酒雞、麻油雞、藥燉補湯放大量真酒再用大火煮掉酒精，只留酒香）\"\n  white_space_convergence: \"0 酒精酒香咖啡：把『煮燒酒雞去醇留香』的智慧放進每天喝的咖啡，戒酒不戒香、健康零負擔\"\nlandmines:\n  - id: \"L1\"\n    name: \"禁止宣稱醫療療效\"\n    rule: \"不宣稱治三高或護肝，嚴格定位為『0.00% 酒精、無酒精健康負擔』的一般精品食品\"\n  - id: \"L2\"\n    name: \"禁止使用年輕人『偷渡摸魚/酒吧狂歡』話術\"\n    rule: \"熟齡族群重視體面、健康與生活情調，不講上班摸魚，改講『戒酒不戒香、煮燒酒雞的智慧』\"\n  - id: \"L3\"\n    name: \"禁止化學香精造假\"\n    rule: \"過去喝過好酒的老饕一喝就穿幫，必須堅持真酒浸漬 72 小時\"\n  - id: \"L4\"\n    name: \"禁止標示含酒精警語造成誤會\"\n    rule: \"明確標示 0.00% 零酒精，讓吃藥忌酒或注重養生的族群安心飲用\"\n  - id: \"L5\"\n    name: \"禁止只賣原豆忽略濾掛便利性\"\n    rule: \"雖然熟齡居家常有手沖習慣，但晨間與親友分享仍需充氮濾掛包降低試飲門檻\"\n"
+    },
+    "_thinking/00_core/03_hypotheses.yaml": {
+      "path": "_thinking/00_core/03_hypotheses.yaml",
+      "title": "🧠 03_hypotheses (SSOT 母體)",
+      "shortTitle": "03_hypotheses.yaml",
+      "name": "03_hypotheses.yaml",
+      "isYaml": true,
+      "raw": "project_id: \"infused_coffee2\"\nhypotheses:\n  - id: \"H1\"\n    name: \"燒酒雞去醇留香類比型（國民常識降維）\"\n    nail: \"就像煮燒酒雞把酒精煮掉一樣，只留 18 年真酒香、不留一滴酒精負擔。\"\n    score: 9.2\n  - id: \"H2\"\n    name: \"戒酒不戒香・生活樂趣型（👑 主推拍板）\"\n    nail: \"醫生叫你戒酒，沒叫你戒掉生活的樂趣！0 酒精酒香咖啡，健康無負擔。\"\n    score: 9.6\n  - id: \"H3\"\n    name: \"熟齡健康孝親送禮型（高客單禮盒）\"\n    nail: \"送真酒害他不能喝？送這盒 0 酒精酒香咖啡，讓他每天都能安心享受酒香。\"\n    score: 9.4\n  - id: \"H4\"\n    name: \"純粹精品工藝強調型（傳統豆商路線）\"\n    nail: \"72 小時低溫橡木桶浸漬中焙阿拉比卡精品豆。\"\n    score: 6.1\n"
+    },
+    "_thinking/00_core/04_red_team_scores.yaml": {
+      "path": "_thinking/00_core/04_red_team_scores.yaml",
+      "title": "🧠 04_red_team_scores (SSOT 母體)",
+      "shortTitle": "04_red_team_scores.yaml",
+      "name": "04_red_team_scores.yaml",
+      "isYaml": true,
+      "raw": "project_id: \"infused_coffee2\"\nred_team:\n  challenges:\n    - question: \"喝咖啡本身會不會影響睡眠或傷胃？\"\n      rebuttal: \"採用 SCA 88+ 中焙阿拉比卡，不酸不刮胃，且明確建議於早晨與午後飲用，取代原本的日常咖啡或餐後茶敘，不鼓勵睡前飲用。\"\n    - question: \"長輩會不會覺得一盒 880 元太貴？\"\n      rebuttal: \"這群人過去喝單一麥芽或陳年好酒，一瓶動輒 $2,000~$5,000；一盒 $880（單杯 $88）對他們來說是『極低負擔的日常雅趣』，子女買來孝親更是毫無阻力。\"\n    - question: \"會不會真的有殘留酒精導致痛風或藥物衝突？\"\n      rebuttal: \"乙醇沸點 78.37°C，我們烘焙超過 200°C（比煮燒酒雞 100°C 沸騰更徹底），並隨盒附 SGS 0.00% 酒精未檢出報告。\"\n  verdict: \"H2（戒酒不戒香・生活樂趣）＋ H1（燒酒雞類比）＋ H3（健康送禮）三合一勝出\"\n"
+    },
+    "_thinking/00_core/05_final_strategy.yaml": {
+      "path": "_thinking/00_core/05_final_strategy.yaml",
+      "title": "🧠 05_final_strategy (SSOT 母體)",
+      "shortTitle": "05_final_strategy.yaml",
+      "name": "05_final_strategy.yaml",
+      "isYaml": true,
+      "raw": "project_id: \"infused_coffee2\"\nstrategy:\n  winner: \"戒酒不戒香 ✕ 健康無負擔生活樂趣（燒酒雞去醇留香類比）\"\n  target_audience: \"台灣 40-65+ 歲因健康因素戒酒/減酒但熱愛酒香之熟齡族（核心灘頭堡 110 萬人）＋ 孝親/商務送禮買家\"\n  core_nail: \"醫生叫你戒酒，沒叫你戒掉酒香的樂趣！\"\n  analogy_nail: \"就像煮燒酒雞、麻油雞把酒精煮掉一樣，200°C 高溫只留真酒醇香、零酒精不傷身。\"\ndecision:\n  status: \"APPROVED\"\n  products:\n    - name: \"日常雅趣黑金充氮濾掛盒 (10入)\"\n      price: 880\n      cogs: 240\n      margin_pct: 72.7\n    - name: \"熟齡典藏原豆水晶杯木盒組 (200g + 水晶杯)\"\n      price: 1580\n      cogs: 340\n      margin_pct: 78.5\n"
+    },
+    "_thinking/mental_weapons/weapons_matrix.yaml": {
+      "path": "_thinking/mental_weapons/weapons_matrix.yaml",
+      "title": "🧠 weapons_matrix (SSOT 母體)",
+      "shortTitle": "weapons_matrix.yaml",
+      "name": "weapons_matrix.yaml",
+      "isYaml": true,
+      "raw": "project_id: \"infused_coffee2\"\nverbal_nail:\n  primary: \"醫生叫你戒酒，沒叫你戒掉酒香的樂趣！\"\n  analogy: \"就像煮燒酒雞、麻油雞把酒精煮掉一樣：只留醇厚酒香，零酒精不傷身。\"\n  gifting: \"送真酒害他不能喝？送這盒 0 酒精酒香咖啡，讓他每天都能安心享受！\"\nvisual_hammer:\n  - \"左邊滾沸冒煙的燒酒雞／麻油雞（大火去酒精留香）➔ 右邊 200°C 烘焙出的琥珀色酒香咖啡\"\n  - \"SGS 0.00% 酒精未檢出報告 ＋ 警用酒測器吹氣 0.00 mg/L\"\n  - \"晨間陽光餐桌或午後茶席，水晶杯裡琥珀咖啡液緩緩升起橡木桶酒香\"\nchannels:\n  - \"《戒酒不戒香・生活館》（熟齡生活樂趣與品飲日常）\"\n  - \"《燒酒雞實驗室》（煮菜去醇類比 ✕ SGS 0.00% 實測）\"\n  - \"《不踩雷孝親禮》（送給愛喝酒卻不能喝的爸爸/長官）\"\n"
+    },
+    "input.yaml": {
+      "path": "input.yaml",
+      "title": "🧠 input (SSOT 母體)",
+      "shortTitle": "input.yaml",
+      "name": "input.yaml",
+      "isYaml": true,
+      "raw": "# 專案輸入設定檔：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (infused_coffee2)\nproject_id: \"infused_coffee2\"\nproject_type: \"CROSS_CATEGORY_INNOVATION\" # 咖啡 ✕ 熟齡健康無酒精生活樂趣\n\ngeography:\n  country: \"TW\"\n  market_scope: \"NATIONAL\"\n  target_regions: [\"雙北都會區\", \"台中市\", \"高雄市\", \"桃園新竹\"]\n  currency: \"TWD\"\n  language: \"zh-TW\"\n\nmodules:\n  enable_market_sizing: true\n  enable_jtbd_forces: true\n  enable_unit_economics: true\n  enable_mental_weapons: true\n  enable_pretotyping_funnel: true\n  enable_scale_defense: true\n  enable_cross_industry: true\n  enable_web_translation: true\n\nraw_idea:\n  one_sentence: \"專為因健康原因（三高、痛風、脂肪肝、睡眠、用藥）被迫戒酒、但過去喜愛喝酒與酒香的熟齡與養生族群打造：就像煮燒酒雞、麻油雞一樣，用真酒浸漬生豆後經 200°C 高溫烘焙把酒精煮揮發掉，零酒精、無健康負擔，卻保留醇厚酒香與生活樂趣的酒香咖啡。\"\n  target_audience_hint: \"40-65+ 歲過去喜愛品酒、懂酒香，但因健康檢查紅字、醫師囑咐、睡眠或用藥而戒酒/減酒的熟齡與中壯年族群（以及想送禮給長輩/主管的子女與親友）。\"\n  target_problem_hint: \"被迫戒酒後生活少了一味樂趣；平常煮燒酒雞、麻油雞、藥燉補湯時會放很多酒再大火煮掉酒精來享受酒香，但每天喝的飲品卻只能喝無聊的白開水或普通咖啡。\"\n\nreference_case:\n  brand: \"哈本咖啡 Happen Coffee / 零酒精酒香工藝\"\n  hero_product: \"0 酒精酒香濾掛禮盒（10 入裝 / NT$ 880）＆ 典藏原豆木盒組（200g / NT$ 1,580）\"\n  core_rtb: \"100% 真酒低溫物理浸漬生豆 72 小時，經 200°C+ 慢火烘焙（高於乙醇沸點 78.37°C），把酒精徹底煮揮發，SGS 檢驗 0.00% 酒精殘留。\"\n\niteration_history:\n  - timestamp: \"2026-12-26T11:54:00+08:00\"\n    user_directive: \"建立 infused_coffee2：聚焦『因健康原因沒法喝酒、但喜歡酒香，平常煮燒酒雞/麻油雞/補湯會放很多酒再大火把酒精煮掉，追求零酒精無健康負擔、符合生活樂趣模式』的重新定位。\"\n    notes: \"與原版 infused_coffee（26-42歲酒吧上班族工位場景）完全區隔，鎖定 40-65+ 歲健康減負與生活樂趣族群，採用『燒酒雞去醇留香』作為零教育成本的國民類比。\"\n    action_taken: \"初始化專案 input.yaml 與全套 SSOT 母體及 8 大模組交付物。\"\n"
+    },
+    "modules/cross_industry/01_target_recon.md": {
+      "path": "modules/cross_industry/01_target_recon.md",
+      "title": "跨界突變子流程 1：目標界特勞特定位先驗偵察 (Target Recon)",
+      "shortTitle": "目標界特勞特定位先驗偵察",
+      "name": "01_target_recon.md",
+      "isYaml": false,
+      "raw": "# 跨界突變子流程 1：目標界特勞特定位先驗偵察 (Target Recon)\n## 專案：0 酒精酒香咖啡 (`infused_coffee2`)\n\n> **跨界路徑**：由「精品酒香烘焙工藝」跨界切入目標界——**「台灣熟齡養生與健康減負生活圈」**。\n\n---\n\n## 1. 目標界現況偵察與裂縫分析\n\n1. **目標界（熟齡健康生活圈）的現存痛點**：\n   * 醫生要求戒酒（三高、脂肪肝、痛風、服藥），但戒酒後每天只能喝茶或白開水，生活樂趣大幅縮水。\n   * 家人想在過年、父親節送禮，卻發現「以前最愛喝威士忌/高粱的爸爸現在不能喝了」，送補品又吃不完、送酒又害他破戒。\n2. **目標界既有的認知基礎（重大紅利）**：\n   * 台灣熟齡族在目標界早就有「煮燒酒雞、麻油雞、藥補湯放很多酒、再用大火把酒精煮揮發只留酒香」的生活習慣。\n   * 這代表目標界對「去酒精、留酒香、零負擔」**完全不需要重新教育**，只需要把場景從「冬天廚房湯鍋」延伸到「每天早上的咖啡杯」。\n"
+    },
+    "modules/cross_industry/02_capability_bridge.md": {
+      "path": "modules/cross_industry/02_capability_bridge.md",
+      "title": "跨界突變子流程 2：本業能力逆向整合度與邊界防禦規約 (Capability Bridge)",
+      "shortTitle": "本業能力逆向整合度與邊界防禦規約",
+      "name": "02_capability_bridge.md",
+      "isYaml": false,
+      "raw": "# 跨界突變子流程 2：本業能力逆向整合度與邊界防禦規約 (Capability Bridge)\n## 專案：0 酒精酒香咖啡 (`infused_coffee2`)\n\n---\n\n## 1. 本業能力整合度評估（4.9 / 5.0 分）\n\n| 能力維度 | 與熟齡健康生活樂趣的契合度 | 得分 |\n| :--- | :--- | :---: |\n| **高溫去醇安全能力** | 200°C 烘焙比煮燒酒雞 100°C 更徹底揮發乙醇，SGS 0.00% 酒精殘留，完美符合無酒精健康需求。 | **5.0** |\n| **真酒物理鎖香能力** | 72h 物理浸漬不加香精，滿足昔日老饕對真實橡木桶與麥芽香氣的挑剔味蕾。 | **5.0** |\n| **中焙溫潤口感能力** | SCA 88+ 中焙阿拉比卡，溫潤不酸不刮胃，適合熟齡晨間與午後日常品飲。 | **4.8** |\n\n---\n\n## 2. 嚴守戰略邊界（絕不越界）\n\n* **❌ 絕不宣稱醫療或保健功效**：嚴守一般食品定位，不碰「護肝、降三高」等醫療違規詞彙，只講「0.00% 酒精、無酒精健康負擔」。\n* **❌ 絕不開實體門市或酒館**：專注線上直達居家與節慶禮盒模式。\n* **❌ 絕不涉足含酒精產品線**：死守 0.00% 零酒精純淨防線，讓戒酒族群 100% 放心。\n"
+    },
+    "modules/cross_industry/03_category_naming_and_test.md": {
+      "path": "modules/cross_industry/03_category_naming_and_test.md",
+      "title": "跨界突變子流程 3：目標界品類命名與雙軌測謊規約 (Category Naming & Test)",
+      "shortTitle": "目標界品類命名與雙軌測謊規約",
+      "name": "03_category_naming_and_test.md",
+      "isYaml": false,
+      "raw": "# 跨界突變子流程 3：目標界品類命名與雙軌測謊規約 (Category Naming & Test)\n## 專案：0 酒精酒香咖啡 (`infused_coffee2`)\n\n---\n\n## 1. 目標界品類命名（零門檻秒懂）\n\n* **❌ 禁止命名**：「厭氧桶陳機能咖啡」、「無醇微醺代用飲」（太像化學飲料或年輕人術語）。\n* **👑 官方品類命名**：**【0 酒精酒香咖啡】**（副標：**戒酒不戒香 ‧ 無酒精健康生活樂趣**）。\n* **核心品類解釋句**：**「就像煮燒酒雞把酒精煮掉一樣，只留 18 年真酒醇香、零酒精無負擔。」**\n\n---\n\n## 2. 雙軌測謊驗證協議\n\n1. **自飲測試軌**：以「醫生叫你戒酒，沒叫你戒掉酒香的樂趣」為 Hook，測試熟齡族以 NT$ 99 運費領取 2 入體驗包的轉換率。\n2. **孝親送禮測試軌**：以「送真酒害他不能喝？送這盒 0 酒精酒香咖啡，讓他每天都能安心享受」為 Hook，測試子女購買 NT$ 1,580 典藏木盒的意願。\n"
+    },
+    "modules/jtbd_forces/01_jtbd_pain_matrix.md": {
+      "path": "modules/jtbd_forces/01_jtbd_pain_matrix.md",
+      "title": "JTBD 痛點剛度與前進動力分析矩陣 (JTBD & Four Forces)",
+      "shortTitle": "JTBD 痛點剛度與前進動力分析矩陣",
+      "name": "01_jtbd_pain_matrix.md",
+      "isYaml": false,
+      "raw": "# JTBD 痛點剛度與前進動力分析矩陣 (JTBD & Four Forces)\n## 專案：0 酒精酒香咖啡 (`infused_coffee2`) ｜ 地理邊界：台灣 (TW)\n\n> **👑 核心受雇任務 (The Core Hire)**：  \n> **「醫生叫我戒酒，但我不想戒掉生活裡那股酒香的樂趣。」**  \n> 受眾雇用這杯 0 酒精酒香咖啡，不是為了熬夜加班提神，而是為了在**早晨餐桌或午後茶敘時，合法、無負擔地找回昔日品酒的儀式感與醇厚香氣**。\n\n---\n\n## 1. 顧客前進四力模型 (The Four Forces)\n\n| 維度 | 動力面向 | 具體心理現實 | 強度 (1-5) | 破解與放大策略 |\n| :--- | :--- | :--- | :---: | :--- |\n| **Push** | 戒酒後的生活失落感 | 健檢紅字、痛風或吃藥被迫戒酒後，聚會或獨處時只能喝白開水／無糖茶，覺得人生少了一味樂趣。 | **4.9** | 直擊心聲：「醫生叫你戒酒，沒叫你戒掉生活的樂趣！」 |\n| **Pull** | 燒酒雞級「去醇留香」安全感 | 就像煮燒酒雞、麻油雞大火把酒精煮掉一樣，200°C 烘焙零酒精卻有真酒香，喝完不傷身、不犯酒戒。 | **4.8** | 用國民料理常識一秒建立信任，免去生硬化學解釋。 |\n| **Habit** | 習慣喝老人茶或普通黑咖啡 | 早晨習慣沖一杯傳統濾掛或泡烏龍茶。 | **2.8** | 不強迫改變作息，直接升級早晨或午後原本那杯咖啡的風味樂趣。 |\n| **Anxiety** | 擔心偷加香精或仍有酒精殘留 | 怕有酒精影響吃藥／痛風，或喝到刺鼻假香精豆。 | **3.0** | 隨盒附 SGS 0.00% 酒精報告 ＋ 72h 真酒物理浸漬透明製程。 |\n\n---\n\n## 2. 現有妥協方案為什麼失敗？\n\n1. **無酒精啤酒／氣泡飲**：冰冷脹氣，且像甜麥汁，沒有陳年烈酒的溫潤木質香，不適合熟齡溫熱飲用習慣。\n2. **煮燒酒雞／麻油雞解饞**：不可能每天早上煮一鍋燒酒雞當飲料喝，熱量與普林太高。\n3. **普通黑咖啡**：只有苦味或酸味，缺少那股迷人的酒香餘韻。\n\n---\n\n## 3. 前 3 秒 Hook 彈藥庫\n\n* **Hook 1**：*「煮燒酒雞會把酒精煮掉只留酒香，那每天早上喝的咖啡，為什麼不能也這樣做？」*\n* **Hook 2**：*「醫生叫他戒酒之後，每天看起來都沒什麼精神——直到我送了他這盒『零酒精酒香咖啡』。」*\n* **Hook 3**：*「沒有一滴酒精、不傷肝也不耽誤吃藥，卻能聞到 18 年威士忌的醇厚橡木桶香！」*\n"
+    },
+    "modules/market_sizing/02_market_size_census.md": {
+      "path": "modules/market_sizing/02_market_size_census.md",
+      "title": "官方普查與商業規模測算報告：熟齡健康戒酒與生活樂趣族群",
+      "shortTitle": "官方普查與商業規模測算報告：熟齡健康戒酒與生活樂趣族群",
+      "name": "02_market_size_census.md",
+      "isYaml": false,
+      "raw": "# 官方普查與商業規模測算報告：熟齡健康戒酒與生活樂趣族群\n## 專案：0 酒精酒香咖啡 (`infused_coffee2`) ｜ 地理邊界：台灣 (TW)\n\n> **🎯 戰略焦點錨定**：  \n> 鎖定台灣 40~65+ 歲「過去喜歡喝酒、懂得酒香，但因三高、痛風、脂肪肝、睡眠或用藥而戒酒／減酒」的熟齡健康生活家，以及其子女／親友送禮買盤。\n\n---\n\n## 1. 人口漏斗與 TAM / SAM / SOM 測算\n\n| 漏斗層級 | 人口規模 | 推導依據與台灣普查背景 |\n| :--- | :---: | :--- |\n| **L1. 台灣 40 歲以上中壯年與熟齡人口** | **1,180 萬人** | 內政部人口統計（台灣邁入高齡與熟齡核心消費時代）。 |\n| **L2. 曾經／偶爾飲酒且有喝咖啡或泡茶習慣者** | **420 萬人** | 台灣 40+ 歲族群日常飲用黑咖啡／精品茶飲滲透率高，且過去應酬或居家皆有品酒經驗。 |\n| **L3. 核心灘頭堡：因健康減酒／戒酒但懷念酒香者 (SAM)** | **110 萬人** | 衛福部國健署三高、慢性病盛行率與飲酒減量調查：約 26% 熟齡飲酒者因健檢紅字、脂肪肝、痛風、吃藥或醫囑被迫戒酒／大幅減酒。 |\n| **L4. 孝親與健康送禮買盤** | **250 萬人** | 每年中秋、春節、父親節需為「不能喝酒的長輩或主管」挑選體面伴手禮的子女與商務人士。 |\n\n### 市場容量盤口 (TAM / SAM / SOM)\n* **TAM（台灣熟齡咖啡 ＋ 養生茶飲與節慶禮品大盤）**：**NT$ 1,850 億元 / 年**。\n* **SAM（110 萬戒酒不戒香熟齡自飲 ＋ 健康送禮市場）**：若每人每年平均消費 4 盒自飲濾掛（$3,520）＋ 2 盒節慶送禮（$3,160），年潛在容量達 **NT$ 73.48 億元 / 年**（純居家自飲約 **NT$ 38.72 億 / 年**）。\n* **SOM（1~3 年務實可搶佔營收目標）**：滲透核心熟齡與孝親市場 1.5% ~ 4.5%，目標年營收 **NT$ 1.10 億 ~ 3.30 億元**。\n\n---\n\n## 2. 目標客群輪廓與消費心理\n\n* **核心年齡**：**42 ~ 68 歲**（經濟自主、重視生活品質與健康檢查指標）。\n* **生活習慣線索**：這群人煮燒酒雞、麻油雞、薑母鴨、藥燉補湯時，習慣放大量米酒／陳酒再用大火滾沸把酒精煮揮發，只為享受醇厚酒香而不傷身。\n* **價格認知**：過去喝單一麥芽威士忌或陳年高粱，一瓶動輒 NT$ 2,000~5,000；因此單杯 NT$ 88 的 0 酒精酒香咖啡，對他們而言是「零健康負擔、極高性價比的生活樂趣」。\n"
+    },
+    "modules/mental_weapons/06_brand_channel_ip.md": {
+      "path": "modules/mental_weapons/06_brand_channel_ip.md",
+      "title": "品牌頻道 IP 矩陣 ✕ 輕量化世界觀收納手冊 (Brand Channel IP & SOP)",
+      "shortTitle": "品牌頻道 IP 矩陣 ✕ 輕量化世界觀收納手冊",
+      "name": "06_brand_channel_ip.md",
+      "isYaml": false,
+      "raw": "# 品牌頻道 IP 矩陣 ✕ 輕量化世界觀收納手冊 (Brand Channel IP & SOP)\n## 專案：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (`infused_coffee2`)\n\n> **頻道哲學**：熟齡健康受眾喜歡「真誠、生活感、不浮誇」的內容，因此建立三大固定欄目來收納所有測試影片。\n\n---\n\n## 1. 三大直球品牌欄目 (Channel IP Matrix)\n\n| 欄目名稱 | 核心任務 | 主力拍攝型態 | 對應標題庫 |\n| :--- | :--- | :--- | :--- |\n| **《燒酒雞實驗室》** | 用台灣人秒懂的烹飪常識，實測 0.00% 酒精與真酒浸漬耐沖度 | P-1 廚房對比、P-2 酒測實測、P-4 三沖對比 | 主題 ①、③、④ |\n| **《戒酒不戒香・生活館》** | 描繪熟齡族早晨餐桌、午後茶敘的無負擔生活樂趣 | P-5 晨間 ASMR、對談訪談型、負向勸退型 | 主題 ②、⑥ |\n| **《不踩雷孝親禮》** | 鎖定子女送給戒酒長輩／主管的節慶與日常送禮情境 | P-3 溫馨開箱、家庭生活微短劇 | 主題 ⑤ |\n\n---\n\n## 2. 三大角色卡配置（低拍攝門檻）\n\n1. **角色 A：品牌主理人／資深烘豆師** — 負責《燒酒雞實驗室》，站在烘豆機與廚房灶台前，用平實誠懇的口吻講解「72 小時真酒浸漬 ＋ 200°C 去醇」物理真相。\n2. **角色 B：熟齡生活家（45~60 歲真實面孔）** — 負責《戒酒不戒香・生活館》，分享健檢紅字戒酒後的失落，以及每天早上重拾酒香樂趣的真實感受。\n3. **角色 C：孝親子女視角（第一人稱手模＋旁白）** — 負責《不踩雷孝親禮》，拍攝送給爸爸或長官開箱典藏木盒的溫馨瞬間，無需複雜演技即可開拍。\n\n---\n\n## 3. 1~4 週敏捷開機發布 SOP\n\n* **第 1 週（打穿認知與安全感）**：優先發布 S1-01（燒酒雞類比）、S3-01（吹酒測器實測）、S2-01（醫生叫你戒酒）。觀察前 3 秒留存率（目標 ≥ 38%）與試飲索取 CPL（目標 ≤ NT$ 320）。\n* **第 2 週（放大孝親送禮與反香精）**：發布 S5-01（送爸爸禮盒）、S4-02（真酒耐沖三次對比），測試 $1,580 典藏木盒預購轉化與子女轉發率。\n* **第 3~4 週（贏家加碼）**：把第 1~2 週 CPL ≤ NT$ 300 的勝出標題，換成 P-3 溫馨開箱或家庭微短劇型態重複發射，放大投放預算並導入 Line 官方帳號長輩回購提醒。\n\n---\n\n## 4. 標題分類入箱速查地圖\n\n* **《燒酒雞實驗室》**：收納 S1-01~S1-05（去醇原理）、S3-01~S3-05（SGS 與酒測實測）、S4-01~S4-05（真酒耐沖三次對比）。\n* **《戒酒不戒香・生活館》**：收納 S2-01~S2-05（健康戒酒失落共鳴）、S6-01~S6-05（居家茶敘與晨間雅趣）。\n* **《不踩雷孝親禮》**：收納 S5-01~S5-05（父親節、中秋春節送禮給戒酒長輩與主管）。\n"
+    },
+    "modules/mental_weapons/06_creative_archetypes.md": {
+      "path": "modules/mental_weapons/06_creative_archetypes.md",
+      "title": "短影音實戰拍攝發射載體全景矩陣庫 (Creative Archetypes Matrix)",
+      "shortTitle": "短影音實戰拍攝發射載體全景矩陣庫",
+      "name": "06_creative_archetypes.md",
+      "isYaml": false,
+      "raw": "# 短影音實戰拍攝發射載體全景矩陣庫 (Creative Archetypes Matrix)\n## 專案：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (`infused_coffee2`)\n\n> **解耦原則**：本檔案負責把 `06_video_testing_scripts.md` 的 30 條標題裝進高完播、高信任感的實拍發射載體，並搭配獨立 CTA 積木庫。\n\n---\n\n## 模組 A：五大基礎實拍發射載體（熟齡受眾專屬視覺）\n\n1. **P-1【廚房對比實拍】**：左邊灶台煮麻油雞/燒酒雞大火揮發酒精 ➔ 右邊烘豆機 200°C 慢火烘焙出爐，用最生活化的畫面打通「去醇留香」認知。\n2. **P-2【雙機實測測謊】**：現場手沖一杯酒香咖啡，大口喝下後直接對準警用酒測器吹氣，鏡頭特寫綠燈 `0.00 mg/L` 與 SGS 報告紙本。\n3. **P-3【溫馨孝親開箱】**：子女把典藏木盒遞給曾被禁酒的父親，特寫父親打開實木盒、聞到酒香時眼睛一亮的真實微笑。\n4. **P-4【耐沖三次物理實證】**：左杯化學香精豆（第二次沖泡只剩焦苦水）vs 右杯 72h 真酒浸漬豆（第三次沖泡仍有琥珀油脂與回甘）。\n5. **P-5【晨間雅趣 ASMR】**：早晨陽光灑進餐桌，熱水注入黑金濾掛、橡木桶蒸氣緩緩升起，沒有吵雜配樂，只有溫潤旁白。\n\n---\n\n## 模組 B：三大高完播敘事模型\n\n* **敘事 1（生活微短劇）**：《家庭飯桌的禁酒令》——爸爸看著酒櫃嘆氣，女兒拿出 0 酒精酒香咖啡泡一杯給他：「爸，這杯醫生也點頭！」\n* **敘事 2（對談訪談型）**：《老饕的戒酒告白》——兩位 50 歲朋友坐著聊天，聊健檢紅字被迫戒酒的無奈，引出「戒酒不戒香」解法。\n* **敘事 3（負向勸退型）**：《有三種人不要買這盒咖啡》——① 想買醉買微醺的人別買（我們 0.00% 酒精）；② 喜歡廉價死甜香精的人別買；③ 只推薦給「戒酒後還想念酒香、注重健康樂趣」的人。\n\n---\n\n## 模組 C：獨立 CTA 轉化積木庫（禁止廢話結尾）\n\n* **CTA-1（試飲破冰）**：「別再只喝無聊的白開水了！點下方連結付 $99 運費領 2 入體驗包，附 SGS 零酒精報告，回家親自煮一杯試試！」\n* **CTA-2（孝親送禮）**：「送給愛喝酒卻不能喝的爸爸或長輩，點下方預訂典藏實木禮盒，讓他明天早上就重拾酒香樂趣！」\n* **CTA-3（測謊直球）**：「懷疑真酒泡過怎麼可能零酒精？點下方看完整 SGS 檢驗報告與 30 天安心體驗！」\n\n---\n\n## 模組 D：開機前實拍檢核表 (Pre-Shoot Checklist)\n\n1. **畫面光線與氛圍**：保持溫潤自然光（如早晨餐桌、廚房灶台、客廳木桌），避免夜店霓虹閃爍或刺眼冷白光，符合熟齡受眾的安心審美。\n2. **字幕與字體大小**：考慮 45~65 歲受眾閱讀舒適度，短影音關鍵字幕放大 20%，高對比白字黑底或暖金字，讓長輩不用戴老花眼鏡也一眼看清 `0.00% 酒精`。\n3. **法規合規確認**：腳本全程禁止出現「降三高、護肝、治痛風」等醫療宣稱，統一使用「零酒精、無酒精健康負擔、SGS 0.00% 未檢出」。\n4. **物理證據特寫**：每一支測試影片務必至少出現一次「SGS 檢驗報告」或「熱水沖泡三次依然有琥珀油脂」的真實特寫鏡頭。\n"
+    },
+    "modules/mental_weapons/06_mental_weapons_kit.md": {
+      "path": "modules/mental_weapons/06_mental_weapons_kit.md",
+      "title": "特勞特 8 大心智實戰武器庫報告 (Mental Weapons Kit)",
+      "shortTitle": "特勞特 8 大心智實戰武器庫報告",
+      "name": "06_mental_weapons_kit.md",
+      "isYaml": false,
+      "raw": "# 特勞特 8 大心智實戰武器庫報告 (Mental Weapons Kit)\n## 專案：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (`infused_coffee2`) ｜ 地理邊界：台灣 (TW)\n\n> **👑 核心定位公理**：  \n> **戒酒不戒香！把煮燒酒雞「大火去酒精、只留真酒香」的智慧，放進每天早上的咖啡杯。**  \n> 專為台灣 **110 萬「因健康原因被迫戒酒、但懷念酒香與生活樂趣」**的熟齡與養生族群打造：零酒精、無健康負擔，卻能每天安心享受 18 年單一麥芽的醇厚酒香。\n\n---\n\n## 🗡️ 武器 1：語言釘子 (The Verbal Nail)\n* 👑 **主釘**：「醫生叫你戒酒，沒叫你戒掉酒香的樂趣！」\n* 🍲 **國民類比金句**：「就像煮燒酒雞、麻油雞把酒精煮掉一樣：只留醇厚酒香，零酒精不傷身。」\n* 🎁 **孝親送禮金句**：「送真酒害他不能喝？送這盒 0 酒精酒香咖啡，讓他每天都能安心享受！」\n\n---\n\n## 🔨 武器 2：視覺錘 (The Visual Hammer)\n1. **【煮燒酒雞去醇 ➔ 200°C 烘焙鎖香對比圖】**：左邊是滾沸冒煙的燒酒雞／麻油雞（大火揮發酒精），右邊是 200°C 慢火烘焙出的琥珀色酒香咖啡，一秒看懂零酒精原理。\n2. **【SGS 0.00% 酒精未檢出報告 ＋ 警用酒測器吹氣 0.00 mg/L】**：消除吃藥忌酒、痛風、三高族群的所有疑慮。\n3. **【晨間陽光餐桌 / 午後茶席的水晶杯】**：溫潤琥珀咖啡液升起橡木桶酒香，呈現優雅體面的熟齡生活儀式感。\n\n---\n\n## 🏷️ 武器 3：新品類坐標\n* **官方品類名**：**【0 酒精酒香咖啡】**（副標：**戒酒不戒香 ‧ 健康無負擔生活樂趣**）\n\n---\n\n## 🏴 武器 4：戰略公敵\n* **公敵 1：被迫戒酒後的「無聊養生苦役」**（只能喝白開水或單調黑咖啡，少了生活情調）。\n* **公敵 2：市售噴灑「化學香精」的假酒香豆**（刺鼻死甜、喝了反胃心悸，侮辱老饕味蕾）。\n\n---\n\n## 🛡️ 武器 5：三大不可撼動信任狀 (RTB)\n| 信任狀 | 物理事實與科學證據 | 解決什麼顧慮 |\n| :--- | :--- | :--- |\n| **RTB 1：比煮燒酒雞更徹底的去醇** | 乙醇沸點 78.37°C，200°C+ 烘焙完全揮發，**SGS 檢驗 0.00% 酒精殘留**。 | 「三高、吃藥、痛風不能喝酒，這真的零酒精嗎？」 |\n| **RTB 2：72h 真酒物理浸漬** | 100% 蘇格蘭單一麥芽真酒浸漬 72 小時，零化學香精，耐沖 3 次仍有回甘。 | 「會不會是人工香精調出來的假酒味？」 |\n| **RTB 3：中焙溫潤不刮胃** | SCA 88+ 阿拉比卡中焙豆，去除尖銳果酸，溫潤順口，適合晨間與午後。 | 「喝咖啡會不會酸澀傷胃？」 |\n\n---\n\n## 💥 武器 6：五大直球答辯\n1. **「醫生叫我戒酒，喝這個真的沒關係嗎？」** ➔ 「它就像您平常吃麻油雞、燒酒雞把酒精煮揮發一樣，200 度烘焙把乙醇燒光了，SGS 檢驗 0.00% 酒精，只留天然酒香、沒有酒精負擔！」\n2. **「為什麼聞起來這麼香？是不是加香精？」** ➔ 「化學香精沖一次就沒了還會口乾。我們拿真酒泡生豆 72 小時，就像老滷汁入味一樣，連沖三次還有麥芽與橡木桶回甘。」\n3. **「我平常不喝咖啡，會不會睡不著？」** ➔ 「這不是熬夜提神飲料，建議早上吃飽後或下午泡茶時喝一杯，用中焙溫潤咖啡取代平常的飲品，晚上安心好睡。」\n4. **「一盒 880 元會不會太貴？」** ➔ 「以前買一瓶好酒動輒兩三千，現在一杯 88 元就能每天安心聞酒香、找回生活樂趣，健康又划算。」\n5. **「適合拿來送長輩或主管嗎？」** ➔ 「最適合送給以前愛喝酒、現在被醫生禁酒的爸爸或長官，比送真酒貼心一百倍！」\n\n---\n\n## 🗣️ 武器 7 & 8：口語金句與視覺包裝\n* **市井口語金句**：「醫生叫你戒酒，沒叫你戒掉酒香！」、「煮燒酒雞會把酒精煮掉，這杯咖啡也是這樣！」\n* **雙軌包裝**：黑金充氮濾掛 10 入盒 ($880) ＋ 典藏實木水晶杯禮盒 ($1,580)。\n"
+    },
+    "modules/mental_weapons/06_video_testing_scripts.md": {
+      "path": "modules/mental_weapons/06_video_testing_scripts.md",
+      "title": "短影音 6 大商業心智主題標題庫與口播深稿 (Video Testing Scripts)",
+      "shortTitle": "短影音 6 大商業心智主題標題庫與口播深稿",
+      "name": "06_video_testing_scripts.md",
+      "isYaml": false,
+      "raw": "# 短影音 6 大商業心智主題標題庫與口播深稿 (Video Testing Scripts)\n## 專案：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (`infused_coffee2`)\n\n> **交付標準**：聚焦「戒酒不戒香」、「燒酒雞去醇類比」、「無酒精健康負擔」、「孝親健康送禮」，建立 6 大主題 × 30 條精選標題庫 ＋ 3 篇四層遞進口播深稿。\n\n---\n\n## 📋 6 大心智主題精選標題庫 (30 條)\n\n### 主題 ①：【燒酒雞去醇類比型】（台灣人 1 秒聽懂零酒精原理）\n1. **S1-01**：《煮燒酒雞會把酒精煮掉只留酒香，這杯咖啡也是這樣做的！》\n2. **S1-02**：《為什麼真酒泡過的咖啡豆，檢驗出來卻是 0.00% 酒精？》\n3. **S1-03**：《麻油雞 100 度就把酒氣煮光了，我們用 200 度慢火烘焙更徹底！》\n4. **S1-04**：《阿嬤廚房早就教過我們：去酒精、留酒香的智慧》\n5. **S1-05**：《給戒酒老饕看懂的物理課：只把 18 年真酒的香氣鎖進豆心》\n\n### 主題 ②：【戒酒不戒香・生活樂趣型】（打中被迫戒酒的失落感）\n6. **S2-01**：《醫生叫你戒酒，沒叫你戒掉酒香的樂趣！》\n7. **S2-02**：《健檢紅字被迫戒酒之後，每天喝白開水覺得人生好無聊？》\n8. **S2-03**：《不是為了喝醉，我們只是想念那股老橡木桶的酒香》\n9. **S2-04**：《戒酒不戒香：找回每天早上那 15 分鐘的優雅生活情調》\n10. **S2-05**：《不用再對著酒櫃嘆氣！這杯 0 酒精酒香咖啡讓你安心喝》\n\n### 主題 ③：【健康零負擔 ✕ SGS 測謊型】（解除吃藥、痛風、睡眠顧慮）\n11. **S3-01**：《三高、痛風、吃藥不能碰酒？現場測給你看這杯真的 0.00% 酒精！》\n12. **S3-02**：《大口喝完吹警用酒測器：數值真的顯示 0.00 嗎？》\n13. **S3-03**：《不傷肝、不宿醉、不刮胃：專為熟齡養生族打造的中焙酒香咖啡》\n14. **S3-04**：《公開 SGS 檢驗報告：零酒精殘留，才能天天安心享受》\n15. **S3-05**：《為什麼我們敢說「零酒精健康負擔」？看 78 度乙醇沸點真相》\n\n### 主題 ④：【反化學香精・老饕挑剔型】（區隔劣質香精豆）\n16. **S4-01**：《喝過真正好酒的人，一聞就知道是不是化學香精噴霧！》\n17. **S4-02**：《假香精沖一次就變苦水；72 小時真酒浸漬耐沖三次依然回甘》\n18. **S4-03**：《別讓死甜刺鼻的香精咖啡，侮辱了你幾十年的品酒味蕾》\n19. **S4-04**：《老滷汁入味 vs 表面噴香精：帶你看生豆浸泡 72 小時的秘密》\n20. **S4-05**：《SCA 88+ 中焙阿拉比卡：為什麼它不酸不澀、特別溫潤順口？》\n\n### 主題 ⑤：【孝親與長輩送禮型】（子女送給戒酒爸爸/長官）\n21. **S5-01**：《爸爸被醫生禁酒後，今年父親節/中秋節你還要送他洋酒嗎？》\n22. **S5-02**：《送真酒害他破戒、送月餅怕他血糖高？這盒 0 酒精酒香咖啡被誇一整年》\n23. **S5-03**：《開箱 NT$ 1,580 熟齡典藏木盒：送給愛喝酒卻不能喝的長輩》\n24. **S5-04**：《讓戒酒的長官每天早上都能聞到酒香：職場最高情商的健康伴手禮》\n25. **S5-05**：《我爸喝完第一口問我：「這真的沒有酒精？怎麼跟以前喝的一樣香！」》\n\n### 主題 ⑥：【居家茶敘 ✕ 社交樂趣型】（取代無聊聚會飲品）\n26. **S6-01**：《老朋友來家裡泡茶聊天，撕開這包黑金濾掛全場驚豔！》\n27. **S6-02**：《不用磨豆機、不用複雜器具：熱水一沖 30 秒滿室威士忌香》\n28. **S6-03**：《早晨餐桌上的小確幸：配一塊烤吐司、聞著橡木桶酒香開啟一天》\n29. **S6-04**：《以前買一瓶好酒三千塊，現在一杯 88 元天天享受零負擔》\n30. **S6-05**：《戒了酒之後，這是唯一讓我期待下午三點的日常飲品》\n\n---\n\n## 🎙️ 精選口播純文本深稿（四層遞進結構）\n\n### 口播深稿 1：【S1-01 燒酒雞去醇類比】\n* **第 1 層（現象鉤子）**：你一定看過家裡煮燒酒雞或麻油雞吧？整瓶米酒倒下去，大火滾沸點火把酒精燒掉——最後湯裡半點酒精都沒了，喝了不會醉，但滿鍋都是濃郁的酒香。\n* **第 2 層（痛點共鳴）**：很多以前愛品酒的朋友，現在因為健檢紅字、痛風或吃藥，醫生規定一滴酒都不能碰。戒酒之後，每天只能喝白開水或普通黑咖啡，生活好像少了一味樂趣。\n* **第 3 層（物理解法）**：我們把煮燒酒雞的智慧，放進這杯咖啡裡！拿真正的蘇格蘭單一麥芽威士忌浸泡精品生豆 72 小時，再用超過 200 度高溫慢火烘焙。乙醇 78 度就沸騰揮發光了，SGS 檢驗 0.00% 酒精殘留，只把天然橡木桶酒香鎖在豆子裡！\n* **第 4 層（行動指令）**：點擊下方連結，只要 NT$ 99 運費就能領取 2 入體驗包，附贈 SGS 零酒精報告，親自試試「戒酒不戒香」的快樂！\n\n### 口播深稿 2：【S2-01 戒酒不戒香】\n* **第 1 層**：醫生叫你戒酒，是為了你的肝跟三高指標；但醫生從來沒叫你戒掉生活的樂趣！\n* **第 2 層**：過去習慣下班後、餐後倒一杯好酒聞香放鬆的人，突然被下禁酒令，最難受的不是沒有酒精麻痺，而是失去那股熟悉的儀式感。\n* **第 3 層**：這杯「0 酒精酒香咖啡」，採用 SCA 88+ 中焙阿拉比卡豆，溫潤不刮胃；真酒浸漬、高溫去醇，吹酒測器是 0.00，不影響睡眠與用藥。\n* **第 4 層**：把早上或午後那杯無聊的黑咖啡換掉吧！點下方連結把酒香樂趣安全帶回家。\n\n### 口播深稿 3：【S5-01 孝親健康送禮】\n* **第 1 層**：爸爸被醫生禁酒之後，過年過節你還在苦惱要送什麼嗎？送洋酒害他破戒，送禮盒甜點又怕他血糖太高。\n* **第 2 層**：其實長輩懷念的，往往不是喝醉，而是開瓶聞到那股醇厚酒香的儀式感。\n* **第 3 層**：這盒「18 年桶陳典藏木盒組」，實木燙金外盒配進口水晶品飲杯，裡面是 SGS 0.00% 零酒精的真酒浸漬咖啡。讓他每天早上都能光明正大、無負擔地享受酒香。\n* **第 4 層**：點下方連結預訂典藏木盒，今年送一份讓他每天都想念的貼心好禮！\n"
+    },
+    "modules/pretotyping_funnel/06_skin_in_the_game.md": {
+      "path": "modules/pretotyping_funnel/06_skin_in_the_game.md",
+      "title": "行動承諾與微型測謊漏斗 (Skin-in-the-Game Pretotyping)",
+      "shortTitle": "行動承諾與微型測謊漏斗",
+      "name": "06_skin_in_the_game.md",
+      "isYaml": false,
+      "raw": "# 行動承諾與微型測謊漏斗 (Skin-in-the-Game Pretotyping)\n## 專案：0 酒精酒香咖啡 (`infused_coffee2`) ｜ 地理邊界：台灣 (TW)\n\n> **測謊鐵律**：不看長輩或親友口頭稱讚「好特別」，只看受眾是否願意**真金白銀**下單試飲或購買禮盒。\n\n---\n\n## 1. 三級行動承諾階梯\n\n1. **Tier 1 注意力（無效信號）**：影片觀看、按讚、留言「看起來不錯」➔ 價值 NT$ 0。\n2. **Tier 2 低摩擦試飲承諾（初級信號）**：填寫收件資料並支付 **NT$ 99 運費**，索取「2 入零酒精酒香體驗包」（隨附 SGS 0.00% 檢驗卡）。\n3. **Tier 3 真金白銀承諾（終極信號）**：直接刷卡 **NT$ 880** 購買 10 入日常盒，或 **NT$ 1,580** 購買熟齡典藏木盒送長輩。\n\n---\n\n## 2. 紅黃綠測謊判決漏斗\n\n| 信號燈 | 量化門檻 | 診斷原因 | 處決動作 |\n| :---: | :--- | :--- | :--- |\n| 🔴 **紅燈** | CTR < 1.5% 或 CPL > NT$ 450 | 沒打中「戒酒不戒香」痛點，或被誤會為含酒精飲料 | 改以「燒酒雞去醇類比」與「送爸爸不踩雷」切角重拍 |\n| 🟡 **黃燈** | CTR ≥ 3.0% 但留資率 < 2.5% | 有興趣但仍擔心「三高/吃藥能不能喝、會不會傷胃」 | 置頂 SGS 0.00% 報告、強調中焙不刮胃、一般食品零酒精 |\n| 🟢 **綠燈** | CPL ≤ NT$ 300 且試飲轉正裝率 ≥ 22% | 「戒酒不戒香」生活樂趣假說完全成立 | 啟動月產萬盒擴容與長輩訂閱/節慶禮盒放量 |\n"
+    },
+    "modules/scale_defense/07_moat_and_fulfillment.md": {
+      "path": "modules/scale_defense/07_moat_and_fulfillment.md",
+      "title": "履約瓶頸排查與 7 Powers 防禦壁壘 (Scale Defense & 7 Powers)",
+      "shortTitle": "履約瓶頸排查與 7 Powers 防禦壁壘",
+      "name": "07_moat_and_fulfillment.md",
+      "isYaml": false,
+      "raw": "# 履約瓶頸排查與 7 Powers 防禦壁壘 (Scale Defense & 7 Powers)\n## 專案：0 酒精酒香咖啡 (`infused_coffee2`) ｜ 地理邊界：台灣 (TW)\n\n---\n\n## 1. 供應鏈 TOC 履約瓶頸排查\n\n| 供應鏈節點 | 當前月產能 | 風險評估 | 擴容履約 SOP |\n| :--- | :---: | :--- | :--- |\n| 1. 單一麥芽原酒採購 | 300L / 月 | 報關週期 4~6 週 | 與總代理簽訂常備安全庫存合約 |\n| **2. 72h 低溫物理浸漬槽** | **1,200 盒 / 月** | **💥 最大 TOC 瓶頸** | 提前配置 300L 食品級水冷不鏽鋼滾筒槽，月產直上 10,000 盒 |\n| 3. 200°C 慢火去醇烘焙 | 6,000 盒 / 月 | 安全 | 自動化標準烘焙曲線，確保每鍋乙醇徹底揮發 |\n| 4. 充氮鋁箔與木盒包裝 | 15,000 盒 / 月 | 安全 | 通用黑金底袋預印 ＋ 實木禮盒常備安全庫存 |\n\n---\n\n## 2. 7 Powers 核心護城河：反向定位 (Counter-Positioning)\n\n* **為什麼連鎖咖啡與大型食品廠抄不來？**\n  * 超商或連鎖店為了壓低售價，只能噴灑人工化學香精；但**曾喝過好酒的熟齡老饕對化工香精極度反感**，喝一次就唾棄。\n  * 若巨頭想跟進「72 小時真酒浸漬 ＋ 200°C 慢烘」，其供應鏈成本會直接擊穿平價商業模式；因此巨頭跟風反而替我們的真酒工藝做免費教育。\n* **品牌信任狀護城河**：結合「台灣人熟悉的燒酒雞去醇常識」＋「SGS 0.00% 檢驗」，在熟齡養生圈形成極高的口碑轉換成本。\n"
+    },
+    "modules/unit_economics/02_breakeven_cap.md": {
+      "path": "modules/unit_economics/02_breakeven_cap.md",
+      "title": "單元經濟模型與獲客破產臨界線 (Unit Economics & Breakeven Cap)",
+      "shortTitle": "單元經濟模型與獲客破產臨界線",
+      "name": "02_breakeven_cap.md",
+      "isYaml": false,
+      "raw": "# 單元經濟模型與獲客破產臨界線 (Unit Economics & Breakeven Cap)\n## 專案：0 酒精酒香咖啡 (`infused_coffee2`) ｜ 地理邊界：台灣 (TW)\n\n> **商業底線**：熟齡自飲與孝親送禮皆具備極高複購與客單價，必須算清每單毛利與保本 CAC 上限。\n\n---\n\n## 1. 雙軌產品財務結構表\n\n| 財務拆解項目 | 軌道 A：日常雅趣濾掛盒 (10入) | 軌道 B：熟齡典藏原豆水晶杯木盒組 | 說明 |\n| :--- | :---: | :---: | :--- |\n| **終端零售價 (P)** | **NT$ 880**（單杯 $88） | **NT$ 1,580** | 免運宅配到府 / 孝親送禮首選 |\n| 1. SCA 88+ 中焙阿拉比卡生豆 | NT$ 110 (120g) | NT$ 160 (200g 原豆) | 不酸不刮胃之中焙莊園豆 |\n| 2. 真酒物理浸漬損耗 | NT$ 45 | NT$ 60 | 72h 低溫浸漬真實單一麥芽成本 |\n| 3. 包裝與禮盒材 | NT$ 55 | NT$ 150 (水晶杯+實木盒) | 充氮鋁箔鎖鮮 / 燙金實木禮盒 |\n| 4. 烘焙與品管 | NT$ 30 | NT$ 30 | 200°C+ 徹底去醇烘焙 |\n| **變動成本 (COGS)** | **NT$ 240 (27.3%)** | **NT$ 340 (21.5%)** | |\n| **單單毛利 (Gross Profit)** | **NT$ 640 (72.7%)** | **NT$ 1,240 (78.5%)** | 高毛利緩衝墊 |\n| 5. 免運物流與金流費 (2.5%) | NT$ 82 | NT$ 120 | |\n| **邊際貢獻 (CM)** | **NT$ 558 (63.4%)** | **NT$ 1,120 (70.9%)** | 每單實收毛現金流 |\n| **保本 CAC 上限 (CAC Cap)** | **≤ NT$ 390** | **≤ NT$ 784** | 預留 30% 淨利防線 |\n\n---\n\n## 2. 複購 LTV 與投放及格線\n\n* **熟齡自飲複購率極高**：一旦成為早晨或午後習慣，年均消費 6 盒以上（1 年 LTV = $558 \\times 6 = \\text{NT\\$ 3,348}$），**LTV / CAC 高達 8.58 倍**。\n* **禮盒轉自飲飛輪**：子女買 $1,580 木盒送長輩，長輩喝習慣後由自己或子女持續回購 $880 濾掛或原豆，大幅攤低整體 CAC。\n* **投放保本卡尺**：短影音 CTR ≥ 2.5%、試飲索取成本 CPL ≤ NT$ 320、落地頁 CVR ≥ 3.2%。\n"
+    },
+    "README.md": {
+      "path": "README.md",
+      "title": "0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 戰略總導覽 (`infused_coffee2`)",
+      "shortTitle": "0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 戰略總導覽 (`infused_coffee2`)",
+      "name": "README.md",
+      "isYaml": false,
+      "raw": "# 0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 戰略總導覽 (`infused_coffee2`)\n\n> 👑 **核心定位基石**：  \n> **「醫生叫你戒酒，沒叫你戒掉酒香的樂趣！」**  \n> 專為台灣 **110 萬「因健康原因被迫戒酒、但過去喜愛酒香」** 的熟齡與養生族群打造。  \n> **國民類比**：**「就像煮燒酒雞、麻油雞把酒精煮掉一樣：200°C 慢火烘焙把乙醇揮發光，只留真酒醇香、零酒精不傷身！」**\n\n---\n\n## 🧭 8 大戰略模組導覽\n\n* **核心定位論證 (`00_core_positioning/`)**：[01_asset_audit.md](./00_core_positioning/01_asset_audit.md)、[02_mental_ladder.md](./00_core_positioning/02_mental_ladder.md)、[02_white_space_verdict.md](./00_core_positioning/02_white_space_verdict.md)、[03_landmines_report.md](./00_core_positioning/03_landmines_report.md)、[04_positioning_hypotheses.md](./00_core_positioning/04_positioning_hypotheses.md)、[05_red_team_debate.md](./00_core_positioning/05_red_team_debate.md)、[HUMAN_DECISION_GATE.md](./00_core_positioning/HUMAN_DECISION_GATE.md)\n* **市場規模普查**：[02_market_size_census.md](./modules/market_sizing/02_market_size_census.md)（110 萬戒酒不戒香熟齡受眾、SAM NT$ 73.48 億）\n* **JTBD 痛點與動力**：[01_jtbd_pain_matrix.md](./modules/jtbd_forces/01_jtbd_pain_matrix.md)（戒酒不戒香、生活樂趣儀式感）\n* **單元經濟模型**：[02_breakeven_cap.md](./modules/unit_economics/02_breakeven_cap.md)（濾掛 $880 毛利 72.7%、木盒 $1,580 毛利 78.5%）\n* **心智武器與短影音**：[06_mental_weapons_kit.md](./modules/mental_weapons/06_mental_weapons_kit.md)、[06_video_testing_scripts.md](./modules/mental_weapons/06_video_testing_scripts.md)、[06_creative_archetypes.md](./modules/mental_weapons/06_creative_archetypes.md)、[06_brand_channel_ip.md](./modules/mental_weapons/06_brand_channel_ip.md)\n* **行動測謊漏斗**：[06_skin_in_the_game.md](./modules/pretotyping_funnel/06_skin_in_the_game.md)\n* **供應鏈與護城河**：[07_moat_and_fulfillment.md](./modules/scale_defense/07_moat_and_fulfillment.md)\n* **跨界突變與邊界**：[01_target_recon.md](./modules/cross_industry/01_target_recon.md)、[02_capability_bridge.md](./modules/cross_industry/02_capability_bridge.md)、[03_category_naming_and_test.md](./modules/cross_industry/03_category_naming_and_test.md)\n"
+    },
+    "state.yaml": {
+      "path": "state.yaml",
+      "title": "🧠 state (SSOT 母體)",
+      "shortTitle": "state.yaml",
+      "name": "state.yaml",
+      "isYaml": true,
+      "raw": "project_id: \"infused_coffee2\"\ncurrent_phase: \"COMPLETED\"\nstatus: \"COMPLETED\"\nmodules:\n  core_positioning: \"COMPLETED\"\n  market_sizing: \"COMPLETED\"\n  jtbd_forces: \"COMPLETED\"\n  unit_economics: \"COMPLETED\"\n  mental_weapons: \"COMPLETED\"\n  pretotyping_funnel: \"COMPLETED\"\n  scale_defense: \"COMPLETED\"\n  cross_industry: \"COMPLETED\"\n  web_translation: \"COMPLETED\"\nlast_updated: \"2026-12-26T11:55:00+08:00\"\n"
+    }
+  },
+  "categories": [
+    {
+      "id": "core_decision",
+      "name": "🏆 核心決策與頂層戰略",
+      "icon": "🏆",
+      "files": [
+        {
+          "path": "README.md",
+          "title": "0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 戰略總導覽 (`infused_coffee2`)",
+          "shortTitle": "0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 戰略總導覽 (`infused_coffee2`)",
+          "name": "README.md",
+          "isYaml": false,
+          "raw": "# 0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 戰略總導覽 (`infused_coffee2`)\n\n> 👑 **核心定位基石**：  \n> **「醫生叫你戒酒，沒叫你戒掉酒香的樂趣！」**  \n> 專為台灣 **110 萬「因健康原因被迫戒酒、但過去喜愛酒香」** 的熟齡與養生族群打造。  \n> **國民類比**：**「就像煮燒酒雞、麻油雞把酒精煮掉一樣：200°C 慢火烘焙把乙醇揮發光，只留真酒醇香、零酒精不傷身！」**\n\n---\n\n## 🧭 8 大戰略模組導覽\n\n* **核心定位論證 (`00_core_positioning/`)**：[01_asset_audit.md](./00_core_positioning/01_asset_audit.md)、[02_mental_ladder.md](./00_core_positioning/02_mental_ladder.md)、[02_white_space_verdict.md](./00_core_positioning/02_white_space_verdict.md)、[03_landmines_report.md](./00_core_positioning/03_landmines_report.md)、[04_positioning_hypotheses.md](./00_core_positioning/04_positioning_hypotheses.md)、[05_red_team_debate.md](./00_core_positioning/05_red_team_debate.md)、[HUMAN_DECISION_GATE.md](./00_core_positioning/HUMAN_DECISION_GATE.md)\n* **市場規模普查**：[02_market_size_census.md](./modules/market_sizing/02_market_size_census.md)（110 萬戒酒不戒香熟齡受眾、SAM NT$ 73.48 億）\n* **JTBD 痛點與動力**：[01_jtbd_pain_matrix.md](./modules/jtbd_forces/01_jtbd_pain_matrix.md)（戒酒不戒香、生活樂趣儀式感）\n* **單元經濟模型**：[02_breakeven_cap.md](./modules/unit_economics/02_breakeven_cap.md)（濾掛 $880 毛利 72.7%、木盒 $1,580 毛利 78.5%）\n* **心智武器與短影音**：[06_mental_weapons_kit.md](./modules/mental_weapons/06_mental_weapons_kit.md)、[06_video_testing_scripts.md](./modules/mental_weapons/06_video_testing_scripts.md)、[06_creative_archetypes.md](./modules/mental_weapons/06_creative_archetypes.md)、[06_brand_channel_ip.md](./modules/mental_weapons/06_brand_channel_ip.md)\n* **行動測謊漏斗**：[06_skin_in_the_game.md](./modules/pretotyping_funnel/06_skin_in_the_game.md)\n* **供應鏈與護城河**：[07_moat_and_fulfillment.md](./modules/scale_defense/07_moat_and_fulfillment.md)\n* **跨界突變與邊界**：[01_target_recon.md](./modules/cross_industry/01_target_recon.md)、[02_capability_bridge.md](./modules/cross_industry/02_capability_bridge.md)、[03_category_naming_and_test.md](./modules/cross_industry/03_category_naming_and_test.md)\n"
+        },
+        {
+          "path": "00_core_positioning/HUMAN_DECISION_GATE.md",
+          "title": "階段 5：人類決策閘門 (Human Decision Gate)",
+          "shortTitle": "階段 5：人類決策閘門",
+          "name": "HUMAN_DECISION_GATE.md",
+          "isYaml": false,
+          "raw": "# 階段 5：人類決策閘門 (Human Decision Gate)\n## 專案代號：`infused_coffee2` (0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣)\n\n---\n\n## 🏛️ 60 秒一屏戰略對決盤\n\n| 決策維度 | 軌道 A：原版年輕酒吧上班族路線 (`infused_coffee`) | 👑 軌道 B：熟齡健康減負與生活樂趣路線 (`infused_coffee2`) |\n| :--- | :--- | :--- |\n| **核心客群** | 26~42 歲酒吧上班族（85 萬人） | **40~65+ 歲因健康戒酒但懷念酒香之熟齡族（110 萬人）＋ 孝親送禮族** |\n| **核心痛點** | 上班與開車「規則上不能喝」 | 身體健康與醫囑「生理上不能喝」，生活少了一味樂趣 |\n| **語言釘子** | 「把 18 年威士忌，做成上班能喝的咖啡。」 | **「醫生叫你戒酒，沒叫你戒掉酒香的樂趣！」** |\n| **原理類比** | 乙醇沸點 78.37°C、200°C 烘焙揮發 | **「就像煮燒酒雞、麻油雞把酒精煮掉一樣，只留醇香、零酒精不傷身！」** |\n| **主力場景** | 週一下午三點辦公室工位 | **居家晨間、午後獨酌、餐後茶敘、孝親健康送禮** |\n| **定價與毛利** | 黑金濾掛 $880 ／ 典藏木盒 $1,580（毛利 72.7%~78.5%） | **黑金濾掛 $880 ／ 典藏木盒 $1,580（毛利 72.7%~78.5%）** |\n\n---\n\n## 🔍 一鍵事實查證沙盒\n\n* **健康飲食習慣洞察**：台灣家庭在煮燒酒雞、麻油雞、藥燉補湯時，普遍會倒入大量米酒/花雕/烈酒再用大火煮沸去醇，證明「去酒精、留酒香」是台灣人最熟悉且高度信任的生活智慧。\n* **安全與法規事實**：乙醇沸點 78.37°C，經 200°C+ 烘焙完全揮發，SGS 檢驗 0.00% 酒精殘留，屬於一般精品食品，不宣稱醫療療效，主打「無酒精健康負擔」。\n"
+        }
+      ]
+    },
+    {
+      "id": "core_positioning",
+      "name": "📑 特勞特核心定位論證",
+      "icon": "📑",
+      "files": [
+        {
+          "path": "00_core_positioning/01_asset_audit.md",
+          "title": "階段 1：資產解構與去骨審計報告 (Asset Audit & RTB Deconstruction)",
+          "shortTitle": "階段 1：資產解構與去骨審計報告",
+          "name": "01_asset_audit.md",
+          "isYaml": false,
+          "raw": "# 階段 1：資產解構與去骨審計報告 (Asset Audit & RTB Deconstruction)\n## 專案：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (`infused_coffee2`) ｜ 地理邊界：台灣 (TW)\n\n> **👑 戰略核心**：  \n> 針對**「因健康原因被迫戒酒、但過去喜愛酒香與生活樂趣」**的熟齡與養生族群，將技術事實去骨純化為零教育成本的物理證據 (RTB)。\n\n---\n\n## 1. 去骨審計：從專業術語翻譯成「燒酒雞級」國民常識\n\n| 原始行銷話術（抽象雜音） | 去骨後真實物理資產 (RTB - Reason to Believe) | 對熟齡減負客群的說服力 |\n| :--- | :--- | :--- |\n| ❌ *「雙重厭氧橡木桶發酵處理」* | **72 小時真酒低溫物理浸漬 ＋ 200°C 慢火烘焙**：就像煮燒酒雞、麻油雞下重本倒真酒再用大火把酒精煮掉，生豆深度吸收天然酒香分子，耐沖 3 次仍有回甘。 | 台灣人從小看過煮燒酒雞去酒精，1 秒聽懂「真酒下去煮（烘），只留酒香不留酒精」。 |\n| ❌ *「大人系微醺偷渡」* | **SGS 檢驗 0.00% 酒精殘留**：乙醇沸點 78.37°C，200°C 烘焙比水煮 100°C 更徹底氣化乙醇；喝完酒測為 `0.00 mg/L`。 | 徹底解除三高、痛風、脂肪肝、吃藥忌酒族群的生理與健康顧慮。 |\n| ❌ *「文青頂級手沖」* | **SCA 88+ 中焙阿拉比卡 ＋ 充氮黑金濾掛 ($880) / 典藏木盒 ($1,580)**：中焙不酸不刮胃，居家晨間與親友茶敘皆宜。 | 不傷胃、不造成負擔，且送給愛喝酒卻不能喝的長輩/主管極度體面。 |\n\n---\n\n## 2. 核心不可撼動物理證據 (Core RTB Arsenal)\n\n1. **RTB 1：比煮燒酒雞更徹底的高溫去醇安全**\n   * 煮燒酒雞沸點約 100°C 就能讓酒精大量揮發；我們的烘焙溫度達 **200°C 以上**，確保乙醇完全氣化，經第三方 **SGS 檢驗 0.00% 酒精未檢出**。\n2. **RTB 2：100% 真酒物理浸漬，絕無化學香精**\n   * 過去喝過好酒的老饕舌頭極其挑剔，一喝到噴香精的假酒香豆立刻反胃。堅持真酒浸漬 72 小時，呈現溫潤橡木桶、焦糖與麥芽糖蜜回甘。\n3. **RTB 3：雙載體覆蓋居家自飲與孝親送禮**\n   * 日常自飲用「充氮濾掛包（10 入 NT$ 880）」方便早晨與午後沖泡；「典藏原豆水晶杯木盒（NT$ 1,580）」專攻孝親、探病與節慶健康送禮。\n"
+        },
+        {
+          "path": "00_core_positioning/02_mental_ladder.md",
+          "title": "階段 2：心智階梯與生活樂趣真空帶 (Mental Ladder & Lifestyle Gap)",
+          "shortTitle": "階段 2：心智階梯與生活樂趣真空帶",
+          "name": "02_mental_ladder.md",
+          "isYaml": false,
+          "raw": "# 階段 2：心智階梯與生活樂趣真空帶 (Mental Ladder & Lifestyle Gap)\n## 專案：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (`infused_coffee2`)\n\n> **核心觀察**：  \n> 這群人並不是「不喜歡酒香」，而是**身體健康不允許再喝含酒精的酒**。他們早就在廚房裡用「煮燒酒雞、麻油雞、藥燉補湯」實踐「去酒精、留酒香」的智慧，卻還沒發現每天喝的咖啡也能做到一樣的事。\n\n---\n\n## 1. 目標受眾腦中的雙重階梯\n\n| 階梯系統 | 過去的享受 | 現實的限制與痛點 | 心智階梯的斷裂點 |\n| :--- | :--- | :--- | :--- |\n| **🍷 昔日品酒階梯** | 單一麥芽威士忌、陳年高粱、餐桌小酌 | **三高、痛風、脂肪肝、吃藥忌酒、醫生叮囑戒酒**，被迫徹底戒斷 | 戒了酒之後，生活少了一種成熟放鬆的儀式感與樂趣，聚會只能乾瞪眼 |\n| **🍲 廚房去醇階梯** | 煮燒酒雞、麻油雞、四物補湯放大量真酒，用大火把酒精煮揮發 | 只有冬天進補或煮大菜時才能聞到那股醇厚酒香，沒辦法每天當日常飲料 | 「為什麼料理可以把酒精煮掉只留酒香，平常喝的飲料卻不行？」 |\n| **☕ 日常咖啡階梯** | 普通黑咖啡、無糖茶、白開水 | 提神解渴但風味單調，缺乏昔日品酒的深層愉悅感 | 渴望一杯**「零酒精、無健康負擔，卻有真酒醇香」**的日常雅趣飲品 |\n\n---\n\n## 2. 終極合流：戒酒不戒香的健康生活樂趣\n\n把廚房裡「大火煮掉酒精、只留酒香」的智慧，搬進每天早晨與午後的咖啡杯：\n* **健康零負擔**：0.00% 酒精、不傷肝、不引發痛風或宿醉，醫生也放心。\n* **保留生活樂趣**：每天花幾分鐘手沖或沖泡一杯酒香咖啡，聞著橡木桶與麥芽香氣，找回昔日品酒的雅興與儀式感。\n"
+        },
+        {
+          "path": "00_core_positioning/02_white_space_verdict.md",
+          "title": "階段 2 延伸：心智空白判決報告 (White Space Verdict)",
+          "shortTitle": "階段 2 延伸：心智空白判決報告",
+          "name": "02_white_space_verdict.md",
+          "isYaml": false,
+          "raw": "# 階段 2 延伸：心智空白判決報告 (White Space Verdict)\n## 專案：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (`infused_coffee2`)\n\n> **空白判定結論**：**台灣熟齡與健康減負族群「戒酒不戒香」市場存在高達 110 萬人的巨大心智空白！**\n\n---\n\n## 1. 為什麼這是一個無人佔領的心智空白？\n\n1. **酒商只能賣含酒精產品**：受限於菸酒法規與品類本位，酒商無法服務「因健康被迫戒酒」的老客戶——這群人一旦收到紅檢字或醫囑，就從酒商的客戶名單上永遠消失。\n2. **無酒精啤酒／假調酒口感不對**：市售 0.00% 啤酒多半偏向氣泡麥汁，既無法提供陳年烈酒的深沉木質醇香，冰冷氣泡也不符合熟齡養生族群溫熱飲用的習慣。\n3. **傳統精品咖啡只講產區酸香**：精品豆商整天在談「衣索比亞花果酸、水洗日曬」，跟「昔日愛喝酒的熟齡大叔/長輩」完全不在同一個對話頻道上。\n\n---\n\n## 2. 搶佔空白的第一直球座標\n\n我們不跟酒商搶「喝醉」，也不跟精品豆搶「果酸」，而是直接定義一個全新的生活樂趣品類空白：\n* **品類座標**：**【0 酒精酒香咖啡】（戒酒不戒香的健康日常飲品）**\n* **國民類比**：**「就像煮燒酒雞把酒精煮掉一樣，只留真酒香、零酒精不傷身。」**\n"
+        },
+        {
+          "path": "00_core_positioning/03_landmines_report.md",
+          "title": "階段 2 延伸：戰略避坑死穴與地雷排查報告 (Landmines & Guardrails)",
+          "shortTitle": "階段 2 延伸：戰略避坑死穴與地雷排查報告",
+          "name": "03_landmines_report.md",
+          "isYaml": false,
+          "raw": "# 階段 2 延伸：戰略避坑死穴與地雷排查報告 (Landmines & Guardrails)\n## 專案：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (`infused_coffee2`)\n\n> **避坑總則**：面對重視健康、養生與體面的熟齡族群，溝通語氣必須「溫暖、誠實、零誇大」，以下 5 大地雷一票否決。\n\n---\n\n## 🚫 5 大一票否決戰略地雷\n\n| 地雷編號 | 致命錯誤行為 | 為什麼會踩雷？ | 鋼鐵防禦守則 (Guardrail) |\n| :---: | :--- | :--- | :--- |\n| **地雷 1** | **宣稱醫療或保健療效** | 不可說「喝了降三高、護肝、治痛風」，既違法《食安法》又會讓受眾覺得像誇大直銷。 | **嚴守食品合規**：只強調「0.00% 酒精殘留、無酒精健康負擔、不影響正常作息」。 |\n| **地雷 2** | **照搬年輕人「上班偷渡摸魚」話術** | 40~65+ 歲族群重視生活品質、家庭與養生體面，不吃「辦公室偷渡酒吧」這套。 | **切換生活樂趣語境**：主打「戒酒不戒香」、「早晨與午後的優雅獨酌」、「健康孝親禮」。 |\n| **地雷 3** | **使用化學香精或次級苦豆** | 昔日懂酒的老饕味覺極敏銳，化工香精一沖就穿幫，而且喝了會反胃心悸。 | **物理浸漬鐵律**：100% 真酒低溫浸漬 72 小時，SCA 88+ 中焙不酸不刮胃。 |\n| **地雷 4** | **酒精殘留標示不清或放酒類警語** | 看到「未滿 18 歲請勿飲酒」會以為真的含酒精，直接嚇跑吃藥忌酒或戒酒族群。 | **清楚標示零酒精**：外盒明確標示「一般食品 ‧ SGS 檢驗 0.00% 酒精未檢出」。 |\n| **地雷 5** | **只賣原豆或只賣濾掛** | 熟齡居家常有手沖習慣，但也需要濾掛給出遊或晨間快速沖泡，以及體面禮盒送長輩。 | **雙軌並進**：日常自飲推充氮濾掛 ($880) 與原豆，送禮推水晶杯木盒組 ($1,580)。 |\n"
+        },
+        {
+          "path": "00_core_positioning/04_positioning_hypotheses.md",
+          "title": "階段 3：四維戰略定位假說收斂 (Positioning Hypotheses)",
+          "shortTitle": "階段 3：四維戰略定位假說收斂",
+          "name": "04_positioning_hypotheses.md",
+          "isYaml": false,
+          "raw": "# 階段 3：四維戰略定位假說收斂 (Positioning Hypotheses)\n## 專案：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (`infused_coffee2`)\n\n---\n\n## 假說矩陣對決\n\n| 假說編號 | 定位路線 | 核心語言釘子 | 優勢與受眾共鳴度 | 評分 |\n| :---: | :--- | :--- | :--- | :---: |\n| **假說 H1** | **【燒酒雞去醇類比型】** | 「就像煮燒酒雞把酒精煮掉一樣，只留 18 年真酒香、零酒精不傷身。」 | 台灣人零教育成本，一秒消除「真酒泡怎麼可能沒酒精」的懷疑。 | 9.2 |\n| **假說 H2** | **👑【戒酒不戒香・生活樂趣型】（主推拍板）** | **「醫生叫你戒酒，沒叫你戒掉酒香的樂趣！0 酒精酒香咖啡，健康無負擔。」** | 直擊被迫戒酒後的心理失落，把產品定位為「重新找回生活樂趣的日常雅趣」。 | **9.6** |\n| **假說 H3** | **【熟齡健康孝親送禮型】** | 「送真酒害他不能喝？送這盒 0 酒精酒香咖啡，讓他每天都能安心享受！」 | 精準打中子女/下屬送禮給愛酒長輩或主管的剛需，客單高、裂變強。 | **9.4** |\n| **假說 H4** | **【傳統精品處理法豆商型】** | 「72 小時低溫橡木桶浸漬中焙精品豆。」 | 缺乏情緒與生活場景共鳴，容易被當成普通貴價咖啡豆。 | 6.1 |\n\n---\n\n## 收斂決策：H2 為主釘 ＋ H1 為原理橋樑 ＋ H3 為禮盒引擎\n\n* **對外第一句鉤子 (H2)**：「醫生叫你戒酒，沒叫你戒掉酒香的樂趣！」\n* **一秒解釋原理 (H1)**：「就像台灣人煮燒酒雞、麻油雞把酒精煮揮發掉一樣，只留醇厚酒香、零酒精無負擔。」\n* **高客單變現 (H3)**：「送給愛喝酒卻不能喝的爸爸、長輩或主管，最貼心的健康伴手禮。」\n"
+        },
+        {
+          "path": "00_core_positioning/05_red_team_debate.md",
+          "title": "階段 4：雙軌殘酷紅隊博弈審判 (Red Team Debate)",
+          "shortTitle": "階段 4：雙軌殘酷紅隊博弈審判",
+          "name": "05_red_team_debate.md",
+          "isYaml": false,
+          "raw": "# 階段 4：雙軌殘酷紅隊博弈審判 (Red Team Debate)\n## 專案：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (`infused_coffee2`)\n\n> **審判原則**：模擬最挑剔的養生熟齡買家與醫師家屬視角，對核心假說進行壓力測試。\n\n---\n\n## 1. 紅隊 3 大尖銳質疑與反殺\n\n### 質疑 1：「既然因為健康不能喝酒，那喝咖啡本身不會傷胃或睡不著嗎？」\n* **紅隊攻擊**：很多三高或熟齡族腸胃敏感、怕睡不著，會不會連咖啡都不敢喝？\n* **正方反殺**：我們的受眾本身就「有喝咖啡或泡茶的日常習慣」，採用 **SCA 88+ 中焙阿拉比卡豆**（不走極淺焙果酸，降低胃酸刺激），並明確建議作為**早晨餐後或午後茶敘飲品**（不建議睡前喝），取代原本無聊的黑咖啡，而不是強迫不喝咖啡的人睡前喝。\n\n### 質疑 2：「用『燒酒雞、麻油雞』來比喻精品咖啡，會不會把產品講得太台、失去高級感？」\n* **紅隊攻擊**：賣一盒 880~1,580 元的東西，講燒酒雞會不會顯得廉價？\n* **正方反殺**：**『燒酒雞／麻油雞』是解釋「去酒精留酒香」物理原理的信任橋樑，而不是產品包裝風格！** 包裝與視覺依然維持老錢風質感（曜石黑金、水晶品飲杯）；但在說明「為什麼真酒浸漬卻 0 酒精」時，一句「就像煮燒酒雞大火把酒精煮掉一樣」，比講十句「乙醇沸點 78.37 度」更有說服力一百倍！\n\n### 質疑 3：「長輩平常很節儉，會自己花 $880 買濾掛咖啡嗎？」\n* **紅隊攻擊**：熟齡族不像年輕人習慣網購高單價濾掛。\n* **正方反殺**：雙軌並進！第一批破圈靠**「子女/晚輩買來送給戒酒的爸爸或長輩（孝親禮盒 $1,580）」**＋**「退休高資產品味族自購（$880 濾掛或原豆）」**。這群人過去買一瓶威士忌動輒 $2,000~$5,000，單杯 $88 對有經濟基礎的熟齡族來說完全不貴。\n\n---\n\n## 2. 紅隊審判結論\n通過壓力測試！拍板以**「戒酒不戒香・生活樂趣（H2）」為主軸**，**「燒酒雞去醇留香（H1）」為核心類比**，**「健康孝親與體面送禮（H3）」為高毛利推進器**。\n"
+        }
+      ]
+    },
+    {
+      "id": "modules_strategy",
+      "name": "🧩 擴展模組與商業交付物",
+      "icon": "🧩",
+      "files": [
+        {
+          "path": "modules/market_sizing/02_market_size_census.md",
+          "title": "官方普查與商業規模測算報告：熟齡健康戒酒與生活樂趣族群",
+          "shortTitle": "官方普查與商業規模測算報告：熟齡健康戒酒與生活樂趣族群",
+          "name": "02_market_size_census.md",
+          "isYaml": false,
+          "raw": "# 官方普查與商業規模測算報告：熟齡健康戒酒與生活樂趣族群\n## 專案：0 酒精酒香咖啡 (`infused_coffee2`) ｜ 地理邊界：台灣 (TW)\n\n> **🎯 戰略焦點錨定**：  \n> 鎖定台灣 40~65+ 歲「過去喜歡喝酒、懂得酒香，但因三高、痛風、脂肪肝、睡眠或用藥而戒酒／減酒」的熟齡健康生活家，以及其子女／親友送禮買盤。\n\n---\n\n## 1. 人口漏斗與 TAM / SAM / SOM 測算\n\n| 漏斗層級 | 人口規模 | 推導依據與台灣普查背景 |\n| :--- | :---: | :--- |\n| **L1. 台灣 40 歲以上中壯年與熟齡人口** | **1,180 萬人** | 內政部人口統計（台灣邁入高齡與熟齡核心消費時代）。 |\n| **L2. 曾經／偶爾飲酒且有喝咖啡或泡茶習慣者** | **420 萬人** | 台灣 40+ 歲族群日常飲用黑咖啡／精品茶飲滲透率高，且過去應酬或居家皆有品酒經驗。 |\n| **L3. 核心灘頭堡：因健康減酒／戒酒但懷念酒香者 (SAM)** | **110 萬人** | 衛福部國健署三高、慢性病盛行率與飲酒減量調查：約 26% 熟齡飲酒者因健檢紅字、脂肪肝、痛風、吃藥或醫囑被迫戒酒／大幅減酒。 |\n| **L4. 孝親與健康送禮買盤** | **250 萬人** | 每年中秋、春節、父親節需為「不能喝酒的長輩或主管」挑選體面伴手禮的子女與商務人士。 |\n\n### 市場容量盤口 (TAM / SAM / SOM)\n* **TAM（台灣熟齡咖啡 ＋ 養生茶飲與節慶禮品大盤）**：**NT$ 1,850 億元 / 年**。\n* **SAM（110 萬戒酒不戒香熟齡自飲 ＋ 健康送禮市場）**：若每人每年平均消費 4 盒自飲濾掛（$3,520）＋ 2 盒節慶送禮（$3,160），年潛在容量達 **NT$ 73.48 億元 / 年**（純居家自飲約 **NT$ 38.72 億 / 年**）。\n* **SOM（1~3 年務實可搶佔營收目標）**：滲透核心熟齡與孝親市場 1.5% ~ 4.5%，目標年營收 **NT$ 1.10 億 ~ 3.30 億元**。\n\n---\n\n## 2. 目標客群輪廓與消費心理\n\n* **核心年齡**：**42 ~ 68 歲**（經濟自主、重視生活品質與健康檢查指標）。\n* **生活習慣線索**：這群人煮燒酒雞、麻油雞、薑母鴨、藥燉補湯時，習慣放大量米酒／陳酒再用大火滾沸把酒精煮揮發，只為享受醇厚酒香而不傷身。\n* **價格認知**：過去喝單一麥芽威士忌或陳年高粱，一瓶動輒 NT$ 2,000~5,000；因此單杯 NT$ 88 的 0 酒精酒香咖啡，對他們而言是「零健康負擔、極高性價比的生活樂趣」。\n"
+        },
+        {
+          "path": "modules/jtbd_forces/01_jtbd_pain_matrix.md",
+          "title": "JTBD 痛點剛度與前進動力分析矩陣 (JTBD & Four Forces)",
+          "shortTitle": "JTBD 痛點剛度與前進動力分析矩陣",
+          "name": "01_jtbd_pain_matrix.md",
+          "isYaml": false,
+          "raw": "# JTBD 痛點剛度與前進動力分析矩陣 (JTBD & Four Forces)\n## 專案：0 酒精酒香咖啡 (`infused_coffee2`) ｜ 地理邊界：台灣 (TW)\n\n> **👑 核心受雇任務 (The Core Hire)**：  \n> **「醫生叫我戒酒，但我不想戒掉生活裡那股酒香的樂趣。」**  \n> 受眾雇用這杯 0 酒精酒香咖啡，不是為了熬夜加班提神，而是為了在**早晨餐桌或午後茶敘時，合法、無負擔地找回昔日品酒的儀式感與醇厚香氣**。\n\n---\n\n## 1. 顧客前進四力模型 (The Four Forces)\n\n| 維度 | 動力面向 | 具體心理現實 | 強度 (1-5) | 破解與放大策略 |\n| :--- | :--- | :--- | :---: | :--- |\n| **Push** | 戒酒後的生活失落感 | 健檢紅字、痛風或吃藥被迫戒酒後，聚會或獨處時只能喝白開水／無糖茶，覺得人生少了一味樂趣。 | **4.9** | 直擊心聲：「醫生叫你戒酒，沒叫你戒掉生活的樂趣！」 |\n| **Pull** | 燒酒雞級「去醇留香」安全感 | 就像煮燒酒雞、麻油雞大火把酒精煮掉一樣，200°C 烘焙零酒精卻有真酒香，喝完不傷身、不犯酒戒。 | **4.8** | 用國民料理常識一秒建立信任，免去生硬化學解釋。 |\n| **Habit** | 習慣喝老人茶或普通黑咖啡 | 早晨習慣沖一杯傳統濾掛或泡烏龍茶。 | **2.8** | 不強迫改變作息，直接升級早晨或午後原本那杯咖啡的風味樂趣。 |\n| **Anxiety** | 擔心偷加香精或仍有酒精殘留 | 怕有酒精影響吃藥／痛風，或喝到刺鼻假香精豆。 | **3.0** | 隨盒附 SGS 0.00% 酒精報告 ＋ 72h 真酒物理浸漬透明製程。 |\n\n---\n\n## 2. 現有妥協方案為什麼失敗？\n\n1. **無酒精啤酒／氣泡飲**：冰冷脹氣，且像甜麥汁，沒有陳年烈酒的溫潤木質香，不適合熟齡溫熱飲用習慣。\n2. **煮燒酒雞／麻油雞解饞**：不可能每天早上煮一鍋燒酒雞當飲料喝，熱量與普林太高。\n3. **普通黑咖啡**：只有苦味或酸味，缺少那股迷人的酒香餘韻。\n\n---\n\n## 3. 前 3 秒 Hook 彈藥庫\n\n* **Hook 1**：*「煮燒酒雞會把酒精煮掉只留酒香，那每天早上喝的咖啡，為什麼不能也這樣做？」*\n* **Hook 2**：*「醫生叫他戒酒之後，每天看起來都沒什麼精神——直到我送了他這盒『零酒精酒香咖啡』。」*\n* **Hook 3**：*「沒有一滴酒精、不傷肝也不耽誤吃藥，卻能聞到 18 年威士忌的醇厚橡木桶香！」*\n"
+        },
+        {
+          "path": "modules/unit_economics/02_breakeven_cap.md",
+          "title": "單元經濟模型與獲客破產臨界線 (Unit Economics & Breakeven Cap)",
+          "shortTitle": "單元經濟模型與獲客破產臨界線",
+          "name": "02_breakeven_cap.md",
+          "isYaml": false,
+          "raw": "# 單元經濟模型與獲客破產臨界線 (Unit Economics & Breakeven Cap)\n## 專案：0 酒精酒香咖啡 (`infused_coffee2`) ｜ 地理邊界：台灣 (TW)\n\n> **商業底線**：熟齡自飲與孝親送禮皆具備極高複購與客單價，必須算清每單毛利與保本 CAC 上限。\n\n---\n\n## 1. 雙軌產品財務結構表\n\n| 財務拆解項目 | 軌道 A：日常雅趣濾掛盒 (10入) | 軌道 B：熟齡典藏原豆水晶杯木盒組 | 說明 |\n| :--- | :---: | :---: | :--- |\n| **終端零售價 (P)** | **NT$ 880**（單杯 $88） | **NT$ 1,580** | 免運宅配到府 / 孝親送禮首選 |\n| 1. SCA 88+ 中焙阿拉比卡生豆 | NT$ 110 (120g) | NT$ 160 (200g 原豆) | 不酸不刮胃之中焙莊園豆 |\n| 2. 真酒物理浸漬損耗 | NT$ 45 | NT$ 60 | 72h 低溫浸漬真實單一麥芽成本 |\n| 3. 包裝與禮盒材 | NT$ 55 | NT$ 150 (水晶杯+實木盒) | 充氮鋁箔鎖鮮 / 燙金實木禮盒 |\n| 4. 烘焙與品管 | NT$ 30 | NT$ 30 | 200°C+ 徹底去醇烘焙 |\n| **變動成本 (COGS)** | **NT$ 240 (27.3%)** | **NT$ 340 (21.5%)** | |\n| **單單毛利 (Gross Profit)** | **NT$ 640 (72.7%)** | **NT$ 1,240 (78.5%)** | 高毛利緩衝墊 |\n| 5. 免運物流與金流費 (2.5%) | NT$ 82 | NT$ 120 | |\n| **邊際貢獻 (CM)** | **NT$ 558 (63.4%)** | **NT$ 1,120 (70.9%)** | 每單實收毛現金流 |\n| **保本 CAC 上限 (CAC Cap)** | **≤ NT$ 390** | **≤ NT$ 784** | 預留 30% 淨利防線 |\n\n---\n\n## 2. 複購 LTV 與投放及格線\n\n* **熟齡自飲複購率極高**：一旦成為早晨或午後習慣，年均消費 6 盒以上（1 年 LTV = $558 \\times 6 = \\text{NT\\$ 3,348}$），**LTV / CAC 高達 8.58 倍**。\n* **禮盒轉自飲飛輪**：子女買 $1,580 木盒送長輩，長輩喝習慣後由自己或子女持續回購 $880 濾掛或原豆，大幅攤低整體 CAC。\n* **投放保本卡尺**：短影音 CTR ≥ 2.5%、試飲索取成本 CPL ≤ NT$ 320、落地頁 CVR ≥ 3.2%。\n"
+        },
+        {
+          "path": "modules/mental_weapons/06_brand_channel_ip.md",
+          "title": "品牌頻道 IP 矩陣 ✕ 輕量化世界觀收納手冊 (Brand Channel IP & SOP)",
+          "shortTitle": "品牌頻道 IP 矩陣 ✕ 輕量化世界觀收納手冊",
+          "name": "06_brand_channel_ip.md",
+          "isYaml": false,
+          "raw": "# 品牌頻道 IP 矩陣 ✕ 輕量化世界觀收納手冊 (Brand Channel IP & SOP)\n## 專案：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (`infused_coffee2`)\n\n> **頻道哲學**：熟齡健康受眾喜歡「真誠、生活感、不浮誇」的內容，因此建立三大固定欄目來收納所有測試影片。\n\n---\n\n## 1. 三大直球品牌欄目 (Channel IP Matrix)\n\n| 欄目名稱 | 核心任務 | 主力拍攝型態 | 對應標題庫 |\n| :--- | :--- | :--- | :--- |\n| **《燒酒雞實驗室》** | 用台灣人秒懂的烹飪常識，實測 0.00% 酒精與真酒浸漬耐沖度 | P-1 廚房對比、P-2 酒測實測、P-4 三沖對比 | 主題 ①、③、④ |\n| **《戒酒不戒香・生活館》** | 描繪熟齡族早晨餐桌、午後茶敘的無負擔生活樂趣 | P-5 晨間 ASMR、對談訪談型、負向勸退型 | 主題 ②、⑥ |\n| **《不踩雷孝親禮》** | 鎖定子女送給戒酒長輩／主管的節慶與日常送禮情境 | P-3 溫馨開箱、家庭生活微短劇 | 主題 ⑤ |\n\n---\n\n## 2. 三大角色卡配置（低拍攝門檻）\n\n1. **角色 A：品牌主理人／資深烘豆師** — 負責《燒酒雞實驗室》，站在烘豆機與廚房灶台前，用平實誠懇的口吻講解「72 小時真酒浸漬 ＋ 200°C 去醇」物理真相。\n2. **角色 B：熟齡生活家（45~60 歲真實面孔）** — 負責《戒酒不戒香・生活館》，分享健檢紅字戒酒後的失落，以及每天早上重拾酒香樂趣的真實感受。\n3. **角色 C：孝親子女視角（第一人稱手模＋旁白）** — 負責《不踩雷孝親禮》，拍攝送給爸爸或長官開箱典藏木盒的溫馨瞬間，無需複雜演技即可開拍。\n\n---\n\n## 3. 1~4 週敏捷開機發布 SOP\n\n* **第 1 週（打穿認知與安全感）**：優先發布 S1-01（燒酒雞類比）、S3-01（吹酒測器實測）、S2-01（醫生叫你戒酒）。觀察前 3 秒留存率（目標 ≥ 38%）與試飲索取 CPL（目標 ≤ NT$ 320）。\n* **第 2 週（放大孝親送禮與反香精）**：發布 S5-01（送爸爸禮盒）、S4-02（真酒耐沖三次對比），測試 $1,580 典藏木盒預購轉化與子女轉發率。\n* **第 3~4 週（贏家加碼）**：把第 1~2 週 CPL ≤ NT$ 300 的勝出標題，換成 P-3 溫馨開箱或家庭微短劇型態重複發射，放大投放預算並導入 Line 官方帳號長輩回購提醒。\n\n---\n\n## 4. 標題分類入箱速查地圖\n\n* **《燒酒雞實驗室》**：收納 S1-01~S1-05（去醇原理）、S3-01~S3-05（SGS 與酒測實測）、S4-01~S4-05（真酒耐沖三次對比）。\n* **《戒酒不戒香・生活館》**：收納 S2-01~S2-05（健康戒酒失落共鳴）、S6-01~S6-05（居家茶敘與晨間雅趣）。\n* **《不踩雷孝親禮》**：收納 S5-01~S5-05（父親節、中秋春節送禮給戒酒長輩與主管）。\n"
+        },
+        {
+          "path": "modules/mental_weapons/06_creative_archetypes.md",
+          "title": "短影音實戰拍攝發射載體全景矩陣庫 (Creative Archetypes Matrix)",
+          "shortTitle": "短影音實戰拍攝發射載體全景矩陣庫",
+          "name": "06_creative_archetypes.md",
+          "isYaml": false,
+          "raw": "# 短影音實戰拍攝發射載體全景矩陣庫 (Creative Archetypes Matrix)\n## 專案：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (`infused_coffee2`)\n\n> **解耦原則**：本檔案負責把 `06_video_testing_scripts.md` 的 30 條標題裝進高完播、高信任感的實拍發射載體，並搭配獨立 CTA 積木庫。\n\n---\n\n## 模組 A：五大基礎實拍發射載體（熟齡受眾專屬視覺）\n\n1. **P-1【廚房對比實拍】**：左邊灶台煮麻油雞/燒酒雞大火揮發酒精 ➔ 右邊烘豆機 200°C 慢火烘焙出爐，用最生活化的畫面打通「去醇留香」認知。\n2. **P-2【雙機實測測謊】**：現場手沖一杯酒香咖啡，大口喝下後直接對準警用酒測器吹氣，鏡頭特寫綠燈 `0.00 mg/L` 與 SGS 報告紙本。\n3. **P-3【溫馨孝親開箱】**：子女把典藏木盒遞給曾被禁酒的父親，特寫父親打開實木盒、聞到酒香時眼睛一亮的真實微笑。\n4. **P-4【耐沖三次物理實證】**：左杯化學香精豆（第二次沖泡只剩焦苦水）vs 右杯 72h 真酒浸漬豆（第三次沖泡仍有琥珀油脂與回甘）。\n5. **P-5【晨間雅趣 ASMR】**：早晨陽光灑進餐桌，熱水注入黑金濾掛、橡木桶蒸氣緩緩升起，沒有吵雜配樂，只有溫潤旁白。\n\n---\n\n## 模組 B：三大高完播敘事模型\n\n* **敘事 1（生活微短劇）**：《家庭飯桌的禁酒令》——爸爸看著酒櫃嘆氣，女兒拿出 0 酒精酒香咖啡泡一杯給他：「爸，這杯醫生也點頭！」\n* **敘事 2（對談訪談型）**：《老饕的戒酒告白》——兩位 50 歲朋友坐著聊天，聊健檢紅字被迫戒酒的無奈，引出「戒酒不戒香」解法。\n* **敘事 3（負向勸退型）**：《有三種人不要買這盒咖啡》——① 想買醉買微醺的人別買（我們 0.00% 酒精）；② 喜歡廉價死甜香精的人別買；③ 只推薦給「戒酒後還想念酒香、注重健康樂趣」的人。\n\n---\n\n## 模組 C：獨立 CTA 轉化積木庫（禁止廢話結尾）\n\n* **CTA-1（試飲破冰）**：「別再只喝無聊的白開水了！點下方連結付 $99 運費領 2 入體驗包，附 SGS 零酒精報告，回家親自煮一杯試試！」\n* **CTA-2（孝親送禮）**：「送給愛喝酒卻不能喝的爸爸或長輩，點下方預訂典藏實木禮盒，讓他明天早上就重拾酒香樂趣！」\n* **CTA-3（測謊直球）**：「懷疑真酒泡過怎麼可能零酒精？點下方看完整 SGS 檢驗報告與 30 天安心體驗！」\n\n---\n\n## 模組 D：開機前實拍檢核表 (Pre-Shoot Checklist)\n\n1. **畫面光線與氛圍**：保持溫潤自然光（如早晨餐桌、廚房灶台、客廳木桌），避免夜店霓虹閃爍或刺眼冷白光，符合熟齡受眾的安心審美。\n2. **字幕與字體大小**：考慮 45~65 歲受眾閱讀舒適度，短影音關鍵字幕放大 20%，高對比白字黑底或暖金字，讓長輩不用戴老花眼鏡也一眼看清 `0.00% 酒精`。\n3. **法規合規確認**：腳本全程禁止出現「降三高、護肝、治痛風」等醫療宣稱，統一使用「零酒精、無酒精健康負擔、SGS 0.00% 未檢出」。\n4. **物理證據特寫**：每一支測試影片務必至少出現一次「SGS 檢驗報告」或「熱水沖泡三次依然有琥珀油脂」的真實特寫鏡頭。\n"
+        },
+        {
+          "path": "modules/mental_weapons/06_mental_weapons_kit.md",
+          "title": "特勞特 8 大心智實戰武器庫報告 (Mental Weapons Kit)",
+          "shortTitle": "特勞特 8 大心智實戰武器庫報告",
+          "name": "06_mental_weapons_kit.md",
+          "isYaml": false,
+          "raw": "# 特勞特 8 大心智實戰武器庫報告 (Mental Weapons Kit)\n## 專案：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (`infused_coffee2`) ｜ 地理邊界：台灣 (TW)\n\n> **👑 核心定位公理**：  \n> **戒酒不戒香！把煮燒酒雞「大火去酒精、只留真酒香」的智慧，放進每天早上的咖啡杯。**  \n> 專為台灣 **110 萬「因健康原因被迫戒酒、但懷念酒香與生活樂趣」**的熟齡與養生族群打造：零酒精、無健康負擔，卻能每天安心享受 18 年單一麥芽的醇厚酒香。\n\n---\n\n## 🗡️ 武器 1：語言釘子 (The Verbal Nail)\n* 👑 **主釘**：「醫生叫你戒酒，沒叫你戒掉酒香的樂趣！」\n* 🍲 **國民類比金句**：「就像煮燒酒雞、麻油雞把酒精煮掉一樣：只留醇厚酒香，零酒精不傷身。」\n* 🎁 **孝親送禮金句**：「送真酒害他不能喝？送這盒 0 酒精酒香咖啡，讓他每天都能安心享受！」\n\n---\n\n## 🔨 武器 2：視覺錘 (The Visual Hammer)\n1. **【煮燒酒雞去醇 ➔ 200°C 烘焙鎖香對比圖】**：左邊是滾沸冒煙的燒酒雞／麻油雞（大火揮發酒精），右邊是 200°C 慢火烘焙出的琥珀色酒香咖啡，一秒看懂零酒精原理。\n2. **【SGS 0.00% 酒精未檢出報告 ＋ 警用酒測器吹氣 0.00 mg/L】**：消除吃藥忌酒、痛風、三高族群的所有疑慮。\n3. **【晨間陽光餐桌 / 午後茶席的水晶杯】**：溫潤琥珀咖啡液升起橡木桶酒香，呈現優雅體面的熟齡生活儀式感。\n\n---\n\n## 🏷️ 武器 3：新品類坐標\n* **官方品類名**：**【0 酒精酒香咖啡】**（副標：**戒酒不戒香 ‧ 健康無負擔生活樂趣**）\n\n---\n\n## 🏴 武器 4：戰略公敵\n* **公敵 1：被迫戒酒後的「無聊養生苦役」**（只能喝白開水或單調黑咖啡，少了生活情調）。\n* **公敵 2：市售噴灑「化學香精」的假酒香豆**（刺鼻死甜、喝了反胃心悸，侮辱老饕味蕾）。\n\n---\n\n## 🛡️ 武器 5：三大不可撼動信任狀 (RTB)\n| 信任狀 | 物理事實與科學證據 | 解決什麼顧慮 |\n| :--- | :--- | :--- |\n| **RTB 1：比煮燒酒雞更徹底的去醇** | 乙醇沸點 78.37°C，200°C+ 烘焙完全揮發，**SGS 檢驗 0.00% 酒精殘留**。 | 「三高、吃藥、痛風不能喝酒，這真的零酒精嗎？」 |\n| **RTB 2：72h 真酒物理浸漬** | 100% 蘇格蘭單一麥芽真酒浸漬 72 小時，零化學香精，耐沖 3 次仍有回甘。 | 「會不會是人工香精調出來的假酒味？」 |\n| **RTB 3：中焙溫潤不刮胃** | SCA 88+ 阿拉比卡中焙豆，去除尖銳果酸，溫潤順口，適合晨間與午後。 | 「喝咖啡會不會酸澀傷胃？」 |\n\n---\n\n## 💥 武器 6：五大直球答辯\n1. **「醫生叫我戒酒，喝這個真的沒關係嗎？」** ➔ 「它就像您平常吃麻油雞、燒酒雞把酒精煮揮發一樣，200 度烘焙把乙醇燒光了，SGS 檢驗 0.00% 酒精，只留天然酒香、沒有酒精負擔！」\n2. **「為什麼聞起來這麼香？是不是加香精？」** ➔ 「化學香精沖一次就沒了還會口乾。我們拿真酒泡生豆 72 小時，就像老滷汁入味一樣，連沖三次還有麥芽與橡木桶回甘。」\n3. **「我平常不喝咖啡，會不會睡不著？」** ➔ 「這不是熬夜提神飲料，建議早上吃飽後或下午泡茶時喝一杯，用中焙溫潤咖啡取代平常的飲品，晚上安心好睡。」\n4. **「一盒 880 元會不會太貴？」** ➔ 「以前買一瓶好酒動輒兩三千，現在一杯 88 元就能每天安心聞酒香、找回生活樂趣，健康又划算。」\n5. **「適合拿來送長輩或主管嗎？」** ➔ 「最適合送給以前愛喝酒、現在被醫生禁酒的爸爸或長官，比送真酒貼心一百倍！」\n\n---\n\n## 🗣️ 武器 7 & 8：口語金句與視覺包裝\n* **市井口語金句**：「醫生叫你戒酒，沒叫你戒掉酒香！」、「煮燒酒雞會把酒精煮掉，這杯咖啡也是這樣！」\n* **雙軌包裝**：黑金充氮濾掛 10 入盒 ($880) ＋ 典藏實木水晶杯禮盒 ($1,580)。\n"
+        },
+        {
+          "path": "modules/mental_weapons/06_video_testing_scripts.md",
+          "title": "短影音 6 大商業心智主題標題庫與口播深稿 (Video Testing Scripts)",
+          "shortTitle": "短影音 6 大商業心智主題標題庫與口播深稿",
+          "name": "06_video_testing_scripts.md",
+          "isYaml": false,
+          "raw": "# 短影音 6 大商業心智主題標題庫與口播深稿 (Video Testing Scripts)\n## 專案：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (`infused_coffee2`)\n\n> **交付標準**：聚焦「戒酒不戒香」、「燒酒雞去醇類比」、「無酒精健康負擔」、「孝親健康送禮」，建立 6 大主題 × 30 條精選標題庫 ＋ 3 篇四層遞進口播深稿。\n\n---\n\n## 📋 6 大心智主題精選標題庫 (30 條)\n\n### 主題 ①：【燒酒雞去醇類比型】（台灣人 1 秒聽懂零酒精原理）\n1. **S1-01**：《煮燒酒雞會把酒精煮掉只留酒香，這杯咖啡也是這樣做的！》\n2. **S1-02**：《為什麼真酒泡過的咖啡豆，檢驗出來卻是 0.00% 酒精？》\n3. **S1-03**：《麻油雞 100 度就把酒氣煮光了，我們用 200 度慢火烘焙更徹底！》\n4. **S1-04**：《阿嬤廚房早就教過我們：去酒精、留酒香的智慧》\n5. **S1-05**：《給戒酒老饕看懂的物理課：只把 18 年真酒的香氣鎖進豆心》\n\n### 主題 ②：【戒酒不戒香・生活樂趣型】（打中被迫戒酒的失落感）\n6. **S2-01**：《醫生叫你戒酒，沒叫你戒掉酒香的樂趣！》\n7. **S2-02**：《健檢紅字被迫戒酒之後，每天喝白開水覺得人生好無聊？》\n8. **S2-03**：《不是為了喝醉，我們只是想念那股老橡木桶的酒香》\n9. **S2-04**：《戒酒不戒香：找回每天早上那 15 分鐘的優雅生活情調》\n10. **S2-05**：《不用再對著酒櫃嘆氣！這杯 0 酒精酒香咖啡讓你安心喝》\n\n### 主題 ③：【健康零負擔 ✕ SGS 測謊型】（解除吃藥、痛風、睡眠顧慮）\n11. **S3-01**：《三高、痛風、吃藥不能碰酒？現場測給你看這杯真的 0.00% 酒精！》\n12. **S3-02**：《大口喝完吹警用酒測器：數值真的顯示 0.00 嗎？》\n13. **S3-03**：《不傷肝、不宿醉、不刮胃：專為熟齡養生族打造的中焙酒香咖啡》\n14. **S3-04**：《公開 SGS 檢驗報告：零酒精殘留，才能天天安心享受》\n15. **S3-05**：《為什麼我們敢說「零酒精健康負擔」？看 78 度乙醇沸點真相》\n\n### 主題 ④：【反化學香精・老饕挑剔型】（區隔劣質香精豆）\n16. **S4-01**：《喝過真正好酒的人，一聞就知道是不是化學香精噴霧！》\n17. **S4-02**：《假香精沖一次就變苦水；72 小時真酒浸漬耐沖三次依然回甘》\n18. **S4-03**：《別讓死甜刺鼻的香精咖啡，侮辱了你幾十年的品酒味蕾》\n19. **S4-04**：《老滷汁入味 vs 表面噴香精：帶你看生豆浸泡 72 小時的秘密》\n20. **S4-05**：《SCA 88+ 中焙阿拉比卡：為什麼它不酸不澀、特別溫潤順口？》\n\n### 主題 ⑤：【孝親與長輩送禮型】（子女送給戒酒爸爸/長官）\n21. **S5-01**：《爸爸被醫生禁酒後，今年父親節/中秋節你還要送他洋酒嗎？》\n22. **S5-02**：《送真酒害他破戒、送月餅怕他血糖高？這盒 0 酒精酒香咖啡被誇一整年》\n23. **S5-03**：《開箱 NT$ 1,580 熟齡典藏木盒：送給愛喝酒卻不能喝的長輩》\n24. **S5-04**：《讓戒酒的長官每天早上都能聞到酒香：職場最高情商的健康伴手禮》\n25. **S5-05**：《我爸喝完第一口問我：「這真的沒有酒精？怎麼跟以前喝的一樣香！」》\n\n### 主題 ⑥：【居家茶敘 ✕ 社交樂趣型】（取代無聊聚會飲品）\n26. **S6-01**：《老朋友來家裡泡茶聊天，撕開這包黑金濾掛全場驚豔！》\n27. **S6-02**：《不用磨豆機、不用複雜器具：熱水一沖 30 秒滿室威士忌香》\n28. **S6-03**：《早晨餐桌上的小確幸：配一塊烤吐司、聞著橡木桶酒香開啟一天》\n29. **S6-04**：《以前買一瓶好酒三千塊，現在一杯 88 元天天享受零負擔》\n30. **S6-05**：《戒了酒之後，這是唯一讓我期待下午三點的日常飲品》\n\n---\n\n## 🎙️ 精選口播純文本深稿（四層遞進結構）\n\n### 口播深稿 1：【S1-01 燒酒雞去醇類比】\n* **第 1 層（現象鉤子）**：你一定看過家裡煮燒酒雞或麻油雞吧？整瓶米酒倒下去，大火滾沸點火把酒精燒掉——最後湯裡半點酒精都沒了，喝了不會醉，但滿鍋都是濃郁的酒香。\n* **第 2 層（痛點共鳴）**：很多以前愛品酒的朋友，現在因為健檢紅字、痛風或吃藥，醫生規定一滴酒都不能碰。戒酒之後，每天只能喝白開水或普通黑咖啡，生活好像少了一味樂趣。\n* **第 3 層（物理解法）**：我們把煮燒酒雞的智慧，放進這杯咖啡裡！拿真正的蘇格蘭單一麥芽威士忌浸泡精品生豆 72 小時，再用超過 200 度高溫慢火烘焙。乙醇 78 度就沸騰揮發光了，SGS 檢驗 0.00% 酒精殘留，只把天然橡木桶酒香鎖在豆子裡！\n* **第 4 層（行動指令）**：點擊下方連結，只要 NT$ 99 運費就能領取 2 入體驗包，附贈 SGS 零酒精報告，親自試試「戒酒不戒香」的快樂！\n\n### 口播深稿 2：【S2-01 戒酒不戒香】\n* **第 1 層**：醫生叫你戒酒，是為了你的肝跟三高指標；但醫生從來沒叫你戒掉生活的樂趣！\n* **第 2 層**：過去習慣下班後、餐後倒一杯好酒聞香放鬆的人，突然被下禁酒令，最難受的不是沒有酒精麻痺，而是失去那股熟悉的儀式感。\n* **第 3 層**：這杯「0 酒精酒香咖啡」，採用 SCA 88+ 中焙阿拉比卡豆，溫潤不刮胃；真酒浸漬、高溫去醇，吹酒測器是 0.00，不影響睡眠與用藥。\n* **第 4 層**：把早上或午後那杯無聊的黑咖啡換掉吧！點下方連結把酒香樂趣安全帶回家。\n\n### 口播深稿 3：【S5-01 孝親健康送禮】\n* **第 1 層**：爸爸被醫生禁酒之後，過年過節你還在苦惱要送什麼嗎？送洋酒害他破戒，送禮盒甜點又怕他血糖太高。\n* **第 2 層**：其實長輩懷念的，往往不是喝醉，而是開瓶聞到那股醇厚酒香的儀式感。\n* **第 3 層**：這盒「18 年桶陳典藏木盒組」，實木燙金外盒配進口水晶品飲杯，裡面是 SGS 0.00% 零酒精的真酒浸漬咖啡。讓他每天早上都能光明正大、無負擔地享受酒香。\n* **第 4 層**：點下方連結預訂典藏木盒，今年送一份讓他每天都想念的貼心好禮！\n"
+        },
+        {
+          "path": "modules/pretotyping_funnel/06_skin_in_the_game.md",
+          "title": "行動承諾與微型測謊漏斗 (Skin-in-the-Game Pretotyping)",
+          "shortTitle": "行動承諾與微型測謊漏斗",
+          "name": "06_skin_in_the_game.md",
+          "isYaml": false,
+          "raw": "# 行動承諾與微型測謊漏斗 (Skin-in-the-Game Pretotyping)\n## 專案：0 酒精酒香咖啡 (`infused_coffee2`) ｜ 地理邊界：台灣 (TW)\n\n> **測謊鐵律**：不看長輩或親友口頭稱讚「好特別」，只看受眾是否願意**真金白銀**下單試飲或購買禮盒。\n\n---\n\n## 1. 三級行動承諾階梯\n\n1. **Tier 1 注意力（無效信號）**：影片觀看、按讚、留言「看起來不錯」➔ 價值 NT$ 0。\n2. **Tier 2 低摩擦試飲承諾（初級信號）**：填寫收件資料並支付 **NT$ 99 運費**，索取「2 入零酒精酒香體驗包」（隨附 SGS 0.00% 檢驗卡）。\n3. **Tier 3 真金白銀承諾（終極信號）**：直接刷卡 **NT$ 880** 購買 10 入日常盒，或 **NT$ 1,580** 購買熟齡典藏木盒送長輩。\n\n---\n\n## 2. 紅黃綠測謊判決漏斗\n\n| 信號燈 | 量化門檻 | 診斷原因 | 處決動作 |\n| :---: | :--- | :--- | :--- |\n| 🔴 **紅燈** | CTR < 1.5% 或 CPL > NT$ 450 | 沒打中「戒酒不戒香」痛點，或被誤會為含酒精飲料 | 改以「燒酒雞去醇類比」與「送爸爸不踩雷」切角重拍 |\n| 🟡 **黃燈** | CTR ≥ 3.0% 但留資率 < 2.5% | 有興趣但仍擔心「三高/吃藥能不能喝、會不會傷胃」 | 置頂 SGS 0.00% 報告、強調中焙不刮胃、一般食品零酒精 |\n| 🟢 **綠燈** | CPL ≤ NT$ 300 且試飲轉正裝率 ≥ 22% | 「戒酒不戒香」生活樂趣假說完全成立 | 啟動月產萬盒擴容與長輩訂閱/節慶禮盒放量 |\n"
+        },
+        {
+          "path": "modules/scale_defense/07_moat_and_fulfillment.md",
+          "title": "履約瓶頸排查與 7 Powers 防禦壁壘 (Scale Defense & 7 Powers)",
+          "shortTitle": "履約瓶頸排查與 7 Powers 防禦壁壘",
+          "name": "07_moat_and_fulfillment.md",
+          "isYaml": false,
+          "raw": "# 履約瓶頸排查與 7 Powers 防禦壁壘 (Scale Defense & 7 Powers)\n## 專案：0 酒精酒香咖啡 (`infused_coffee2`) ｜ 地理邊界：台灣 (TW)\n\n---\n\n## 1. 供應鏈 TOC 履約瓶頸排查\n\n| 供應鏈節點 | 當前月產能 | 風險評估 | 擴容履約 SOP |\n| :--- | :---: | :--- | :--- |\n| 1. 單一麥芽原酒採購 | 300L / 月 | 報關週期 4~6 週 | 與總代理簽訂常備安全庫存合約 |\n| **2. 72h 低溫物理浸漬槽** | **1,200 盒 / 月** | **💥 最大 TOC 瓶頸** | 提前配置 300L 食品級水冷不鏽鋼滾筒槽，月產直上 10,000 盒 |\n| 3. 200°C 慢火去醇烘焙 | 6,000 盒 / 月 | 安全 | 自動化標準烘焙曲線，確保每鍋乙醇徹底揮發 |\n| 4. 充氮鋁箔與木盒包裝 | 15,000 盒 / 月 | 安全 | 通用黑金底袋預印 ＋ 實木禮盒常備安全庫存 |\n\n---\n\n## 2. 7 Powers 核心護城河：反向定位 (Counter-Positioning)\n\n* **為什麼連鎖咖啡與大型食品廠抄不來？**\n  * 超商或連鎖店為了壓低售價，只能噴灑人工化學香精；但**曾喝過好酒的熟齡老饕對化工香精極度反感**，喝一次就唾棄。\n  * 若巨頭想跟進「72 小時真酒浸漬 ＋ 200°C 慢烘」，其供應鏈成本會直接擊穿平價商業模式；因此巨頭跟風反而替我們的真酒工藝做免費教育。\n* **品牌信任狀護城河**：結合「台灣人熟悉的燒酒雞去醇常識」＋「SGS 0.00% 檢驗」，在熟齡養生圈形成極高的口碑轉換成本。\n"
+        },
+        {
+          "path": "modules/cross_industry/01_target_recon.md",
+          "title": "跨界突變子流程 1：目標界特勞特定位先驗偵察 (Target Recon)",
+          "shortTitle": "目標界特勞特定位先驗偵察",
+          "name": "01_target_recon.md",
+          "isYaml": false,
+          "raw": "# 跨界突變子流程 1：目標界特勞特定位先驗偵察 (Target Recon)\n## 專案：0 酒精酒香咖啡 (`infused_coffee2`)\n\n> **跨界路徑**：由「精品酒香烘焙工藝」跨界切入目標界——**「台灣熟齡養生與健康減負生活圈」**。\n\n---\n\n## 1. 目標界現況偵察與裂縫分析\n\n1. **目標界（熟齡健康生活圈）的現存痛點**：\n   * 醫生要求戒酒（三高、脂肪肝、痛風、服藥），但戒酒後每天只能喝茶或白開水，生活樂趣大幅縮水。\n   * 家人想在過年、父親節送禮，卻發現「以前最愛喝威士忌/高粱的爸爸現在不能喝了」，送補品又吃不完、送酒又害他破戒。\n2. **目標界既有的認知基礎（重大紅利）**：\n   * 台灣熟齡族在目標界早就有「煮燒酒雞、麻油雞、藥補湯放很多酒、再用大火把酒精煮揮發只留酒香」的生活習慣。\n   * 這代表目標界對「去酒精、留酒香、零負擔」**完全不需要重新教育**，只需要把場景從「冬天廚房湯鍋」延伸到「每天早上的咖啡杯」。\n"
+        },
+        {
+          "path": "modules/cross_industry/02_capability_bridge.md",
+          "title": "跨界突變子流程 2：本業能力逆向整合度與邊界防禦規約 (Capability Bridge)",
+          "shortTitle": "本業能力逆向整合度與邊界防禦規約",
+          "name": "02_capability_bridge.md",
+          "isYaml": false,
+          "raw": "# 跨界突變子流程 2：本業能力逆向整合度與邊界防禦規約 (Capability Bridge)\n## 專案：0 酒精酒香咖啡 (`infused_coffee2`)\n\n---\n\n## 1. 本業能力整合度評估（4.9 / 5.0 分）\n\n| 能力維度 | 與熟齡健康生活樂趣的契合度 | 得分 |\n| :--- | :--- | :---: |\n| **高溫去醇安全能力** | 200°C 烘焙比煮燒酒雞 100°C 更徹底揮發乙醇，SGS 0.00% 酒精殘留，完美符合無酒精健康需求。 | **5.0** |\n| **真酒物理鎖香能力** | 72h 物理浸漬不加香精，滿足昔日老饕對真實橡木桶與麥芽香氣的挑剔味蕾。 | **5.0** |\n| **中焙溫潤口感能力** | SCA 88+ 中焙阿拉比卡，溫潤不酸不刮胃，適合熟齡晨間與午後日常品飲。 | **4.8** |\n\n---\n\n## 2. 嚴守戰略邊界（絕不越界）\n\n* **❌ 絕不宣稱醫療或保健功效**：嚴守一般食品定位，不碰「護肝、降三高」等醫療違規詞彙，只講「0.00% 酒精、無酒精健康負擔」。\n* **❌ 絕不開實體門市或酒館**：專注線上直達居家與節慶禮盒模式。\n* **❌ 絕不涉足含酒精產品線**：死守 0.00% 零酒精純淨防線，讓戒酒族群 100% 放心。\n"
+        },
+        {
+          "path": "modules/cross_industry/03_category_naming_and_test.md",
+          "title": "跨界突變子流程 3：目標界品類命名與雙軌測謊規約 (Category Naming & Test)",
+          "shortTitle": "目標界品類命名與雙軌測謊規約",
+          "name": "03_category_naming_and_test.md",
+          "isYaml": false,
+          "raw": "# 跨界突變子流程 3：目標界品類命名與雙軌測謊規約 (Category Naming & Test)\n## 專案：0 酒精酒香咖啡 (`infused_coffee2`)\n\n---\n\n## 1. 目標界品類命名（零門檻秒懂）\n\n* **❌ 禁止命名**：「厭氧桶陳機能咖啡」、「無醇微醺代用飲」（太像化學飲料或年輕人術語）。\n* **👑 官方品類命名**：**【0 酒精酒香咖啡】**（副標：**戒酒不戒香 ‧ 無酒精健康生活樂趣**）。\n* **核心品類解釋句**：**「就像煮燒酒雞把酒精煮掉一樣，只留 18 年真酒醇香、零酒精無負擔。」**\n\n---\n\n## 2. 雙軌測謊驗證協議\n\n1. **自飲測試軌**：以「醫生叫你戒酒，沒叫你戒掉酒香的樂趣」為 Hook，測試熟齡族以 NT$ 99 運費領取 2 入體驗包的轉換率。\n2. **孝親送禮測試軌**：以「送真酒害他不能喝？送這盒 0 酒精酒香咖啡，讓他每天都能安心享受」為 Hook，測試子女購買 NT$ 1,580 典藏木盒的意願。\n"
+        }
+      ]
+    },
+    {
+      "id": "thinking_ssot",
+      "name": "🧠 思考神經元與 YAML 母體",
+      "icon": "🧠",
+      "files": [
+        {
+          "path": "_thinking/00_core/01_assets.yaml",
+          "title": "🧠 01_assets (SSOT 母體)",
+          "shortTitle": "01_assets.yaml",
+          "name": "01_assets.yaml",
+          "isYaml": true,
+          "raw": "project_id: \"infused_coffee2\"\nassets:\n  physical_infusion:\n    fact: \"100% 蘇格蘭單一麥芽威士忌（及雪莉/陳釀酒款）低溫物理浸漬精品生豆 72 小時\"\n    value: \"非化學香精噴霧，熱水沖泡三次依然有溫潤橡木桶與麥芽回甘\"\n  thermal_dealcoholization:\n    fact: \"乙醇沸點 78.37°C，經 200°C+ 梅納反應慢火烘焙完全氣化揮發\"\n    value: \"就像煮燒酒雞、麻油雞用大火把酒精煮掉，只留醇厚酒香、不醉不傷身\"\nrtb:\n  - id: \"RTB-1\"\n    name: \"SGS 0.00% 酒精零檢出\"\n    evidence: \"第三方 SGS 檢測酒精殘留 0.00%，酒測器吹氣 0.00 mg/L，不與藥物衝突、不引發痛風或宿醉\"\n  - id: \"RTB-2\"\n    name: \"72 小時真酒物理浸漬（零化學香精）\"\n    evidence: \"SCA 88+ 阿拉比卡莊園豆深度吸收天然酒香分子，不刺鼻、不死甜、不刮胃\"\n  - id: \"RTB-3\"\n    name: \"居家零門檻沖煮與體面禮盒\"\n    evidence: \"充氮黑金濾掛 (10入 $880) 免器具 30 秒沖泡；典藏木盒 (200g 原豆+水晶杯 $1,580) 適合孝親與健康送禮\"\n"
+        },
+        {
+          "path": "_thinking/00_core/02_ladder_landmines.yaml",
+          "title": "🧠 02_ladder_landmines (SSOT 母體)",
+          "shortTitle": "02_ladder_landmines.yaml",
+          "name": "02_ladder_landmines.yaml",
+          "isYaml": true,
+          "raw": "project_id: \"infused_coffee2\"\nladder:\n  daily_coffee_ladder:\n    - \"掛耳/三合一咖啡（方便但風味單調）\"\n    - \"手沖莊園豆（講究產區酸香，但缺乏酒香微醺樂趣）\"\n  nostalgia_alcohol_ladder:\n    - \"過去喜愛的威士忌 / 高粱 / 餐酒（因健康紅字被迫戒斷）\"\n    - \"料理去醇（煮燒酒雞、麻油雞、藥燉補湯放大量真酒再用大火煮掉酒精，只留酒香）\"\n  white_space_convergence: \"0 酒精酒香咖啡：把『煮燒酒雞去醇留香』的智慧放進每天喝的咖啡，戒酒不戒香、健康零負擔\"\nlandmines:\n  - id: \"L1\"\n    name: \"禁止宣稱醫療療效\"\n    rule: \"不宣稱治三高或護肝，嚴格定位為『0.00% 酒精、無酒精健康負擔』的一般精品食品\"\n  - id: \"L2\"\n    name: \"禁止使用年輕人『偷渡摸魚/酒吧狂歡』話術\"\n    rule: \"熟齡族群重視體面、健康與生活情調，不講上班摸魚，改講『戒酒不戒香、煮燒酒雞的智慧』\"\n  - id: \"L3\"\n    name: \"禁止化學香精造假\"\n    rule: \"過去喝過好酒的老饕一喝就穿幫，必須堅持真酒浸漬 72 小時\"\n  - id: \"L4\"\n    name: \"禁止標示含酒精警語造成誤會\"\n    rule: \"明確標示 0.00% 零酒精，讓吃藥忌酒或注重養生的族群安心飲用\"\n  - id: \"L5\"\n    name: \"禁止只賣原豆忽略濾掛便利性\"\n    rule: \"雖然熟齡居家常有手沖習慣，但晨間與親友分享仍需充氮濾掛包降低試飲門檻\"\n"
+        },
+        {
+          "path": "_thinking/00_core/03_hypotheses.yaml",
+          "title": "🧠 03_hypotheses (SSOT 母體)",
+          "shortTitle": "03_hypotheses.yaml",
+          "name": "03_hypotheses.yaml",
+          "isYaml": true,
+          "raw": "project_id: \"infused_coffee2\"\nhypotheses:\n  - id: \"H1\"\n    name: \"燒酒雞去醇留香類比型（國民常識降維）\"\n    nail: \"就像煮燒酒雞把酒精煮掉一樣，只留 18 年真酒香、不留一滴酒精負擔。\"\n    score: 9.2\n  - id: \"H2\"\n    name: \"戒酒不戒香・生活樂趣型（👑 主推拍板）\"\n    nail: \"醫生叫你戒酒，沒叫你戒掉生活的樂趣！0 酒精酒香咖啡，健康無負擔。\"\n    score: 9.6\n  - id: \"H3\"\n    name: \"熟齡健康孝親送禮型（高客單禮盒）\"\n    nail: \"送真酒害他不能喝？送這盒 0 酒精酒香咖啡，讓他每天都能安心享受酒香。\"\n    score: 9.4\n  - id: \"H4\"\n    name: \"純粹精品工藝強調型（傳統豆商路線）\"\n    nail: \"72 小時低溫橡木桶浸漬中焙阿拉比卡精品豆。\"\n    score: 6.1\n"
+        },
+        {
+          "path": "_thinking/00_core/04_red_team_scores.yaml",
+          "title": "🧠 04_red_team_scores (SSOT 母體)",
+          "shortTitle": "04_red_team_scores.yaml",
+          "name": "04_red_team_scores.yaml",
+          "isYaml": true,
+          "raw": "project_id: \"infused_coffee2\"\nred_team:\n  challenges:\n    - question: \"喝咖啡本身會不會影響睡眠或傷胃？\"\n      rebuttal: \"採用 SCA 88+ 中焙阿拉比卡，不酸不刮胃，且明確建議於早晨與午後飲用，取代原本的日常咖啡或餐後茶敘，不鼓勵睡前飲用。\"\n    - question: \"長輩會不會覺得一盒 880 元太貴？\"\n      rebuttal: \"這群人過去喝單一麥芽或陳年好酒，一瓶動輒 $2,000~$5,000；一盒 $880（單杯 $88）對他們來說是『極低負擔的日常雅趣』，子女買來孝親更是毫無阻力。\"\n    - question: \"會不會真的有殘留酒精導致痛風或藥物衝突？\"\n      rebuttal: \"乙醇沸點 78.37°C，我們烘焙超過 200°C（比煮燒酒雞 100°C 沸騰更徹底），並隨盒附 SGS 0.00% 酒精未檢出報告。\"\n  verdict: \"H2（戒酒不戒香・生活樂趣）＋ H1（燒酒雞類比）＋ H3（健康送禮）三合一勝出\"\n"
+        },
+        {
+          "path": "_thinking/00_core/05_final_strategy.yaml",
+          "title": "🧠 05_final_strategy (SSOT 母體)",
+          "shortTitle": "05_final_strategy.yaml",
+          "name": "05_final_strategy.yaml",
+          "isYaml": true,
+          "raw": "project_id: \"infused_coffee2\"\nstrategy:\n  winner: \"戒酒不戒香 ✕ 健康無負擔生活樂趣（燒酒雞去醇留香類比）\"\n  target_audience: \"台灣 40-65+ 歲因健康因素戒酒/減酒但熱愛酒香之熟齡族（核心灘頭堡 110 萬人）＋ 孝親/商務送禮買家\"\n  core_nail: \"醫生叫你戒酒，沒叫你戒掉酒香的樂趣！\"\n  analogy_nail: \"就像煮燒酒雞、麻油雞把酒精煮掉一樣，200°C 高溫只留真酒醇香、零酒精不傷身。\"\ndecision:\n  status: \"APPROVED\"\n  products:\n    - name: \"日常雅趣黑金充氮濾掛盒 (10入)\"\n      price: 880\n      cogs: 240\n      margin_pct: 72.7\n    - name: \"熟齡典藏原豆水晶杯木盒組 (200g + 水晶杯)\"\n      price: 1580\n      cogs: 340\n      margin_pct: 78.5\n"
+        },
+        {
+          "path": "_thinking/mental_weapons/weapons_matrix.yaml",
+          "title": "🧠 weapons_matrix (SSOT 母體)",
+          "shortTitle": "weapons_matrix.yaml",
+          "name": "weapons_matrix.yaml",
+          "isYaml": true,
+          "raw": "project_id: \"infused_coffee2\"\nverbal_nail:\n  primary: \"醫生叫你戒酒，沒叫你戒掉酒香的樂趣！\"\n  analogy: \"就像煮燒酒雞、麻油雞把酒精煮掉一樣：只留醇厚酒香，零酒精不傷身。\"\n  gifting: \"送真酒害他不能喝？送這盒 0 酒精酒香咖啡，讓他每天都能安心享受！\"\nvisual_hammer:\n  - \"左邊滾沸冒煙的燒酒雞／麻油雞（大火去酒精留香）➔ 右邊 200°C 烘焙出的琥珀色酒香咖啡\"\n  - \"SGS 0.00% 酒精未檢出報告 ＋ 警用酒測器吹氣 0.00 mg/L\"\n  - \"晨間陽光餐桌或午後茶席，水晶杯裡琥珀咖啡液緩緩升起橡木桶酒香\"\nchannels:\n  - \"《戒酒不戒香・生活館》（熟齡生活樂趣與品飲日常）\"\n  - \"《燒酒雞實驗室》（煮菜去醇類比 ✕ SGS 0.00% 實測）\"\n  - \"《不踩雷孝親禮》（送給愛喝酒卻不能喝的爸爸/長官）\"\n"
+        },
+        {
+          "path": "input.yaml",
+          "title": "🧠 input (SSOT 母體)",
+          "shortTitle": "input.yaml",
+          "name": "input.yaml",
+          "isYaml": true,
+          "raw": "# 專案輸入設定檔：0 酒精酒香咖啡 ✕ 熟齡健康生活樂趣 (infused_coffee2)\nproject_id: \"infused_coffee2\"\nproject_type: \"CROSS_CATEGORY_INNOVATION\" # 咖啡 ✕ 熟齡健康無酒精生活樂趣\n\ngeography:\n  country: \"TW\"\n  market_scope: \"NATIONAL\"\n  target_regions: [\"雙北都會區\", \"台中市\", \"高雄市\", \"桃園新竹\"]\n  currency: \"TWD\"\n  language: \"zh-TW\"\n\nmodules:\n  enable_market_sizing: true\n  enable_jtbd_forces: true\n  enable_unit_economics: true\n  enable_mental_weapons: true\n  enable_pretotyping_funnel: true\n  enable_scale_defense: true\n  enable_cross_industry: true\n  enable_web_translation: true\n\nraw_idea:\n  one_sentence: \"專為因健康原因（三高、痛風、脂肪肝、睡眠、用藥）被迫戒酒、但過去喜愛喝酒與酒香的熟齡與養生族群打造：就像煮燒酒雞、麻油雞一樣，用真酒浸漬生豆後經 200°C 高溫烘焙把酒精煮揮發掉，零酒精、無健康負擔，卻保留醇厚酒香與生活樂趣的酒香咖啡。\"\n  target_audience_hint: \"40-65+ 歲過去喜愛品酒、懂酒香，但因健康檢查紅字、醫師囑咐、睡眠或用藥而戒酒/減酒的熟齡與中壯年族群（以及想送禮給長輩/主管的子女與親友）。\"\n  target_problem_hint: \"被迫戒酒後生活少了一味樂趣；平常煮燒酒雞、麻油雞、藥燉補湯時會放很多酒再大火煮掉酒精來享受酒香，但每天喝的飲品卻只能喝無聊的白開水或普通咖啡。\"\n\nreference_case:\n  brand: \"哈本咖啡 Happen Coffee / 零酒精酒香工藝\"\n  hero_product: \"0 酒精酒香濾掛禮盒（10 入裝 / NT$ 880）＆ 典藏原豆木盒組（200g / NT$ 1,580）\"\n  core_rtb: \"100% 真酒低溫物理浸漬生豆 72 小時，經 200°C+ 慢火烘焙（高於乙醇沸點 78.37°C），把酒精徹底煮揮發，SGS 檢驗 0.00% 酒精殘留。\"\n\niteration_history:\n  - timestamp: \"2026-12-26T11:54:00+08:00\"\n    user_directive: \"建立 infused_coffee2：聚焦『因健康原因沒法喝酒、但喜歡酒香，平常煮燒酒雞/麻油雞/補湯會放很多酒再大火把酒精煮掉，追求零酒精無健康負擔、符合生活樂趣模式』的重新定位。\"\n    notes: \"與原版 infused_coffee（26-42歲酒吧上班族工位場景）完全區隔，鎖定 40-65+ 歲健康減負與生活樂趣族群，採用『燒酒雞去醇留香』作為零教育成本的國民類比。\"\n    action_taken: \"初始化專案 input.yaml 與全套 SSOT 母體及 8 大模組交付物。\"\n"
+        },
+        {
+          "path": "state.yaml",
+          "title": "🧠 state (SSOT 母體)",
+          "shortTitle": "state.yaml",
+          "name": "state.yaml",
+          "isYaml": true,
+          "raw": "project_id: \"infused_coffee2\"\ncurrent_phase: \"COMPLETED\"\nstatus: \"COMPLETED\"\nmodules:\n  core_positioning: \"COMPLETED\"\n  market_sizing: \"COMPLETED\"\n  jtbd_forces: \"COMPLETED\"\n  unit_economics: \"COMPLETED\"\n  mental_weapons: \"COMPLETED\"\n  pretotyping_funnel: \"COMPLETED\"\n  scale_defense: \"COMPLETED\"\n  cross_industry: \"COMPLETED\"\n  web_translation: \"COMPLETED\"\nlast_updated: \"2026-12-26T11:55:00+08:00\"\n"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <script>
+    const DOCS_DATA = JSON.parse(document.getElementById('project-docs-payload').textContent);
+    let currentDocPath = "README.md";
+
+    // Configure marked
+    marked.setOptions({
+      gfm: true,
+      breaks: true,
+      highlight: function(code, lang) {
+        const language = hljs.getLanguage(lang) ? lang : 'plaintext';
+        return hljs.highlight(code, { language }).value;
+      }
+    });
+
+    // Initialize Mermaid
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: document.body.classList.contains('theme-light') ? 'default' : 'dark'
+    });
+
+    // Build Sidebar Nav
+    function buildSidebar(filterText = '') {
+      const navContainer = document.getElementById('nav-tree');
+      navContainer.innerHTML = '';
+      
+      const filter = filterText.toLowerCase().trim();
+
+      DOCS_DATA.categories.forEach(cat => {
+        const matchingFiles = cat.files.filter(f => {
+          if (!filter) return true;
+          const display = (f.shortTitle || f.title).toLowerCase();
+          return display.includes(filter) || f.title.toLowerCase().includes(filter) || f.path.toLowerCase().includes(filter);
+        });
+
+        if (matchingFiles.length === 0) return;
+
+        const catEl = document.createElement('div');
+        catEl.className = 'nav-category';
+
+        const isCollapsedDefault = (cat.id === 'thinking_ssot' || cat.id === 'others') && !filter;
+        let isCollapsed = isCollapsedDefault;
+
+        const catTitle = document.createElement('div');
+        catTitle.className = 'category-title';
+        catTitle.style.cursor = 'pointer';
+        catTitle.style.justifyContent = 'space-between';
+        catTitle.innerHTML = `<span style="display:flex;align-items:center;gap:6px;"><span>${cat.icon}</span> <span>${cat.name}</span></span><span class="cat-arrow" style="font-size:0.7rem;opacity:0.6;">${isCollapsed ? '▸' : '▾'}</span>`;
+        catEl.appendChild(catTitle);
+
+        const filesWrap = document.createElement('div');
+        filesWrap.style.display = isCollapsed ? 'none' : 'block';
+
+        catTitle.onclick = () => {
+          isCollapsed = !isCollapsed;
+          filesWrap.style.display = isCollapsed ? 'none' : 'block';
+          catTitle.querySelector('.cat-arrow').textContent = isCollapsed ? '▸' : '▾';
+        };
+
+        matchingFiles.forEach(file => {
+          const item = document.createElement('a');
+          item.className = 'nav-item' + (file.path === currentDocPath ? ' active' : '');
+          item.href = '#' + encodeURIComponent(file.path);
+          const label = file.shortTitle || file.title;
+          item.innerHTML = `<span class="nav-item-icon">${file.isYaml ? '🧠' : '📄'}</span> <span title="${file.path}">${label}</span>`;
+          
+          item.onclick = (e) => {
+            e.preventDefault();
+            loadDocument(file.path);
+          };
+
+          filesWrap.appendChild(item);
+        });
+
+        catEl.appendChild(filesWrap);
+        navContainer.appendChild(catEl);
+      });
+    }
+
+    // Load Document
+    async function loadDocument(filePath) {
+      const fileData = DOCS_DATA.files[filePath];
+      if (!fileData) {
+        console.error('File not found:', filePath);
+        return;
+      }
+
+      currentDocPath = filePath;
+      window.location.hash = encodeURIComponent(filePath);
+
+      // Update sidebar active state
+      document.querySelectorAll('.nav-item').forEach(el => {
+        if (el.getAttribute('href') === '#' + encodeURIComponent(filePath)) {
+          el.classList.add('active');
+        } else {
+          el.classList.remove('active');
+        }
+      });
+
+      // Update breadcrumbs
+      document.getElementById('current-doc-title').textContent = fileData.title;
+
+      const container = document.getElementById('article-content');
+
+      if (fileData.isYaml) {
+        container.innerHTML = `<h1>${fileData.title}</h1><p style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.85rem;">路徑: ${filePath}</p><div class="yaml-viewer"><code class="language-yaml">${escapeHtml(fileData.raw)}</code></div>`;
+        hljs.highlightAll();
+        generateTOC([]);
+        return;
+      }
+
+      // Custom Markdown processing: Callouts and Mermaid
+      let rawMd = fileData.raw;
+
+      // Extract Mermaid blocks
+      const mermaidBlocks = [];
+      rawMd = rawMd.replace(/```mermaid([\s\S]*?)```/g, function(match, code) {
+        const placeholder = `<!--MERMAID_PLACEHOLDER_${mermaidBlocks.length}-->`;
+        mermaidBlocks.push(code.trim());
+        return placeholder;
+      });
+
+      // Render Markdown
+      let html = marked.parse(rawMd);
+
+      // Restore Mermaid blocks into interactive cards with toolbar & lightbox triggers
+      mermaidBlocks.forEach((code, idx) => {
+        const placeholder = `<!--MERMAID_PLACEHOLDER_${idx}-->`;
+        const cardHtml = `
+          <div class="mermaid-card" id="mermaid-card-${idx}">
+            <div class="mermaid-toolbar">
+              <div class="mermaid-badge">📊 架構流程圖</div>
+              <div class="mermaid-actions">
+                <button class="mermaid-btn" onclick="zoomCard(this, 1.25)" title="放大">+</button>
+                <button class="mermaid-btn" onclick="zoomCard(this, 0.8)" title="縮小">−</button>
+                <button class="mermaid-btn" onclick="resetCard(this)" title="還原">↺</button>
+                <button class="mermaid-btn primary" onclick="openMermaidModal(this)" title="全螢幕互動放大檢視">🔍 放大檢視</button>
+              </div>
+            </div>
+            <div class="mermaid-viewport" onclick="openMermaidModal(this)" title="點擊放大至全螢幕 (可滑鼠滾輪縮放、拖曳平移)">
+              <div class="mermaid-canvas" style="transform: scale(1);">
+                <pre class="mermaid">${escapeHtml(code)}</pre>
+              </div>
+            </div>
+          </div>
+        `;
+        html = html.replace(placeholder, cardHtml);
+      });
+
+      container.innerHTML = html;
+
+      // Render Mermaid diagrams
+      try {
+        await mermaid.run({
+          nodes: container.querySelectorAll('.mermaid')
+        });
+      } catch (err) {
+        console.warn('Mermaid render error:', err);
+      }
+
+      // Hijack internal links (.md or relative links)
+      container.querySelectorAll('a').forEach(anchor => {
+        const href = anchor.getAttribute('href');
+        if (!href) return;
+
+        // Check if relative markdown or yaml
+        if (!href.startsWith('http://') && !href.startsWith('https://') && !href.startsWith('#')) {
+          // Normalize path
+          const cleanHref = href.replace(/^\.\//, '').split('#')[0];
+          
+          // Match against DOCS_DATA keys
+          let targetPath = null;
+          for (let key in DOCS_DATA.files) {
+            if (key.endsWith(cleanHref) || cleanHref.endsWith(key)) {
+              targetPath = key;
+              break;
+            }
+          }
+
+          if (targetPath) {
+            anchor.style.color = 'var(--gold-primary)';
+            anchor.style.textDecoration = 'underline';
+            anchor.onclick = (e) => {
+              e.preventDefault();
+              loadDocument(targetPath);
+            };
+          }
+        }
+      });
+
+      // Generate TOC
+      buildTOC();
+
+      // Scroll to top
+      document.getElementById('main').scrollTop = 0;
+    }
+
+    // Build Table of Contents
+    function buildTOC() {
+      const container = document.getElementById('article-content');
+      const tocList = document.getElementById('toc-list');
+      tocList.innerHTML = '';
+
+      const headings = container.querySelectorAll('h1, h2, h3');
+      if (headings.length === 0) {
+        document.getElementById('toc-container').style.display = 'none';
+        return;
+      }
+      document.getElementById('toc-container').style.display = 'block';
+
+      headings.forEach((h, idx) => {
+        const id = 'heading-' + idx;
+        h.id = id;
+
+        const li = document.createElement('li');
+        li.className = 'toc-item depth-' + h.tagName.substring(1);
+
+        const a = document.createElement('a');
+        a.className = 'toc-link';
+        a.href = '#' + id;
+        a.textContent = h.textContent.replace(/^[#\s]+/, '');
+        a.onclick = (e) => {
+          e.preventDefault();
+          h.scrollIntoView({ behavior: 'smooth' });
+        };
+
+        li.appendChild(a);
+        tocList.appendChild(li);
+      });
+    }
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function copyMarkdown() {
+      const fileData = DOCS_DATA.files[currentDocPath];
+      if (fileData) {
+        navigator.clipboard.writeText(fileData.raw).then(() => {
+          alert('✅ 已複製本篇 Markdown 原始碼至剪貼簿！');
+        });
+      }
+    }
+
+    // Inline Card Zooming
+    function zoomCard(btn, factor) {
+      const card = btn.closest('.mermaid-card');
+      const canvas = card.querySelector('.mermaid-canvas');
+      let currentScale = parseFloat(canvas.dataset.scale || '1');
+      currentScale = Math.min(Math.max(currentScale * factor, 0.5), 3.0);
+      canvas.dataset.scale = currentScale;
+      canvas.style.transform = `scale(${currentScale})`;
+    }
+
+    function resetCard(btn) {
+      const card = btn.closest('.mermaid-card');
+      const canvas = card.querySelector('.mermaid-canvas');
+      canvas.dataset.scale = '1';
+      canvas.style.transform = 'scale(1)';
+    }
+
+    // Lightbox Modal Interactive Zoom & Pan
+    let modalScale = 1.0;
+    let modalPanX = 0;
+    let modalPanY = 0;
+    let isDragging = false;
+    let startDragX = 0;
+    let startDragY = 0;
+
+    function openMermaidModal(element) {
+      const card = element.closest('.mermaid-card');
+      if (!card) return;
+      const originalSvg = card.querySelector('svg');
+      if (!originalSvg) return;
+
+      const modal = document.getElementById('mermaid-modal');
+      const canvas = document.getElementById('modal-canvas');
+      
+      // Clone svg into modal canvas
+      const clonedSvg = originalSvg.cloneNode(true);
+      canvas.innerHTML = '';
+      canvas.appendChild(clonedSvg);
+      
+      // Reset pan offset
+      modalPanX = 0;
+      modalPanY = 0;
+      
+      // Extract natural dimensions from viewBox string
+      let naturalWidth = 800;
+      let naturalHeight = 500;
+      
+      const vbAttr = clonedSvg.getAttribute('viewBox');
+      if (vbAttr) {
+        const parts = vbAttr.trim().split(/[\s,]+/);
+        if (parts.length === 4) {
+          naturalWidth = parseFloat(parts[2]) || naturalWidth;
+          naturalHeight = parseFloat(parts[3]) || naturalHeight;
+        }
+      } else {
+        const b = originalSvg.getBoundingClientRect();
+        if (b.width > 0) naturalWidth = b.width;
+        if (b.height > 0) naturalHeight = b.height;
+      }
+      
+      // Set explicit dimensions on cloned SVG so it never collapses
+      clonedSvg.setAttribute('width', naturalWidth + 'px');
+      clonedSvg.setAttribute('height', naturalHeight + 'px');
+      clonedSvg.style.width = naturalWidth + 'px';
+      clonedSvg.style.height = naturalHeight + 'px';
+      clonedSvg.style.maxWidth = 'none';
+      clonedSvg.style.maxHeight = 'none';
+      clonedSvg.style.display = 'block';
+
+      // Smart Auto-Fit: Calculate optimal initial scale to comfortably fill 85% of modal
+      const modalBody = document.getElementById('modal-viewport');
+      const availW = modalBody && modalBody.clientWidth > 0 ? modalBody.clientWidth * 0.9 : window.innerWidth * 0.85;
+      const availH = modalBody && modalBody.clientHeight > 0 ? modalBody.clientHeight * 0.85 : window.innerHeight * 0.75;
+      let fitScale = Math.min(availW / naturalWidth, availH / naturalHeight);
+      if (fitScale > 2.5) fitScale = 2.5;
+      if (fitScale < 0.3) fitScale = 0.3;
+      modalScale = parseFloat(fitScale.toFixed(2));
+
+      updateModalTransform();
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMermaidModal() {
+      const modal = document.getElementById('mermaid-modal');
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+      const canvas = document.getElementById('modal-canvas');
+      canvas.innerHTML = '';
+    }
+
+    function onModalBackdropClick(event) {
+      // Only close if clicking outside modal dialog (the backdrop itself)
+      if (event.target.id === 'mermaid-modal') {
+        closeMermaidModal();
+      }
+    }
+
+    function updateModalTransform() {
+      const canvas = document.getElementById('modal-canvas');
+      canvas.style.transform = `translate(${modalPanX}px, ${modalPanY}px) scale(${modalScale})`;
+      document.getElementById('modal-zoom-text').textContent = `${Math.round(modalScale * 100)}%`;
+    }
+
+    function zoomModal(factor) {
+      modalScale = Math.min(Math.max(modalScale * factor, 0.25), 6.0);
+      updateModalTransform();
+    }
+
+    function resetModalZoom() {
+      modalScale = 1.0;
+      modalPanX = 0;
+      modalPanY = 0;
+      updateModalTransform();
+    }
+
+    function setupModalListeners() {
+      const viewport = document.getElementById('modal-viewport');
+      if (!viewport) return;
+
+      // Mouse Wheel Zoom
+      viewport.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.15 : 0.85;
+        zoomModal(factor);
+      }, { passive: false });
+
+      // Mouse Drag Pan
+      viewport.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return; // Left click only
+        isDragging = true;
+        startDragX = e.clientX - modalPanX;
+        startDragY = e.clientY - modalPanY;
+        viewport.style.cursor = 'grabbing';
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        modalPanX = e.clientX - startDragX;
+        modalPanY = e.clientY - startDragY;
+        updateModalTransform();
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isDragging) {
+          isDragging = false;
+          const viewport = document.getElementById('modal-viewport');
+          if (viewport) viewport.style.cursor = 'grab';
+        }
+      });
+
+      // Double click to reset
+      viewport.addEventListener('dblclick', (e) => {
+        if (e.target.closest('.modal-controls') || e.target.closest('.modal-header')) return;
+        resetModalZoom();
+      });
+
+      // Keyboard Esc to close
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeMermaidModal();
+        }
+      });
+    }
+
+    function toggleTheme() {
+      const body = document.body;
+      const isLight = body.classList.toggle('theme-light');
+      document.getElementById('theme-icon').textContent = isLight ? '☀️' : '🌙';
+      document.getElementById('theme-text').textContent = isLight ? '淺色模式' : '深色模式';
+    }
+
+    // Setup Search
+    document.getElementById('search-box').addEventListener('input', (e) => {
+      buildSidebar(e.target.value);
+    });
+
+    // Initialize on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      buildSidebar();
+      setupModalListeners();
+
+      // Check hash
+      const hash = window.location.hash.substring(1);
+      if (hash && DOCS_DATA.files[decodeURIComponent(hash)]) {
+        loadDocument(decodeURIComponent(hash));
+      } else {
+        loadDocument(currentDocPath);
+      }
+    });
+  </script>
+</body>
+</html>
