@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>定錨戰略 (Anchor Strategy Lab)｜全案商業戰略總覽</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --sidebar: #0f172a;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --border: #e2e8f0;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+    aside { width: 260px; background: var(--sidebar); color: #e2e8f0; padding: 20px 14px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; }
+    .brand { font-size: 16px; font-weight: 700; color: #fff; padding: 4px 10px 16px; border-bottom: 1px solid #1e293b; margin-bottom: 16px; }
+    .brand span { font-size: 12px; color: #94a3b8; display: block; font-weight: 400; margin-top: 4px; }
+    .nav-group { margin-bottom: 18px; }
+    .nav-cat { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #94a3b8; padding: 4px 10px; font-weight: 600; }
+    .nav-link { display: block; color: #cbd5e1; text-decoration: none; padding: 8px 10px; border-radius: 6px; font-size: 13.5px; margin: 2px 0; }
+    .nav-link:hover { background: #1e293b; color: #fff; }
+    .nav-link.active { background: var(--primary); color: #fff; font-weight: 600; }
+    .sidebar-actions { margin-top: auto; padding-top: 14px; border-top: 1px solid #1e293b; display: flex; flex-direction: column; gap: 8px; }
+    .sidebar-btn { display: block; text-align: center; text-decoration: none; padding: 9px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+    .sidebar-btn.primary { background: var(--primary); color: #fff; }
+    .sidebar-btn.secondary { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    main { flex: 1; padding: 30px 42px 60px; max-width: 1100px; margin: 0 auto; background: var(--card); min-height: 100vh; box-shadow: 0 0 24px rgba(15, 23, 42, 0.04); min-width: 0; }
+    @media (max-width: 920px) { body { flex-direction: column; } aside { width: 100%; height: auto; position: static; } main { padding: 20px 18px; } }
+    .topbar-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 16px; margin-bottom: 24px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; font-size: 13px; position: sticky; top: 0; z-index: 30; }
+    .breadcrumb { color: var(--muted); }
+    .breadcrumb strong { color: var(--text); }
+    .topbar-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-outline { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .btn-solid { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 6px; background: var(--primary); color: #fff; text-decoration: none; font-size: 12.5px; font-weight: 600; border: none; cursor: pointer; }
+    h1 { font-size: 26px; line-height: 1.3; margin: 0 0 10px; color: #0f172a; border-bottom: 2px solid var(--border); padding-bottom: 12px; }
+    .subtitle { font-size: 15px; color: var(--muted); margin: 0 0 20px; line-height: 1.6; }
+    h2 { font-size: 19px; margin-top: 38px; margin-bottom: 14px; color: #0f172a; border-left: 4px solid var(--primary); padding-left: 12px; }
+    h3 { font-size: 15.5px; margin: 0 0 8px; color: #0f172a; }
+    h4 { font-size: 14.5px; margin: 14px 0 8px; color: #0f172a; }
+    p, li { line-height: 1.65; font-size: 14.5px; color: #334155; }
+    ul { padding-left: 20px; margin: 8px 0; }
+    blockquote.amber { margin: 16px 0; padding: 14px 18px; background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 6px; color: #78350f; font-size: 14.5px; line-height: 1.65; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 14px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0; }
+    @media (max-width: 960px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+    .kpi-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    .kpi-value { font-size: 24px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+    .kpi-value.accent { color: var(--primary); }
+    .kpi-value.green { color: var(--green); }
+    .kpi-sub { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+    .box-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+    .box-card.highlight { border: 1.5px solid var(--primary); background: #f8fbff; }
+    .box-card.danger { border-color: #fecaca; background: var(--red-soft); }
+    .box-card.success { border-color: #bbf7d0; background: var(--green-soft); }
+    .badge-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #dbeafe; color: #1d4ed8; margin-bottom: 8px; }
+    .badge-tag.green { background: #dcfce7; color: #166534; }
+    .badge-tag.amber { background: #fef3c7; color: #92400e; }
+    .badge-tag.red { background: #fee2e2; color: #991b1b; }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.55; }
+    th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+    tr:nth-child(even) td { background: #fafcff; }
+    .num { font-variant-numeric: tabular-nums; font-weight: 700; }
+    details.drawer { margin: 14px 0 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); padding: 11px 16px; }
+    details.drawer[open] { background: #fff; border-color: #cbd5e1; padding-bottom: 18px; }
+    details.drawer summary { cursor: pointer; font-size: 13.5px; font-weight: 700; color: var(--primary); list-style: none; }
+    details.drawer[open] summary { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .footer-note { margin-top: 42px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      定錨戰略 (Anchor Lab)
+      <span>成果驗證型商業定位智庫</span>
+    </div>
+    <div class="nav-group">
+      <div class="nav-cat">戰略核心</div>
+      <a class="nav-link active" href="#sec-positioning">1. 一句話定位與主張</a>
+      <a class="nav-link" href="#sec-market">2. 市場規模與目標企業</a>
+      <a class="nav-link" href="#sec-pain">3. 雙軌航母與生態位抉擇</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-cat">商業與財務</div>
+      <a class="nav-link" href="#sec-economics">4. 三級變現與單元經濟</a>
+      <a class="nav-link" href="#sec-moat">5. 護城河、合夥與 BNI 引擎</a>
+      <a class="nav-link" href="#sec-validation">6. 短影音打法、對賭與落地</a>
+    </div>
+    <div class="sidebar-actions">
+      <a class="sidebar-btn primary" href="docs.html">📚 查閱 34 份原始文件</a>
+      <a class="sidebar-btn secondary" href="store.html">🛍️ 預覽互動體檢官網</a>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar-nav">
+      <div class="breadcrumb">專案總覽 / <strong>anchor_strategy（定錨戰略）</strong></div>
+      <div class="topbar-links">
+        <button class="btn-outline" id="toggle-all-btn" onclick="toggleAllDrawers()">📂 展開全部細節</button>
+        <a class="btn-outline" href="docs.html">📚 完整戰略文件庫</a>
+        <a class="btn-solid" href="store.html">🛍️ 開啟互動體檢官網</a>
+      </div>
+    </div>
+
+    <section id="sec-positioning">
+      <h1>定錨戰略：1 週鎖定客戶非買不可的理由，1~4 週短影音直接驗證</h1>
+      <p class="subtitle">
+        終結傳統行銷顧問「開會三個月產出廢紙 PPT」與短影音小編「無腦自嗨拍片零轉化」的兩極死穴，以「定位智庫大腦 ✕ 4K 影音實測部隊」為企業提供可驗證的獲客引擎。
+      </p>
+      <blockquote class="amber">
+        <strong>語言釘子：</strong>「1 週鎖定客戶非買不可的理由」<br>
+        <strong>核心作戰口號：</strong>「先定錨商業戰略，再開鏡引流實測：1 週鎖定客戶非買不可的理由，1~4 週短影音直接驗證市場買不買單！」<br>
+        <strong>視覺錘：</strong>沉入商海最底層的黃金重錨 ✕ 穿透演算法的準星雷達
+      </blockquote>
+      <div class="grid-4">
+        <div class="kpi-card">
+          <div class="kpi-label">台灣中小企業盤 (SAM)</div>
+          <div class="kpi-value">80,000 家</div>
+          <div class="kpi-sub">年營收破千萬急需轉型之實體/DTC 企業（120 億）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">標準大腦交付毛利率</div>
+          <div class="kpi-value green">88.28%</div>
+          <div class="kpi-sub">中間價 $128,000 − 變動成本 $15,000 = $113,000</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">容許最高 CAC Cap</div>
+          <div class="kpi-value accent">NT$ 67,800</div>
+          <div class="kpi-sub">保留 40% 安全邊際；前端保本 CPL ≤ $6,780</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">三年攻堅營收 (SOM)</div>
+          <div class="kpi-value green">NT$ 7,500 萬</div>
+          <div class="kpi-sub">累積 300 家客戶 ＋ 5~10 家分潤入股旗艦案</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-market">
+      <h2>2. 市場規模與目標企業（經濟部《中小企業白皮書》）</h2>
+      <div class="grid-3">
+        <div class="box-card">
+          <span class="badge-tag">TAM 全國企業大盤</span>
+          <h3>161 萬家 / 1,610 億元</h3>
+          <p>全國 163 萬家企業中 98.9% 為中小企業（年數位行銷總支出逾 650 億），平均年支出 10 萬元。</p>
+        </div>
+        <div class="box-card">
+          <span class="badge-tag amber">SAM 可服務痛點盤</span>
+          <h3>80,000 家 / 120 億元</h3>
+          <p>年營收 1,000 萬~1 億、受困價格戰的傳產製造、DTC 電商、連鎖餐飲與高客單診所（年支出 15 萬）。</p>
+        </div>
+        <div class="box-card">
+          <span class="badge-tag green">SOM 1~3 年攻堅盤</span>
+          <h3>300 家 / 7,500 萬元</h3>
+          <p>第一年目標 80 家標準案 ($12.8 萬) ＋ 5 家分潤案 (年預期 $60 萬) ＝ 1,324 萬健康現金流。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-pain">
+      <h2>3. 雙軌航母架構與行業兩極破局</h2>
+      <div class="grid-2">
+        <div class="box-card">
+          <span class="badge-tag">定錨戰略大腦</span>
+          <h3>1 週完成定位 ✕ 8 大武器 ✕ 30 條深稿</h3>
+          <p>取代傳統顧問開會三個月才交出厚重廢紙，1 週內完成資產去骨審計、地雷排查、8 大心智武器與 30+ 條可直接開鏡的口播深稿。</p>
+        </div>
+        <div class="box-card highlight">
+          <span class="badge-tag green">同盟專業影音艦隊</span>
+          <h3>72 小時開鏡 ✕ 4K 設備 ✕ 破萬播放對賭</h3>
+          <p>聯合 BNI 商業影音夥伴，配備提詞機與專業導演 72 小時進駐實拍。交付後 4 週若前 5 支片未破萬次播放，<strong>免費重修定位並重寫 30 條腳本</strong>！</p>
+        </div>
+      </div>
+
+      <details class="drawer">
+        <summary>▸ 展開三大目標界跨界能力整合與四大非對稱紅線</summary>
+        <ul>
+          <li><strong>三大核心目標界</strong>：傳產製造二代接班轉型、高客單專業診所（醫美/牙科）、連鎖加盟品牌。</li>
+          <li><strong>非對稱防禦</strong>：只負責「頂層定位大腦 ＋ 內容驗證」，不養龐大低毛利代操客服軍團，把拍攝與投放協作交給能量圈夥伴。</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="sec-economics">
+      <h2>4. 三級商業變現階梯與單元經濟</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>變現階梯</th><th>收費與定價</th><th>交付內容與商業目標</th></tr></thead>
+          <tbody>
+            <tr><td><strong>T1：獲客前鋒（免費體檢）</strong></td><td class="num">NT$ 0</td><td>線上 5 題商業問卷，24h 出具「第一版定位震撼卡」＋ 3 條題目（轉付費 CVR 約 10%）。</td></tr>
+            <tr><td><strong>T2：標準大腦交付（現金牛）</strong></td><td class="num">NT$ 88,000 ~ 168,000</td><td>中間價 $128,000，變動成本 $15,000，<strong>邊際貢獻 $113,000（毛利率 88.28%）</strong>，附免費重修對賭保證。</td></tr>
+            <tr><td><strong>T3：黑馬合夥旗艦（複利飛輪）</strong></td><td class="num">底費 $50,000 + 分潤/入股</td><td>年營收破千萬優質品牌，收取增量營收 <strong>5%~10% 分潤</strong> 或 <strong>5%~15% 技術作價入股</strong>（LTV 50~200 萬+）。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-moat">
+      <h2>5. 護城河、合夥分工與 BNI 八角同盟引擎</h2>
+      <div class="grid-2">
+        <div class="box-card success">
+          <span class="badge-tag green">BNI 企業服務八角同盟</span>
+          <h3>雙席位進駐 × 六大上下游聯動</h3>
+          <p>由「品牌戰略定位」與「商業影音製作」組成核心雙子星，串聯會計師、商務律師、廣告投流、ERP 系統、商空設計與接班人資教練，形成 B2B 源源不絕的精準引薦網。</p>
+        </div>
+        <div class="box-card">
+          <span class="badge-tag amber">夥伴合夥提案協議</span>
+          <h3>先定位、後合作 72h 零損接入</h3>
+          <p>面對優質品牌或影音夥伴，先用 1 週定位驗證出市場需求，跑通單支爆款後再簽署 5%~15% 技術作價入股或增量分潤協議，徹底降低雙方試錯成本。</p>
+        </div>
+      </div>
+
+      <details class="drawer">
+        <summary>▸ 展開 BNI 引薦引擎全套作戰資產清單（52 週 30 秒 ✕ 8 分鐘專題 ✕ 1-on-1）</summary>
+        <ul>
+          <li><a href="docs.html#modules%2Fbni_referral_engine%2F07_bni_30s_weekly_matrix.md">52 週 30 秒發表矩陣與 12 組經典逐字稿</a></li>
+          <li><a href="docs.html#modules%2Fbni_referral_engine%2F07_bni_8min_keynote.md">8 分鐘專題簡報分鏡與逐字演說詞</a></li>
+          <li><a href="docs.html#modules%2Fbni_referral_engine%2F07_bni_1on1_playbook.md">深度 1-on-1 四階段談話 SOP</a></li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="sec-validation">
+      <h2>6. 短影音打法、對賭基準與落地</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>驗證指標</th><th>🔴 紅燈（觸發免費重修）</th><th>🟡 黃燈（小幅微調）</th><th>🟢 綠燈（推進分潤入股）</th></tr></thead>
+          <tbody>
+            <tr><td>單支平均播放量</td><td>&lt; 3,000 次</td><td>3,000 ~ 10,000 次</td><td class="num" style="color:var(--green);">&gt; 10,000 ~ 50,000+ 次</td></tr>
+            <tr><td>前 3 秒留存 / 完播率</td><td>&lt; 25%</td><td>25% ~ 40%</td><td class="num" style="color:var(--green);">&gt; 40% ~ 55%+</td></tr>
+            <tr><td>留言區有效商業諮詢</td><td>0 條</td><td>1 ~ 5 條</td><td class="num" style="color:var(--green);">&gt; 10+ 條精準私訊或電話</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footer-note">
+        <span>需要查閱完整 34 份戰略報告、BNI 演說逐字稿與 5 題現場體檢模擬器？</span>
+        <div>
+          <a class="btn-outline" href="docs.html">📚 進入完整戰略文件庫</a>
+          <a class="btn-solid" href="store.html" style="margin-left:8px;">🛍️ 開啟互動體檢官網</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let allExpanded = false;
+    function toggleAllDrawers() {
+      allExpanded = !allExpanded;
+      document.querySelectorAll('details.drawer').forEach(d => d.open = allExpanded);
+      document.getElementById('toggle-all-btn').textContent = allExpanded ? '📁 全部收合' : '📂 展開全部細節';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>老饕帶路 (LaoTao Guide) ｜ 成果對賭型餐飲合夥人 ✕ 行家搭伙分紅社群</title>
+  <meta name="description" content="嚴選好店，老饕帶路：對老闆承諾客人進門真實消費才分潤，沒帶來生意不收一毛錢；對饕客推行跟著老饕吃好料，朋友搭伙賺分紅！">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a0b0e;
+      --bg-card: rgba(22, 24, 31, 0.75);
+      --bg-card-hover: rgba(30, 33, 44, 0.85);
+      --gold-primary: #e2b857;
+      --gold-light: #f6d88b;
+      --gold-dark: #b88d30;
+      --orange-accent: #f97316;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-gold: rgba(226, 184, 87, 0.25);
+      --border-card: rgba(255, 255, 255, 0.08);
+      --glow-gold: 0 0 25px rgba(226, 184, 87, 0.2);
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(226, 184, 87, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 65%, rgba(249, 115, 22, 0.05) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(10, 11, 14, 0.85);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 76px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      font-weight: 900;
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      box-shadow: var(--glow-gold);
+      border: 1px solid #fff;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      background: linear-gradient(to right, #fff, var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--gold-primary);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-family: 'Cinzel', serif;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-cta {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: #0a0b0e;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(226, 184, 87, 0.3);
+      transition: var(--transition);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(226, 184, 87, 0.45);
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 20px;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      background: rgba(226, 184, 87, 0.1);
+      border-color: var(--gold-light);
+    }
+
+    .hero {
+      padding-top: 160px;
+      padding-bottom: 90px;
+      position: relative;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(226, 184, 87, 0.1);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-size: 3.4rem;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .hero-title .highlight {
+      background: linear-gradient(135deg, #fff 20%, var(--gold-light) 60%, var(--orange-accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      max-width: 820px;
+      margin: 0 auto 40px auto;
+      line-height: 1.8;
+    }
+
+    .hero-sub strong {
+      color: var(--gold-light);
+    }
+
+    .hero-ctas {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 60px;
+    }
+
+    section {
+      padding: 90px 0;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      color: var(--gold-primary);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 32px;
+      backdrop-filter: blur(12px);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-gold);
+      background: var(--bg-card-hover);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .scenario-box {
+      background: rgba(18, 20, 27, 0.85);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 44px;
+      margin-bottom: 40px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    .scenario-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 20px;
+    }
+
+    .scenario-tag {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .tag-b2b { background: #1e3a8a; color: #93c5fd; border: 1px solid #3b82f6; }
+    .tag-c2b { background: #7c2d12; color: #fed7aa; border: 1px solid #f97316; }
+    .tag-affiliate { background: #3b2c06; color: #fde68a; border: 1px solid #e2b857; }
+
+    .scenario-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .step-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 22px 18px;
+    }
+
+    .step-num {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      color: var(--gold-light);
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .step-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .step-detail {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .interactive-demo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(20, 22, 30, 0.95), rgba(12, 13, 17, 0.95));
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 48px;
+      margin-top: 50px;
+    }
+
+    .demo-phone {
+      width: 320px;
+      margin: 0 auto;
+      background: #000;
+      border-radius: 36px;
+      padding: 16px;
+      border: 3px solid rgba(226, 184, 87, 0.5);
+      box-shadow: 0 0 35px rgba(226, 184, 87, 0.25);
+    }
+
+    .phone-screen {
+      background: #121318;
+      border-radius: 24px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .phone-logo {
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: 0.1em;
+    }
+
+    .amount-box {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .amount-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .amount-row.total {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      border-top: 1px dashed rgba(255, 255, 255, 0.15);
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+
+    .amount-discount {
+      color: #4ade80;
+      font-weight: 700;
+    }
+
+    .pin-input-group {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .pin-dot {
+      width: 44px;
+      height: 48px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .keypad-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-radius: 8px;
+      padding: 12px 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .keypad-btn:hover {
+      background: rgba(226, 184, 87, 0.2);
+      border-color: var(--gold-light);
+    }
+
+    .tier-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 18px;
+      padding: 28px 24px;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .tier-card.featured {
+      border-color: var(--gold-primary);
+      background: linear-gradient(180deg, rgba(35, 30, 20, 0.85), rgba(18, 20, 27, 0.9));
+      box-shadow: 0 10px 30px rgba(226, 184, 87, 0.15);
+    }
+
+    .tier-badge {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      color: var(--gold-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(226, 184, 87, 0.12);
+      border: 1px solid var(--border-gold);
+      margin-bottom: 16px;
+    }
+
+    .tier-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .tier-req {
+      font-size: 0.85rem;
+      color: var(--orange-accent);
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .tier-perks {
+      list-style: none;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .tier-perks li {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tier-perks li::before {
+      content: '✓';
+      color: var(--gold-light);
+      font-weight: 900;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: #07080a;
+      padding: 60px 0 30px 0;
+      color: var(--text-muted);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 24px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-box {
+      background: #14161f;
+      border: 1px solid var(--gold-primary);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 520px;
+      width: 90%;
+      box-shadow: 0 0 50px rgba(226, 184, 87, 0.3);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 992px) {
+      .hero-title { font-size: 2.6rem; }
+      .grid-3, .grid-4, .scenario-steps { grid-template-columns: 1fr; }
+      .interactive-demo { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand-logo">
+        <div class="logo-badge">饕</div>
+        <div class="brand-text">
+          <span class="brand-name">老饕帶路</span>
+          <span class="brand-sub">LaoTao Guide</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#scenarios">運作情境</a></li>
+        <li><a href="#gamification">老饕成就</a></li>
+        <li><a href="#verification">零硬體核銷</a></li>
+        <li><a href="#merchant">老闆合作</a></li>
+      </ul>
+      <div class="nav-cta">
+        <button class="btn-outline" onclick="openModal('c2c')">領取搭伙碼</button>
+        <button class="btn-gold" onclick="openModal('b2b')">老闆申請試吃</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">🏆 2026 商業模式破局者 ✕ 特勞特定位認證</div>
+      <h1 class="hero-title">
+        嚴選前 10% 真好店，<br>
+        <span class="highlight">客人進門才分潤，沒帶來生意不收一毛錢！</span>
+      </h1>
+      <p class="hero-sub">
+        告別傳統忽悠行銷公司的昂貴月費與外送巨頭的 35% 殘酷剝削。<br>
+        以<strong>米其林級自費短影音</strong>自然引流，用<strong>老饕搭伙社交貨幣</strong>驅動真實裂變，打造實體商業共贏新生態。
+      </p>
+
+      <div class="hero-ctas">
+        <button class="btn-gold" onclick="openModal('b2b')">👔 餐飲老闆：申請零月費成果對賭</button>
+        <button class="btn-outline" onclick="openModal('c2c')">🍜 美食吃貨：領取專屬老饕搭伙通行證</button>
+      </div>
+
+      <!-- Live Stats Ticker -->
+      <div class="grid-4" style="margin-top: 50px;">
+        <div class="card" style="padding: 20px;">
+          <div style="font-size: 2.2rem; font-weight: 900; color: var(--gold-light); font-family: 'Cinzel';">0 元</div>
+          <div style="font-size: 0.88rem; color: var(--text-muted);">前期顧問費 / 拍攝費</div>
+        </div>
+        <div class="card" style="padding: 20px;">
+          <div style="font-size: 2.2rem; font-weight: 900; color: #4ade80; font-family: 'Cinzel';">12%~14%</div>
+          <div style="font-size: 0.88rem; color: var(--text-muted);">成果提撥 (嚴守15%防線)</div>
+        </div>
+        <div class="card" style="padding: 20px;">
+          <div style="font-size: 2.2rem; font-weight: 900; color: var(--orange-accent); font-family: 'Cinzel';">1 秒</div>
+          <div style="font-size: 0.88rem; color: var(--text-muted);">免換機台 4 碼 PIN 核銷</div>
+        </div>
+        <div class="card" style="padding: 20px;">
+          <div style="font-size: 2.2rem; font-weight: 900; color: #60a5fa; font-family: 'Cinzel';">4%</div>
+          <div style="font-size: 0.88rem; color: var(--text-muted);">跨店老饕點數 (全城通兌)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Operating Scenarios Section -->
+  <section id="scenarios" style="background: rgba(14, 15, 20, 0.6);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Operating Scenarios</div>
+        <h2 class="section-title">這門生意如何運作？全景閉環實況</h2>
+        <p class="section-desc">從 KOL 借力冷啟動、店家 0 月費對賭，到顧客到店現折與老饕裂變滾雪球：</p>
+      </div>
+
+      <!-- Scenario 0: Cold-Start KOL Flywheel -->
+      <div class="scenario-box" style="border: 1px solid rgba(226, 184, 87, 0.3); background: linear-gradient(180deg, rgba(226, 184, 87, 0.05), rgba(18, 20, 27, 0.95));">
+        <div class="scenario-header">
+          <span class="scenario-tag" style="background: rgba(226, 184, 87, 0.2); color: var(--gold-light); border: 1px solid var(--border-gold);">⚡ 冷啟動打法：KOL 既有爆款借力飛輪</span>
+          <h3 style="color: #fff; font-size: 1.3rem;">起步如何快速起量？盤活網紅沉睡影片 ✕ 降維敲門</h3>
+        </div>
+        <div class="scenario-steps">
+          <div class="step-item">
+            <div class="step-num">01</div>
+            <div class="step-name">社群逆向排查</div>
+            <div class="step-detail">鎖定 IG/TikTok 萬讚美食 KOL 自發推薦的排隊好店，天然具備頂級產品力。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">02</div>
+            <div class="step-name">取得授權贈 Lv.2</div>
+            <div class="step-detail">聯繫創作者授權引用片段，直接贈送 Lv.2 星探終身 1%~2% 分潤，盤活沉睡影片！</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">03</div>
+            <div class="step-name">攜帶爆款對賭敲門</div>
+            <div class="step-detail">拿著十萬讚影片找老闆：「0 月費自費推廣，客人持碼進門才提撥 12%~14% (嚴守15%防線)」，秒速簽約！</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">04</div>
+            <div class="step-name">敏捷二次切片發布</div>
+            <div class="step-detail">壓印金標認證章與現折引流，單片成本從 4,500 驟降至 500 元，4 桌即打平回本！</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scenario 1: B2B Merchant -->
+      <div class="scenario-box">
+        <div class="scenario-header">
+          <span class="scenario-tag tag-b2b">情境一：B端店家合作 (The Merchant Flow)</span>
+          <h3 style="color: #fff; font-size: 1.3rem;">如何向餐飲老闆提案？零月費對賭合約 ✕ 跨店點數聯邦</h3>
+        </div>
+        <div class="scenario-steps">
+          <div class="step-item">
+            <div class="step-num">01</div>
+            <div class="step-name">破冰提案</div>
+            <div class="step-detail">告知老闆：不收顧問月費！自費拍短影音，客人進門結帳才分潤 12%~14%（遠低於外送 35%，保全純利潤）。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">02</div>
+            <div class="step-name">前置匿名盲測</div>
+            <div class="step-detail">評味小組自費試吃，確認菜品口感頂尖且 Google 評分 4.5+，正式簽訂對賭合約。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">03</div>
+            <div class="step-name">自製爆款短影音</div>
+            <div class="step-detail">專業攝影進駐拍攝招牌菜，發布至 IG Reels、TikTok 與官方矩陣，365 天持續輪播維持名店心智。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">04</div>
+            <div class="step-name">核銷月結分潤</div>
+            <div class="step-detail">後台自動統計真實到店桌數與金額，每月 5 號清算 12% 分成，通兌他店點數對沖，無假單無糾紛。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scenario 2: C2B Dining & Verification -->
+      <div class="scenario-box">
+        <div class="scenario-header">
+          <span class="scenario-tag tag-c2b">情境二：C端到店用餐 (In-Store Checkout)</span>
+          <h3 style="color: #fff; font-size: 1.3rem;">顧客如何消費？4 位數 PIN 碼防漏單核銷</h3>
+        </div>
+        <div class="scenario-steps">
+          <div class="step-item">
+            <div class="step-num">01</div>
+            <div class="step-name">影片種草領券</div>
+            <div class="step-detail">食客滑到短影音，點擊領取專屬【老饕搭伙碼】，獲得熟客禮遇與現折 100 元特權。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">02</div>
+            <div class="step-name">到店享用美食</div>
+            <div class="step-detail">肉身前往門店用餐。店家無需更換任何 POS 機，無固定菜單亦可暢快享用。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">03</div>
+            <div class="step-name">輸入金額出示</div>
+            <div class="step-detail">結帳時顧客在手機輸入帳單 2,000 元，畫面顯示現折 100，實付 1,900 元，存入 80 點老饕伙食金。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">04</div>
+            <div class="step-name">店員 1 秒敲 PIN</div>
+            <div class="step-detail">店員在顧客手機敲入店長 4 位密碼，完成核銷！顧客入帳 4% 跨店點數，推薦人次次入帳 2% 伙食金。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scenario 3: C2C Affiliate & Food Subsidy -->
+      <div class="scenario-box">
+        <div class="scenario-header">
+          <span class="scenario-tag tag-affiliate">情境三：老饕裂變閉環 (The Foodie Virality)</span>
+          <h3 style="color: #fff; font-size: 1.3rem;">朋友搭伙賺分紅！好友每次消費次次拿伙食金</h3>
+        </div>
+        <div class="scenario-steps">
+          <div class="step-item">
+            <div class="step-num">01</div>
+            <div class="step-name">分享私房口袋單</div>
+            <div class="step-detail">饕客一鍵轉發專屬「老饕帶路卡」至 LINE 群組，朋友領取即享現折特權。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">02</div>
+            <div class="step-name">好友到店用餐</div>
+            <div class="step-detail">好友拿著你的碼去店裡聚餐消費 3,000 元，好友享現折，氣氛極度融洽。</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">03</div>
+            <div class="step-name">3% 伙食金次次入帳</div>
+            <div class="step-detail">系統即時發放 90 點「老饕伙食金」到你的錢包，好友每次去吃次次皆入帳！</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">04</div>
+            <div class="step-name">跨店免費吃霸王餐</div>
+            <div class="step-detail">累積 2,000 伙食金，週末前往老饕旗下日本料理全額折抵，豪氣請客，成就感爆棚！</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive PIN Verification Demo Section -->
+  <section id="verification">
+    <div class="container">
+      <div class="interactive-demo">
+        <div class="demo-phone">
+          <div class="phone-screen">
+            <div class="phone-logo">★ LAOTAO GUIDE PASS ★</div>
+            <div style="font-size: 0.75rem; color: var(--gold-light); margin-bottom: 8px;">台北大安・老饕評審名店</div>
+            <div style="font-size: 1.1rem; font-weight: 800; color: #fff; margin-bottom: 12px;">【熟成直火石垣牛居酒】</div>
+            
+            <div class="amount-box">
+              <div class="amount-row">
+                <span>帳單總金額</span>
+                <span id="demo-bill">NT$ 2,000</span>
+              </div>
+              <div class="amount-row">
+                <span>老饕熟客有感現折</span>
+                <span class="amount-discount">- NT$ 100</span>
+              </div>
+              <div class="amount-row">
+                <span>存入跨店老饕點數 (4%)</span>
+                <span style="color: var(--gold-light);">+ 80 點 (全台聯盟名店通兌)</span>
+              </div>
+              <div class="amount-row">
+                <span>推薦人睡後分紅 (2% 次次分)</span>
+                <span style="color: #60a5fa;">+ 40 點 (每次消費次次入帳)</span>
+              </div>
+              <div class="amount-row total">
+                <span>現場實付金額</span>
+                <span style="color: var(--gold-light);">NT$ 1,900</span>
+              </div>
+            </div>
+
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px;">請店員於手機螢幕輸入 4 碼 PIN 碼</div>
+            <div class="pin-input-group">
+              <div class="pin-dot" id="dot-1-p">·</div>
+              <div class="pin-dot" id="dot-2-p">·</div>
+              <div class="pin-dot" id="dot-3-p">·</div>
+              <div class="pin-dot" id="dot-4-p">·</div>
+            </div>
+
+            <div class="keypad">
+              <button class="keypad-btn" onclick="pressKey('8')">8</button>
+              <button class="keypad-btn" onclick="pressKey('8')">8</button>
+              <button class="keypad-btn" onclick="pressKey('2')">2</button>
+              <button class="keypad-btn" onclick="pressKey('6')">6</button>
+              <button class="keypad-btn" onclick="pressKey('1')">1</button>
+              <button class="keypad-btn" onclick="pressKey('0')">0</button>
+              <button class="keypad-btn" onclick="resetPin()" style="grid-column: span 3; background: rgba(226, 184, 87, 0.15); color: var(--gold-light); font-size: 0.85rem;">重設示範密碼 (8826)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-info">
+          <div class="hero-badge">🔐 線下防飛單博弈雙保險</div>
+          <h3>免裝任何硬體，<br>1 秒解決實體無菜單核銷！</h3>
+          <p>
+            很多特色熱炒、私廚居酒屋沒有固定菜單，更不可能花幾萬元去串接複雜的專用 POS 機。<br>
+            <strong>【老饕帶路】首創 0 硬體 PIN 碼認證</strong>：顧客輸入總額，店員在顧客手機敲下 4 位店長密碼，即刻完成折抵與平台分潤記帳！
+          </p>
+          <ul style="list-style: none; margin-bottom: 30px;">
+            <li style="color: var(--text-muted); margin-bottom: 12px; display: flex; gap: 10px;">
+              <span style="color: var(--gold-light); font-weight: 900;">✓</span>
+              <span><strong>顧客執意監督</strong>：不核銷就沒有 4% 跨店伙食金，顧客反向成為收銀台稽核員。</span>
+            </li>
+            <li style="color: var(--text-muted); margin-bottom: 12px; display: flex; gap: 10px;">
+              <span style="color: var(--gold-light); font-weight: 900;">✓</span>
+              <span><strong>跨店點數互導</strong>：吃大安居酒屋賺的點數，只能到你店裡花！徹底打破搶在地客疑慮，為你帶來全城高消費新吃貨。</span>
+            </li>
+            <li style="color: var(--text-muted); margin-bottom: 12px; display: flex; gap: 10px;">
+              <span style="color: var(--gold-light); font-weight: 900;">✓</span>
+              <span><strong>12%~14% 嚴守防線</strong>：遠低於外送平台 35%，讓老闆保全實體店純淨利，零月費無風險！</span>
+            </li>
+          </ul>
+          <button class="btn-gold" onclick="openModal('b2b')">預約店長專屬 PIN 碼開通</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Foodie Gamification Tiers Section -->
+  <section id="gamification" style="background: rgba(10, 11, 14, 0.9);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Connoisseur Gamification</div>
+        <h2 class="section-title">全民零門檻分享 ✕ 兩階「老饕」榮譽與長期分潤</h2>
+        <p class="section-desc">只要是老饕，人人都能分享賺伙食金；進階解鎖好店推薦權，享有店家未來全網消費的長期永續分潤：</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Lv.1 -->
+        <div class="tier-card featured">
+          <span class="tier-badge" style="background: rgba(226, 184, 87, 0.2); color: var(--gold-light);">LEVEL 01 · 全民老饕</span>
+          <h3 class="tier-name">品味老饕 (人人可分享)</h3>
+          <div class="tier-req">手機一鍵註冊即可解鎖</div>
+          <p class="card-text">進入老饕世界的美食愛好者，零門檻擁有專屬搭伙碼，分享有消費即享分潤！</p>
+          <ul class="tier-perks">
+            <li>全城嚴選好店熟客搭伙現折 (100 元) 或主廚私房招待</li>
+            <li><strong>人人自帶搭伙碼：好友未來每次消費，次次皆賺 2% 伙食金點數</strong></li>
+            <li><strong>4% 跨店點數通兌</strong>：吃別家名店賺的點數，能在你店裡折抵，全城好店交叉互導</li>
+            <li>累積伙食金在全網合作名店免費折抵吃霸王餐</li>
+          </ul>
+        </div>
+
+        <!-- Lv.2 -->
+        <div class="tier-card" style="border: 1px solid var(--gold-primary); background: linear-gradient(180deg, rgba(35, 30, 20, 0.95), rgba(18, 20, 27, 0.95));">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+            <span class="tier-badge" style="background: var(--gold-primary); color: #000; font-weight: 800; margin-bottom: 0;">LEVEL 02 · 嚴選合夥人</span>
+            <span style="font-size: 0.72rem; color: #4ade80; font-weight: 700; border: 1px solid rgba(74, 222, 128, 0.4); padding: 2px 8px; border-radius: 999px; background: rgba(74, 222, 128, 0.1);">★ 美食 KOL 免門檻直通授權</span>
+          </div>
+          <h3 class="tier-name">帶路星探 / 嚴選合夥人</h3>
+          <div class="tier-req">累積 3 次核銷 / 帶路 5 組好友，或【美食創作者 / KOL 直接開通】</div>
+          <p class="card-text">民間資深行家與美食 KOL，享有向官方推薦好店特權，升級為店家的終身數位股東！</p>
+          <ul class="tier-perks">
+            <li><strong>官方選品自薦特權</strong>：向平台推薦私房好店、巷弄隱藏美食</li>
+            <li><strong>長期永續分潤 (Royalty)</strong>：推薦店家通過審核簽約後，<strong>永久享有該店全網流水的 1%~2% 長期固定抽成分潤！</strong></li>
+            <li><strong>平台全額出資拍攝</strong>：專業攝影燈光團隊到店製作 4K 高品質短影音</li>
+            <li>獲頒純黃銅「老饕嚴選合夥人實體銘牌」與 VIP 新店試菜評審權</li>
+          </ul>
+          <button class="btn-gold" style="width: 100%; margin-top: 16px; padding: 10px 16px; font-size: 0.9rem;" onclick="openModal('kol')">📸 美食 KOL / 創作者直通申請</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Merchant Value Proposition Section (B2B Core Promise - 4 Strategic Pillars) -->
+  <section id="merchant" style="background: linear-gradient(180deg, rgba(14, 15, 20, 0.95), rgba(7, 8, 10, 0.98)); border-top: 1px solid rgba(226, 184, 87, 0.2);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">The 4 Strategic Pillars for Owners</div>
+        <h2 class="section-title">老闆真正想要的：四大無法拒絕的價值主張</h2>
+        <p class="section-desc">嚴守 15% 內用安全防線（成果提撥 12%~14%）！拒絕 3 天行銷煙火，從品牌連鎖化、成交廣告費到跨店點數與萬人特約商效應：</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div style="font-size: 2.2rem; margin-bottom: 16px;">🚀</div>
+          <h3 style="color: #fff; font-size: 1.25rem; margin-bottom: 12px;">1. 品牌連鎖化賦能・從小店到地標</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.7;">
+            許多單店手藝極好，卻一輩子受困在方圓 500 公尺。老饕帶路派攝影團隊自費拍攝 <strong>4K 電影級食慾短影音 ✕ 主廚靈魂故事</strong>，在同城吃貨社群累積百萬曝光，為老闆未來<strong>開二店、招募加盟與連鎖化</strong>累積雄厚的品牌資產！
+          </p>
+        </div>
+
+        <div class="card">
+          <div style="font-size: 2.2rem; margin-bottom: 16px;">🔄</div>
+          <h3 style="color: #fff; font-size: 1.25rem; margin-bottom: 12px;">2. 成交行銷廣告費・沒客人 0 盲投風險</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.7;">
+            給我們的 12%~14%，在帳本上不是被抽利潤，而是<strong>「有成交才付的持續行銷廣告費」</strong>！傳統代操每個月先燒 5~8 萬，沒客人照扣；我們是客人進門吃完結帳才提撥廣告費。大品牌天天打廣告維護心智，我們拿這筆廣告費 365 天自費輪播你的好菜！
+          </p>
+        </div>
+
+        <div class="card">
+          <div style="font-size: 2.2rem; margin-bottom: 16px;">🌐</div>
+          <h3 style="color: #fff; font-size: 1.25rem; margin-bottom: 12px;">3. 獨立名店跨店點數聯邦・絕不搶在地客</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.7;">
+            在地原本熟客來吃付全額原價！<strong>老饕點數只能跨店互通</strong>：客人在大安區頂級居酒屋累積的 4% 點數，只能到你店裡折抵。獨立名店結成強大同盟，相互輸送高淨值吃貨，徹底破解「搶在地客」疑慮！
+          </p>
+        </div>
+
+        <div class="card">
+          <div style="font-size: 2.2rem; margin-bottom: 16px;">🏢</div>
+          <h3 style="color: #fff; font-size: 1.25rem; margin-bottom: 12px;">4. 萬人老饕會員・自然形成特約商效應</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.7;">
+            當會員自然累積至 3 萬、5 萬人以上時，老饕社群自成龐大消費聚落。店家加入我們，就如同<strong>直接晉升萬人吃貨社群的「專屬特約店家」</strong>！老饕會員聚餐優先指名特約好店，店家直接坐享龐大群體的外溢客流！
+          </p>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 50px;">
+        <button class="btn-gold" style="font-size: 1.05rem; padding: 16px 36px;" onclick="openModal('b2b')">👔 立即預約評味小組自費試吃・開通 365 天供客管線</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Merchant Application Form Modal -->
+  <div class="modal" id="modal-container">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div id="modal-content-b2b">
+        <div class="hero-badge">👔 餐飲老闆專屬通道</div>
+        <h3 style="color: #fff; font-size: 1.5rem; margin-bottom: 12px;">申請「老饕帶路」成果對賭合作</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px;">
+          零顧問月費，只要是好產品，平台承諾 365 天自費持續投放短影音維護心智！客人進門核銷才提撥 12%~14%（嚴守 15% 內用安全防線），沒帶來生意不收一毛錢！
+        </p>
+        <div class="form-group">
+          <label>餐廳名稱 *</label>
+          <input type="text" placeholder="例如：大安牛排館" id="merchant-name">
+        </div>
+        <div class="form-group">
+          <label>店家所在區域與地址 *</label>
+          <input type="text" placeholder="例如：台北市大安區忠孝東路..." id="merchant-address">
+        </div>
+        <div class="form-group">
+          <label>店長真實聯繫電話 *</label>
+          <input type="text" placeholder="09xx-xxx-xxx" id="merchant-phone">
+        </div>
+        <div class="form-group">
+          <label>平均每人客單價區間</label>
+          <select id="merchant-price">
+            <option>400 ~ 700 元 / 人</option>
+            <option>700 ~ 1,200 元 / 人</option>
+            <option>1,200 元以上 / 人</option>
+          </select>
+        </div>
+        <button class="btn-gold" style="width: 100%;" onclick="submitForm('b2b')">送出申請・預約評味小組自費試吃</button>
+      </div>
+
+      <div id="modal-content-c2c" style="display: none;">
+        <div class="hero-badge">🍜 老饕吃貨通行證</div>
+        <h3 style="color: #fff; font-size: 1.5rem; margin-bottom: 12px;">一秒領取【老饕搭伙碼】</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px;">
+          全桌立享現折 100 元，累積老饕伙食金跨店免費吃，帶朋友吃好料還能升級金牌評味官！
+        </p>
+        <div class="form-group">
+          <label>您的稱呼 *</label>
+          <input type="text" placeholder="例如：小美" id="user-name">
+        </div>
+        <div class="form-group">
+          <label>手機號碼 (綁定老饕錢包) *</label>
+          <input type="text" placeholder="09xx-xxx-xxx" id="user-phone">
+        </div>
+        <button class="btn-gold" style="width: 100%;" onclick="submitForm('c2c')">立即領取搭伙碼・開吃好料</button>
+      </div>
+
+      <div id="modal-content-kol" style="display: none;">
+        <div class="hero-badge">📸 美食創作者 / KOL 直通通道</div>
+        <h3 style="color: #fff; font-size: 1.5rem; margin-bottom: 12px;">開通 Lv.2 帶路星探特權</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px;">
+          別再接單次業配了！推薦你真心愛吃的寶藏好店，平台自費拍片簽約，您永久享有該店全網流水的 2% 長期永續分潤！
+        </p>
+        <div class="form-group">
+          <label>您的頻道 / 帳號名稱 (IG / TikTok / YouTube) *</label>
+          <input type="text" placeholder="例如：@taipei_foodie_ken" id="kol-name">
+        </div>
+        <div class="form-group">
+          <label>粉絲數區間 *</label>
+          <select id="kol-followers">
+            <option>1,000 ~ 10,000 (精準微網紅 / KOC)</option>
+            <option>10,000 ~ 50,000 (潛力美食創作者)</option>
+            <option>50,000 ~ 200,000 (知名探店達人)</option>
+            <option>200,000 以上 (頂級頭部創作者)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>真實聯繫電話 / LINE ID *</label>
+          <input type="text" placeholder="09xx-xxx-xxx 或 Line ID" id="kol-contact">
+        </div>
+        <div class="form-group">
+          <label>您想推薦的第一家口袋寶藏好店名稱 *</label>
+          <input type="text" placeholder="例如：大安區老張牛肉麵" id="kol-first-store">
+        </div>
+        <button class="btn-gold" style="width: 100%;" onclick="submitForm('kol')">立即申請・專人 24hr 開通 Lv.2 特權</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <a href="#" class="brand-logo">
+          <div class="logo-badge">饕</div>
+          <div class="brand-text">
+            <span class="brand-name">老饕帶路</span>
+            <span class="brand-sub">LaoTao Guide · Performance Partner</span>
+          </div>
+        </a>
+        <div style="font-size: 0.9rem; color: var(--gold-light);">
+          「嚴選好店，老饕帶路：客人進門才分潤，沒帶來生意不收一毛錢。」
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 老饕帶路 (LaoTao Guide) 股份有限公司. 遵循特勞特定位理論 ✕ 漢密爾頓 7 Powers 護城河架構. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let enteredPin = "";
+    const correctPin = "8826";
+
+    function pressKey(num) {
+      if (enteredPin.length < 4) {
+        enteredPin += num;
+        updateDots();
+        if (enteredPin.length === 4) {
+          setTimeout(verifyPin, 200);
+        }
+      }
+    }
+
+    function updateDots() {
+      for (let i = 1; i <= 4; i++) {
+        const dot = document.getElementById(`dot-${i}-p`);
+        if (dot) {
+          if (i <= enteredPin.length) {
+            dot.textContent = enteredPin[i-1];
+            dot.style.borderColor = "#4ade80";
+            dot.style.color = "#4ade80";
+          } else {
+            dot.textContent = "·";
+            dot.style.borderColor = "var(--border-gold)";
+            dot.style.color = "var(--gold-light)";
+          }
+        }
+      }
+    }
+
+    function verifyPin() {
+      if (enteredPin === correctPin) {
+        alert("🎉 叮！店長 PIN 碼核銷成功！\n- 帳單現折：-NT$ 100 (整單立省百元)\n- 現場實付金額：NT$ 1,900\n- 存入跨店老饕點數：+80 點 (全台聯盟名店通兌折抵！)\n- 推薦人次次分紅：+40 點 (好友每次去吃您次次皆入帳)\n- 店家成果提撥：僅 12% (NT$ 240)，遠低於外送 35%，保全純淨利！\n- 歡迎分享專屬碼給朋友，朋友享折扣，您次次賺伙食金！");
+        resetPin();
+      } else {
+        alert("⚠️ PIN 碼不正確！示範專用密碼為：8826");
+        resetPin();
+      }
+    }
+
+    function resetPin() {
+      enteredPin = "";
+      updateDots();
+    }
+
+    function openModal(type) {
+      const modal = document.getElementById("modal-container");
+      const b2b = document.getElementById("modal-content-b2b");
+      const c2c = document.getElementById("modal-content-c2c");
+      const kol = document.getElementById("modal-content-kol");
+      b2b.style.display = type === 'b2b' ? "block" : "none";
+      c2c.style.display = type === 'c2c' ? "block" : "none";
+      if (kol) kol.style.display = type === 'kol' ? "block" : "none";
+      modal.style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("modal-container").style.display = "none";
+    }
+
+    function submitForm(type) {
+      if (type === 'b2b') {
+        const name = document.getElementById('merchant-name').value;
+        const phone = document.getElementById('merchant-phone').value;
+        if (!name || !phone) {
+          alert("請填寫餐廳名稱與聯繫電話！");
+          return;
+        }
+        alert("✅ 感謝申請！【老饕帶路】評味小組將於 48 小時內自費到店盲測，並與您聯繫！");
+      } else if (type === 'kol') {
+        const name = document.getElementById('kol-name').value;
+        const contact = document.getElementById('kol-contact').value;
+        if (!name || !contact) {
+          alert("請填寫頻道名稱與聯繫方式！");
+          return;
+        }
+        alert("🎉 KOL 直通申請已送出！星探組專人將在 24 小時內聯繫您，為您發放專屬【Lv.2 帶路星探開通金碼】與對賭合約！");
+      } else {
+        const phone = document.getElementById('user-phone').value;
+        if (!phone) {
+          alert("請填寫手機號碼領取搭伙特權！");
+          return;
+        }
+        alert("🎉 恭喜！【老饕搭伙通行證】已綁定成功！現場立折 100~150 元，邀請好友次次賺 3% 老饕伙食金！");
+      }
+      closeModal();
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById("modal-container");
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>

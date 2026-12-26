@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>老饕帶路 (LaoTao Guide)｜全案商業戰略總覽</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --sidebar: #0f172a;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --border: #e2e8f0;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+    aside { width: 260px; background: var(--sidebar); color: #e2e8f0; padding: 20px 14px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; }
+    .brand { font-size: 16px; font-weight: 700; color: #fff; padding: 4px 10px 16px; border-bottom: 1px solid #1e293b; margin-bottom: 16px; }
+    .brand span { font-size: 12px; color: #94a3b8; display: block; font-weight: 400; margin-top: 4px; }
+    .nav-group { margin-bottom: 18px; }
+    .nav-cat { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #94a3b8; padding: 4px 10px; font-weight: 600; }
+    .nav-link { display: block; color: #cbd5e1; text-decoration: none; padding: 8px 10px; border-radius: 6px; font-size: 13.5px; margin: 2px 0; }
+    .nav-link:hover { background: #1e293b; color: #fff; }
+    .nav-link.active { background: var(--primary); color: #fff; font-weight: 600; }
+    .sidebar-actions { margin-top: auto; padding-top: 14px; border-top: 1px solid #1e293b; display: flex; flex-direction: column; gap: 8px; }
+    .sidebar-btn { display: block; text-align: center; text-decoration: none; padding: 9px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+    .sidebar-btn.primary { background: var(--primary); color: #fff; }
+    .sidebar-btn.secondary { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    main { flex: 1; padding: 30px 42px 60px; max-width: 1100px; margin: 0 auto; background: var(--card); min-height: 100vh; box-shadow: 0 0 24px rgba(15, 23, 42, 0.04); min-width: 0; }
+    @media (max-width: 920px) { body { flex-direction: column; } aside { width: 100%; height: auto; position: static; } main { padding: 20px 18px; } }
+    .topbar-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 16px; margin-bottom: 24px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; font-size: 13px; position: sticky; top: 0; z-index: 30; }
+    .breadcrumb { color: var(--muted); }
+    .breadcrumb strong { color: var(--text); }
+    .topbar-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-outline { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .btn-solid { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 6px; background: var(--primary); color: #fff; text-decoration: none; font-size: 12.5px; font-weight: 600; border: none; cursor: pointer; }
+    h1 { font-size: 26px; line-height: 1.3; margin: 0 0 10px; color: #0f172a; border-bottom: 2px solid var(--border); padding-bottom: 12px; }
+    .subtitle { font-size: 15px; color: var(--muted); margin: 0 0 20px; line-height: 1.6; }
+    h2 { font-size: 19px; margin-top: 38px; margin-bottom: 14px; color: #0f172a; border-left: 4px solid var(--primary); padding-left: 12px; }
+    h3 { font-size: 15.5px; margin: 0 0 8px; color: #0f172a; }
+    h4 { font-size: 14.5px; margin: 14px 0 8px; color: #0f172a; }
+    p, li { line-height: 1.65; font-size: 14.5px; color: #334155; }
+    ul { padding-left: 20px; margin: 8px 0; }
+    blockquote.amber { margin: 16px 0; padding: 14px 18px; background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 6px; color: #78350f; font-size: 14.5px; line-height: 1.65; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 14px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0; }
+    @media (max-width: 960px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+    .kpi-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    .kpi-value { font-size: 24px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+    .kpi-value.accent { color: var(--primary); }
+    .kpi-value.green { color: var(--green); }
+    .kpi-sub { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+    .box-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+    .box-card.highlight { border: 1.5px solid var(--primary); background: #f8fbff; }
+    .box-card.danger { border-color: #fecaca; background: var(--red-soft); }
+    .box-card.success { border-color: #bbf7d0; background: var(--green-soft); }
+    .badge-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #dbeafe; color: #1d4ed8; margin-bottom: 8px; }
+    .badge-tag.green { background: #dcfce7; color: #166534; }
+    .badge-tag.amber { background: #fef3c7; color: #92400e; }
+    .badge-tag.red { background: #fee2e2; color: #991b1b; }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.55; }
+    th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+    tr:nth-child(even) td { background: #fafcff; }
+    .num { font-variant-numeric: tabular-nums; font-weight: 700; }
+    details.drawer { margin: 14px 0 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); padding: 11px 16px; }
+    details.drawer[open] { background: #fff; border-color: #cbd5e1; padding-bottom: 18px; }
+    details.drawer summary { cursor: pointer; font-size: 13.5px; font-weight: 700; color: var(--primary); list-style: none; }
+    details.drawer[open] summary { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .footer-note { margin-top: 42px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      老饕帶路 (LaoTao Guide)
+      <span>成果對賭型餐飲合夥人（台灣）</span>
+    </div>
+    <div class="nav-group">
+      <div class="nav-cat">戰略核心</div>
+      <a class="nav-link active" href="#sec-positioning">1. 一句話定位與主張</a>
+      <a class="nav-link" href="#sec-market">2. 市場規模與目標客群</a>
+      <a class="nav-link" href="#sec-pain">3. 四大運作情境與抉擇</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-cat">商業與財務</div>
+      <a class="nav-link" href="#sec-economics">4. 分潤定價與單元經濟</a>
+      <a class="nav-link" href="#sec-moat">5. 護城河與防飛單機制</a>
+      <a class="nav-link" href="#sec-validation">6. 短影音打法、測謊與落地</a>
+    </div>
+    <div class="sidebar-actions">
+      <a class="sidebar-btn primary" href="docs.html">📚 查閱完整戰略附錄</a>
+      <a class="sidebar-btn secondary" href="store.html">🛍️ 預覽品牌展示門戶</a>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar-nav">
+      <div class="breadcrumb">專案總覽 / <strong>laotaoguide（老饕帶路）</strong></div>
+      <div class="topbar-links">
+        <button class="btn-outline" id="toggle-all-btn" onclick="toggleAllDrawers()">📂 展開全部細節</button>
+        <a class="btn-outline" href="docs.html">📚 完整戰略文件庫</a>
+        <a class="btn-solid" href="store.html">🛍️ 開啟黑金展示頁</a>
+      </div>
+    </div>
+
+    <section id="sec-positioning">
+      <h1>老饕帶路：成果對賭型餐飲合夥人 ✕ 獨立名店跨店點數聯邦</h1>
+      <p class="subtitle">
+        不做收月費的傳統代操，也不做抽取 35% 暴利的外送平台；嚴守 15%~18% 內用安全防線，客人到店核銷才分潤，沒帶來生意不收一毛錢。
+      </p>
+      <blockquote class="amber">
+        <strong>B端語言釘子（對老闆）：</strong>「只要手藝好，老饕帶路 365 天持續供客：客人進門才分潤，沒帶來生意不收一毛錢！」<br>
+        <strong>C端語言釘子（對吃貨）：</strong>「跟著老饕吃好料，朋友搭伙賺分紅！」<br>
+        <strong>視覺錘：</strong>【老饕帶路・年度嚴選名店】黃銅黑金實體門牌 ✕ 4 位數 PIN 碼手機核銷
+      </blockquote>
+      <div class="grid-4">
+        <div class="kpi-card">
+          <div class="kpi-label">台灣餐飲總盤 (TAM)</div>
+          <div class="kpi-value">1.02 兆 TWD</div>
+          <div class="kpi-sub">16.8 萬家餐飲店（74.2% 痛恨無效行銷）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">1~3 年營收目標 (SOM)</div>
+          <div class="kpi-value accent">2.27 ~ 6.44 億</div>
+          <div class="kpi-sub">簽約 300~1,200 家前 10% 嚴選名店</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">單桌純淨毛利 (CM)</div>
+          <div class="kpi-value green">NT$ 134 / 桌</div>
+          <div class="kpi-sub">平均客單 $1,800 × 18% 分潤（毛利率 41.4%）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">短影音回本門檻</div>
+          <div class="kpi-value green">4 桌 ~ 34 桌</div>
+          <div class="kpi-sub">授權混剪 $500 (4 桌回本)／實拍 $4,500 (34 桌)</div>
+        </div>
+      </div>
+
+      <details class="drawer">
+        <summary>▸ 展開完整細節：全民兩階榮譽分潤體系 (Lv.1 品味老饕 ✕ Lv.2 帶路星探)</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>等級</th><th>稱號與解鎖門檻</th><th>專屬特權與長期分潤機制</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Lv.1</strong></td>
+                <td><strong>品味老饕</strong><br>手機一鍵註冊即可解鎖</td>
+                <td>• <strong>全民零門檻分享（每次皆分）</strong>：分享專屬搭伙碼，好友用餐立折 $100，<strong>好友未來每次到店消費，推薦人次次獲贈 3% 伙食金點數（54 點）</strong>。<br>• 伙食金 1 點 = 1 元，在全城合作名店直接折抵免費吃霸王餐，不可提現（0 金流手續費）。</td>
+              </tr>
+              <tr>
+                <td><strong>Lv.2</strong></td>
+                <td><strong>帶路星探（嚴選合夥人）</strong><br>3 次核銷或推薦 5 組好友<br>★ 美食 KOL 免門檻直通授權</td>
+                <td>• <strong>永久 2% 長期永續分潤</strong>：推薦好店通過盲測上架後，永久享有該店全網核銷流水的 <strong>2% 現金抽成</strong>（每桌 $36）。<br>• <strong>KOL 綠色通道</strong>：直接授予 Lv.2，平台出資自費拍片或授權混剪，網紅晉升店家「終身數位股東」。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section id="sec-market">
+      <h2>2. 市場規模與目標客群（經濟部 ✕ 主計總處普查）</h2>
+      <div class="grid-3">
+        <div class="box-card">
+          <span class="badge-tag">TAM 宏觀大盤</span>
+          <h3>1.02 兆新台幣</h3>
+          <p>全台 16.8 萬家餐飲店、1,800 萬常態外食族（外食普及率 82.4%，每週外食 7.8 次）。</p>
+        </div>
+        <div class="box-card">
+          <span class="badge-tag amber">SAM 六都質感餐飲</span>
+          <h3>1,850 億新台幣</h3>
+          <p>聚焦六都 2.5 萬家客單 400~1,200 元特色獨立好店 ✕ 350 萬都會聚餐高頻客。</p>
+        </div>
+        <div class="box-card">
+          <span class="badge-tag green">SOM 1~3 年實獲</span>
+          <h3>12.6 億 ~ 35.8 億 GMV</h3>
+          <p>精選 300~1,200 家名店 ✕ 15~45 萬活躍老饕，平台 18% 分潤營收達 <strong>2.27~6.44 億</strong>。</p>
+        </div>
+      </div>
+
+      <details class="drawer">
+        <summary>▸ 展開完整市場痛點普查與創辦人 Go / No-Go 審判</summary>
+        <ul>
+          <li><strong>獨立店家痛點</strong>：高達 74.2% 獨立餐飲表示行銷成本過高且無法追蹤，每年投入 15~30 萬元於無效月費或單次探店煙火，合約結束客流歸零。</li>
+          <li><strong>創辦人 Go / No-Go 審判</strong>：僅深耕雙北與台中前 300 家嚴選名店，年分潤潛力即達 2.27 億，扣除影音製作與營運成本後年度 EBITDA 可突破 7,500 萬元，資本回收期 &lt; 3 個月（🟢 GO 放行）。</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="sec-pain">
+      <h2>3. 四大運作情境與核心設計</h2>
+      <div class="grid-2">
+        <div class="box-card">
+          <span class="badge-tag">情境 0 &amp; 1：冷啟動與 B 端長投</span>
+          <h3>爆款借力冷啟動 ＋ 365 天持續維護心智</h3>
+          <p>不盲目踩街！直接授權美食 KOL 既有十萬爆款（贈 Lv.2 終身 2% 分潤），單片成本降至 $500（4 桌回本），攜帶現成爆款向店家提案「0 月費、進門才分潤 18%」，平台自費 365 天輪播維持翻桌率。</p>
+        </div>
+        <div class="box-card highlight">
+          <span class="badge-tag green">情境 2 &amp; 3：零硬體核銷與點數聯邦</span>
+          <h3>4 位數 PIN 碼防飛單 ＋ 跨店伙食金閉環</h3>
+          <p>顧客結帳輸入金額，當場立折 $100（極度有感），店員於顧客手機輸入 4 位數 PIN 碼 1 秒核銷；推薦人錢包次次入帳 3% 伙食金（全城名店通用折抵），形成無息浮存金與自驅裂變。</p>
+        </div>
+      </div>
+
+      <details class="drawer">
+        <summary>▸ 展開詳細操作流程：台北市大安區張老闆與顧客小美的真實動線</summary>
+        <ol>
+          <li><strong>B 端簽約</strong>：評味小組自費盲測通過（前 10% 嚴選標準），簽署「零預收成果對賭協議」，門口掛上黃銅黑金嚴選銘牌。</li>
+          <li><strong>C 端到店</strong>：小美結帳 $1,800~$2,400，出示老饕搭伙碼輸入總額，系統顯示現折 $100~$150，店員伸手在顧客螢幕按 4 位 PIN 碼（如 <code>8826</code>）彈出金標動畫即完成，店家不需換 POS 機。</li>
+          <li><strong>分潤結算</strong>：推薦人即時獲得 3% 伙食金點數（當期無現金流出，待未來折抵時平台才 1:1 現金撥給核銷老闆），星探入帳 2% 現金，跳單率低於 3%。</li>
+        </ol>
+      </details>
+    </section>
+
+    <section id="sec-economics">
+      <h2>4. 單桌單元經濟模型（以每桌消費 NT$ 1,800 為基準）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>財務拆解項目</th><th>金額 (TWD)</th><th>佔 GMV 比例</th><th>資金流向與機制說明</th></tr></thead>
+          <tbody>
+            <tr><td><strong>每桌帳單總消費額 (GMV)</strong></td><td class="num">1,800 元</td><td>100.0%</td><td>2~3 人都會聚餐標準客單</td></tr>
+            <tr><td><strong>店家成果對賭提撥 (18%)</strong></td><td class="num">324 元</td><td>18.0%</td><td>店家毛利 65%~70%，付 18% 仍淨賺 47%~52% 邊際純利</td></tr>
+            <tr><td>A. 顧客現場【有感現折】</td><td class="num">-100 元</td><td>5.6%</td><td>客人立省一張百元鈔（實付 1,700 元）</td></tr>
+            <tr><td>B. Lv.1 推薦人聯盟分紅 (次次分)</td><td class="num">-54 點</td><td>3.0%</td><td><strong>非即期現金外流</strong>：好友每次吃次次拿 3% 伙食金點數</td></tr>
+            <tr><td>C. Lv.2 帶路星探長期永續分潤</td><td class="num">-36 元</td><td>2.0%</td><td>推薦該店上架之星探／KOL 永續分潤</td></tr>
+            <tr><td>D. 支付／提現手續費</td><td class="num">0 元</td><td>0.0%</td><td>伙食金封閉循環不可提現，零金流手續費</td></tr>
+            <tr style="background:#f0fdf4;"><td><strong>平台單單純淨毛利 (CM)</strong></td><td class="num" style="color:var(--green);">134 元</td><td>7.4%</td><td><strong>淨毛利率 41.4%</strong>；未兌現前帳上現金浮存流入達 <strong>188 元</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="drawer">
+        <summary>▸ 展開獲客破產防線 (CAC Cap) 與 LTV 乘數效應算式</summary>
+        <ul>
+          <li><strong>首單獲客成本上限</strong>：$134 \times 0.7 = \mathbf{93.8\text{ 元}}$（預留 30% 安全邊際）。</li>
+          <li><strong>LTV 乘數效應</strong>：年聚餐頻次 7.5 次 × 每位老饕平均帶動 1.8 位新友 ➔ $LTV = 134 \times 7.5 \times (1 + 1.8 \times 0.5) = \mathbf{1,909.5\text{ TWD}}$，長期容許 CAC 可高達 **400 TWD**。</li>
+          <li><strong>授權混剪極速回本</strong>：若採 KOL 爆款授權混剪（單支成本 500 元），僅需 <strong>4 桌</strong> 核銷即 100% 回本；自製實拍（4,500 元）需 <strong>34 桌</strong> 回本。</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="sec-moat">
+      <h2>5. 護城河與防飛單／防踩坑設計</h2>
+      <div class="grid-2">
+        <div class="box-card success">
+          <span class="badge-tag green">藍海生態位</span>
+          <h3>徹底區隔 35% 外送巨頭與無效代操</h3>
+          <p>外送平台抽 35% 吃掉內用利潤、只做外帶；傳統代操預收月費無效果保證。我們專攻「高客單內用聚餐」、18% 成果後付，並用全城跨店點數聯邦破除「搶店家熟客」的心結。</p>
+        </div>
+        <div class="box-card danger">
+          <span class="badge-tag red">三大防死穴守則</span>
+          <ul>
+            <li><strong>顧客主動監督防飛單</strong>：顧客為了現折 $100 與推薦人 3% 伙食金，會主動要求店員輸入 4 位 PIN 碼核銷。</li>
+            <li><strong>只簽前 10% 嚴選好店</strong>：寧缺勿濫，維護黃銅銘牌公信力。</li>
+            <li><strong>拒絕單次煙火</strong>：持續 365 天長投，否則平台也收不到 18% 分潤。</li>
+          </ul>
+        </div>
+      </div>
+
+      <details class="drawer">
+        <summary>▸ 展開藍海重構與供應鏈履約細節（參考完整門戶）</summary>
+        <p>完整 7 Powers 防禦壁壘、藍海競品對照與 TOC 擴容細節，可於 <a href="docs.html#00_core_positioning%2F06_blue_ocean_repositioning.md">藍海戰略重構報告</a> 與 <a href="docs.html#modules%2Fscale_defense%2F07_moat_and_fulfillment.md">履約護城河報告</a> 查閱。</p>
+      </details>
+    </section>
+
+    <section id="sec-validation">
+      <h2>6. 短影音打法、測謊與落地</h2>
+      <p>
+        以「高食慾切面 ＋ 金色老饕認證戳印 ＋ 手機現折 $100 核銷畫面」為核心，搭配 B/C 雙端測謊漏斗驗證：
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>階段驗證項目</th><th>綠燈通過標準</th><th>執行動作</th></tr></thead>
+          <tbody>
+            <tr><td><strong>B 端冷啟動提案</strong></td><td>授權 KOL 爆款提案簽約率 ≥ 35%</td><td>批量授權雙北美食 KOL，以 $500 單片成本極速簽下前 100 家嚴選店</td></tr>
+            <tr><td><strong>C 端到店核銷</strong></td><td>單支爆款帶動 ≥ 34 桌（或授權版 ≥ 4 桌）</td><td>維持 365 天同城輪播，啟動 Lv.1 次次 3% 伙食金校園／上班族裂變</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footer-note">
+        <span>需要查閱完整 60+ 短影音腳本、PIN 碼互動模擬器與藍海報告？</span>
+        <div>
+          <a class="btn-outline" href="docs.html">📚 進入完整戰略文件庫</a>
+          <a class="btn-solid" href="store.html" style="margin-left:8px;">🛍️ 開啟黑金展示與核銷頁</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let allExpanded = false;
+    function toggleAllDrawers() {
+      allExpanded = !allExpanded;
+      document.querySelectorAll('details.drawer').forEach(d => d.open = allExpanded);
+      document.getElementById('toggle-all-btn').textContent = allExpanded ? '📁 全部收合' : '📂 展開全部細節';
+    }
+  </script>
+</body>
+</html>
