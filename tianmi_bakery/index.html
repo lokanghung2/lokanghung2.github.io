@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>tianmi_bakery ｜ 商業戰略定位全案知識庫</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- Markdown & Syntax & Mermaid Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/languages/yaml.min.js"></script>
+
+  <style>
+    :root {
+      --font-sans: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, Monaco, monospace;
+      
+      /* Dark Theme (Default) */
+      --bg-body: #090a0d;
+      --bg-sidebar: #0f1117;
+      --bg-card: #151821;
+      --bg-surface: #1a1e2a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-focus: #e2b857;
+      --gold-primary: #e2b857;
+      --gold-light: #f6d88b;
+      --gold-dark: #b88d30;
+      --blue-accent: #38bdf8;
+      --green-accent: #4ade80;
+      --sidebar-width: 280px;
+      --toc-width: 220px;
+    }
+
+    body.theme-light {
+      --bg-body: #f8fafc;
+      --bg-sidebar: #ffffff;
+      --bg-card: #ffffff;
+      --bg-surface: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-focus: #b88d30;
+      --gold-primary: #b88d30;
+      --gold-light: #927021;
+      --gold-dark: #745615;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    #sidebar {
+      width: var(--sidebar-width);
+      min-width: var(--sidebar-width);
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      z-index: 20;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-header {
+      padding: 20px 18px 14px 18px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .project-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .project-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      font-weight: 900;
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      box-shadow: 0 0 15px rgba(226, 184, 87, 0.25);
+    }
+
+    .project-title-group {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .project-name {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .project-badge {
+      font-size: 0.72rem;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    /* Search Box */
+    .search-container {
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 12px 8px 34px;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold-primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      pointer-events: none;
+    }
+
+    /* Sidebar Navigation Tree */
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px;
+    }
+
+    .nav-category {
+      margin-bottom: 18px;
+    }
+
+    .category-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      margin: 2px 0;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-surface);
+      color: var(--text-main);
+    }
+
+    .nav-item.active {
+      background: rgba(226, 184, 87, 0.12);
+      color: var(--gold-primary);
+      font-weight: 600;
+      border-left: 3px solid var(--gold-primary);
+    }
+
+    .nav-item-icon {
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .theme-toggle-btn {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--gold-primary);
+    }
+
+    /* Main Content Area */
+    #main {
+      flex: 1;
+      height: 100vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Top Action Bar */
+    .top-bar {
+      height: 52px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      background: var(--bg-body);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+    }
+
+    .doc-breadcrumbs {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .doc-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .action-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+    }
+
+    /* Document Viewer Container */
+    .content-layout {
+      display: flex;
+      flex: 1;
+      position: relative;
+    }
+
+    .markdown-container {
+      flex: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 32px 100px 32px;
+      overflow-wrap: break-word;
+      line-height: 1.75;
+      font-size: 1.02rem;
+    }
+
+    /* Right Table of Contents (TOC) */
+    #toc-container {
+      width: var(--toc-width);
+      min-width: var(--toc-width);
+      padding: 30px 20px 40px 10px;
+      border-left: 1px solid var(--border-color);
+      overflow-y: auto;
+      font-size: 0.82rem;
+      position: sticky;
+      top: 52px;
+      height: calc(100vh - 52px);
+    }
+
+    .toc-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      padding-left: 8px;
+    }
+
+    .toc-list {
+      list-style: none;
+    }
+
+    .toc-item {
+      margin: 4px 0;
+    }
+
+    .toc-link {
+      display: block;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      line-height: 1.4;
+      transition: all 0.15s;
+    }
+
+    .toc-link:hover {
+      color: var(--text-main);
+      background: var(--bg-surface);
+    }
+
+    .toc-link.active {
+      color: var(--gold-primary);
+      font-weight: 600;
+      border-left: 2px solid var(--gold-primary);
+      background: rgba(226, 184, 87, 0.08);
+    }
+
+    .toc-item.depth-3 .toc-link {
+      padding-left: 20px;
+      font-size: 0.78rem;
+    }
+
+    /* Markdown Typography & Styling */
+    .markdown-body h1 {
+      font-size: 2.1rem;
+      font-weight: 900;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 14px;
+      margin-top: 10px;
+      margin-bottom: 24px;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .markdown-body h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+      margin-top: 38px;
+      margin-bottom: 18px;
+      color: var(--text-main);
+    }
+
+    .markdown-body h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 28px;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .markdown-body p {
+      margin-bottom: 16px;
+    }
+
+    .markdown-body strong {
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    body.theme-light .markdown-body strong {
+      color: #92400e;
+    }
+
+    .markdown-body blockquote {
+      border-left: 4px solid var(--gold-primary);
+      background: rgba(226, 184, 87, 0.06);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 18px 0;
+      color: var(--text-muted);
+    }
+
+    .markdown-body code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #f472b6;
+    }
+
+    .markdown-body pre {
+      background: #111318 !important;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      overflow-x: auto;
+      margin: 18px 0;
+    }
+
+    .markdown-body pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: 0.88rem;
+    }
+
+    /* Tables */
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 0.92rem;
+    }
+
+    .markdown-body table th,
+    .markdown-body table td {
+      border: 1px solid var(--border-color);
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    .markdown-body table th {
+      background: var(--bg-surface);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .markdown-body table tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    body.theme-light .markdown-body table tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    /* Mermaid Card, Viewport & Interactive Zoom */
+    .mermaid-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      margin: 24px 0;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .mermaid-card:hover {
+      border-color: rgba(226, 184, 87, 0.4);
+      box-shadow: 0 6px 28px rgba(226, 184, 87, 0.12);
+    }
+
+    .mermaid-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .mermaid-badge {
+      font-weight: 700;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+    }
+
+    .mermaid-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mermaid-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 4px 9px;
+      border-radius: 5px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+
+    .mermaid-btn:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+      background: rgba(226, 184, 87, 0.08);
+    }
+
+    .mermaid-btn.primary {
+      background: rgba(226, 184, 87, 0.18);
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .mermaid-btn.primary:hover {
+      background: var(--gold-primary);
+      color: #000;
+    }
+
+    .mermaid-viewport {
+      min-height: 180px;
+      max-height: 520px;
+      overflow: auto;
+      padding: 24px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: zoom-in;
+      position: relative;
+      background: radial-gradient(circle at center, rgba(226, 184, 87, 0.02) 0%, transparent 70%);
+    }
+
+    .mermaid-canvas {
+      display: inline-block;
+      transform-origin: center center;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mermaid-canvas svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Mermaid Fullscreen Lightbox Modal */
+    .mermaid-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(4, 5, 8, 0.92);
+      backdrop-filter: blur(14px);
+      z-index: 9999;
+      padding: 24px;
+      box-sizing: border-box;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mermaid-modal.active {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 95vw;
+      height: 92vh;
+      background: #0d0f15;
+      border: 1px solid var(--gold-primary);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.9), 0 0 30px rgba(226, 184, 87, 0.25);
+    }
+
+    .modal-header {
+      height: 54px;
+      background: #141721;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+
+    .modal-title {
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    .modal-scale-indicator {
+      background: rgba(226, 184, 87, 0.18);
+      color: var(--gold-primary);
+      padding: 2px 10px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      border: 1px solid rgba(226, 184, 87, 0.3);
+    }
+
+    .modal-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-btn {
+      background: #1a1e2a;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+
+    .modal-btn:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+      background: rgba(226, 184, 87, 0.08);
+    }
+
+    .modal-btn.close-btn {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      font-weight: 700;
+    }
+
+    .modal-btn.close-btn:hover {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    .modal-body {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(30, 36, 52, 0.6) 0%, #08090d 100%);
+      cursor: grab;
+      user-select: none;
+    }
+
+    .modal-body:active {
+      cursor: grabbing;
+    }
+
+    .modal-canvas {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      transition: transform 0.04s ease-out;
+      will-change: transform;
+    }
+
+    .modal-canvas svg {
+      display: block;
+      filter: drop-shadow(0 12px 36px rgba(0, 0, 0, 0.7));
+    }
+
+    .modal-hint {
+      position: absolute;
+      bottom: 16px;
+      background: rgba(15, 17, 23, 0.85);
+      border: 1px solid rgba(226, 184, 87, 0.25);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: var(--gold-light);
+      pointer-events: none;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Callout Alerts */
+    .callout {
+      border-left: 4px solid #38bdf8;
+      background: rgba(56, 189, 248, 0.08);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 18px 0;
+    }
+
+    .callout.important {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .callout.warning {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .callout.tip {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    /* YAML Formatter */
+    .yaml-viewer {
+      background: #111318;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 1024px) {
+      #toc-container {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #sidebar {
+        position: absolute;
+        left: -320px;
+      }
+      #sidebar.open {
+        transform: translateX(320px);
+      }
+    }
+  </style>
+</head>
+<body class="theme-light">
+
+  <!-- Left Sidebar Document Tree -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <div class="project-brand">
+        <div class="project-icon">TI</div>
+        <div class="project-title-group">
+          <div class="project-name">tianmi_bakery</div>
+          <div class="project-badge">商業戰略全案門戶</div>
+        </div>
+      </div>
+      <div class="search-container">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="search-box" placeholder="搜尋全案文件與關鍵字...">
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="nav-tree">
+      <!-- Generated Dynamically -->
+    </nav>
+
+    <div class="sidebar-footer">
+      <span>24 份核心文檔</span>
+      <button class="theme-toggle-btn" onclick="toggleTheme()">
+        <span id="theme-icon">☀️</span> <span id="theme-text">淺色模式</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content Viewer -->
+  <main id="main">
+    <div class="top-bar">
+      <div class="doc-breadcrumbs" id="breadcrumbs">
+        <span>文檔</span> / <strong id="current-doc-title">載入中...</strong>
+      </div>
+      <div class="doc-actions">
+        <a class="action-btn" href="index.html" style="text-decoration:none;">📊 總覽簡報</a>
+        <a class="action-btn" href="store.html" style="text-decoration:none;">🛍️ 顧客落地頁</a>
+        <button class="action-btn" onclick="copyMarkdown()">📋 複製原始 MD</button>
+        <button class="action-btn" onclick="window.print()">🖨️ 列印 / 轉 PDF</button>
+      </div>
+    </div>
+
+    <div class="content-layout">
+      <div class="markdown-container">
+        <article class="markdown-body" id="article-content">
+          <!-- Rendered by marked.js -->
+        </article>
+      </div>
+      <aside id="toc-container">
+        <div class="toc-title">📌 本頁目錄 (TOC)</div>
+        <ul class="toc-list" id="toc-list">
+          <!-- Rendered dynamically -->
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Mermaid Fullscreen Interactive Lightbox Modal -->
+  <div id="mermaid-modal" class="mermaid-modal" onclick="onModalBackdropClick(event)">
+    <div class="modal-dialog" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span>🔍 Mermaid 架構圖檢視器</span>
+          <span class="modal-scale-indicator" id="modal-zoom-text">100%</span>
+        </div>
+        <div class="modal-controls">
+          <button class="modal-btn" onclick="zoomModal(1.2)" title="放大 (亦可滾動滑鼠滾輪)">➕ 放大</button>
+          <button class="modal-btn" onclick="zoomModal(0.8)" title="縮小 (亦可滾動滑鼠滾輪)">➖ 縮小</button>
+          <button class="modal-btn" onclick="resetModalZoom()" title="重設為 100%">↺ 重設</button>
+          <button class="modal-btn close-btn" onclick="closeMermaidModal()" title="關閉 (Esc)">✕ 關閉</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modal-viewport">
+        <div class="modal-canvas" id="modal-canvas"></div>
+        <div class="modal-hint">💡 滾動滑鼠滾輪縮放 ｜ 按住滑鼠左鍵任意拖曳平移 ｜ 雙擊居中重設 ｜ 按 Esc 關閉</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Embedded SSOT Documents Store (Zero-CORS Offline) -->
+  <script id="project-docs-payload" type="application/json">
+{
+  "projectName": "tianmi_bakery",
+  "defaultDoc": "README.md",
+  "files": {
+    "00_core_positioning/01_asset_audit.md": {
+      "path": "00_core_positioning/01_asset_audit.md",
+      "title": "01 資產解構與信任狀審計 (`tianmi_bakery` / 甜謐蒔光)",
+      "shortTitle": "01 資產解構與信任狀審計 (`tianmi_bakery` / 甜謐蒔光)",
+      "name": "01_asset_audit.md",
+      "isYaml": false,
+      "raw": "# 01 資產解構與信任狀審計 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應思考母體**：[`_thinking/00_core/01_assets.yaml`](../_thinking/00_core/01_assets.yaml)  \n> **核心目標**：把「一人作業、無大型冷凍儲藏空間、每週上限 30 條、本地面交自取」的物理限制，系統性轉譯為高單價（NT$580–750+）的稀缺商業資產與信任狀（RTB）。\n\n---\n\n## 一、 核心資產解構（Physical Constraints ➔ Strategic Assets）\n\n| 現實限制 / 資產 | 客觀事實 (Fact) | 顧客感知的稀缺價值 (Value) |\n| :--- | :--- | :--- |\n| **零冷凍・當日現捲交付** | 無大型冷凍庫與倉儲空間，接單後當日現烤現捲、冷卻定型即交付自取或面交。 | 避開低溫宅配冷凍造成的蛋糕體氣孔塌陷、解凍出水與鮮奶油油水分離，呈現網購名店做不到的輕盈空氣感與濕潤度。 |\n| **一人職人微批次產線** | 一人獨立作業，每週產能嚴格上限 30 條，依季節替換阿薩姆紅茶、抹茶紅豆、草莓等食材。 | 不為庫存妥協保鮮期，不囤半成品，每一條蛋糕捲都是為已預訂的客人量身現做。 |\n| **本地自取免運紅利** | 全本地面交與工作室自取，顧客免付 NT$160–225 的黑貓低溫宅配運費。 | 顧客原本必須付給物流商的 160–225 元，可直接轉化為對「更好食材與更高單價」的支付意願。 |\n| **雙季雙引擎產品結構** | 平日靠時令蛋糕捲養熟客黏著度；特殊節慶加開手工土鳳梨酥、蛋黃酥禮盒。 | 平日建立「食材安心、減糖不膩」的信任儲值；節慶一次拉高單筆客單價至 NT$1,200–3,000+，並藉由送禮完成新客裂變。 |\n\n---\n\n## 二、 關鍵信任狀（RTB: Reasons to Believe）\n\n1. **RTB-1｜零冷凍・當日現捲自取極致新鮮**  \n   不囤貨、不進冷凍庫，僅依預訂數量當日烘烤捲製，省去冷凍解凍的老化損耗。這是一人本地工作室對比大型工廠最無法被複製的物理優勢。\n2. **RTB-2｜大人系茶香與時令真材實料**  \n   阿薩姆紅茶葉研磨／煮萃入餡、日本抹茶配慢熬紅豆、當季鮮採草莓，搭配減糖純生動物性鮮奶油，徹底區隔市售甜膩感。\n3. **RTB-3｜週產 30 條微批次限量品管**  \n   一人全程把關打發溫度與捲製手勁，滿單即止，不因衝量而降低品質標準。\n\n---\n\n## 三、 資源缺口與風險提示\n- **現況短板**：目前售價停留在 NT$400／條，週營收天花板僅 NT$12,000，扣除頂級鮮奶油、茶粉與鮮果成本後利潤過薄；且現有客源不多，必須優先從「高價值包裝」與「本地精準熟客圈」突破，不可與連鎖店比便宜。\n"
+    },
+    "00_core_positioning/02_mental_ladder.md": {
+      "path": "00_core_positioning/02_mental_ladder.md",
+      "title": "02 心智階梯掃描 (`tianmi_bakery` / 甜謐蒔光)",
+      "shortTitle": "02 心智階梯掃描 (`tianmi_bakery` / 甜謐蒔光)",
+      "name": "02_mental_ladder.md",
+      "isYaml": false,
+      "raw": "# 02 心智階梯掃描 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應思考母體**：[`_thinking/00_core/02_ladder_landmines.yaml`](../_thinking/00_core/02_ladder_landmines.yaml)  \n> **分析目的**：盤點本地與網路消費者在購買「蛋糕捲／手工甜點」時腦中既有的心智階梯，找出**甜謐蒔光**應該避開的紅海階梯，以及如何向上佔領高單價心智位置。\n\n---\n\n## 一、 現有市場心智階梯（Category: 蛋糕捲 / 精品茶點）\n\n```mermaid\nflowchart BT\n    R1[\"階梯 1：亞尼克 / 連鎖烘焙名店<br/>NT$380–480・隨時買得到・中央廚房標準化\"] --> R2[\"階梯 2：全台網紅團購甜點店<br/>含運 NT$650+・排隊搶單・冷凍宅配解凍\"]\n    R2 --> R3[\"階梯 3：巷弄精品咖啡廳切片<br/>單片 NT$160–220・內用儀式感・外帶整條選擇少\"]\n    R3 --> WS[\"空白階梯（甜謐蒔光目標佔位）<br/>NT$580–750・免運費・零冷凍當日現捲<br/>本地時令微批次茶香蛋糕捲\"]\n```\n\n---\n\n## 二、 各階梯競爭態勢與心智弱點\n\n| 心智階梯 | 代表玩家 | 消費者心智認知 | 甜謐蒔光若硬碰硬的死穴 |\n| :--- | :--- | :--- | :--- |\n| **第 1 階：國民平價生乳捲** | 亞尼克、全聯／連鎖麵包店 | NT$380–450 便宜方便、口味固定、鮮奶油量足但偏甜膩 | 你目前賣 NT$400 就卡在這個階梯！人家有中央廚房採購規模，你一人做 30 條根本拚不過成本。 |\n| **第 2 階：網紅冷凍宅配名店** | IG 爆紅甜點店、團購名店 | 東西不錯但要等好幾週、冷凍宅配運費貴（NT$160+）、解凍後口感常打折 | 甜謐蒔光沒有大型冷凍庫，也沒必要把成本花在保麗龍與低溫物流上。 |\n| **第 3 階：咖啡廳單片內用** | 質感獨立咖啡廳 | 一片 NT$180–220 很貴但茶香精緻、適合一個人放鬆 | 咖啡廳缺乏「整條帶回家與家人分享」或「雙拼一次吃兩味」的居家高 CP 值整捲方案。 |\n\n---\n\n## 三、 心智重新卡位策略\n甜謐蒔光**不能留在「400 元平價蛋糕捲」的第一階**，而是要利用**「免運費 ＋ 零冷凍當日現捲」**，直接卡位在**「比咖啡廳切片更划算、比網紅宅配更極致新鮮的本地精品微批次茶點」**（NT$580–750 區間）。\n"
+    },
+    "00_core_positioning/02_white_space_verdict.md": {
+      "path": "00_core_positioning/02_white_space_verdict.md",
+      "title": "02 空白地帶裁決書 (`tianmi_bakery` / 甜謐蒔光)",
+      "shortTitle": "02 空白地帶裁決書 (`tianmi_bakery` / 甜謐蒔光)",
+      "name": "02_white_space_verdict.md",
+      "isYaml": false,
+      "raw": "# 02 空白地帶裁決書 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應思考母體**：[`_thinking/00_core/02_ladder_landmines.yaml`](../_thinking/00_core/02_ladder_landmines.yaml)  \n> **裁決結論**：放棄與連鎖品牌在 NT$400 紅海肉搏，全力搶佔**「本地免運・零冷凍當日現捲・時令茶香微批次」**的結構性市場空白。\n\n---\n\n## 一、 為什麼這個「空白地帶」真實存在且對手進不來？\n\n1. **大品牌做不到「不冷凍＋當日現捲」**：  \n   連鎖烘焙（亞尼克等）為了鋪貨全台門市與電商，必須依賴中央廚房大量製造、急速冷凍、冷鏈配送與較長賞味期配方。這在物理上注定他們無法提供「出爐當日現捲、未經冷凍破壞氣孔」的口感。\n2. **網紅宅配店收掉不了「免運高質感本地自取」的紅利**：  \n   外縣市網紅店一條捲賣 NT$480，加上低溫宅配 NT$160–225，客人實際掏出 **NT$640–705**，卻只吃到冷凍解凍品。本地客人其實非常願意把這筆錢，付給車程 15 分鐘內、當天現做的職人工作室。\n3. **傳統社區麵包店缺乏「大人系茶香美學與限量儀式感」**：  \n   巷口麵包店雖也賣當日蛋糕捲，但多半用植物性鮮奶油或香精、造型傳統，無法滿足重視減糖、純生乳脂與生活品味的 28–45 歲輕熟客與辦公室下午茶。\n\n---\n\n## 二、 空白地帶佔位規格表\n\n| 維度 | 空白地帶定義（甜謐蒔光專屬） |\n| :--- | :--- |\n| **品類標籤** | 本地時令微批次・零冷凍當日鮮捲工作室 |\n| **核心承諾** | 「不進冷凍庫的 30 條」——當日現烤現捲、冷卻定型即面交 |\n| **味覺辨識** | 減糖、純生動物性鮮奶油、大人系茶香（阿薩姆／抹茶紅豆）與時令鮮果（草莓） |\n| **價格空白帶** | **NT$580 – NT$750**（單條精品升級 NT$580、雙拼蒔光盒 NT$680–750） |\n| **節慶延伸空白** | 結合平日建立的「真材實料信任」，在節慶推出 NT$1,280+ 土鳳梨酥／蛋黃酥禮盒，搶攻本地「不撞禮的高質感伴手禮」空白 |\n"
+    },
+    "00_core_positioning/03_landmines_report.md": {
+      "path": "00_core_positioning/03_landmines_report.md",
+      "title": "03 避坑與地雷防禦報告 (`tianmi_bakery` / 甜謐蒔光)",
+      "shortTitle": "03 避坑與地雷防禦報告 (`tianmi_bakery` / 甜謐蒔光)",
+      "name": "03_landmines_report.md",
+      "isYaml": false,
+      "raw": "# 03 避坑與地雷防禦報告 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應思考母體**：[`_thinking/00_core/02_ladder_landmines.yaml`](../_thinking/00_core/02_ladder_landmines.yaml)  \n> **核心警告**：一人工作室最怕「用勤勞掩蓋錯誤的定價與庫存結構」。以下四大地雷一旦踩中，會直接導致過勞或虧損。\n\n---\n\n## 一、 四大戰略地雷清單\n\n### 地雷 1（LM-1）：停留在 NT$400 死亡價格帶\n- **風險事實**：每週上限 30 條 × NT$400 ＝ **週營收天花板僅 NT$12,000**（月營收滿載 NT$48,000）。扣除高級茶葉、動物性鮮奶油、季節水果與包材（約 35–40%）以及水電瓦斯後，一人滿載一個月淨利不到 3 萬元，時薪低於基本工資水平。\n- **避坑規範**：必須立刻啟動價值重構，透過「雙拼盒」與「食材／包裝升級」，將目標客單價拉升至 **NT$580–750**。\n\n### 地雷 2（LM-2）：沒有儲存空間卻同時開過多常駐口味\n- **風險事實**：工作室無大型冷凍／冷藏櫃，若同時提供 5–6 種口味讓客人任選，鮮奶油、抹茶粉、紅豆餡與鮮草莓極易因單項銷量不均而過期報廢，吃掉所有利潤。\n- **避坑規範**：同一時期嚴格限制 **2–3 款核心口味**（例如：1 款常駐經典阿薩姆紅茶 ＋ 1–2 款當季限定），並採「週期開單、收單才備料」的零庫存模式。\n\n### 地雷 3（LM-3）：沒有重新包裝價值就直接對舊客純漲價\n- **風險事實**：原本買過 NT$400 蛋糕捲的少許熟客，若只看到「同一條蛋糕捲突然漲到 650 元」，會產生被剝削的負面觀感而流失。\n- **避坑規範**：**不要直接把舊品漲價 50%**，而是推出「**升級版規格**」（例如：雙拼蒔光盒 NT$680、頂級茶葉／純生鮮奶油升級版 NT$580、質感禮盒提袋組），讓舊客感受到「確實用料與體驗升級了」，自然完成價格錨點轉移。\n\n### 地雷 4（LM-4）：盲目追求全台 IG 曝光與外縣市流量\n- **風險事實**：目前無法做低溫宅配，若拍影片或投廣告吸來大量外縣市粉絲詢問，只會消耗一人老闆寶貴的回覆時間，卻無法成交半條。\n- **避坑規範**：所有文案、標籤與社群推廣必須明確標註**所在城市／自取區域與面交範圍**，優先經營周邊 20 分鐘車程內的辦公室下午茶與精品社區客群。\n"
+    },
+    "00_core_positioning/04_positioning_hypotheses.md": {
+      "path": "00_core_positioning/04_positioning_hypotheses.md",
+      "title": "04 戰略定位假說矩陣 (`tianmi_bakery` / 甜謐蒔光)",
+      "shortTitle": "04 戰略定位假說矩陣 (`tianmi_bakery` / 甜謐蒔光)",
+      "name": "04_positioning_hypotheses.md",
+      "isYaml": false,
+      "raw": "# 04 戰略定位假說矩陣 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應思考母體**：[`_thinking/00_core/03_hypotheses.yaml`](../_thinking/00_core/03_hypotheses.yaml)  \n> **設計目的**：提出三條截然不同的商業路線假說，供後續紅隊審判檢驗何者最能解決「週產 30 條上限 ✕ 無儲藏空間 ✕ 朝高單價發展」的課題。\n\n---\n\n## 一、 三大定位假說對比\n\n| 假說編號 | 路線名稱 | 核心主張與定價邏輯 | 目標客群 | 預期營收結構 |\n| :--- | :--- | :--- | :--- | :--- |\n| **H1（主力假說）** | **零冷凍當日鮮捲 ✕ 雙拼蒔光盒（高單價重構路線）** | 把無冷凍庫與本地面交轉為「零冷凍當日現捲」的極致口感優勢；以「雙拼半條盒（NT$680–750）」與「精品單條（NT$580–620）」取代 NT$400 單一定價，節慶疊加高客單禮盒。 | 工作室 20 分鐘車程內 28–45 歲自癒系輕熟客、社區家庭、周邊診所／辦公室下午茶團單。 | 週銷 24 條 × 均價 NT$620 ＝ **NT$14,880／週**（工時少 20%，營收反超滿載）。 |\n| **H2（對照組）** | **純社區團購平價走量路線** | 維持 NT$400–450 親民價，靠社區團媽大量接單衝滿 30 條。 | 價格敏感型社區團購客。 | 週營收上限鎖死 **NT$12,000**，無擴張空間且一人極易過勞。 |\n| **H3（偏科組）** | **節慶伴手禮為主、蛋糕捲為輔** | 平日少接蛋糕捲，把重心全放在中秋／春節土鳳梨酥與蛋黃酥禮盒。 | 節慶送禮企業與個人。 | 節慶單月爆發力強，但平日 10 個月現金流斷層，無法養出持續回購的熟客池。 |\n\n---\n\n## 二、 假說關鍵推演\n- **H1** 唯一真正把「物理劣勢」變成「高單價賣點」：別人要冷凍還要加 160 元運費，你本地當日現捲省運費，賣 NT$580–680 反而讓客人覺得物超所值。\n- **H1 與 H3 不是互斥，而是主副引擎關係**：平日靠 H1 蛋糕捲維持每週穩定現金流與信任度，節慶再無縫切換為土鳳梨酥／蛋黃酥禮盒放大客單價。\n"
+    },
+    "00_core_positioning/05_red_team_debate.md": {
+      "path": "00_core_positioning/05_red_team_debate.md",
+      "title": "05 紅隊壓力測試與審判 (`tianmi_bakery` / 甜謐蒔光)",
+      "shortTitle": "05 紅隊壓力測試與審判 (`tianmi_bakery` / 甜謐蒔光)",
+      "name": "05_red_team_debate.md",
+      "isYaml": false,
+      "raw": "# 05 紅隊壓力測試與審判 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應思考母體**：[`_thinking/00_core/04_red_team_scores.yaml`](../_thinking/00_core/04_red_team_scores.yaml)  \n> **審判原則**：以最嚴苛的商業現實（一人體力極限、無儲藏空間、現有客源少、本地自取半徑）對 H1–H3 進行紅隊詰問與評分。\n\n---\n\n## 一、 紅隊評分矩陣（滿分 10 分）\n\n| 評估維度 | 權重 | H1：零冷凍當日鮮捲 ✕ 雙拼高單價 | H2：NT$400 社區平價走量 | H3：純押節慶禮盒為主 |\n| :--- | :--- | :---: | :---: | :---: |\n| **一人產能適配度** | 25% | **9.5** | 2.0 | 6.5 |\n| **高毛利解鎖能力** | 30% | **9.0** | 1.5 | 7.5 |\n| **本地競爭護城河** | 25% | **9.0** | 3.0 | 6.0 |\n| **目標客群付費意願** | 20% | **8.5** | 7.0 | 7.0 |\n| **加權總分** | **100%** | **9.0（勝出）** | **3.4（淘汰）** | **6.8（納入副引擎）** |\n\n---\n\n## 二、 紅隊尖銳詰問與反制解法\n\n1. **紅隊質疑 A：「目前客源還不多，把價格從 400 拉到 580–680，會不會更沒人買？」**\n   - **正方解法**：400 元並不會讓你變好賣，因為 400 元客人會直接拿你跟亞尼克比；相反地，把商品重構為「**NT$680 雙拼蒔光盒（兩種口味各半條）**」或「**辦公室 6 條免跑點下午茶方案**」，切中的是「不想一次買一整條單口味會膩」、「想吃比連鎖店更清爽健康」的精準客群。客單價提高後，你**只需要開發過去 60% 的客人數量，就能賺到超過原本的營收**。\n2. **紅隊質疑 B：「沒有大冰箱，如果客人臨時改期或棄單怎麼辦？」**\n   - **正方解法**：採**「全額預付制 ＋ 固定取貨梯次（例如週三／週六）」**。未付款不算成單，不進烤箱；當日沒取貨可先與周邊熟客群做「限量晚鳥釋出」，徹底杜絕一人工作室的棄單損耗。\n3. **紅隊質疑 C：「舊客之前買 400 元，現在怎麼面對？」**\n   - **正方解法**：給現有少許熟客「**舊客升級體驗券／原價紀念最後一檔**」的溫柔過渡期，接著正式換上「**新版純生茶香升級配方＋雙拼盒**」，讓舊客帶著好感一起升級，而非被動接受漲價。\n\n---\n\n## 三、 紅隊最終審判\n**通過 H1（零冷凍當日鮮捲 ✕ 本地微批次高單價雙引擎）**，並將 H3 的土鳳梨酥／蛋黃酥禮盒整合為「節慶爆衝引擎」，正式進入決策閘門。\n"
+    },
+    "00_core_positioning/HUMAN_DECISION_GATE.md": {
+      "path": "00_core_positioning/HUMAN_DECISION_GATE.md",
+      "title": "HUMAN DECISION GATE｜甜謐蒔光（`tianmi_bakery`）核心定位決策閘門",
+      "shortTitle": "HUMAN DECISION GATE｜甜謐蒔光（`tianmi_bakery`）核心定位決策閘門",
+      "name": "HUMAN_DECISION_GATE.md",
+      "isYaml": false,
+      "raw": "# HUMAN DECISION GATE｜甜謐蒔光（`tianmi_bakery`）核心定位決策閘門\n\n> **對應思考母體**：[`_thinking/00_core/05_final_strategy.yaml`](../_thinking/00_core/05_final_strategy.yaml)  \n> **目前狀態**：`PENDING_USER_APPROVAL`（請決策者審閱並拍板以下核心定位與定價階梯）\n\n---\n\n## 👑 一、 核心戰略定位與語言釘子（Verbal Nail）\n\n* **勝出路線**：**零冷凍當日鮮捲 ✕ 本地微批次高單價雙引擎**\n* **核心語言釘子**：  \n  > **「網購名店要冷凍還加運費，甜謐蒔光只做當日現捲、不經冷凍的 30 條。」**\n* **價值轉換類比**：  \n  > **「把省下的低溫宅配運費，升級成吃得到真實茶香與當季鮮果的職人手捲。」**\n\n---\n\n## 💰 二、 建議高單價產品階梯（取代 NT$400 單一定價）\n\n| 產品層級 | 商品設計 | 建議定價 (TWD) | 戰略任務 |\n| :--- | :--- | :---: | :--- |\n| **入門體驗／經典單條** | 精品單條（阿薩姆紅茶 / 季節限定款）<br>註：強化茶葉產地與純生鮮奶油標示 | **NT$ 580** | 取代原 400 元價位，守住合理一人毛利底線 |\n| **主力高客單爆品** | **蒔光雙拼盒**（任選兩款經典／季節口味各半條） | **NT$ 680 – 750** | 打破 400 元比價心智，解決「一條吃同一口味會膩」的痛點 |\n| **節慶裂變引擎** | **手工土鳳梨酥 / 蛋黃酥禮盒**（中秋／春節限定） | **NT$ 1,280+** | 平日熟客的送禮首選，拉高單筆客單並把新客帶進自取名單 |\n\n---\n\n## ✅ 三、 決策者拍板確認清單（請確認後我們再往下推進模組）\n\n1. **定價區間確認**：是否同意將主力蛋糕捲價格帶從 NT$400 調整至 **NT$580（單條）／ NT$680（雙拼盒）** 區間？\n2. **取貨與開單節奏**：是否適合採「**每週固定 1–2 個取貨日（例：週三／週六）、預付制接單**」，以配合無大型儲藏空間的現況？\n3. **下一步模組建議**：拍板後，建議優先開啟 **`unit_economics`（單元財務與食材成本毛利精算）** 與 **`mental_weapons`（本地熟客招募與高單價溝通文案庫）**。\n"
+    },
+    "_thinking/00_core/01_assets.yaml": {
+      "path": "_thinking/00_core/01_assets.yaml",
+      "title": "🧠 01_assets (SSOT 母體)",
+      "shortTitle": "01_assets.yaml",
+      "name": "01_assets.yaml",
+      "isYaml": true,
+      "raw": "project_id: \"tianmi_bakery\"\nassets:\n  zero_freeze_freshness:\n    fact: \"因無大型冷凍庫與儲藏空間，採接單後當日現烤現捲、冷卻定型即面交自取\"\n    value: \"避開冷凍宅配破壞蛋糕體氣孔與鮮奶油油水分離，呈現市售網購捲做不到的空氣感與濕潤度\"\n  single_artisan_microbatch:\n    fact: \"一人工作室，每週產能嚴格上限 30 條，依季節更換阿薩姆紅茶、抹茶紅豆、草莓等食材\"\n    value: \"不為庫存妥協保鮮期，每一條都是為已預訂客人量身現做的微批次精品\"\n  local_pickup_zero_shipping:\n    fact: \"全本地面交與工作室自取，客戶免付 NT$160-225 低溫宅配運費\"\n    value: \"將客戶原本要花在物流的預算，轉化為更高品質食材與高單價產品的支付意願\"\n  dual_season_giftbox:\n    fact: \"平日靠季節蛋糕捲養黏著度，特殊節慶加開手工土鳳梨酥、蛋黃酥禮盒\"\n    value: \"常溫/半常溫禮盒可拉高單筆客單價至 NT$1,200-3,000+，並藉送禮完成本地新客裂變\"\nrtb:\n  - id: \"RTB-1\"\n    name: \"零冷凍・當日現捲自取極致新鮮\"\n    evidence: \"無倉儲囤貨，僅依預訂數量當日烘烤捲製，省去冷凍解凍的出水與老化損耗\"\n  - id: \"RTB-2\"\n    name: \"大人系茶香與時令真材實料\"\n    evidence: \"阿薩姆茶葉研磨/煮萃、日本抹茶與飽滿紅豆、當季鮮草莓，減糖不甜膩\"\n  - id: \"RTB-3\"\n    name: \"週產 30 條微批次限量品管\"\n    evidence: \"一人全程把關打發溫度與捲製手勁，滿單即止，不因衝量降低品質\"\n"
+    },
+    "_thinking/00_core/02_ladder_landmines.yaml": {
+      "path": "_thinking/00_core/02_ladder_landmines.yaml",
+      "title": "🧠 02_ladder_landmines (SSOT 母體)",
+      "shortTitle": "02_ladder_landmines.yaml",
+      "name": "02_ladder_landmines.yaml",
+      "isYaml": true,
+      "raw": "project_id: \"tianmi_bakery\"\nladder:\n  category: \"本地高單價手作蛋糕捲 / 精品茶點工作室\"\n  rungs:\n    - rank: 1\n      brand: \"亞尼克 / 連鎖烘焙名店\"\n      perception: \"平價國民生乳捲（NT$380-480）、中央工廠大量標準化、冷凍配送隨時買得到\"\n    - rank: 2\n      brand: \"全台網紅團購甜點店\"\n      perception: \"需搶單排隊、含運費破 NT$650+、冷凍宅配解凍後口感易打折\"\n    - rank: 3\n      brand: \"巷弄咖啡廳切片蛋糕\"\n      perception: \"單片 NT$160-220 內用儀式感強，但外帶整條選擇少且價格高\"\n    - rank: \"white_space\"\n      brand: \"甜謐蒔光 (目標佔位)\"\n      perception: \"免運費、零冷凍、當日現捲的『本地時令微批次茶香蛋糕捲』（NT$580-750）\"\nlandmines:\n  - id: \"LM-1\"\n    name: \"400 元死亡價格帶陷阱\"\n    risk: \"30 條 × 400 元週營收上限僅 NT$12,000，扣食材與包材後時薪過低，直接撞擊大廠成本線\"\n  - id: \"LM-2\"\n    name: \"無儲存空間卻硬做多口味現貨\"\n    risk: \"備料種類過多導致鮮奶油與季節水果報廢，擠壓本就緊繃的淨利\"\n  - id: \"LM-3\"\n    name: \"未升級價值感就純漲價\"\n    risk: \"舊客看到同一條蛋糕捲從 400 漲到 650 會反彈；必須用雙拼組、茶香升級、禮盒包裝重塑價值錨點\"\n  - id: \"LM-4\"\n    name: \"盲目追求全台網購曝光\"\n    risk: \"本地自取無法服務外縣市流量，投廣吸來外地客只會消耗客服時間卻無法成交\"\n"
+    },
+    "_thinking/00_core/03_hypotheses.yaml": {
+      "path": "_thinking/00_core/03_hypotheses.yaml",
+      "title": "🧠 03_hypotheses (SSOT 母體)",
+      "shortTitle": "03_hypotheses.yaml",
+      "name": "03_hypotheses.yaml",
+      "isYaml": true,
+      "raw": "project_id: \"tianmi_bakery\"\nhypotheses:\n  - id: \"H1\"\n    title: \"零冷凍當日鮮捲 ✕ 雙拼蒔光盒（高單價重構路線）\"\n    core_claim: \"把『無儲存空間／本地面交』轉為『零冷凍當日現捲』的口感優勢，並以『雙拼半條組（NT$680-750）』與『精品單條（NT$580-620）』取代單一 NT$400 售價。\"\n    target_segment: \"工作室 20 分鐘車程內 28-45 歲自癒系輕熟客、精緻社區家庭與辦公室下午茶團單\"\n    revenue_ceiling_shift: \"週銷 24 條 × 均價 NT$620 = NT$14,880/週（工時減 20%，營收反超滿載 30 條）\"\n  - id: \"H2\"\n    title: \"純社區團購平價走量路線（對照組／淘汰候選）\"\n    core_claim: \"維持 NT$400-450 走社區團購薄利多銷\"\n    fatal_flaw: \"一人週產能上限鎖死在 30 條，根本沒有『量』可走，維持低價必死於過勞與低毛利\"\n  - id: \"H3\"\n    title: \"節慶伴手禮為主、蛋糕捲為輔路線\"\n    core_claim: \"把主力全押在土鳳梨酥與蛋黃酥，平日蛋糕捲隨緣接單\"\n    fatal_flaw: \"節慶一年只有 2-3 波（中秋/春節），無法支撐平日 10 個月的現金流與熟客黏著度\"\n"
+    },
+    "_thinking/00_core/04_red_team_scores.yaml": {
+      "path": "_thinking/00_core/04_red_team_scores.yaml",
+      "title": "🧠 04_red_team_scores (SSOT 母體)",
+      "shortTitle": "04_red_team_scores.yaml",
+      "name": "04_red_team_scores.yaml",
+      "isYaml": true,
+      "raw": "project_id: \"tianmi_bakery\"\nred_team:\n  evaluations:\n    - hypothesis_id: \"H1\"\n      scores:\n        capacity_fit: 9.5\n        margin_unlock: 9.0\n        local_moat: 9.0\n        customer_willingness: 8.5\n        total_score: 9.0\n      critique: \"唯一能同時滿足『週產 30 條天花板』、『無儲藏空間』與『高單價升級』的解法。需特別注意舊客（原本買 400 元者）的價格過渡溝通，建議用『新規格／雙拼盒／頂級茶葉升級款』自然拉開價差，不讓舊客感到純漲價。\"\n    - hypothesis_id: \"H2\"\n      scores:\n        capacity_fit: 2.0\n        margin_unlock: 1.5\n        local_moat: 3.0\n        customer_willingness: 7.0\n        total_score: 3.4\n      critique: \"在週上限 30 條的物理限制下，走平價路線等同自我剝削，無法永續。\"\n    - hypothesis_id: \"H3\"\n      scores:\n        capacity_fit: 6.5\n        margin_unlock: 7.5\n        local_moat: 6.0\n        customer_willingness: 7.0\n        total_score: 6.8\n      critique: \"節慶禮盒毛利高但季節性太強，必須與平日蛋糕捲形成『雙引擎互補』，而非互相取代。\"\n  verdict: \"H1 壓倒性勝出，並整合 H3 的節慶禮盒作為第 2 營收引擎。\"\n"
+    },
+    "_thinking/00_core/05_final_strategy.yaml": {
+      "path": "_thinking/00_core/05_final_strategy.yaml",
+      "title": "🧠 05_final_strategy (SSOT 母體)",
+      "shortTitle": "05_final_strategy.yaml",
+      "name": "05_final_strategy.yaml",
+      "isYaml": true,
+      "raw": "project_id: \"tianmi_bakery\"\nstrategy:\n  winner: \"零冷凍當日鮮捲 ✕ 本地微批次高單價雙引擎（H1 + 節慶禮盒裂變）\"\n  target_audience: \"工作室車程 20 分鐘內 28-45 歲注重減糖純淨食材的自癒系輕熟客、社區家庭，以及周邊診所/外商/事務所下午茶團主與節慶送禮買家\"\n  core_nail: \"網購名店要冷凍還加運費，甜謐蒔光只做當日現捲、不經冷凍的 30 條。\"\n  analogy_nail: \"把省下的低溫宅配運費，升級成吃得到真實茶香與當季鮮果的職人手捲。\"\ndecision:\n  status: \"PENDING_USER_APPROVAL\"\n  recommended_offer_architecture:\n    - name: \"精品單條（阿薩姆紅茶 / 時令限定）\"\n      target_price: 580\n      note: \"取代原 400 元定價，透過頂級茶葉/純生鮮奶油/減糖升級與質感包裝支撐\"\n    - name: \"蒔光雙拼盒（任選兩款半條組）\"\n      target_price: 680\n      note: \"打破 400 元比價錨點的主力高客單商品，解決小家庭一次想吃兩口味的痛點\"\n    - name: \"節慶職人禮盒（土鳳梨酥 / 蛋黃酥）\"\n      target_price: 1280\n      note: \"中秋/春節高客單爆衝引擎，兼具熟客回購與新客裂變\"\n"
+    },
+    "_thinking/mental_weapons/weapons_matrix.yaml": {
+      "path": "_thinking/mental_weapons/weapons_matrix.yaml",
+      "title": "🧠 weapons_matrix (SSOT 母體)",
+      "shortTitle": "weapons_matrix.yaml",
+      "name": "weapons_matrix.yaml",
+      "isYaml": true,
+      "raw": "project_id: \"tianmi_bakery\"\nbrand_name: \"甜謐蒔光\"\nverbal_nail: \"網購名店要冷凍還加運費，甜謐蒔光只做當日現捲、不經冷凍的 30 條。\"\nvisual_hammer: \"切開瞬間會微微回彈、不滲水、看得見茶葉細粉或整顆草莓的『零冷凍當日鮮捲切面』＋ 雙拼蒔光分隔禮盒。\"\ncategory_coordinate:\n  old_category: \"連鎖平價生乳捲（NT$400） / 網購冷凍宅配甜點（含運 NT$650+）\"\n  new_category: \"本地免運・零冷凍當日現捲・時令微批次茶香蛋糕捲（NT$580–680）\"\nanti_position:\n  target: \"中央工廠冷凍配送生乳捲 ＆ 高糖香精廉價蛋糕捲\"\n  sins:\n    - \"冷凍破壞蛋糕氣孔，退冰後濕軟出水、鮮奶油油水分離\"\n    - \"高糖與厚重植物性鮮奶油掩蓋食材原味，吃兩片就膩\"\n    - \"運費轉嫁消費者（NT$160–225 黑貓低溫運費），錢花在保麗龍而非食材\"\nrtbs:\n  - id: \"RTB-1\"\n    name: \"無大型冷凍庫的物理鐵證\"\n    detail: \"工作室無倉儲空間，接單後當日現烤現捲、冷卻定型即通知本地自取面交\"\n  - id: \"RTB-2\"\n    name: \"一人微批次週產 30 條上限\"\n    detail: \"單人全程把關打發溫度與捲製手勁，滿單即關烤箱，絕不超接趕工\"\n  - id: \"RTB-3\"\n    name: \"真茶葉與時令原果減糖配方\"\n    detail: \"阿薩姆紅茶萃香、日本抹茶配慢熬紅豆、冬季鮮草莓，搭配節慶土鳳梨酥/蛋黃酥\"\nobjection_killers:\n  - objection: \"之前一條 400 元，現在 580 / 雙拼 680 會不會太貴？\"\n    killer: \"網購名店含低溫運費也要 650+，還只能吃冷凍退冰貨；在甜謐蒔光你省下 160 元運費，全部換成當日現捲的純生鮮奶油與雙拼兩口味。\"\n  - objection: \"只有一個人做，要預訂又要配合自取時間會不會很麻煩？\"\n    killer: \"固定週三、週六兩梯次出爐自取與辦公室定點面交，先付訂才進烤箱，不用排隊也不用在家苦等黑貓貨車。\"\n  - objection: \"買一條吃同一種口味很容易吃膩或冰過期怎麼辦？\"\n    killer: \"直接選『蒔光雙拼盒（NT$680）』，一次帶走兩種季節半條口味，小家庭兩天內新鮮完食。\"\nsocial_currency: \"這間一人工作室根本沒有大冰箱，每週只做 30 條當日現捲，我跟同事都直接訂雙拼盒面交，比網購冷凍捲新鮮太多還免運！\"\npr_spike: \"為什麼網購名店含運 650 卻給你吃冷凍蛋糕？揭開『沒有大冰箱的一人烘焙室』反而做出最極致口感的秘密。\"\n"
+    },
+    "input.yaml": {
+      "path": "input.yaml",
+      "title": "🧠 input (SSOT 母體)",
+      "shortTitle": "input.yaml",
+      "name": "input.yaml",
+      "isYaml": true,
+      "raw": "# 專案輸入設定檔：甜謐蒔光 一人手作時令蛋糕捲 ✕ 高單價轉型 (tianmi_bakery)\nproject_id: \"tianmi_bakery\"\nproject_type: \"ARTISAN_UPMARKET_REPOSITIONING\" # 一人手作烘焙 ✕ 本地鮮做高單價轉型\n\ngeography:\n  country: \"TW\"\n  market_scope: \"LOCAL_PICKUP\" # 本地工作室自取 ✕ 定點面交為主\n  target_regions: [\"工作室車程 20 分鐘內生活圈\", \"周邊社區家庭\", \"鄰近辦公室/診所下午茶團單\"]\n  currency: \"TWD\"\n  language: \"zh-TW\"\n\nmodules:\n  enable_market_sizing: false\n  enable_jtbd_forces: true\n  enable_unit_economics: true\n  enable_mental_weapons: true\n  enable_pretotyping_funnel: true\n  enable_scale_defense: true\n  enable_cross_industry: false\n  enable_web_translation: true\n\nraw_idea:\n  brand_name: \"甜謐蒔光\"\n  one_sentence: \"一人手作、無囤貨空間的限量烘焙工作室：平時專注當日鮮捲、不經冷凍的時令茶香與果物蛋糕捲（阿薩姆紅茶、抹茶紅豆、草莓等），特殊節慶推出土鳳梨酥與蛋黃酥禮盒，藉由本地自取面交與微批次稀缺性，從 NT$400 紅海價位帶升級為 NT$580-780+ 高單價精品甜點。\"\n  current_state:\n    production_capacity: \"一人獨立作業，每週上限 30 條蛋糕捲\"\n    storage_constraint: \"無大型冷凍庫或倉儲空間，無法大量囤貨或低溫宅配堆倉\"\n    fulfillment_model: \"本地面交 / 工作室自取為主\"\n    current_pricing: \"NT$400 / 條（週營收天花板僅 NT$12,000）\"\n    customer_base: \"目前有少許熟客客源，但數量不多，希望朝高單價發展\"\n  target_audience_hint: \"重視食材純淨、厭倦連鎖生乳捲甜膩與冷凍口感、省下宅配運費預算轉投品質的本地 28-45 歲質感自癒客、社區家庭，以及周邊辦公室下午茶／節慶送禮買家。\"\n  target_problem_hint: \"市售 400 元級蛋糕捲多為中央廚房大量生產或經冷凍宅配，口感濕軟且香精/鮮奶油厚重；一人手作若賣 400 元會被工時與食材成本吃光利潤，必須透過高單價價值重構突破月營收天花板。\"\n\nproducts:\n  regular_hero:\n    - \"阿薩姆紅茶蛋糕捲（常駐經典茶香）\"\n    - \"抹茶紅豆蛋糕捲（季節限定）\"\n    - \"草莓蛋糕捲（冬季時令限定）\"\n    - \"其餘依當季新鮮食材調整之限量口味\"\n  festival_giftboxes:\n    - \"手工土鳳梨酥禮盒（節慶應景）\"\n    - \"手工蛋黃酥禮盒（中秋/春節應景）\"\n\niteration_history:\n  - timestamp: \"2026-12-27T22:44:00+08:00\"\n    user_directive: \"正式建立 tianmi_bakery（甜謐蒔光）專案：記錄現況（一人作業、一週 30 條、400 元/條、無太多儲存空間、本地面交/工作室自取、少許客源）與高單價轉型目標，並啟動核心定位分析。\"\n    notes: \"將『無儲藏空間/本地自取/週產 30 條』物理限制反轉為『零冷凍、當日現捲交付』的高單價核心護城河。\"\n    action_taken: \"建立專案 input.yaml、state.yaml、_thinking/00_core/ SSOT 母體與 00_core_positioning/ 核心定位七份報告。\"\n  - timestamp: \"2026-12-27T22:48:00+08:00\"\n    user_directive: \"使用者指示『繼續』推進分析。\"\n    notes: \"掛載並完成 jtbd_forces（顧客四力痛點與前 3 秒 Hook）與 unit_economics（NT$400 淘汰對比 NT$580/680/1,280 單元毛利與本地 CAC Cap）。\"\n    action_taken: \"更新 input.yaml 與 state.yaml，產出 modules/jtbd_forces/01_jtbd_pain_matrix.md 與 modules/unit_economics/02_breakeven_cap.md。\"\n  - timestamp: \"2026-12-27T22:50:00+08:00\"\n    user_directive: \"使用者指示執行 mental_weapons 模組。\"\n    notes: \"產出心智作戰完整五件套（weapons_matrix.yaml + 8 大武器手冊 + 36 條直球標題與大師口播深稿 + P-1~P-5 實拍載體 + 頻道 IP 與 1-4 週開機 SOP）。\"\n    action_taken: \"更新 input.yaml 與 state.yaml，產出 _thinking/mental_weapons/weapons_matrix.yaml 與 modules/mental_weapons/ 四份交付物。\"\n  - timestamp: \"2026-12-27T22:53:00+08:00\"\n    user_directive: \"使用者指示執行 pretotyping_funnel ＋ scale_defense。\"\n    notes: \"完成零成本本地預訂測謊漏斗（三級承諾階梯與紅黃綠燈判決）及一人工作室 TOC 履約防崩潰 SOP 與 7 Powers 護城河。\"\n    action_taken: \"更新 input.yaml 與 state.yaml，產出 modules/pretotyping_funnel/06_skin_in_the_game.md 與 modules/scale_defense/07_moat_and_fulfillment.md。\"\n  - timestamp: \"2026-12-27T22:55:00+08:00\"\n    user_directive: \"使用者指示執行 web_translation。\"\n    notes: \"產出面向顧客之高轉化品牌落地頁（0% 定位理論黑話，整合 8 大轉化段落、雙拼盒視覺錘與互動預訂彈窗），並鏡像至專案根目錄 index.html。\"\n    action_taken: \"更新 input.yaml 與 state.yaml，產出 modules/web_translation/index.html 與 index.html。\"\n"
+    },
+    "modules/jtbd_forces/01_jtbd_pain_matrix.md": {
+      "path": "modules/jtbd_forces/01_jtbd_pain_matrix.md",
+      "title": "01 JTBD 痛點剛度與前進動力矩陣 (`tianmi_bakery` / 甜謐蒔光)",
+      "shortTitle": "01 JTBD 痛點剛度與前進動力矩陣 (`tianmi_bakery` / 甜謐蒔光)",
+      "name": "01_jtbd_pain_matrix.md",
+      "isYaml": false,
+      "raw": "# 01 JTBD 痛點剛度與前進動力矩陣 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應模組**：`jtbd_forces`  \n> **核心任務**：解剖顧客在「買蛋糕捲／節慶送禮」時真正的受雇任務（Job To Be Done），檢驗從 NT$400 升級到 NT$580–750 的切換動力是否大於阻力，並提煉前 3 秒短影音／社群 Hook 彈藥。\n\n---\n\n## 一、 顧客前進四力模型（The Four Forces Engine）\n\n```mermaid\nflowchart TD\n    classDef push fill:#ffebee,stroke:#c62828,stroke-width:2px,color:#111827;\n    classDef pull fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#111827;\n    classDef habit fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#111827;\n    classDef anxiety fill:#ede7f6,stroke:#4527a0,stroke-width:2px,color:#111827;\n\n    subgraph PROPELLING [\"【前進推動力】\"]\n        F_PUSH[\"1. 現狀痛苦推力 (Push)<br/>• 網購生乳捲含運 NT$650+ 卻吃冷凍解凍出水口感<br/>• 連鎖蛋糕捲太甜膩、香精與鮮奶油厚重刮胃<br/>• 買整條單口味吃不完、想吃第二口味得買兩條冰不下\"]:::push\n        F_PULL[\"2. 新品類吸引力 (Pull)<br/>• 免運費！當日現捲、不進冷凍庫的輕盈空氣感<br/>• 雙拼蒔光盒一次吃到阿薩姆茶香＋當季草莓/抹茶<br/>• 減糖純生乳脂，給家人小孩或辦公室同事吃都安心體面\"]:::pull\n    end\n\n    subgraph DRAGGING [\"【後退阻力】\"]\n        F_HABIT[\"3. 既有習慣重力 (Habit)<br/>• 隨手去連鎖門市／超商／團購群下單現貨<br/>• 腦中對蛋糕捲的價格錨點停在 NT$380–450\"]:::habit\n        F_ANXIETY[\"4. 嘗新焦慮摩擦 (Anxiety)<br/>• 『沒聽過的工作室會不會踩雷？』<br/>• 『限量預訂又要配合時間自取會不會很麻煩？』\"]:::anxiety\n    end\n\n    PROPELLING -. \"Push + Pull >> Habit + Anxiety\" .-> DRAGGING\n```\n\n**裁決結論**：本地消費者並不是嫌甜點貴（網購含運早就超過 NT$650），而是討厭「**花了 650 元卻吃到冷凍過、又甜膩的工廠貨**」。只要用「**雙拼半條盒**」與「**當日現捲免運**」消除單條吃膩與價格錨點，推動力遠大於阻力。\n\n---\n\n## 二、 核心受雇情境與三層 Jobs 解構\n\n### 1. 情境 A：週末／下班自癒與家庭茶點\n* **When / Trigger**：週五下班或週六下午，想犒賞自己、或家人朋友來家裡喝茶聊天，不想吃太甜膩的傳統蛋糕。\n* **Functional Job（功能性任務）**：買到一條「新鮮濕潤、茶香或果香真實、份量剛好不會吃膩或冰到過期」的手作蛋糕捲。\n* **Emotional Job（情感性任務）**：切下一塊配黑咖啡或熱茶，享受 15 分鐘安靜不被打擾的「甜謐蒔光」，感覺自己好好被對待。\n* **Social Job（社交身分任務）**：端出來招待親友或帶去辦公室分享時，被稱讚「這家好清爽不甜，你很會挑！」。\n\n### 2. 情境 B：辦公室下午茶主揪 ＆ 節慶體面送禮\n* **When / Trigger**：診所／事務所／外商辦公室週三週五下午茶輪值，或中秋／春節要送重要客戶與長輩禮盒。\n* **Functional Job（功能性任務）**：一次訂購 6–10 條免跑點面交、或訂到常溫好保存的手工土鳳梨酥／蛋黃酥禮盒，零踩雷、準時交付。\n* **Emotional Job（情感性任務）**：不怕送出連鎖大牌撞禮顯得敷衍，也不用擔心食材太甜太油被長輩嫌不健康。\n* **Social Job（社交身分任務）**：展現自己「懂門道、有生活品味、知道巷弄限量一人職人工作室」。\n\n---\n\n## 三、 現有妥協代價清單（Workaround Audit）\n\n| 顧客目前將就的替代方案 | 正在忍受的隱性代價 (Workaround Cost) |\n| :--- | :--- |\n| **買連鎖品牌生乳捲（NT$380–450）** | 鮮奶油偏厚重甜膩，吃兩片就膩；為了湊免運還得硬買兩三條塞爆冰箱。 |\n| **訂網紅 IG 宅配甜點（NT$480 + 運費 160+）** | 實際花費破 NT$640，等了好幾週卻收到冷凍品，解凍後蛋糕體濕軟走味。 |\n| **去咖啡廳買切片（NT$180–220 / 片）** | 一片價格就能買半條，外帶整條選擇極少，不適合家庭或辦公室分食。 |\n\n---\n\n## 四、 短影音／貼文前 3 秒 Hook 彈藥庫（基於 Push 提煉）\n\n1. **冷凍痛點 Hook**：  \n   > 「你花 650 塊網購蛋糕捲，其實有 160 塊付給黑貓，還吃到冷凍退冰的口感？」\n2. **價格錨點重構 Hook**：  \n   > 「為什麼我一個禮拜只做 30 條、還堅持不進冷凍庫？因為這間工作室根本沒有大冰箱。」\n3. **雙拼解決吃膩 Hook**：  \n   > 「買一整條吃同一口味好膩，買兩條又冰不下？把阿薩姆紅茶跟草莓直接拼成一盒！」\n4. **減糖不膩茶香 Hook**：  \n   > 「怕吃生乳捲兩口就膩到想喝水？試試用真茶葉煮萃、減糖不搶戲的大人系茶捲。」\n5. **辦公室／節慶稀缺 Hook**：  \n   > 「全城只有週三、週六出爐！一人工作室每週限量 30 條，滿單直接關烤箱。」\n"
+    },
+    "modules/mental_weapons/06_brand_channel_ip.md": {
+      "path": "modules/mental_weapons/06_brand_channel_ip.md",
+      "title": "06 品牌頻道 IP 與 1~4 週敏捷開機 SOP (`tianmi_bakery` / 甜謐蒔光)",
+      "shortTitle": "06 品牌頻道 IP 與 1~4 週敏捷開機 SOP (`tianmi_bakery` / 甜謐蒔光)",
+      "name": "06_brand_channel_ip.md",
+      "isYaml": false,
+      "raw": "# 06 品牌頻道 IP 與 1~4 週敏捷開機 SOP (`tianmi_bakery` / 甜謐蒔光)\n\n> **核心策略**：一人工作室沒有時間每天想題材，必須建立**「輕量化世界觀外殼 ✕ 三大直球欄目」**，把日常備料、出爐、面交直接變成內容，讓社群自己幫你賣完每週 30 條。\n\n---\n\n## 一、 頻道 IP 人設與視覺世界觀\n\n* **頻道 IP 名稱**：**《甜謐蒔光｜沒有大冰箱的一人烘焙室》**\n* **核心人設（3 關鍵詞）**：**「誠實（不藏成本與空間限制）✕ 減糖茶香控 ✕ 準時關烤箱的微批次職人」**\n* **視覺調性**：暖白自然光、亞麻布與原木桌面、深茶色／草莓紅／抹茶綠的純淨食物本色（不加過度濾鏡，呈現真材實料的安心感）。\n\n---\n\n## 二、 三大直球欄目規約\n\n| 欄目名稱 | 對應軌道 | 內容核心 | 更新頻率 |\n| :--- | :---: | :--- | :--- |\n| **欄目 ①：《週產 30 條・烘焙檯實錄》** | 軌道 A（日常） | 拍當日現捲、打發鮮奶油、切面回彈實測，強化「零冷凍」心智。 | 每週 1–2 支（趁出爐空檔順手拍） |\n| **欄目 ②：《本週蒔光開單・雙拼研究所》** | 軌道 A（轉化） | 介紹當季食材（阿薩姆／抹茶紅豆／草莓）、雙拼盒搭配建議與剩下幾條名額。 | 每週固定開單日發 1 篇 |\n| **欄目 ③：《辦公室午茶 ＆ 節慶伴手禮》** | 軌道 B（裂變） | 分享診所／公司 6 條團單出貨實況，以及節慶土鳳梨酥、蛋黃酥開爐預告。 | 每兩週 1 支 / 節慶前加密 |\n\n---\n\n## 三、 三大欄目 ✕ 三大目標角色 快速分類收納速查地圖\n\n| 目標角色 | 欄目 ①：烘焙檯實錄 | 欄目 ②：雙拼研究所 | 欄目 ③：午茶與節慶禮盒 |\n| :--- | :--- | :--- | :--- |\n| **自癒系輕熟客（28–45 歲）** | `T1-01`, `T1-03`, `T2-01` | `T3-01`, `T3-03`, `T4-05` | `T6-03` |\n| **社區家庭／媽媽客群** | `T1-02`, `T4-02`, `T4-06` | `T3-02`, `T3-04`, `T3-06` | `T6-04`, `T6-06` |\n| **辦公室午茶主揪 / 送禮買家** | `T1-04`, `T4-01` | `T2-02`, `T2-06` | `T5-01`, `T5-02`, `T5-06`, `T6-01`, `T6-05` |\n\n---\n\n## 四、 一人工作室 1~4 週敏捷開機 SOP（每週僅需 2 小時經營社群）\n\n### 第 1 週：設定門面與舊客溫柔升級\n- **動作 1**：更新 IG／LINE 官方帳號簡介為：「`[所在城市/區域]` 本地自取面交｜沒有大冰箱的一人烘焙室・每週限量 30 條零冷凍當日鮮捲」。\n- **動作 2**：發佈「品牌轉型公告（欄目 ①）」＋ 私訊現有少許熟客「**雙拼蒔光盒舊客體驗優惠**」，完成第一批 NT$580／NT$680 訂單成交與好評截圖。\n\n### 第 2 週：啟動「切面視覺錘」與地區鎖定發文\n- **動作 1**：趁週三／週六出爐時，用手機拍 2 支 15 秒切面與雙拼裝盒短片（`T1-01` 與 `T3-01`）。\n- **動作 2**：在本地生活社團／Threads／IG 加上地理標籤發文，引導私訊或加入 LINE 接收開單通知。\n\n### 第 3 週：切入辦公室下午茶 B2B2C 試吃槓桿\n- **動作 1**：挑選出工作室車程 15 分鐘內的 3～5 間診所、牙醫、會計/設計事務所或熟客公司，送出 1 條試吃捲＋「滿 6 條免外送費定點午茶菜單」（`T5-01`）。\n- **動作 2**：只要成功轉化 1–2 間固定週期團單，即可穩定吃掉每週 30～40% 的產能。\n\n### 第 4 週：建立「滿單即關單」的週期節奏\n- **動作 1**：固定每週日晚上 20:00 在 LINE 群／IG 限動公布「下週 30 條口味與自取時段」，週二收單備料，週三、週六出爐交付。\n- **動作 2**：把「剩餘最後 5 條」截圖發到限動，養成熟客「看到開單就要先搶」的肌肉記憶；同時預告下個節慶（端午/中秋/春節）土鳳梨酥與蛋黃酥禮盒。\n"
+    },
+    "modules/mental_weapons/06_creative_archetypes.md": {
+      "path": "modules/mental_weapons/06_creative_archetypes.md",
+      "title": "06 獨立發射載體與高完播故事重構庫 (`tianmi_bakery` / 甜謐蒔光)",
+      "shortTitle": "06 獨立發射載體與高完播故事重構庫 (`tianmi_bakery` / 甜謐蒔光)",
+      "name": "06_creative_archetypes.md",
+      "isYaml": false,
+      "raw": "# 06 獨立發射載體與高完播故事重構庫 (`tianmi_bakery` / 甜謐蒔光)\n\n> **定位**：第 2 層獨立發射載體庫（Creative Launchers），專為「一人烘焙工作室」量身設計——不需要攝影團隊，一支手機架在工作檯旁即可拍出高質感、高轉化的短影音與圖文素材。\n\n---\n\n## 模組 A：發射載體全景規約 ✕ 標題映射地圖\n\n| 載體代號 | 實拍型態 | 適用場景與優勢 | 建議搭配標題群 |\n| :--- | :--- | :--- | :--- |\n| **P-1** | **單人烘焙檯口播** | 一邊捲蛋糕或篩抹茶粉一邊對鏡頭講大白話，真實職人感最強。 | `T1-01`, `T1-04`, `T2-03`, `T4-01` |\n| **P-2** | **切面微距實測（視覺錘）** | 無需露臉！手機近拍刀切下去的聲音、回彈質感與零水漬盤面。 | `T1-03`, `T3-02`, `T4-05` |\n| **P-3** | **算盤／成本白板拆解** | 用便利貼或手寫計算機對比「網購 480+160 運費 vs 本地雙拼 680」。 | `T2-01`, `T2-02`, `T2-05`, `T3-06` |\n| **P-4** | **雙拼開箱與對比測試** | 左邊「冷凍退冰」vs 右邊「當日現捲」實測按壓與切面差異。 | `T1-02`, `T3-01`, `T3-03`, `T3-04` |\n| **P-5** | **面交／團單出貨實錄** | 拍攝 6 盒雙拼整齊裝袋、準備送往周邊診所／辦公室的儀式感。 | `T5-01`, `T5-02`, `T6-01`, `T6-05` |\n\n---\n\n## 模組 B：基礎 5 大實拍型態開機庫（一人手機即可拍）\n\n1. **P-1 烘焙檯邊拍邊聊（Talking While Baking）**：\n   - 機位：手機架在斜上方 45 度角，拍得到雙手打發鮮奶油或捲蛋糕，不用刻意看鏡頭背稿。\n   - 秘訣：先錄「做甜點的環境音（打蛋器聲、烤箱叮一聲）」，再配清晰旁白，完播率極高。\n2. **P-2 切面 ASMR 實測（極簡不露臉）**：\n   - 機位：水平桌面特寫，純白瓷盤＋暖黃光。\n   - 動作：主廚刀加熱擦乾一刀切下，手指輕壓海綿體展現回彈，鏡頭停在茶葉粒或整顆草莓特寫 3 秒。\n3. **P-3 帳單拆解手寫卡（價值錨點轉移）**：\n   - 道具：牛皮紙卡＋黑筆。現場寫下：`網購 480 + 黑貓運費 160 = 640（冷凍）` vs `甜謐蒔光 680（雙拼＋當日現捲免運）`。\n4. **P-4 雙拼盒裝盒縮時（Satisfaction Loop）**：\n   - 動作：快節奏剪輯將半條阿薩姆紅茶與半條草莓放進專屬雙拼盒、蓋上透明窗蓋、貼上「當日現捲・建議兩日內完食」封口貼。\n5. **P-5 節慶／午茶出貨紀錄**：\n   - 動作：清晨備貨、6～10 盒排開在桌面貼上訂購人姓氏貼紙，傳達「全部都已名花有主、限量 30 條真的會滿單」的真實稀缺感。\n\n---\n\n## 模組 C：現代 3 大高完播敘事模型（Stories & Hooks）\n\n1. **微短劇／客人對話重演（15 秒反轉）**：\n   - **開場**：畫外音問：「老闆，為什麼你們家蛋糕捲不能宅配？我住台北想訂耶！」\n   - **反轉**：老闆把一盤剛出爐的蛋糕捲放涼：「因為我這間工作室真的沒有大冷凍庫！為了讓你吃到不冷凍的空氣感，目前只接本地當日面交。」\n2. **偽 Podcast 職人真心話（側拍視角）**：\n   - 畫面：側拍自己認真秤茶葉或熬紅豆的背影，字幕打出：「很多人問我以前賣 400 元不是很好嗎？但賣 400 元只能用普通奶油、還要拼命趕工……」引導觀眾聽完升級原因。\n3. **負向勸退（Reverse Psychology）**：\n   - 開場：「如果你只是想找一條隨時買得到、可以冰冷凍放一個月的蛋糕捲，拜託不要訂甜謐蒔光！我們每週只出爐兩天、而且兩天內吃掉最好吃。」（極強篩選力，只留住高單價目標客）。\n\n---\n\n## 模組 D：獨立 CTA 轉化積木庫（按載體自由拼接）\n\n* **自取開單型 CTA**：「本週 30 條名額開放登記！點擊主頁 LINE 連結回覆『雙拼＋週三/週六自取』，滿單即關烤箱。」\n* **辦公室團單型 CTA**：「工作室車程 20 分鐘內的公司／診所，私訊領取『主揪試吃專案』，滿 6 條免外送費幫你準時送到樓下！」\n* **節慶早鳥型 CTA**：「中秋／春節土鳳梨酥與蛋黃酥禮盒開放企業與熟客預留，一人手工產能有限，額滿不加開。」\n* **熟客轉介紹 CTA**：「帶還沒吃過甜謐蒔光的朋友一起來工作室自取，兩人各折 NT$50，把好味道留給身邊的人。」\n\n---\n\n## 模組 E：開機拍攝落地執行檢核表（15 分鐘完成一支片）\n\n- [ ] **光線檢查**：關掉廚房刺眼白光，盡量靠窗邊自然光或一盞 4000K 暖白補光燈，蛋糕捲色澤才顯高級。\n- [ ] **地理鎖定**：影片字幕與貼文第一行必須寫出「**所在城市／區域名稱＋工作室自取面交**」，過濾無效外縣市流量。\n- [ ] **切面必拍**：每支影片至少包含 1 個「刀切開蛋糕捲或雙拼盒開蓋」的 2 秒黃金畫面。\n- [ ] **明確價格或價值錨點**：不藏價格，大方講出「省下 160 運費升級 NT$680 雙拼盒」，直接篩出願意付高單價的對的人。\n"
+    },
+    "modules/mental_weapons/06_mental_weapons_kit.md": {
+      "path": "modules/mental_weapons/06_mental_weapons_kit.md",
+      "title": "06 八大心智武器庫實戰手冊 (`tianmi_bakery` / 甜謐蒔光)",
+      "shortTitle": "06 八大心智武器庫實戰手冊 (`tianmi_bakery` / 甜謐蒔光)",
+      "name": "06_mental_weapons_kit.md",
+      "isYaml": false,
+      "raw": "# 06 八大心智武器庫實戰手冊 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應思考母體**：[`_thinking/mental_weapons/weapons_matrix.yaml`](../../_thinking/mental_weapons/weapons_matrix.yaml)  \n> **雙軌戰略應用**：  \n> - **【軌道 A：日常時令蛋糕捲軌】**（週產 30 條、NT$580 精品單條 / NT$680 雙拼蒔光盒、本地自取面交）  \n> - **【軌道 B：辦公室團單 ＆ 節慶禮盒裂變軌】**（6 條免跑點定點午茶團單 ＆ 中秋/春節土鳳梨酥、蛋黃酥 NT$1,280+ 禮盒）\n\n---\n\n## 🧭 8 大心智武器總覽圖\n\n```mermaid\nflowchart TD\n    subgraph MindEntry [\"大腦進入層 (1~3 秒)\"]\n        W1[\"1. 語言釘子<br/>當日現捲、不經冷凍的 30 條\"]\n        W2[\"2. 視覺錘<br/>零冷凍回彈切面 ✕ 雙拼蒔光盒\"]\n        W3[\"3. 品類新坐標<br/>本地免運・時令微批次茶香蛋糕捲\"]\n    end\n\n    subgraph MindBattle [\"心智對決層 (3~10 秒)\"]\n        W4[\"4. 戰略公敵標靶<br/>冷凍宅配解凍出水 ＆ 高糖香精工廠捲\"]\n        W5[\"5. 三大硬核信任狀<br/>無大冰箱鐵證・週產30條・真茶原果減糖\"]\n        W6[\"6. 致命異議爆破彈<br/>省160運費換雙拼新鮮・兩天新鮮完食\"]\n    end\n\n    subgraph MindSpread [\"口碑與公關層 (自主傳播)\"]\n        W7[\"7. 市井轉述口金句<br/>沒有大冰箱的工作室，一週只捲30條\"]\n        W8[\"8. 公關新聞引爆點<br/>花650網購卻吃冷凍退冰貨？\"]\n    end\n\n    MindEntry --> MindBattle --> MindSpread\n```\n\n---\n\n## 武器 1：【語言釘子 (The Verbal Nail)】\n* **核心釘子（日常自癒／本地買家）**：  \n  > **「網購名店要冷凍還加運費，甜謐蒔光只做當日現捲、不經冷凍的 30 條。」**\n* **核心釘子（雙拼與高單價切換）**：  \n  > **「把省下的 160 元低溫運費，升級成一次吃到兩種季節口味的當日手捲。」**\n* **核心釘子（節慶送禮軌）**：  \n  > **「平時一週只捲 30 條的一人工作室，過年過節才開爐的減糖土鳳梨酥／蛋黃酥。」**\n\n---\n\n## 武器 2：【視覺錘 (The Visual Hammer)】\n1. **「零冷凍回彈切面」儀式鏡頭**：  \n   刀鋒切開阿薩姆紅茶或草莓蛋糕捲的瞬間，海綿蛋糕體輕微按壓即回彈、盤底完全沒有冷凍解凍滲出的水漬，清晰可見茶葉微粒與飽滿鮮果。\n2. **「蒔光雙拼分隔盒」實體符號**：  \n   一個質感盒內並排「深琥珀茶色（阿薩姆）」＋「嫣紅果色（草莓）／翠綠（抹茶紅豆）」各半條的雙色對比視覺，一眼就看懂「為什麼值 NT$680」。\n\n---\n\n## 武器 3：【品類新坐標 (The Category Coordinate)】\n* **舊品類（對手）**：NT$400 連鎖標準化生乳捲 / 含運 NT$650+ 的網購冷凍宅配甜點。\n* **新品類（甜謐蒔光）**：**「本地免運・零冷凍當日現捲・時令微批次茶香蛋糕捲」**。  \n  直接跳脫「誰比較便宜」的比較級，讓客人意識到：**跟本地一人職人買當日現捲，才是真正吃得到頂級食材與空氣感的唯一途徑。**\n\n---\n\n## 武器 4：【戰略公敵標靶 (The Strategic Anti-Position)】\n我們不攻擊任何特定店家，而是對抗「**工業化冷凍甜點的三個結構性原罪**」：\n1. **原罪一｜冷凍破壞組織**：為了撐過全國物流，蛋糕必須冷凍再解凍，導致蛋糕體濕軟、鮮奶油失去輕盈空氣感。\n2. **原罪二｜高糖香精掩護**：用高甜度與植物性鮮奶油/香精蓋過茶香與果香，吃兩口就膩到想喝水。\n3. **原罪三｜物流費吞噬食材費**：消費者花了 NT$650 買網購捲，其中 NT$160–225 其實是付給黑貓低溫宅配與保麗龍箱，而不是吃進嘴裡的食材。\n\n---\n\n## 武器 5：【三大硬核信任狀 (The 3 RTBs)】\n1. **RTB-1｜沒有大型冷凍庫的物理鐵證**：  \n   公開承認「工作室空間有限、沒有大冷凍庫可以囤貨」，因此每週只依預訂數量當日現烤現捲、冷卻定型後直接交付。\n2. **RTB-2｜週產 30 條微批次上限制度**：  \n   一人獨立作業，從打發蛋白、鮮奶油溫度控制到捲製力道全程親自把關，額滿即關單，絕不超接趕工。\n3. **RTB-3｜真茶葉萃香與當季原果減糖配方**：  \n   阿薩姆紅茶實葉研磨／煮萃、日本抹茶配慢熬紅豆、冬季新鮮草莓，減糖不甜膩，節慶土鳳梨酥與蛋黃酥亦同標準。\n\n---\n\n## 武器 6：【致命異議爆破彈 (Objection Killer)】\n* **質疑 1：「以前一條 400 元，現在精品單條 580 / 雙拼 680 會不會太貴？」**  \n  * **5 秒爆破彈**：「網購名店含低溫運費也要 650 以上，還只能吃冷凍退冰貨；在甜謐蒔光你省下 160 元運費，全部換成當日現捲的純生鮮奶油，雙拼盒還能一次吃兩種季節口味！」\n* **質疑 2：「一人作業要預訂又要配合自取時間，會不會很麻煩？」**  \n  * **5 秒爆破彈**：「我們固定週三、週六兩梯次出爐自取，辦公室 6 條以上還能直接定點面交。先付訂才進烤箱，不用排隊也不用在家苦等貨運車。」\n* **質疑 3：「買整條怕吃不完、吃同一種口味會膩怎麼辦？」**  \n  * **5 秒爆破彈**：「就是為了解決這個痛點，才推出『蒔光雙拼盒』！兩種口味各半條，小家庭兩天內就能在最新鮮的狀態吃完。」\n\n---\n\n## 武器 7：【市井轉述口金句 (Word-of-Mouth Golden Phrase)】\n> **「這間一人工作室根本沒有大冰箱，每週只做 30 條當日現捲！我跟同事都直接訂雙拼盒面交，省運費又比網購冷凍捲新鮮太多！」**\n\n---\n\n## 武器 8：【公關新聞引爆點 (PR Spike)】\n* **話題切角**：**《為什麼你花 650 元買網購名店蛋糕捲，吃的卻是冷凍退冰貨？——一個「沒有大冰箱」的一人烘焙室告白》**  \n  用極度坦白、反常識的「空間限制告白」，在本地社團、Threads 與 IG 引發甜點控對「冷凍宅配 vs 當日現捲」的熱烈討論。\n"
+    },
+    "modules/mental_weapons/06_video_testing_scripts.md": {
+      "path": "modules/mental_weapons/06_video_testing_scripts.md",
+      "title": "06 標題庫與四層認知遞進大師口播深稿 (`tianmi_bakery` / 甜謐蒔光)",
+      "shortTitle": "06 標題庫與四層認知遞進大師口播深稿 (`tianmi_bakery` / 甜謐蒔光)",
+      "name": "06_video_testing_scripts.md",
+      "isYaml": false,
+      "raw": "# 06 標題庫與四層認知遞進大師口播深稿 (`tianmi_bakery` / 甜謐蒔光)\n\n> **定位**：第 1 層純粹心智子彈庫（Pure Mindshare Bullets），供短影音、IG Reels、Threads 串文、本地社團貼文與 LINE 官方帳號開單訊息直接調用。\n\n---\n\n## 一、 雙軌作戰主題定義\n\n* **軌道 A（日常時令蛋糕捲：主題 ①～④）**：\n  * 主題 ①：物理反轉與零冷凍新鮮感（沒有大冰箱的秘密）\n  * 主題 ②：反擊網購冷凍與 400 元紅海（省運費吃更好的算盤）\n  * 主題 ③：雙拼蒔光盒與口味開箱（阿薩姆 / 抹茶紅豆 / 草莓）\n  * 主題 ④：減糖純生與一人微批次品管（週產 30 條的堅持）\n* **軌道 B（辦公室團單與節慶禮盒裂變：主題 ⑤～⑥）**：\n  * 主題 ⑤：辦公室下午茶主揪方案（B2B2C 6 條定點面交）\n  * 主題 ⑥：節慶職人禮盒（土鳳梨酥 / 蛋黃酥高客單預訂）\n\n---\n\n## 二、 核心標題庫 ── 36 條直球標題矩陣（T1-01 ~ T6-06）\n\n### 主題 ①：物理反轉・沒有大冰箱的秘密（6 條）\n- `T1-01` 因為工作室沒有大冰箱，所以我每週只做 30 條「當天現捲」的蛋糕捲\n- `T1-02` 別人靠冷凍庫囤貨拼數量，甜謐蒔光靠「不進冷凍庫」拼口感\n- `T1-03` 為什麼同樣的鮮奶油，沒冷凍過的吃起來像雲朵、冷凍過的會出水？\n- `T1-04` 一人工作室的空間極限：滿單就關烤箱，絕不留隔夜庫存\n- `T1-05` 打開我的工作室冰箱：沒有冷凍囤貨，只有今天要交給你的鮮果與茶香\n- `T1-06` 甜點師最誠實的告白：如果沒有大冷凍庫，該怎麼把蛋糕捲做到最好吃？\n\n### 主題 ②：反擊冷凍宅配與價格錨點重構（6 條）\n- `T2-01` 花 650 元網購名店蛋糕捲，其實有 160 元付給黑貓、還吃到冷凍退冰？\n- `T2-02` 在本地自取免運費！把省下的宅配費，直接換成雙拼兩種高級口味\n- `T2-03` 為什麼我不再做 400 元的平價蛋糕捲？算給你看頂級茶葉與純生鮮奶油的真相\n- `T2-04` 買 400 元生乳捲吃兩口就膩到想喝水？那是糖跟油脂比例出了問題\n- `T2-05` 咖啡廳一片蛋糕 180 元，不如帶整盒「當日現捲雙拼」回家配茶\n- `T2-06` 不用等網購排隊三週！車程 15 分鐘內，週三週六直接面交當天出爐\n\n### 主題 ③：雙拼蒔光盒 ＆ 季節口味開箱（6 條）\n- `T3-01` 買一條吃同一口味會膩、買兩條冰不下？「蒔光雙拼盒」直接給你各半條！\n- `T3-02` 冬季限定｜當日現採草莓捲進減糖純生鮮奶油，切開零水漬的秘密\n- `T3-03` 大人系茶香首選：阿薩姆紅茶蛋糕捲，為什麼連不愛吃甜的男生都掃光？\n- `T3-04` 抹茶控必看！苦韻日本抹茶遇上慢熬紅豆，完全不死甜的黃金比例\n- `T3-05` 季節食材不等於固定菜單：這個月甜謐蒔光的烤箱裡只出這兩款\n- `T3-06` 一盒雙拼 NT$680，小家庭兩天內在最新鮮狀態剛剛好完食\n\n### 主題 ④：一人手作工藝與減糖安心感（6 條）\n- `T4-01` 一週上限 30 條不是飢餓行銷，是一個人顧品質的物理天花板\n- `T4-02` 給孩子與長輩吃的點心：減糖 30%、零化學香精的茶香蛋糕捲\n- `T4-03` 鮮奶油打發差 10 秒口感就不同！一人全手工盯溫度的偏執日常\n- `T4-04` 為什麼只開放週三、週六兩梯次取貨？因為備料與冷卻定型不能偷時間\n- `T4-05` 實測切面按壓回彈！沒經過冷凍破壞氣孔的海綿蛋糕有多濕潤？\n- `T4-06` 先付訂才進烤箱：每一條蛋糕捲，在進爐前就已經寫好了你的名字\n\n### 主題 ⑤：辦公室下午茶團單（B2B2C 裂變）（6 條）\n- `T5-01` 辦公室下午茶主揪救星！滿 6 條直接定點面交，同事絕對誇你超會挑\n- `T5-02` 別再訂手搖飲配雞排了！診所／事務所週五午茶升級「雙拼茶香蛋糕捲」\n- `T5-03` 一個人怎麼接公司下午茶？固定每週 1 個時段、專車面交 6～10 條剛剛好\n- `T5-04` 同事分食零尷尬：一人一厚片阿薩姆紅茶捲配黑咖啡，清爽不沾手\n- `T5-05` 週三下午茶提早預訂！幫全辦公室保留本週 30 條裡的 8 個名額\n- `T5-06` 客戶來訪要準備什麼茶點才體面？本地限量手作捲比連鎖品牌更有誠意\n\n### 主題 ⑥：節慶職人禮盒（土鳳梨酥 / 蛋黃酥）（6 條）\n- `T6-01` 平時只捲 30 條蛋糕捲的工作室，過年過節才開爐的手工土鳳梨酥\n- `T6-02` 送膩了連鎖大品牌月餅禮盒？今年送「一人限量預訂才搶得到」的蛋黃酥\n- `T6-03` 為什麼熟客過節一定回來訂甜謐蒔光？因為平時吃過蛋糕捲就知道用料多真誠\n- `T6-04` 土鳳梨酥的酸甜纖維 vs 蛋黃酥的鹹香酥皮，長輩小孩都搶著吃\n- `T6-05` 節慶禮盒早鳥開單：一人產能有限，企業與親友送禮請提前 3 週卡位\n- `T6-06` 一盒 NT$1,280 體面又不撞禮，把本地人的心意裝進手工烘焙裡\n\n---\n\n## 三、 四層認知遞進大師口播深稿（示範 3 支核心腳本）\n\n> **四層認知遞進結構**：① 逆常識 Hook（0–3 秒）➔ ② 機制與利益鏈（4–20 秒）➔ ③ 防坑／信任狀（21–40 秒）➔ ④ 必然收斂與 CTA（41–55 秒）。\n\n### 口播深稿 A（對應 `T1-01`｜核心定位破冰片）\n* **① 逆常識 Hook**：「很多人都以為限量 30 條是飢餓行銷，其實真相很簡單——因為我這間一人工作室，**根本沒有大冰箱**。」\n* **② 機制與利益鏈**：「你平常在網路上訂名店蛋糕捲，一條 480 加黑貓低溫運費 160，花 640 塊買到的，往往是工廠做完急速冷凍、送到你家再退冰的蛋糕；解凍過程氣孔會塌、盤底會出水。但甜謐蒔光因為沒有倉儲空間，只能採預訂制，**週三、週六當天現烤現捲，冷卻定型後直接本地面交給你**。」\n* **③ 防坑／信任狀**：「不進冷凍庫的鮮奶油，吃起來才是輕盈的空氣感；搭配真茶葉研磨的阿薩姆紅茶、或是當季鮮草莓，減糖配方吃完整塊也不會膩到想喝水。」\n* **④ 必然收斂與 CTA**：「省下來的宅配運費，剛好讓自己升級一盒『雙拼蒔光盒』，一次吃到兩種季節口味。這週 30 條名額已經開單，點主頁連結加入官方 LINE，看本週自取時段！」\n\n### 口播深稿 B（對應 `T3-01`｜雙拼盒破解 400 元比價與吃膩痛點）\n* **① 逆常識 Hook**：「自己住或小家庭想吃蛋糕捲，是不是常常陷入兩難：買一條同一口味吃到最後好膩，買兩條冰箱又冰不下？」\n* **② 機制與利益鏈**：「這就是為什麼我們把原本單一口味的賣法，升級成這盒 **NT$680 的『蒔光雙拼盒』**——一邊是大人系茶香濃郁的阿薩姆紅茶，另一邊是當季限定的草莓或抹茶紅豆，各半條直接幫你拼好。」\n* **③ 防坑／信任狀**：「全部採用純生動物性鮮奶油與減糖配方，不靠香精提味；而且因為是本地當天現捲、不經過冷凍宅配，你帶回家兩天內吃完，每一口都是剛出爐的濕潤度。」\n* **④ 必然收斂與 CTA**：「週六下午茶想跟家人換換口味？私訊我『雙拼＋自取時段』，每週只接 30 條產能，滿單就關烤箱喔！」\n\n### 口播深稿 C（對應 `T5-01`｜辦公室下午茶 B2B2C 團單）\n* **① 逆常識 Hook**：「每次輪到你當辦公室下午茶主揪，是不是訂手搖飲怕太普通、訂連鎖甜點又怕大家吃膩？」\n* **② 機制與利益鏈**：「推薦你試試看甜謐蒔光的『**辦公室午茶定點團單**』！只要揪滿 6 條或 6 盒雙拼，免收外送費，我直接在約定好的下午茶時間，把當天早上現捲好的蛋糕捲親自送到你們公司樓下。」\n* **③ 防坑／信任狀**：「一人工作室手工減糖製作，阿薩姆紅茶跟抹茶紅豆配無糖黑咖啡最對味，同事一人切一厚片剛剛好，不會甜到影響下午工作。」\n* **④ 必然收斂與 CTA**：「如果你在工作室車程 20 分鐘內的診所、事務所或公司上班，歡迎點擊主頁 LINE 預約下週三或週五的午茶檔期，我先幫你們留名額！」\n"
+    },
+    "modules/pretotyping_funnel/06_skin_in_the_game.md": {
+      "path": "modules/pretotyping_funnel/06_skin_in_the_game.md",
+      "title": "06 行動承諾與微型測謊漏斗 (`tianmi_bakery` / 甜謐蒔光)",
+      "shortTitle": "06 行動承諾與微型測謊漏斗 (`tianmi_bakery` / 甜謐蒔光)",
+      "name": "06_skin_in_the_game.md",
+      "isYaml": false,
+      "raw": "# 06 行動承諾與微型測謊漏斗 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應模組**：`pretotyping_funnel`  \n> **核心鐵律**：在一人工作室裡，「IG 愛心很多、留言說看起來好好吃」等於 **0 商業價值**。只有本地客人願意**加 LINE 填自取時段**並**先付訂金（真金白銀）**，NT$580–680 的高單價假說才算通過測謊！\n\n---\n\n## 一、 三級行動承諾階梯（The 3-Tier Commitment Ladder）\n\n```mermaid\nflowchart TD\n    classDef l1 fill:#ffebee,stroke:#c62828,stroke-width:1px,color:#111827;\n    classDef l2 fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#111827;\n    classDef l3 fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#111827;\n\n    L1[\"階梯 1：注意力階梯（嚴禁誤判為成功）<br/>• 影片播放、愛心、留言『好想吃』但不住本地 ➔ 0 元商業價值\"]:::l1\n    --> L2[\"階梯 2：隱私與時間承諾（初級信號）<br/>• 點進 LINE 官方帳號，留下『姓名＋手機＋週三/週六自取偏好』<br/>➔ 取得有效本地名單 CPL\"]:::l2\n    --> L3[\"階梯 3：真金白銀預付承諾（終極信號）<br/>• 先行匯款／Line Pay 支付 NT$580 單條或 NT$680 雙拼盒全額預訂<br/>➔ 高單價真空市場確立！\"]:::l3\n```\n\n---\n\n## 二、 零成本本地測謊漏斗設計（LINE 表單 / 極簡預約單）\n\n因為一人作業沒有時間寫複雜電商網站，測謊漏斗直接用 **LINE 官方帳號 ＋ Google Form／極簡預約表單（最多 3 個欄位）** 即可於 1 小時內上線：\n\n1. **短影音／貼文 CTA 指令（拒絕空泛追蹤）**：  \n   - ❌ 錯誤：「喜歡的話記得按讚追蹤喔！」  \n   - ✅ 正確：「本週 30 條零冷凍現捲開放登記，點擊主頁連結進 LINE，看週三／週六自取剩餘名額！」\n2. **極簡預約單 3 欄位（摩擦降至最低）**：\n   - **欄位 1（方案選擇）**：`[ ] 蒔光雙拼盒 NT$680（阿薩姆＋當季限定）` / `[ ] 精品單條 NT$580` / `[ ] 辦公室 6 盒午茶免外送`\n   - **欄位 2（取貨梯次）**：`[ ] 週三傍晚自取` / `[ ] 週六下午自取` / `[ ] 工作室 20 分鐘內定點面交`\n   - **欄位 3（聯繫與預付）**：稱呼 ＋ 手機 ＋「確認預付留單（匯款／Line Pay 帳號）」\n3. **B2B2C 辦公室主揪測謊機制**：  \n   - 主動送出 3 盒試吃給周邊診所／事務所，不問「好不好吃」，直接附上一張**「下週三下午茶團購預訂卡（滿 6 盒免外送）」**，看 48 小時內是否收到真實預付訂單。\n\n---\n\n## 三、 測謊判決三色信號燈（Traffic Light Matrix）\n\n| 信號燈 | 量化指標（每週測試 1 輪） | 商業判讀 | 立即修正動作 |\n| :---: | :--- | :--- | :--- |\n| 🔴 **紅燈** | • 貼文／短影音進 LINE 率 < 1%<br>• 或本地試吃／推廣後 **0 筆** NT$580/680 預付 | 切角沒有打中本地客，或高單價價值感沒有傳達出來 | **立即更換 Hook**（改用「省 160 元運費換雙拼」），檢討圖片切面質感，不准盲目投廣告。 |\n| 🟡 **黃燈** | • 進 LINE 問價人數多（> 15 人）<br>• 但看到 NT$580/680 後實際匯款 < 20% | 心智有吸引力，但「從 400 跳到 680」的信任狀或自取便利性不足 | 強化「雙拼兩種口味」與「頂級茶葉／純生鮮奶油」說明；或增加一個方便的定點面交時段。 |\n| 🟢 **綠燈** | • 單週真實預付達到 **18 份以上**（含 1 筆辦公室 6 盒團單）<br>• CPL ≤ NT$60 且 CAC < NT$239 | **高單價真空白確立！** 真金白銀證明市場買單 | 鎖定目前口味與雙拼規格，進入 `scale_defense` 固防期，停止再賣 NT$400 舊價。 |\n"
+    },
+    "modules/scale_defense/07_moat_and_fulfillment.md": {
+      "path": "modules/scale_defense/07_moat_and_fulfillment.md",
+      "title": "07 履約瓶頸排查與 7 Powers 防禦壁壘 (`tianmi_bakery` / 甜謐蒔光)",
+      "shortTitle": "07 履約瓶頸排查與 7 Powers 防禦壁壘 (`tianmi_bakery` / 甜謐蒔光)",
+      "name": "07_moat_and_fulfillment.md",
+      "isYaml": false,
+      "raw": "# 07 履約瓶頸排查與 7 Powers 防禦壁壘 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應模組**：`scale_defense`  \n> **核心任務**：在 NT$580–680 高單價驗證通過（綠燈）後，確保一人工作室在「無大型冷凍庫、週產 30 條上限」下**絕對不會履約崩潰**，並構築連鎖大廠與同業抄不走的 **7 Powers 結構性護城河**。\n\n---\n\n## 一、 一人工作室 TOC 履約瓶頸排查（Theory of Constraints）\n\n當訂單從原本「零星 400 元」升級為「每週穩定 24–30 份高單價單＋節慶禮盒」時，一人工作室最先斷裂的 3 個環節與解法如下：\n\n| 潛在斷裂點（瓶頸） | 崩潰情境 | 標準化防崩潰 SOP（交付極簡化） |\n| :--- | :--- | :--- |\n| **1. 備料種類過多＆冷藏空間爆炸** | 客人點 5 種不同口味，剩餘鮮奶油與草莓在沒有大冰箱下腐敗報廢。 | **單週雙口味鎖定律**：每週固定只出「阿薩姆紅茶（常駐）＋ 1 款當季限定（如草莓或抹茶紅豆）」，所有原料 100% 共用或精準消耗。 |\n| **2. 零散時間面交耗盡製作工時** | 客人約週一中午、週二晚上、週四下午各自面交，老闆每天都在等人取貨，沒空烤蛋糕。 | **雙梯次集中交付制**：全週只開放「**週三 17:00–19:30**」與「**週六 14:00–17:30**」兩個時段自取／定點面交，把交通與等待時間壓縮至最低。 |\n| **3. 節慶禮盒與日常蛋糕捲同時撞單** | 中秋／春節前兩週大家同時要買蛋黃酥又要買蛋糕捲，一人烤箱徹底癱瘓。 | **節慶產線切換日曆**：中秋／春節前 3 週暫停接蛋糕捲，100% 產能切換為可常溫批次烤製的土鳳梨酥／蛋黃酥禮盒，兼顧品質與高客單。 |\n\n---\n\n## 二、 7 Powers 結構性護城河審查矩陣\n\n```mermaid\nflowchart TD\n    classDef moat fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#111827;\n    classDef op fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#111827;\n\n    subgraph DEFENSE [\"【7 Powers 核心護城河】\"]\n        M1[\"1. 反向定位 (Counter-Positioning)<br/>連鎖品牌依賴中央廚房冷凍與全台配送<br/>若學我們做『當日現捲零冷凍』會自傷規模經濟\"]:::moat\n        M2[\"2. 品牌心智壟斷 (Branding)<br/>搶佔本地『沒有大冰箱、週產30條當日鮮捲』第一心智\"]:::moat\n        M3[\"3. 轉換成本 (Switching Costs)<br/>辦公室午茶主揪與節慶熟客已建立信任<br/>換別家有踩雷與失禮的社交風險\"]:::moat\n        M4[\"4. 稀缺資源 (Cornered Resource)<br/>一人職人手藝＋固定熟客社群＋本地面交信任網\"]:::moat\n    end\n\n    subgraph FULFILLMENT [\"【履約護城河紀律】\"]\n        O1[\"只接預付單，滿 30 條即關烤箱\"]:::op\n        O2[\"節慶前三週切換常溫禮盒產線\"]:::op\n    end\n\n    DEFENSE --- FULFILLMENT\n```\n\n### 為什麼巨頭與連鎖名店抄不走？（Counter-Positioning）\n1. **連鎖名店（亞尼克等）的結構性死穴**：他們的獲利模型建立在「中央工廠大量生產 → 急速冷凍 → 全台冷鏈鋪貨」。如果他們學甜謐蒔光做「不進冷凍庫、當日現捲只賣兩天賞味期」，報廢率與門市配送成本會瞬間摧毀他們的毛利結構。\n2. **外縣市網紅宅配店的物理限制**：他們即使抄了「雙拼盒」概念，依然繞不過 NT$160–225 的黑貓低溫運費與冷凍解凍口感問題，永遠無法在本地市場用同價格提供相同的鮮度體驗。\n\n---\n\n## 三、 長期壁壘演化路徑（不擴廠也能持續漲價／獲利）\n1. **第 1 階段（現在～3 個月）**：用「雙拼盒 NT$680」與「辦公室午茶 6 盒團單」穩定吃滿每週 24–30 條，達成月邊際貢獻 NT$36,000+。\n2. **第 2 階段（第 4～12 個月）**：累積 80–120 位本地鐵粉 LINE 熟客名單，推出「**季卡／熟客優先預留權**」（每月固定留 1 盒給鐵粉），幾乎零獲客成本即可滿單。\n3. **第 3 階段（節慶與高階禮盒）**：把平日蛋糕捲的信任度全面變現至中秋／春節土鳳梨酥、蛋黃酥企業採購禮盒，單季即可貢獻半年以上的利潤，真正實現「一人工作室、高單價、不爆肝」的永續經營。\n"
+    },
+    "modules/unit_economics/02_breakeven_cap.md": {
+      "path": "modules/unit_economics/02_breakeven_cap.md",
+      "title": "02 單元經濟模型與獲客保本臨界線 (`tianmi_bakery` / 甜謐蒔光)",
+      "shortTitle": "02 單元經濟模型與獲客保本臨界線 (`tianmi_bakery` / 甜謐蒔光)",
+      "name": "02_breakeven_cap.md",
+      "isYaml": false,
+      "raw": "# 02 單元經濟模型與獲客保本臨界線 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應模組**：`unit_economics`  \n> **核心任務**：在「一人作業、週產上限 30 條、無儲藏空間」的物理條件下，精算舊定價（NT$400）與新定價階梯（NT$580／NT$680／NT$1,280）的毛利結構與可承受獲客成本上限（CAC Cap）。\n\n---\n\n## 一、 單元經濟對比：為什麼 NT$400 必須淘汰？\n\n```mermaid\nflowchart LR\n    classDef price fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#111827;\n    classDef cost fill:#ffebee,stroke:#c62828,stroke-width:2px,color:#111827;\n    classDef margin fill:#e1f5fe,stroke:#0277bd,stroke-width:2px,color:#111827;\n    classDef cac fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#111827;\n\n    P[\"客單價 (P)<br/>單條 580 / 雙拼 680\"]:::price\n    --> LESS[\"減去變動成本 (VC)<br/>頂級食材 + 包材 + 損耗\"]:::cost\n    --> CM[\"邊際貢獻 (CM)<br/>CM = P - VC\"]:::margin\n    --> CAP[\"CAC Cap (CM × 0.7)<br/>本地精準獲客容許上限\"]:::cac\n```\n\n### 單品財務拆解表（單位：TWD）\n\n| 財務項目 | 舊方案：平價單條<br>（即將淘汰） | 新方案 A：精品單條<br>（阿薩姆／時令限定） | 新方案 B：蒔光雙拼盒<br>（主力高客單） | 新方案 C：節慶職人禮盒<br>（土鳳梨酥／蛋黃酥） |\n| :--- | :---: | :---: | :---: | :---: |\n| **售價 (P)** | NT$ 400 | **NT$ 580** | **NT$ 680** | **NT$ 1,280** |\n| **食材原料 (COGS)**<br>（純生鮮奶油、茶粉、鮮果、蛋奶） | NT$ 145 | NT$ 175<br>（食材再升級） | NT$ 195<br>（雙口味備料） | NT$ 380 |\n| **包材與耗材**<br>（盒、襯紙、保冷袋/提袋） | NT$ 30 | NT$ 45<br>（質感禮盒升級） | NT$ 55<br>（雙拼分隔禮盒） | NT$ 95 |\n| **金流／雜支損耗（約 3%）** | NT$ 12 | NT$ 18 | NT$ 20 | NT$ 38 |\n| **總變動成本 (VC)** | **NT$ 187** | **NT$ 238** | **NT$ 270** | **NT$ 513** |\n| **單單邊際貢獻 (CM = P - VC)** | **NT$ 213** | **NT$ 342** | **NT$ 410** | **NT$ 767** |\n| **毛利率 (%)** | 53.3% | **59.0%** | **60.3%** | **59.9%** |\n| **容許獲客成本上限 ($CAC_{max} = CM \\times 0.7$)** | NT$ 149 | **NT$ 239** | **NT$ 287** | **NT$ 537** |\n\n> 💡 **關鍵算盤**：  \n> - 舊方案賣滿 30 條，週邊際貢獻僅 **NT$6,390**（月僅 NT$25,560，還沒扣工作室房租水電與折舊，等同做白工）。  \n> - 新方案以「12 條精品單條 + 12 盒雙拼盒 = 每週僅 24 份（產能留 20% 餘裕不爆肝）」，週營收達 **NT$15,120**，週邊際貢獻達 **NT$9,024**（月邊際貢獻 **NT$36,096**，工時少 20%、利潤反增 **+41.2%**！若疊加節慶月份禮盒，月利潤可突破 **NT$65,000+**）。\n\n---\n\n## 二、 流量財務卡尺與本地獲客基準線（CAC Cap）\n\n因為「甜謐蒔光」採**本地面交／工作室自取**，絕不能對全台投廣，建議將 $CAC_{max}$ 控制在 **NT$180–280** 之間，並以下列兩個低成本本地渠道為主：\n\n| 獲客渠道 | 目標 CPL / 試吃成本 | 轉換率門檻 (Breakeven CVR) | 實際 CAC 預估 | 財務健康度 |\n| :--- | :---: | :---: | :---: | :---: |\n| **1. 在地社群／Meta 5km 區域廣告**<br>（鎖定工作室車程 15 分鐘內名單） | CPL ≤ NT$ 60<br>（加 LINE 領雙拼優惠／開單通知） | ≥ **21%**（約 4.7 位進線成交 1 盒） | NT$ 285（接近雙拼盒上限） | ⚠️ 需搭配熟客回購 LTV 才划算 |\n| **2. 辦公室下午茶試吃樣品（B2B2C）**<br>（送 1 條成本 NT$220 給診所／公司主揪試吃） | 單次試吃投入 NT$ 220 | 只要主揪成團 **1 次 6 條團單**（CM NT$2,052+） | 平均單條 CAC = **NT$ 36.7** | ✅ **極度暴利，優先執行！** |\n| **3. 舊客裂變推薦（雙拼體驗券）**<br>（舊客帶新客自取，雙方各折 NT$50） | 讓利成本 NT$ 100 | 100% 成交後才扣款 | 固定 CAC = **NT$ 100** | ✅ **零預付風險，現金流最健康！** |\n\n---\n\n## 三、 實戰財務守則（一人工作室防破產紅線）\n1. **嚴禁免運補貼與外縣市宅配**：低溫宅配運費（NT$160–225）會直接吃掉超過一半的邊際貢獻，現階段堅持本地自取／定點面交。\n2. **全額預付制鎖定現金流**：開單收款後才採買頂級鮮奶油與鮮果，確保 **負營運資金週轉（先收錢、後備料）**，報廢率壓低至 2% 以下。\n3. **LTV 放大關鍵**：一個本地熟客只要每季回購 2 次雙拼盒（CM NT$820）＋ 1 盒節慶禮盒（CM NT$767），年貢獻毛利即達 **NT$2,407**，遠高於一次性獲客成本。\n"
+    },
+    "README.md": {
+      "path": "README.md",
+      "title": "甜謐蒔光 (`tianmi_bakery`) 商業戰略定位總導覽",
+      "shortTitle": "甜謐蒔光 (`tianmi_bakery`) 商業戰略定位總導覽",
+      "name": "README.md",
+      "isYaml": false,
+      "raw": "# 甜謐蒔光 (`tianmi_bakery`) 商業戰略定位總導覽\n\n> 👑 **核心定位語言釘子**：  \n> **「網購名店要冷凍還加運費，甜謐蒔光只做當日現捲、不經冷凍的 30 條。」**  \n> 一人手作・本地面交自取・從 NT$400 紅海升級至 **NT$580–750+ 時令微批次精品蛋糕捲** 與 **節慶職人禮盒**。\n\n---\n\n## 📌 現況與戰略約束 (`input.yaml`)\n- **作業模式**：一人獨立作業，無大型冷凍／倉儲空間，採**本地面交／工作室自取**為主。\n- **產能與現價**：週產能上限 **30 條**，原售價 NT$400／條（週營收上限僅 NT$12,000），現有少許熟客，目標朝**高單價**轉型。\n- **核心品項**：阿薩姆紅茶、抹茶紅豆、草莓等季節蛋糕捲；特殊節慶推出土鳳梨酥、蛋黃酥禮盒。\n\n---\n\n## 🧭 核心定位交付物 (`00_core_positioning/`)\n\n* [01_asset_audit.md](./00_core_positioning/01_asset_audit.md) — 資產解構與 RTB 信任狀審計（把無儲藏空間轉為零冷凍當日鮮捲優勢）\n* [02_mental_ladder.md](./00_core_positioning/02_mental_ladder.md) — 心智階梯掃描（跳脫 NT$400 連鎖生乳捲紅海）\n* [02_white_space_verdict.md](./00_core_positioning/02_white_space_verdict.md) — 市場空白地帶裁決書（免運 ✕ 零冷凍 ✕ 茶香微批次）\n* [03_landmines_report.md](./00_core_positioning/03_landmines_report.md) — 避坑與地雷防禦報告（防過勞、防純漲價反彈、防備料報廢）\n* [04_positioning_hypotheses.md](./00_core_positioning/04_positioning_hypotheses.md) — 三大戰略假說矩陣（H1–H3）\n* [05_red_team_debate.md](./00_core_positioning/05_red_team_debate.md) — 紅隊壓力測試與審判（H1 勝出 9.0 分）\n* [HUMAN_DECISION_GATE.md](./00_core_positioning/HUMAN_DECISION_GATE.md) — **決策閘門（待拍板定價階梯與開單節奏）**\n\n---\n\n## 🧩 掛載戰略模組 (`modules/`)\n\n* **JTBD 痛點與動力 (`jtbd_forces`)**：[01_jtbd_pain_matrix.md](./modules/jtbd_forces/01_jtbd_pain_matrix.md) — 顧客四力模型、現有妥協代價與 5 組前 3 秒 Hook 彈藥\n* **單元經濟與保本精算 (`unit_economics`)**：[02_breakeven_cap.md](./modules/unit_economics/02_breakeven_cap.md) — NT$400 vs NT$580/680/1,280 毛利拆解與本地 CAC Cap（B2B2C 辦公室試吃團單 CAC 僅 NT$36.7）\n* **心智作戰四部曲 (`mental_weapons`)**：[06_mental_weapons_kit.md](./modules/mental_weapons/06_mental_weapons_kit.md)、[06_video_testing_scripts.md](./modules/mental_weapons/06_video_testing_scripts.md)、[06_creative_archetypes.md](./modules/mental_weapons/06_creative_archetypes.md)、[06_brand_channel_ip.md](./modules/mental_weapons/06_brand_channel_ip.md)（8 大武器、36 條標題、P-1~P-5 實拍載體與 4 週開機 SOP）\n* **行動測謊漏斗 (`pretotyping_funnel`)**：[06_skin_in_the_game.md](./modules/pretotyping_funnel/06_skin_in_the_game.md) — LINE 極簡 3 欄位預約單、真金白銀預付與紅黃綠判決燈\n* **履約與 7 Powers 護城河 (`scale_defense`)**：[07_moat_and_fulfillment.md](./modules/scale_defense/07_moat_and_fulfillment.md) — 雙口味鎖定、雙梯次自取與連鎖大廠反向定位壁壘\n* **品牌顧客落地頁 (`web_translation`)**：[index.html](./index.html) ｜ [modules/web_translation/index.html](./modules/web_translation/index.html)（0% 定位理論黑話，含雙拼盒預訂互動彈窗）\n"
+    },
+    "state.yaml": {
+      "path": "state.yaml",
+      "title": "🧠 state (SSOT 母體)",
+      "shortTitle": "state.yaml",
+      "name": "state.yaml",
+      "isYaml": true,
+      "raw": "project_id: \"tianmi_bakery\"\ncurrent_phase: \"COMPLETED\"\nstatus: \"COMPLETED\"\nmodules:\n  core_positioning: \"COMPLETED\"\n  jtbd_forces: \"COMPLETED\"\n  unit_economics: \"COMPLETED\"\n  mental_weapons: \"COMPLETED\"\n  pretotyping_funnel: \"COMPLETED\"\n  scale_defense: \"COMPLETED\"\n  web_translation: \"COMPLETED\"\nlast_updated: \"2026-12-27T22:55:00+08:00\"\n"
+    }
+  },
+  "categories": [
+    {
+      "id": "core_decision",
+      "name": "🏆 核心決策與頂層戰略",
+      "icon": "🏆",
+      "files": [
+        {
+          "path": "README.md",
+          "title": "甜謐蒔光 (`tianmi_bakery`) 商業戰略定位總導覽",
+          "shortTitle": "甜謐蒔光 (`tianmi_bakery`) 商業戰略定位總導覽",
+          "name": "README.md",
+          "isYaml": false,
+          "raw": "# 甜謐蒔光 (`tianmi_bakery`) 商業戰略定位總導覽\n\n> 👑 **核心定位語言釘子**：  \n> **「網購名店要冷凍還加運費，甜謐蒔光只做當日現捲、不經冷凍的 30 條。」**  \n> 一人手作・本地面交自取・從 NT$400 紅海升級至 **NT$580–750+ 時令微批次精品蛋糕捲** 與 **節慶職人禮盒**。\n\n---\n\n## 📌 現況與戰略約束 (`input.yaml`)\n- **作業模式**：一人獨立作業，無大型冷凍／倉儲空間，採**本地面交／工作室自取**為主。\n- **產能與現價**：週產能上限 **30 條**，原售價 NT$400／條（週營收上限僅 NT$12,000），現有少許熟客，目標朝**高單價**轉型。\n- **核心品項**：阿薩姆紅茶、抹茶紅豆、草莓等季節蛋糕捲；特殊節慶推出土鳳梨酥、蛋黃酥禮盒。\n\n---\n\n## 🧭 核心定位交付物 (`00_core_positioning/`)\n\n* [01_asset_audit.md](./00_core_positioning/01_asset_audit.md) — 資產解構與 RTB 信任狀審計（把無儲藏空間轉為零冷凍當日鮮捲優勢）\n* [02_mental_ladder.md](./00_core_positioning/02_mental_ladder.md) — 心智階梯掃描（跳脫 NT$400 連鎖生乳捲紅海）\n* [02_white_space_verdict.md](./00_core_positioning/02_white_space_verdict.md) — 市場空白地帶裁決書（免運 ✕ 零冷凍 ✕ 茶香微批次）\n* [03_landmines_report.md](./00_core_positioning/03_landmines_report.md) — 避坑與地雷防禦報告（防過勞、防純漲價反彈、防備料報廢）\n* [04_positioning_hypotheses.md](./00_core_positioning/04_positioning_hypotheses.md) — 三大戰略假說矩陣（H1–H3）\n* [05_red_team_debate.md](./00_core_positioning/05_red_team_debate.md) — 紅隊壓力測試與審判（H1 勝出 9.0 分）\n* [HUMAN_DECISION_GATE.md](./00_core_positioning/HUMAN_DECISION_GATE.md) — **決策閘門（待拍板定價階梯與開單節奏）**\n\n---\n\n## 🧩 掛載戰略模組 (`modules/`)\n\n* **JTBD 痛點與動力 (`jtbd_forces`)**：[01_jtbd_pain_matrix.md](./modules/jtbd_forces/01_jtbd_pain_matrix.md) — 顧客四力模型、現有妥協代價與 5 組前 3 秒 Hook 彈藥\n* **單元經濟與保本精算 (`unit_economics`)**：[02_breakeven_cap.md](./modules/unit_economics/02_breakeven_cap.md) — NT$400 vs NT$580/680/1,280 毛利拆解與本地 CAC Cap（B2B2C 辦公室試吃團單 CAC 僅 NT$36.7）\n* **心智作戰四部曲 (`mental_weapons`)**：[06_mental_weapons_kit.md](./modules/mental_weapons/06_mental_weapons_kit.md)、[06_video_testing_scripts.md](./modules/mental_weapons/06_video_testing_scripts.md)、[06_creative_archetypes.md](./modules/mental_weapons/06_creative_archetypes.md)、[06_brand_channel_ip.md](./modules/mental_weapons/06_brand_channel_ip.md)（8 大武器、36 條標題、P-1~P-5 實拍載體與 4 週開機 SOP）\n* **行動測謊漏斗 (`pretotyping_funnel`)**：[06_skin_in_the_game.md](./modules/pretotyping_funnel/06_skin_in_the_game.md) — LINE 極簡 3 欄位預約單、真金白銀預付與紅黃綠判決燈\n* **履約與 7 Powers 護城河 (`scale_defense`)**：[07_moat_and_fulfillment.md](./modules/scale_defense/07_moat_and_fulfillment.md) — 雙口味鎖定、雙梯次自取與連鎖大廠反向定位壁壘\n* **品牌顧客落地頁 (`web_translation`)**：[index.html](./index.html) ｜ [modules/web_translation/index.html](./modules/web_translation/index.html)（0% 定位理論黑話，含雙拼盒預訂互動彈窗）\n"
+        },
+        {
+          "path": "00_core_positioning/HUMAN_DECISION_GATE.md",
+          "title": "HUMAN DECISION GATE｜甜謐蒔光（`tianmi_bakery`）核心定位決策閘門",
+          "shortTitle": "HUMAN DECISION GATE｜甜謐蒔光（`tianmi_bakery`）核心定位決策閘門",
+          "name": "HUMAN_DECISION_GATE.md",
+          "isYaml": false,
+          "raw": "# HUMAN DECISION GATE｜甜謐蒔光（`tianmi_bakery`）核心定位決策閘門\n\n> **對應思考母體**：[`_thinking/00_core/05_final_strategy.yaml`](../_thinking/00_core/05_final_strategy.yaml)  \n> **目前狀態**：`PENDING_USER_APPROVAL`（請決策者審閱並拍板以下核心定位與定價階梯）\n\n---\n\n## 👑 一、 核心戰略定位與語言釘子（Verbal Nail）\n\n* **勝出路線**：**零冷凍當日鮮捲 ✕ 本地微批次高單價雙引擎**\n* **核心語言釘子**：  \n  > **「網購名店要冷凍還加運費，甜謐蒔光只做當日現捲、不經冷凍的 30 條。」**\n* **價值轉換類比**：  \n  > **「把省下的低溫宅配運費，升級成吃得到真實茶香與當季鮮果的職人手捲。」**\n\n---\n\n## 💰 二、 建議高單價產品階梯（取代 NT$400 單一定價）\n\n| 產品層級 | 商品設計 | 建議定價 (TWD) | 戰略任務 |\n| :--- | :--- | :---: | :--- |\n| **入門體驗／經典單條** | 精品單條（阿薩姆紅茶 / 季節限定款）<br>註：強化茶葉產地與純生鮮奶油標示 | **NT$ 580** | 取代原 400 元價位，守住合理一人毛利底線 |\n| **主力高客單爆品** | **蒔光雙拼盒**（任選兩款經典／季節口味各半條） | **NT$ 680 – 750** | 打破 400 元比價心智，解決「一條吃同一口味會膩」的痛點 |\n| **節慶裂變引擎** | **手工土鳳梨酥 / 蛋黃酥禮盒**（中秋／春節限定） | **NT$ 1,280+** | 平日熟客的送禮首選，拉高單筆客單並把新客帶進自取名單 |\n\n---\n\n## ✅ 三、 決策者拍板確認清單（請確認後我們再往下推進模組）\n\n1. **定價區間確認**：是否同意將主力蛋糕捲價格帶從 NT$400 調整至 **NT$580（單條）／ NT$680（雙拼盒）** 區間？\n2. **取貨與開單節奏**：是否適合採「**每週固定 1–2 個取貨日（例：週三／週六）、預付制接單**」，以配合無大型儲藏空間的現況？\n3. **下一步模組建議**：拍板後，建議優先開啟 **`unit_economics`（單元財務與食材成本毛利精算）** 與 **`mental_weapons`（本地熟客招募與高單價溝通文案庫）**。\n"
+        }
+      ]
+    },
+    {
+      "id": "core_positioning",
+      "name": "📑 特勞特核心定位論證",
+      "icon": "📑",
+      "files": [
+        {
+          "path": "00_core_positioning/01_asset_audit.md",
+          "title": "01 資產解構與信任狀審計 (`tianmi_bakery` / 甜謐蒔光)",
+          "shortTitle": "01 資產解構與信任狀審計 (`tianmi_bakery` / 甜謐蒔光)",
+          "name": "01_asset_audit.md",
+          "isYaml": false,
+          "raw": "# 01 資產解構與信任狀審計 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應思考母體**：[`_thinking/00_core/01_assets.yaml`](../_thinking/00_core/01_assets.yaml)  \n> **核心目標**：把「一人作業、無大型冷凍儲藏空間、每週上限 30 條、本地面交自取」的物理限制，系統性轉譯為高單價（NT$580–750+）的稀缺商業資產與信任狀（RTB）。\n\n---\n\n## 一、 核心資產解構（Physical Constraints ➔ Strategic Assets）\n\n| 現實限制 / 資產 | 客觀事實 (Fact) | 顧客感知的稀缺價值 (Value) |\n| :--- | :--- | :--- |\n| **零冷凍・當日現捲交付** | 無大型冷凍庫與倉儲空間，接單後當日現烤現捲、冷卻定型即交付自取或面交。 | 避開低溫宅配冷凍造成的蛋糕體氣孔塌陷、解凍出水與鮮奶油油水分離，呈現網購名店做不到的輕盈空氣感與濕潤度。 |\n| **一人職人微批次產線** | 一人獨立作業，每週產能嚴格上限 30 條，依季節替換阿薩姆紅茶、抹茶紅豆、草莓等食材。 | 不為庫存妥協保鮮期，不囤半成品，每一條蛋糕捲都是為已預訂的客人量身現做。 |\n| **本地自取免運紅利** | 全本地面交與工作室自取，顧客免付 NT$160–225 的黑貓低溫宅配運費。 | 顧客原本必須付給物流商的 160–225 元，可直接轉化為對「更好食材與更高單價」的支付意願。 |\n| **雙季雙引擎產品結構** | 平日靠時令蛋糕捲養熟客黏著度；特殊節慶加開手工土鳳梨酥、蛋黃酥禮盒。 | 平日建立「食材安心、減糖不膩」的信任儲值；節慶一次拉高單筆客單價至 NT$1,200–3,000+，並藉由送禮完成新客裂變。 |\n\n---\n\n## 二、 關鍵信任狀（RTB: Reasons to Believe）\n\n1. **RTB-1｜零冷凍・當日現捲自取極致新鮮**  \n   不囤貨、不進冷凍庫，僅依預訂數量當日烘烤捲製，省去冷凍解凍的老化損耗。這是一人本地工作室對比大型工廠最無法被複製的物理優勢。\n2. **RTB-2｜大人系茶香與時令真材實料**  \n   阿薩姆紅茶葉研磨／煮萃入餡、日本抹茶配慢熬紅豆、當季鮮採草莓，搭配減糖純生動物性鮮奶油，徹底區隔市售甜膩感。\n3. **RTB-3｜週產 30 條微批次限量品管**  \n   一人全程把關打發溫度與捲製手勁，滿單即止，不因衝量而降低品質標準。\n\n---\n\n## 三、 資源缺口與風險提示\n- **現況短板**：目前售價停留在 NT$400／條，週營收天花板僅 NT$12,000，扣除頂級鮮奶油、茶粉與鮮果成本後利潤過薄；且現有客源不多，必須優先從「高價值包裝」與「本地精準熟客圈」突破，不可與連鎖店比便宜。\n"
+        },
+        {
+          "path": "00_core_positioning/02_mental_ladder.md",
+          "title": "02 心智階梯掃描 (`tianmi_bakery` / 甜謐蒔光)",
+          "shortTitle": "02 心智階梯掃描 (`tianmi_bakery` / 甜謐蒔光)",
+          "name": "02_mental_ladder.md",
+          "isYaml": false,
+          "raw": "# 02 心智階梯掃描 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應思考母體**：[`_thinking/00_core/02_ladder_landmines.yaml`](../_thinking/00_core/02_ladder_landmines.yaml)  \n> **分析目的**：盤點本地與網路消費者在購買「蛋糕捲／手工甜點」時腦中既有的心智階梯，找出**甜謐蒔光**應該避開的紅海階梯，以及如何向上佔領高單價心智位置。\n\n---\n\n## 一、 現有市場心智階梯（Category: 蛋糕捲 / 精品茶點）\n\n```mermaid\nflowchart BT\n    R1[\"階梯 1：亞尼克 / 連鎖烘焙名店<br/>NT$380–480・隨時買得到・中央廚房標準化\"] --> R2[\"階梯 2：全台網紅團購甜點店<br/>含運 NT$650+・排隊搶單・冷凍宅配解凍\"]\n    R2 --> R3[\"階梯 3：巷弄精品咖啡廳切片<br/>單片 NT$160–220・內用儀式感・外帶整條選擇少\"]\n    R3 --> WS[\"空白階梯（甜謐蒔光目標佔位）<br/>NT$580–750・免運費・零冷凍當日現捲<br/>本地時令微批次茶香蛋糕捲\"]\n```\n\n---\n\n## 二、 各階梯競爭態勢與心智弱點\n\n| 心智階梯 | 代表玩家 | 消費者心智認知 | 甜謐蒔光若硬碰硬的死穴 |\n| :--- | :--- | :--- | :--- |\n| **第 1 階：國民平價生乳捲** | 亞尼克、全聯／連鎖麵包店 | NT$380–450 便宜方便、口味固定、鮮奶油量足但偏甜膩 | 你目前賣 NT$400 就卡在這個階梯！人家有中央廚房採購規模，你一人做 30 條根本拚不過成本。 |\n| **第 2 階：網紅冷凍宅配名店** | IG 爆紅甜點店、團購名店 | 東西不錯但要等好幾週、冷凍宅配運費貴（NT$160+）、解凍後口感常打折 | 甜謐蒔光沒有大型冷凍庫，也沒必要把成本花在保麗龍與低溫物流上。 |\n| **第 3 階：咖啡廳單片內用** | 質感獨立咖啡廳 | 一片 NT$180–220 很貴但茶香精緻、適合一個人放鬆 | 咖啡廳缺乏「整條帶回家與家人分享」或「雙拼一次吃兩味」的居家高 CP 值整捲方案。 |\n\n---\n\n## 三、 心智重新卡位策略\n甜謐蒔光**不能留在「400 元平價蛋糕捲」的第一階**，而是要利用**「免運費 ＋ 零冷凍當日現捲」**，直接卡位在**「比咖啡廳切片更划算、比網紅宅配更極致新鮮的本地精品微批次茶點」**（NT$580–750 區間）。\n"
+        },
+        {
+          "path": "00_core_positioning/02_white_space_verdict.md",
+          "title": "02 空白地帶裁決書 (`tianmi_bakery` / 甜謐蒔光)",
+          "shortTitle": "02 空白地帶裁決書 (`tianmi_bakery` / 甜謐蒔光)",
+          "name": "02_white_space_verdict.md",
+          "isYaml": false,
+          "raw": "# 02 空白地帶裁決書 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應思考母體**：[`_thinking/00_core/02_ladder_landmines.yaml`](../_thinking/00_core/02_ladder_landmines.yaml)  \n> **裁決結論**：放棄與連鎖品牌在 NT$400 紅海肉搏，全力搶佔**「本地免運・零冷凍當日現捲・時令茶香微批次」**的結構性市場空白。\n\n---\n\n## 一、 為什麼這個「空白地帶」真實存在且對手進不來？\n\n1. **大品牌做不到「不冷凍＋當日現捲」**：  \n   連鎖烘焙（亞尼克等）為了鋪貨全台門市與電商，必須依賴中央廚房大量製造、急速冷凍、冷鏈配送與較長賞味期配方。這在物理上注定他們無法提供「出爐當日現捲、未經冷凍破壞氣孔」的口感。\n2. **網紅宅配店收掉不了「免運高質感本地自取」的紅利**：  \n   外縣市網紅店一條捲賣 NT$480，加上低溫宅配 NT$160–225，客人實際掏出 **NT$640–705**，卻只吃到冷凍解凍品。本地客人其實非常願意把這筆錢，付給車程 15 分鐘內、當天現做的職人工作室。\n3. **傳統社區麵包店缺乏「大人系茶香美學與限量儀式感」**：  \n   巷口麵包店雖也賣當日蛋糕捲，但多半用植物性鮮奶油或香精、造型傳統，無法滿足重視減糖、純生乳脂與生活品味的 28–45 歲輕熟客與辦公室下午茶。\n\n---\n\n## 二、 空白地帶佔位規格表\n\n| 維度 | 空白地帶定義（甜謐蒔光專屬） |\n| :--- | :--- |\n| **品類標籤** | 本地時令微批次・零冷凍當日鮮捲工作室 |\n| **核心承諾** | 「不進冷凍庫的 30 條」——當日現烤現捲、冷卻定型即面交 |\n| **味覺辨識** | 減糖、純生動物性鮮奶油、大人系茶香（阿薩姆／抹茶紅豆）與時令鮮果（草莓） |\n| **價格空白帶** | **NT$580 – NT$750**（單條精品升級 NT$580、雙拼蒔光盒 NT$680–750） |\n| **節慶延伸空白** | 結合平日建立的「真材實料信任」，在節慶推出 NT$1,280+ 土鳳梨酥／蛋黃酥禮盒，搶攻本地「不撞禮的高質感伴手禮」空白 |\n"
+        },
+        {
+          "path": "00_core_positioning/03_landmines_report.md",
+          "title": "03 避坑與地雷防禦報告 (`tianmi_bakery` / 甜謐蒔光)",
+          "shortTitle": "03 避坑與地雷防禦報告 (`tianmi_bakery` / 甜謐蒔光)",
+          "name": "03_landmines_report.md",
+          "isYaml": false,
+          "raw": "# 03 避坑與地雷防禦報告 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應思考母體**：[`_thinking/00_core/02_ladder_landmines.yaml`](../_thinking/00_core/02_ladder_landmines.yaml)  \n> **核心警告**：一人工作室最怕「用勤勞掩蓋錯誤的定價與庫存結構」。以下四大地雷一旦踩中，會直接導致過勞或虧損。\n\n---\n\n## 一、 四大戰略地雷清單\n\n### 地雷 1（LM-1）：停留在 NT$400 死亡價格帶\n- **風險事實**：每週上限 30 條 × NT$400 ＝ **週營收天花板僅 NT$12,000**（月營收滿載 NT$48,000）。扣除高級茶葉、動物性鮮奶油、季節水果與包材（約 35–40%）以及水電瓦斯後，一人滿載一個月淨利不到 3 萬元，時薪低於基本工資水平。\n- **避坑規範**：必須立刻啟動價值重構，透過「雙拼盒」與「食材／包裝升級」，將目標客單價拉升至 **NT$580–750**。\n\n### 地雷 2（LM-2）：沒有儲存空間卻同時開過多常駐口味\n- **風險事實**：工作室無大型冷凍／冷藏櫃，若同時提供 5–6 種口味讓客人任選，鮮奶油、抹茶粉、紅豆餡與鮮草莓極易因單項銷量不均而過期報廢，吃掉所有利潤。\n- **避坑規範**：同一時期嚴格限制 **2–3 款核心口味**（例如：1 款常駐經典阿薩姆紅茶 ＋ 1–2 款當季限定），並採「週期開單、收單才備料」的零庫存模式。\n\n### 地雷 3（LM-3）：沒有重新包裝價值就直接對舊客純漲價\n- **風險事實**：原本買過 NT$400 蛋糕捲的少許熟客，若只看到「同一條蛋糕捲突然漲到 650 元」，會產生被剝削的負面觀感而流失。\n- **避坑規範**：**不要直接把舊品漲價 50%**，而是推出「**升級版規格**」（例如：雙拼蒔光盒 NT$680、頂級茶葉／純生鮮奶油升級版 NT$580、質感禮盒提袋組），讓舊客感受到「確實用料與體驗升級了」，自然完成價格錨點轉移。\n\n### 地雷 4（LM-4）：盲目追求全台 IG 曝光與外縣市流量\n- **風險事實**：目前無法做低溫宅配，若拍影片或投廣告吸來大量外縣市粉絲詢問，只會消耗一人老闆寶貴的回覆時間，卻無法成交半條。\n- **避坑規範**：所有文案、標籤與社群推廣必須明確標註**所在城市／自取區域與面交範圍**，優先經營周邊 20 分鐘車程內的辦公室下午茶與精品社區客群。\n"
+        },
+        {
+          "path": "00_core_positioning/04_positioning_hypotheses.md",
+          "title": "04 戰略定位假說矩陣 (`tianmi_bakery` / 甜謐蒔光)",
+          "shortTitle": "04 戰略定位假說矩陣 (`tianmi_bakery` / 甜謐蒔光)",
+          "name": "04_positioning_hypotheses.md",
+          "isYaml": false,
+          "raw": "# 04 戰略定位假說矩陣 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應思考母體**：[`_thinking/00_core/03_hypotheses.yaml`](../_thinking/00_core/03_hypotheses.yaml)  \n> **設計目的**：提出三條截然不同的商業路線假說，供後續紅隊審判檢驗何者最能解決「週產 30 條上限 ✕ 無儲藏空間 ✕ 朝高單價發展」的課題。\n\n---\n\n## 一、 三大定位假說對比\n\n| 假說編號 | 路線名稱 | 核心主張與定價邏輯 | 目標客群 | 預期營收結構 |\n| :--- | :--- | :--- | :--- | :--- |\n| **H1（主力假說）** | **零冷凍當日鮮捲 ✕ 雙拼蒔光盒（高單價重構路線）** | 把無冷凍庫與本地面交轉為「零冷凍當日現捲」的極致口感優勢；以「雙拼半條盒（NT$680–750）」與「精品單條（NT$580–620）」取代 NT$400 單一定價，節慶疊加高客單禮盒。 | 工作室 20 分鐘車程內 28–45 歲自癒系輕熟客、社區家庭、周邊診所／辦公室下午茶團單。 | 週銷 24 條 × 均價 NT$620 ＝ **NT$14,880／週**（工時少 20%，營收反超滿載）。 |\n| **H2（對照組）** | **純社區團購平價走量路線** | 維持 NT$400–450 親民價，靠社區團媽大量接單衝滿 30 條。 | 價格敏感型社區團購客。 | 週營收上限鎖死 **NT$12,000**，無擴張空間且一人極易過勞。 |\n| **H3（偏科組）** | **節慶伴手禮為主、蛋糕捲為輔** | 平日少接蛋糕捲，把重心全放在中秋／春節土鳳梨酥與蛋黃酥禮盒。 | 節慶送禮企業與個人。 | 節慶單月爆發力強，但平日 10 個月現金流斷層，無法養出持續回購的熟客池。 |\n\n---\n\n## 二、 假說關鍵推演\n- **H1** 唯一真正把「物理劣勢」變成「高單價賣點」：別人要冷凍還要加 160 元運費，你本地當日現捲省運費，賣 NT$580–680 反而讓客人覺得物超所值。\n- **H1 與 H3 不是互斥，而是主副引擎關係**：平日靠 H1 蛋糕捲維持每週穩定現金流與信任度，節慶再無縫切換為土鳳梨酥／蛋黃酥禮盒放大客單價。\n"
+        },
+        {
+          "path": "00_core_positioning/05_red_team_debate.md",
+          "title": "05 紅隊壓力測試與審判 (`tianmi_bakery` / 甜謐蒔光)",
+          "shortTitle": "05 紅隊壓力測試與審判 (`tianmi_bakery` / 甜謐蒔光)",
+          "name": "05_red_team_debate.md",
+          "isYaml": false,
+          "raw": "# 05 紅隊壓力測試與審判 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應思考母體**：[`_thinking/00_core/04_red_team_scores.yaml`](../_thinking/00_core/04_red_team_scores.yaml)  \n> **審判原則**：以最嚴苛的商業現實（一人體力極限、無儲藏空間、現有客源少、本地自取半徑）對 H1–H3 進行紅隊詰問與評分。\n\n---\n\n## 一、 紅隊評分矩陣（滿分 10 分）\n\n| 評估維度 | 權重 | H1：零冷凍當日鮮捲 ✕ 雙拼高單價 | H2：NT$400 社區平價走量 | H3：純押節慶禮盒為主 |\n| :--- | :--- | :---: | :---: | :---: |\n| **一人產能適配度** | 25% | **9.5** | 2.0 | 6.5 |\n| **高毛利解鎖能力** | 30% | **9.0** | 1.5 | 7.5 |\n| **本地競爭護城河** | 25% | **9.0** | 3.0 | 6.0 |\n| **目標客群付費意願** | 20% | **8.5** | 7.0 | 7.0 |\n| **加權總分** | **100%** | **9.0（勝出）** | **3.4（淘汰）** | **6.8（納入副引擎）** |\n\n---\n\n## 二、 紅隊尖銳詰問與反制解法\n\n1. **紅隊質疑 A：「目前客源還不多，把價格從 400 拉到 580–680，會不會更沒人買？」**\n   - **正方解法**：400 元並不會讓你變好賣，因為 400 元客人會直接拿你跟亞尼克比；相反地，把商品重構為「**NT$680 雙拼蒔光盒（兩種口味各半條）**」或「**辦公室 6 條免跑點下午茶方案**」，切中的是「不想一次買一整條單口味會膩」、「想吃比連鎖店更清爽健康」的精準客群。客單價提高後，你**只需要開發過去 60% 的客人數量，就能賺到超過原本的營收**。\n2. **紅隊質疑 B：「沒有大冰箱，如果客人臨時改期或棄單怎麼辦？」**\n   - **正方解法**：採**「全額預付制 ＋ 固定取貨梯次（例如週三／週六）」**。未付款不算成單，不進烤箱；當日沒取貨可先與周邊熟客群做「限量晚鳥釋出」，徹底杜絕一人工作室的棄單損耗。\n3. **紅隊質疑 C：「舊客之前買 400 元，現在怎麼面對？」**\n   - **正方解法**：給現有少許熟客「**舊客升級體驗券／原價紀念最後一檔**」的溫柔過渡期，接著正式換上「**新版純生茶香升級配方＋雙拼盒**」，讓舊客帶著好感一起升級，而非被動接受漲價。\n\n---\n\n## 三、 紅隊最終審判\n**通過 H1（零冷凍當日鮮捲 ✕ 本地微批次高單價雙引擎）**，並將 H3 的土鳳梨酥／蛋黃酥禮盒整合為「節慶爆衝引擎」，正式進入決策閘門。\n"
+        }
+      ]
+    },
+    {
+      "id": "modules_strategy",
+      "name": "🧩 擴展模組與商業交付物",
+      "icon": "🧩",
+      "files": [
+        {
+          "path": "modules/jtbd_forces/01_jtbd_pain_matrix.md",
+          "title": "01 JTBD 痛點剛度與前進動力矩陣 (`tianmi_bakery` / 甜謐蒔光)",
+          "shortTitle": "01 JTBD 痛點剛度與前進動力矩陣 (`tianmi_bakery` / 甜謐蒔光)",
+          "name": "01_jtbd_pain_matrix.md",
+          "isYaml": false,
+          "raw": "# 01 JTBD 痛點剛度與前進動力矩陣 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應模組**：`jtbd_forces`  \n> **核心任務**：解剖顧客在「買蛋糕捲／節慶送禮」時真正的受雇任務（Job To Be Done），檢驗從 NT$400 升級到 NT$580–750 的切換動力是否大於阻力，並提煉前 3 秒短影音／社群 Hook 彈藥。\n\n---\n\n## 一、 顧客前進四力模型（The Four Forces Engine）\n\n```mermaid\nflowchart TD\n    classDef push fill:#ffebee,stroke:#c62828,stroke-width:2px,color:#111827;\n    classDef pull fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#111827;\n    classDef habit fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#111827;\n    classDef anxiety fill:#ede7f6,stroke:#4527a0,stroke-width:2px,color:#111827;\n\n    subgraph PROPELLING [\"【前進推動力】\"]\n        F_PUSH[\"1. 現狀痛苦推力 (Push)<br/>• 網購生乳捲含運 NT$650+ 卻吃冷凍解凍出水口感<br/>• 連鎖蛋糕捲太甜膩、香精與鮮奶油厚重刮胃<br/>• 買整條單口味吃不完、想吃第二口味得買兩條冰不下\"]:::push\n        F_PULL[\"2. 新品類吸引力 (Pull)<br/>• 免運費！當日現捲、不進冷凍庫的輕盈空氣感<br/>• 雙拼蒔光盒一次吃到阿薩姆茶香＋當季草莓/抹茶<br/>• 減糖純生乳脂，給家人小孩或辦公室同事吃都安心體面\"]:::pull\n    end\n\n    subgraph DRAGGING [\"【後退阻力】\"]\n        F_HABIT[\"3. 既有習慣重力 (Habit)<br/>• 隨手去連鎖門市／超商／團購群下單現貨<br/>• 腦中對蛋糕捲的價格錨點停在 NT$380–450\"]:::habit\n        F_ANXIETY[\"4. 嘗新焦慮摩擦 (Anxiety)<br/>• 『沒聽過的工作室會不會踩雷？』<br/>• 『限量預訂又要配合時間自取會不會很麻煩？』\"]:::anxiety\n    end\n\n    PROPELLING -. \"Push + Pull >> Habit + Anxiety\" .-> DRAGGING\n```\n\n**裁決結論**：本地消費者並不是嫌甜點貴（網購含運早就超過 NT$650），而是討厭「**花了 650 元卻吃到冷凍過、又甜膩的工廠貨**」。只要用「**雙拼半條盒**」與「**當日現捲免運**」消除單條吃膩與價格錨點，推動力遠大於阻力。\n\n---\n\n## 二、 核心受雇情境與三層 Jobs 解構\n\n### 1. 情境 A：週末／下班自癒與家庭茶點\n* **When / Trigger**：週五下班或週六下午，想犒賞自己、或家人朋友來家裡喝茶聊天，不想吃太甜膩的傳統蛋糕。\n* **Functional Job（功能性任務）**：買到一條「新鮮濕潤、茶香或果香真實、份量剛好不會吃膩或冰到過期」的手作蛋糕捲。\n* **Emotional Job（情感性任務）**：切下一塊配黑咖啡或熱茶，享受 15 分鐘安靜不被打擾的「甜謐蒔光」，感覺自己好好被對待。\n* **Social Job（社交身分任務）**：端出來招待親友或帶去辦公室分享時，被稱讚「這家好清爽不甜，你很會挑！」。\n\n### 2. 情境 B：辦公室下午茶主揪 ＆ 節慶體面送禮\n* **When / Trigger**：診所／事務所／外商辦公室週三週五下午茶輪值，或中秋／春節要送重要客戶與長輩禮盒。\n* **Functional Job（功能性任務）**：一次訂購 6–10 條免跑點面交、或訂到常溫好保存的手工土鳳梨酥／蛋黃酥禮盒，零踩雷、準時交付。\n* **Emotional Job（情感性任務）**：不怕送出連鎖大牌撞禮顯得敷衍，也不用擔心食材太甜太油被長輩嫌不健康。\n* **Social Job（社交身分任務）**：展現自己「懂門道、有生活品味、知道巷弄限量一人職人工作室」。\n\n---\n\n## 三、 現有妥協代價清單（Workaround Audit）\n\n| 顧客目前將就的替代方案 | 正在忍受的隱性代價 (Workaround Cost) |\n| :--- | :--- |\n| **買連鎖品牌生乳捲（NT$380–450）** | 鮮奶油偏厚重甜膩，吃兩片就膩；為了湊免運還得硬買兩三條塞爆冰箱。 |\n| **訂網紅 IG 宅配甜點（NT$480 + 運費 160+）** | 實際花費破 NT$640，等了好幾週卻收到冷凍品，解凍後蛋糕體濕軟走味。 |\n| **去咖啡廳買切片（NT$180–220 / 片）** | 一片價格就能買半條，外帶整條選擇極少，不適合家庭或辦公室分食。 |\n\n---\n\n## 四、 短影音／貼文前 3 秒 Hook 彈藥庫（基於 Push 提煉）\n\n1. **冷凍痛點 Hook**：  \n   > 「你花 650 塊網購蛋糕捲，其實有 160 塊付給黑貓，還吃到冷凍退冰的口感？」\n2. **價格錨點重構 Hook**：  \n   > 「為什麼我一個禮拜只做 30 條、還堅持不進冷凍庫？因為這間工作室根本沒有大冰箱。」\n3. **雙拼解決吃膩 Hook**：  \n   > 「買一整條吃同一口味好膩，買兩條又冰不下？把阿薩姆紅茶跟草莓直接拼成一盒！」\n4. **減糖不膩茶香 Hook**：  \n   > 「怕吃生乳捲兩口就膩到想喝水？試試用真茶葉煮萃、減糖不搶戲的大人系茶捲。」\n5. **辦公室／節慶稀缺 Hook**：  \n   > 「全城只有週三、週六出爐！一人工作室每週限量 30 條，滿單直接關烤箱。」\n"
+        },
+        {
+          "path": "modules/unit_economics/02_breakeven_cap.md",
+          "title": "02 單元經濟模型與獲客保本臨界線 (`tianmi_bakery` / 甜謐蒔光)",
+          "shortTitle": "02 單元經濟模型與獲客保本臨界線 (`tianmi_bakery` / 甜謐蒔光)",
+          "name": "02_breakeven_cap.md",
+          "isYaml": false,
+          "raw": "# 02 單元經濟模型與獲客保本臨界線 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應模組**：`unit_economics`  \n> **核心任務**：在「一人作業、週產上限 30 條、無儲藏空間」的物理條件下，精算舊定價（NT$400）與新定價階梯（NT$580／NT$680／NT$1,280）的毛利結構與可承受獲客成本上限（CAC Cap）。\n\n---\n\n## 一、 單元經濟對比：為什麼 NT$400 必須淘汰？\n\n```mermaid\nflowchart LR\n    classDef price fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#111827;\n    classDef cost fill:#ffebee,stroke:#c62828,stroke-width:2px,color:#111827;\n    classDef margin fill:#e1f5fe,stroke:#0277bd,stroke-width:2px,color:#111827;\n    classDef cac fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#111827;\n\n    P[\"客單價 (P)<br/>單條 580 / 雙拼 680\"]:::price\n    --> LESS[\"減去變動成本 (VC)<br/>頂級食材 + 包材 + 損耗\"]:::cost\n    --> CM[\"邊際貢獻 (CM)<br/>CM = P - VC\"]:::margin\n    --> CAP[\"CAC Cap (CM × 0.7)<br/>本地精準獲客容許上限\"]:::cac\n```\n\n### 單品財務拆解表（單位：TWD）\n\n| 財務項目 | 舊方案：平價單條<br>（即將淘汰） | 新方案 A：精品單條<br>（阿薩姆／時令限定） | 新方案 B：蒔光雙拼盒<br>（主力高客單） | 新方案 C：節慶職人禮盒<br>（土鳳梨酥／蛋黃酥） |\n| :--- | :---: | :---: | :---: | :---: |\n| **售價 (P)** | NT$ 400 | **NT$ 580** | **NT$ 680** | **NT$ 1,280** |\n| **食材原料 (COGS)**<br>（純生鮮奶油、茶粉、鮮果、蛋奶） | NT$ 145 | NT$ 175<br>（食材再升級） | NT$ 195<br>（雙口味備料） | NT$ 380 |\n| **包材與耗材**<br>（盒、襯紙、保冷袋/提袋） | NT$ 30 | NT$ 45<br>（質感禮盒升級） | NT$ 55<br>（雙拼分隔禮盒） | NT$ 95 |\n| **金流／雜支損耗（約 3%）** | NT$ 12 | NT$ 18 | NT$ 20 | NT$ 38 |\n| **總變動成本 (VC)** | **NT$ 187** | **NT$ 238** | **NT$ 270** | **NT$ 513** |\n| **單單邊際貢獻 (CM = P - VC)** | **NT$ 213** | **NT$ 342** | **NT$ 410** | **NT$ 767** |\n| **毛利率 (%)** | 53.3% | **59.0%** | **60.3%** | **59.9%** |\n| **容許獲客成本上限 ($CAC_{max} = CM \\times 0.7$)** | NT$ 149 | **NT$ 239** | **NT$ 287** | **NT$ 537** |\n\n> 💡 **關鍵算盤**：  \n> - 舊方案賣滿 30 條，週邊際貢獻僅 **NT$6,390**（月僅 NT$25,560，還沒扣工作室房租水電與折舊，等同做白工）。  \n> - 新方案以「12 條精品單條 + 12 盒雙拼盒 = 每週僅 24 份（產能留 20% 餘裕不爆肝）」，週營收達 **NT$15,120**，週邊際貢獻達 **NT$9,024**（月邊際貢獻 **NT$36,096**，工時少 20%、利潤反增 **+41.2%**！若疊加節慶月份禮盒，月利潤可突破 **NT$65,000+**）。\n\n---\n\n## 二、 流量財務卡尺與本地獲客基準線（CAC Cap）\n\n因為「甜謐蒔光」採**本地面交／工作室自取**，絕不能對全台投廣，建議將 $CAC_{max}$ 控制在 **NT$180–280** 之間，並以下列兩個低成本本地渠道為主：\n\n| 獲客渠道 | 目標 CPL / 試吃成本 | 轉換率門檻 (Breakeven CVR) | 實際 CAC 預估 | 財務健康度 |\n| :--- | :---: | :---: | :---: | :---: |\n| **1. 在地社群／Meta 5km 區域廣告**<br>（鎖定工作室車程 15 分鐘內名單） | CPL ≤ NT$ 60<br>（加 LINE 領雙拼優惠／開單通知） | ≥ **21%**（約 4.7 位進線成交 1 盒） | NT$ 285（接近雙拼盒上限） | ⚠️ 需搭配熟客回購 LTV 才划算 |\n| **2. 辦公室下午茶試吃樣品（B2B2C）**<br>（送 1 條成本 NT$220 給診所／公司主揪試吃） | 單次試吃投入 NT$ 220 | 只要主揪成團 **1 次 6 條團單**（CM NT$2,052+） | 平均單條 CAC = **NT$ 36.7** | ✅ **極度暴利，優先執行！** |\n| **3. 舊客裂變推薦（雙拼體驗券）**<br>（舊客帶新客自取，雙方各折 NT$50） | 讓利成本 NT$ 100 | 100% 成交後才扣款 | 固定 CAC = **NT$ 100** | ✅ **零預付風險，現金流最健康！** |\n\n---\n\n## 三、 實戰財務守則（一人工作室防破產紅線）\n1. **嚴禁免運補貼與外縣市宅配**：低溫宅配運費（NT$160–225）會直接吃掉超過一半的邊際貢獻，現階段堅持本地自取／定點面交。\n2. **全額預付制鎖定現金流**：開單收款後才採買頂級鮮奶油與鮮果，確保 **負營運資金週轉（先收錢、後備料）**，報廢率壓低至 2% 以下。\n3. **LTV 放大關鍵**：一個本地熟客只要每季回購 2 次雙拼盒（CM NT$820）＋ 1 盒節慶禮盒（CM NT$767），年貢獻毛利即達 **NT$2,407**，遠高於一次性獲客成本。\n"
+        },
+        {
+          "path": "modules/mental_weapons/06_brand_channel_ip.md",
+          "title": "06 品牌頻道 IP 與 1~4 週敏捷開機 SOP (`tianmi_bakery` / 甜謐蒔光)",
+          "shortTitle": "06 品牌頻道 IP 與 1~4 週敏捷開機 SOP (`tianmi_bakery` / 甜謐蒔光)",
+          "name": "06_brand_channel_ip.md",
+          "isYaml": false,
+          "raw": "# 06 品牌頻道 IP 與 1~4 週敏捷開機 SOP (`tianmi_bakery` / 甜謐蒔光)\n\n> **核心策略**：一人工作室沒有時間每天想題材，必須建立**「輕量化世界觀外殼 ✕ 三大直球欄目」**，把日常備料、出爐、面交直接變成內容，讓社群自己幫你賣完每週 30 條。\n\n---\n\n## 一、 頻道 IP 人設與視覺世界觀\n\n* **頻道 IP 名稱**：**《甜謐蒔光｜沒有大冰箱的一人烘焙室》**\n* **核心人設（3 關鍵詞）**：**「誠實（不藏成本與空間限制）✕ 減糖茶香控 ✕ 準時關烤箱的微批次職人」**\n* **視覺調性**：暖白自然光、亞麻布與原木桌面、深茶色／草莓紅／抹茶綠的純淨食物本色（不加過度濾鏡，呈現真材實料的安心感）。\n\n---\n\n## 二、 三大直球欄目規約\n\n| 欄目名稱 | 對應軌道 | 內容核心 | 更新頻率 |\n| :--- | :---: | :--- | :--- |\n| **欄目 ①：《週產 30 條・烘焙檯實錄》** | 軌道 A（日常） | 拍當日現捲、打發鮮奶油、切面回彈實測，強化「零冷凍」心智。 | 每週 1–2 支（趁出爐空檔順手拍） |\n| **欄目 ②：《本週蒔光開單・雙拼研究所》** | 軌道 A（轉化） | 介紹當季食材（阿薩姆／抹茶紅豆／草莓）、雙拼盒搭配建議與剩下幾條名額。 | 每週固定開單日發 1 篇 |\n| **欄目 ③：《辦公室午茶 ＆ 節慶伴手禮》** | 軌道 B（裂變） | 分享診所／公司 6 條團單出貨實況，以及節慶土鳳梨酥、蛋黃酥開爐預告。 | 每兩週 1 支 / 節慶前加密 |\n\n---\n\n## 三、 三大欄目 ✕ 三大目標角色 快速分類收納速查地圖\n\n| 目標角色 | 欄目 ①：烘焙檯實錄 | 欄目 ②：雙拼研究所 | 欄目 ③：午茶與節慶禮盒 |\n| :--- | :--- | :--- | :--- |\n| **自癒系輕熟客（28–45 歲）** | `T1-01`, `T1-03`, `T2-01` | `T3-01`, `T3-03`, `T4-05` | `T6-03` |\n| **社區家庭／媽媽客群** | `T1-02`, `T4-02`, `T4-06` | `T3-02`, `T3-04`, `T3-06` | `T6-04`, `T6-06` |\n| **辦公室午茶主揪 / 送禮買家** | `T1-04`, `T4-01` | `T2-02`, `T2-06` | `T5-01`, `T5-02`, `T5-06`, `T6-01`, `T6-05` |\n\n---\n\n## 四、 一人工作室 1~4 週敏捷開機 SOP（每週僅需 2 小時經營社群）\n\n### 第 1 週：設定門面與舊客溫柔升級\n- **動作 1**：更新 IG／LINE 官方帳號簡介為：「`[所在城市/區域]` 本地自取面交｜沒有大冰箱的一人烘焙室・每週限量 30 條零冷凍當日鮮捲」。\n- **動作 2**：發佈「品牌轉型公告（欄目 ①）」＋ 私訊現有少許熟客「**雙拼蒔光盒舊客體驗優惠**」，完成第一批 NT$580／NT$680 訂單成交與好評截圖。\n\n### 第 2 週：啟動「切面視覺錘」與地區鎖定發文\n- **動作 1**：趁週三／週六出爐時，用手機拍 2 支 15 秒切面與雙拼裝盒短片（`T1-01` 與 `T3-01`）。\n- **動作 2**：在本地生活社團／Threads／IG 加上地理標籤發文，引導私訊或加入 LINE 接收開單通知。\n\n### 第 3 週：切入辦公室下午茶 B2B2C 試吃槓桿\n- **動作 1**：挑選出工作室車程 15 分鐘內的 3～5 間診所、牙醫、會計/設計事務所或熟客公司，送出 1 條試吃捲＋「滿 6 條免外送費定點午茶菜單」（`T5-01`）。\n- **動作 2**：只要成功轉化 1–2 間固定週期團單，即可穩定吃掉每週 30～40% 的產能。\n\n### 第 4 週：建立「滿單即關單」的週期節奏\n- **動作 1**：固定每週日晚上 20:00 在 LINE 群／IG 限動公布「下週 30 條口味與自取時段」，週二收單備料，週三、週六出爐交付。\n- **動作 2**：把「剩餘最後 5 條」截圖發到限動，養成熟客「看到開單就要先搶」的肌肉記憶；同時預告下個節慶（端午/中秋/春節）土鳳梨酥與蛋黃酥禮盒。\n"
+        },
+        {
+          "path": "modules/mental_weapons/06_creative_archetypes.md",
+          "title": "06 獨立發射載體與高完播故事重構庫 (`tianmi_bakery` / 甜謐蒔光)",
+          "shortTitle": "06 獨立發射載體與高完播故事重構庫 (`tianmi_bakery` / 甜謐蒔光)",
+          "name": "06_creative_archetypes.md",
+          "isYaml": false,
+          "raw": "# 06 獨立發射載體與高完播故事重構庫 (`tianmi_bakery` / 甜謐蒔光)\n\n> **定位**：第 2 層獨立發射載體庫（Creative Launchers），專為「一人烘焙工作室」量身設計——不需要攝影團隊，一支手機架在工作檯旁即可拍出高質感、高轉化的短影音與圖文素材。\n\n---\n\n## 模組 A：發射載體全景規約 ✕ 標題映射地圖\n\n| 載體代號 | 實拍型態 | 適用場景與優勢 | 建議搭配標題群 |\n| :--- | :--- | :--- | :--- |\n| **P-1** | **單人烘焙檯口播** | 一邊捲蛋糕或篩抹茶粉一邊對鏡頭講大白話，真實職人感最強。 | `T1-01`, `T1-04`, `T2-03`, `T4-01` |\n| **P-2** | **切面微距實測（視覺錘）** | 無需露臉！手機近拍刀切下去的聲音、回彈質感與零水漬盤面。 | `T1-03`, `T3-02`, `T4-05` |\n| **P-3** | **算盤／成本白板拆解** | 用便利貼或手寫計算機對比「網購 480+160 運費 vs 本地雙拼 680」。 | `T2-01`, `T2-02`, `T2-05`, `T3-06` |\n| **P-4** | **雙拼開箱與對比測試** | 左邊「冷凍退冰」vs 右邊「當日現捲」實測按壓與切面差異。 | `T1-02`, `T3-01`, `T3-03`, `T3-04` |\n| **P-5** | **面交／團單出貨實錄** | 拍攝 6 盒雙拼整齊裝袋、準備送往周邊診所／辦公室的儀式感。 | `T5-01`, `T5-02`, `T6-01`, `T6-05` |\n\n---\n\n## 模組 B：基礎 5 大實拍型態開機庫（一人手機即可拍）\n\n1. **P-1 烘焙檯邊拍邊聊（Talking While Baking）**：\n   - 機位：手機架在斜上方 45 度角，拍得到雙手打發鮮奶油或捲蛋糕，不用刻意看鏡頭背稿。\n   - 秘訣：先錄「做甜點的環境音（打蛋器聲、烤箱叮一聲）」，再配清晰旁白，完播率極高。\n2. **P-2 切面 ASMR 實測（極簡不露臉）**：\n   - 機位：水平桌面特寫，純白瓷盤＋暖黃光。\n   - 動作：主廚刀加熱擦乾一刀切下，手指輕壓海綿體展現回彈，鏡頭停在茶葉粒或整顆草莓特寫 3 秒。\n3. **P-3 帳單拆解手寫卡（價值錨點轉移）**：\n   - 道具：牛皮紙卡＋黑筆。現場寫下：`網購 480 + 黑貓運費 160 = 640（冷凍）` vs `甜謐蒔光 680（雙拼＋當日現捲免運）`。\n4. **P-4 雙拼盒裝盒縮時（Satisfaction Loop）**：\n   - 動作：快節奏剪輯將半條阿薩姆紅茶與半條草莓放進專屬雙拼盒、蓋上透明窗蓋、貼上「當日現捲・建議兩日內完食」封口貼。\n5. **P-5 節慶／午茶出貨紀錄**：\n   - 動作：清晨備貨、6～10 盒排開在桌面貼上訂購人姓氏貼紙，傳達「全部都已名花有主、限量 30 條真的會滿單」的真實稀缺感。\n\n---\n\n## 模組 C：現代 3 大高完播敘事模型（Stories & Hooks）\n\n1. **微短劇／客人對話重演（15 秒反轉）**：\n   - **開場**：畫外音問：「老闆，為什麼你們家蛋糕捲不能宅配？我住台北想訂耶！」\n   - **反轉**：老闆把一盤剛出爐的蛋糕捲放涼：「因為我這間工作室真的沒有大冷凍庫！為了讓你吃到不冷凍的空氣感，目前只接本地當日面交。」\n2. **偽 Podcast 職人真心話（側拍視角）**：\n   - 畫面：側拍自己認真秤茶葉或熬紅豆的背影，字幕打出：「很多人問我以前賣 400 元不是很好嗎？但賣 400 元只能用普通奶油、還要拼命趕工……」引導觀眾聽完升級原因。\n3. **負向勸退（Reverse Psychology）**：\n   - 開場：「如果你只是想找一條隨時買得到、可以冰冷凍放一個月的蛋糕捲，拜託不要訂甜謐蒔光！我們每週只出爐兩天、而且兩天內吃掉最好吃。」（極強篩選力，只留住高單價目標客）。\n\n---\n\n## 模組 D：獨立 CTA 轉化積木庫（按載體自由拼接）\n\n* **自取開單型 CTA**：「本週 30 條名額開放登記！點擊主頁 LINE 連結回覆『雙拼＋週三/週六自取』，滿單即關烤箱。」\n* **辦公室團單型 CTA**：「工作室車程 20 分鐘內的公司／診所，私訊領取『主揪試吃專案』，滿 6 條免外送費幫你準時送到樓下！」\n* **節慶早鳥型 CTA**：「中秋／春節土鳳梨酥與蛋黃酥禮盒開放企業與熟客預留，一人手工產能有限，額滿不加開。」\n* **熟客轉介紹 CTA**：「帶還沒吃過甜謐蒔光的朋友一起來工作室自取，兩人各折 NT$50，把好味道留給身邊的人。」\n\n---\n\n## 模組 E：開機拍攝落地執行檢核表（15 分鐘完成一支片）\n\n- [ ] **光線檢查**：關掉廚房刺眼白光，盡量靠窗邊自然光或一盞 4000K 暖白補光燈，蛋糕捲色澤才顯高級。\n- [ ] **地理鎖定**：影片字幕與貼文第一行必須寫出「**所在城市／區域名稱＋工作室自取面交**」，過濾無效外縣市流量。\n- [ ] **切面必拍**：每支影片至少包含 1 個「刀切開蛋糕捲或雙拼盒開蓋」的 2 秒黃金畫面。\n- [ ] **明確價格或價值錨點**：不藏價格，大方講出「省下 160 運費升級 NT$680 雙拼盒」，直接篩出願意付高單價的對的人。\n"
+        },
+        {
+          "path": "modules/mental_weapons/06_mental_weapons_kit.md",
+          "title": "06 八大心智武器庫實戰手冊 (`tianmi_bakery` / 甜謐蒔光)",
+          "shortTitle": "06 八大心智武器庫實戰手冊 (`tianmi_bakery` / 甜謐蒔光)",
+          "name": "06_mental_weapons_kit.md",
+          "isYaml": false,
+          "raw": "# 06 八大心智武器庫實戰手冊 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應思考母體**：[`_thinking/mental_weapons/weapons_matrix.yaml`](../../_thinking/mental_weapons/weapons_matrix.yaml)  \n> **雙軌戰略應用**：  \n> - **【軌道 A：日常時令蛋糕捲軌】**（週產 30 條、NT$580 精品單條 / NT$680 雙拼蒔光盒、本地自取面交）  \n> - **【軌道 B：辦公室團單 ＆ 節慶禮盒裂變軌】**（6 條免跑點定點午茶團單 ＆ 中秋/春節土鳳梨酥、蛋黃酥 NT$1,280+ 禮盒）\n\n---\n\n## 🧭 8 大心智武器總覽圖\n\n```mermaid\nflowchart TD\n    subgraph MindEntry [\"大腦進入層 (1~3 秒)\"]\n        W1[\"1. 語言釘子<br/>當日現捲、不經冷凍的 30 條\"]\n        W2[\"2. 視覺錘<br/>零冷凍回彈切面 ✕ 雙拼蒔光盒\"]\n        W3[\"3. 品類新坐標<br/>本地免運・時令微批次茶香蛋糕捲\"]\n    end\n\n    subgraph MindBattle [\"心智對決層 (3~10 秒)\"]\n        W4[\"4. 戰略公敵標靶<br/>冷凍宅配解凍出水 ＆ 高糖香精工廠捲\"]\n        W5[\"5. 三大硬核信任狀<br/>無大冰箱鐵證・週產30條・真茶原果減糖\"]\n        W6[\"6. 致命異議爆破彈<br/>省160運費換雙拼新鮮・兩天新鮮完食\"]\n    end\n\n    subgraph MindSpread [\"口碑與公關層 (自主傳播)\"]\n        W7[\"7. 市井轉述口金句<br/>沒有大冰箱的工作室，一週只捲30條\"]\n        W8[\"8. 公關新聞引爆點<br/>花650網購卻吃冷凍退冰貨？\"]\n    end\n\n    MindEntry --> MindBattle --> MindSpread\n```\n\n---\n\n## 武器 1：【語言釘子 (The Verbal Nail)】\n* **核心釘子（日常自癒／本地買家）**：  \n  > **「網購名店要冷凍還加運費，甜謐蒔光只做當日現捲、不經冷凍的 30 條。」**\n* **核心釘子（雙拼與高單價切換）**：  \n  > **「把省下的 160 元低溫運費，升級成一次吃到兩種季節口味的當日手捲。」**\n* **核心釘子（節慶送禮軌）**：  \n  > **「平時一週只捲 30 條的一人工作室，過年過節才開爐的減糖土鳳梨酥／蛋黃酥。」**\n\n---\n\n## 武器 2：【視覺錘 (The Visual Hammer)】\n1. **「零冷凍回彈切面」儀式鏡頭**：  \n   刀鋒切開阿薩姆紅茶或草莓蛋糕捲的瞬間，海綿蛋糕體輕微按壓即回彈、盤底完全沒有冷凍解凍滲出的水漬，清晰可見茶葉微粒與飽滿鮮果。\n2. **「蒔光雙拼分隔盒」實體符號**：  \n   一個質感盒內並排「深琥珀茶色（阿薩姆）」＋「嫣紅果色（草莓）／翠綠（抹茶紅豆）」各半條的雙色對比視覺，一眼就看懂「為什麼值 NT$680」。\n\n---\n\n## 武器 3：【品類新坐標 (The Category Coordinate)】\n* **舊品類（對手）**：NT$400 連鎖標準化生乳捲 / 含運 NT$650+ 的網購冷凍宅配甜點。\n* **新品類（甜謐蒔光）**：**「本地免運・零冷凍當日現捲・時令微批次茶香蛋糕捲」**。  \n  直接跳脫「誰比較便宜」的比較級，讓客人意識到：**跟本地一人職人買當日現捲，才是真正吃得到頂級食材與空氣感的唯一途徑。**\n\n---\n\n## 武器 4：【戰略公敵標靶 (The Strategic Anti-Position)】\n我們不攻擊任何特定店家，而是對抗「**工業化冷凍甜點的三個結構性原罪**」：\n1. **原罪一｜冷凍破壞組織**：為了撐過全國物流，蛋糕必須冷凍再解凍，導致蛋糕體濕軟、鮮奶油失去輕盈空氣感。\n2. **原罪二｜高糖香精掩護**：用高甜度與植物性鮮奶油/香精蓋過茶香與果香，吃兩口就膩到想喝水。\n3. **原罪三｜物流費吞噬食材費**：消費者花了 NT$650 買網購捲，其中 NT$160–225 其實是付給黑貓低溫宅配與保麗龍箱，而不是吃進嘴裡的食材。\n\n---\n\n## 武器 5：【三大硬核信任狀 (The 3 RTBs)】\n1. **RTB-1｜沒有大型冷凍庫的物理鐵證**：  \n   公開承認「工作室空間有限、沒有大冷凍庫可以囤貨」，因此每週只依預訂數量當日現烤現捲、冷卻定型後直接交付。\n2. **RTB-2｜週產 30 條微批次上限制度**：  \n   一人獨立作業，從打發蛋白、鮮奶油溫度控制到捲製力道全程親自把關，額滿即關單，絕不超接趕工。\n3. **RTB-3｜真茶葉萃香與當季原果減糖配方**：  \n   阿薩姆紅茶實葉研磨／煮萃、日本抹茶配慢熬紅豆、冬季新鮮草莓，減糖不甜膩，節慶土鳳梨酥與蛋黃酥亦同標準。\n\n---\n\n## 武器 6：【致命異議爆破彈 (Objection Killer)】\n* **質疑 1：「以前一條 400 元，現在精品單條 580 / 雙拼 680 會不會太貴？」**  \n  * **5 秒爆破彈**：「網購名店含低溫運費也要 650 以上，還只能吃冷凍退冰貨；在甜謐蒔光你省下 160 元運費，全部換成當日現捲的純生鮮奶油，雙拼盒還能一次吃兩種季節口味！」\n* **質疑 2：「一人作業要預訂又要配合自取時間，會不會很麻煩？」**  \n  * **5 秒爆破彈**：「我們固定週三、週六兩梯次出爐自取，辦公室 6 條以上還能直接定點面交。先付訂才進烤箱，不用排隊也不用在家苦等貨運車。」\n* **質疑 3：「買整條怕吃不完、吃同一種口味會膩怎麼辦？」**  \n  * **5 秒爆破彈**：「就是為了解決這個痛點，才推出『蒔光雙拼盒』！兩種口味各半條，小家庭兩天內就能在最新鮮的狀態吃完。」\n\n---\n\n## 武器 7：【市井轉述口金句 (Word-of-Mouth Golden Phrase)】\n> **「這間一人工作室根本沒有大冰箱，每週只做 30 條當日現捲！我跟同事都直接訂雙拼盒面交，省運費又比網購冷凍捲新鮮太多！」**\n\n---\n\n## 武器 8：【公關新聞引爆點 (PR Spike)】\n* **話題切角**：**《為什麼你花 650 元買網購名店蛋糕捲，吃的卻是冷凍退冰貨？——一個「沒有大冰箱」的一人烘焙室告白》**  \n  用極度坦白、反常識的「空間限制告白」，在本地社團、Threads 與 IG 引發甜點控對「冷凍宅配 vs 當日現捲」的熱烈討論。\n"
+        },
+        {
+          "path": "modules/mental_weapons/06_video_testing_scripts.md",
+          "title": "06 標題庫與四層認知遞進大師口播深稿 (`tianmi_bakery` / 甜謐蒔光)",
+          "shortTitle": "06 標題庫與四層認知遞進大師口播深稿 (`tianmi_bakery` / 甜謐蒔光)",
+          "name": "06_video_testing_scripts.md",
+          "isYaml": false,
+          "raw": "# 06 標題庫與四層認知遞進大師口播深稿 (`tianmi_bakery` / 甜謐蒔光)\n\n> **定位**：第 1 層純粹心智子彈庫（Pure Mindshare Bullets），供短影音、IG Reels、Threads 串文、本地社團貼文與 LINE 官方帳號開單訊息直接調用。\n\n---\n\n## 一、 雙軌作戰主題定義\n\n* **軌道 A（日常時令蛋糕捲：主題 ①～④）**：\n  * 主題 ①：物理反轉與零冷凍新鮮感（沒有大冰箱的秘密）\n  * 主題 ②：反擊網購冷凍與 400 元紅海（省運費吃更好的算盤）\n  * 主題 ③：雙拼蒔光盒與口味開箱（阿薩姆 / 抹茶紅豆 / 草莓）\n  * 主題 ④：減糖純生與一人微批次品管（週產 30 條的堅持）\n* **軌道 B（辦公室團單與節慶禮盒裂變：主題 ⑤～⑥）**：\n  * 主題 ⑤：辦公室下午茶主揪方案（B2B2C 6 條定點面交）\n  * 主題 ⑥：節慶職人禮盒（土鳳梨酥 / 蛋黃酥高客單預訂）\n\n---\n\n## 二、 核心標題庫 ── 36 條直球標題矩陣（T1-01 ~ T6-06）\n\n### 主題 ①：物理反轉・沒有大冰箱的秘密（6 條）\n- `T1-01` 因為工作室沒有大冰箱，所以我每週只做 30 條「當天現捲」的蛋糕捲\n- `T1-02` 別人靠冷凍庫囤貨拼數量，甜謐蒔光靠「不進冷凍庫」拼口感\n- `T1-03` 為什麼同樣的鮮奶油，沒冷凍過的吃起來像雲朵、冷凍過的會出水？\n- `T1-04` 一人工作室的空間極限：滿單就關烤箱，絕不留隔夜庫存\n- `T1-05` 打開我的工作室冰箱：沒有冷凍囤貨，只有今天要交給你的鮮果與茶香\n- `T1-06` 甜點師最誠實的告白：如果沒有大冷凍庫，該怎麼把蛋糕捲做到最好吃？\n\n### 主題 ②：反擊冷凍宅配與價格錨點重構（6 條）\n- `T2-01` 花 650 元網購名店蛋糕捲，其實有 160 元付給黑貓、還吃到冷凍退冰？\n- `T2-02` 在本地自取免運費！把省下的宅配費，直接換成雙拼兩種高級口味\n- `T2-03` 為什麼我不再做 400 元的平價蛋糕捲？算給你看頂級茶葉與純生鮮奶油的真相\n- `T2-04` 買 400 元生乳捲吃兩口就膩到想喝水？那是糖跟油脂比例出了問題\n- `T2-05` 咖啡廳一片蛋糕 180 元，不如帶整盒「當日現捲雙拼」回家配茶\n- `T2-06` 不用等網購排隊三週！車程 15 分鐘內，週三週六直接面交當天出爐\n\n### 主題 ③：雙拼蒔光盒 ＆ 季節口味開箱（6 條）\n- `T3-01` 買一條吃同一口味會膩、買兩條冰不下？「蒔光雙拼盒」直接給你各半條！\n- `T3-02` 冬季限定｜當日現採草莓捲進減糖純生鮮奶油，切開零水漬的秘密\n- `T3-03` 大人系茶香首選：阿薩姆紅茶蛋糕捲，為什麼連不愛吃甜的男生都掃光？\n- `T3-04` 抹茶控必看！苦韻日本抹茶遇上慢熬紅豆，完全不死甜的黃金比例\n- `T3-05` 季節食材不等於固定菜單：這個月甜謐蒔光的烤箱裡只出這兩款\n- `T3-06` 一盒雙拼 NT$680，小家庭兩天內在最新鮮狀態剛剛好完食\n\n### 主題 ④：一人手作工藝與減糖安心感（6 條）\n- `T4-01` 一週上限 30 條不是飢餓行銷，是一個人顧品質的物理天花板\n- `T4-02` 給孩子與長輩吃的點心：減糖 30%、零化學香精的茶香蛋糕捲\n- `T4-03` 鮮奶油打發差 10 秒口感就不同！一人全手工盯溫度的偏執日常\n- `T4-04` 為什麼只開放週三、週六兩梯次取貨？因為備料與冷卻定型不能偷時間\n- `T4-05` 實測切面按壓回彈！沒經過冷凍破壞氣孔的海綿蛋糕有多濕潤？\n- `T4-06` 先付訂才進烤箱：每一條蛋糕捲，在進爐前就已經寫好了你的名字\n\n### 主題 ⑤：辦公室下午茶團單（B2B2C 裂變）（6 條）\n- `T5-01` 辦公室下午茶主揪救星！滿 6 條直接定點面交，同事絕對誇你超會挑\n- `T5-02` 別再訂手搖飲配雞排了！診所／事務所週五午茶升級「雙拼茶香蛋糕捲」\n- `T5-03` 一個人怎麼接公司下午茶？固定每週 1 個時段、專車面交 6～10 條剛剛好\n- `T5-04` 同事分食零尷尬：一人一厚片阿薩姆紅茶捲配黑咖啡，清爽不沾手\n- `T5-05` 週三下午茶提早預訂！幫全辦公室保留本週 30 條裡的 8 個名額\n- `T5-06` 客戶來訪要準備什麼茶點才體面？本地限量手作捲比連鎖品牌更有誠意\n\n### 主題 ⑥：節慶職人禮盒（土鳳梨酥 / 蛋黃酥）（6 條）\n- `T6-01` 平時只捲 30 條蛋糕捲的工作室，過年過節才開爐的手工土鳳梨酥\n- `T6-02` 送膩了連鎖大品牌月餅禮盒？今年送「一人限量預訂才搶得到」的蛋黃酥\n- `T6-03` 為什麼熟客過節一定回來訂甜謐蒔光？因為平時吃過蛋糕捲就知道用料多真誠\n- `T6-04` 土鳳梨酥的酸甜纖維 vs 蛋黃酥的鹹香酥皮，長輩小孩都搶著吃\n- `T6-05` 節慶禮盒早鳥開單：一人產能有限，企業與親友送禮請提前 3 週卡位\n- `T6-06` 一盒 NT$1,280 體面又不撞禮，把本地人的心意裝進手工烘焙裡\n\n---\n\n## 三、 四層認知遞進大師口播深稿（示範 3 支核心腳本）\n\n> **四層認知遞進結構**：① 逆常識 Hook（0–3 秒）➔ ② 機制與利益鏈（4–20 秒）➔ ③ 防坑／信任狀（21–40 秒）➔ ④ 必然收斂與 CTA（41–55 秒）。\n\n### 口播深稿 A（對應 `T1-01`｜核心定位破冰片）\n* **① 逆常識 Hook**：「很多人都以為限量 30 條是飢餓行銷，其實真相很簡單——因為我這間一人工作室，**根本沒有大冰箱**。」\n* **② 機制與利益鏈**：「你平常在網路上訂名店蛋糕捲，一條 480 加黑貓低溫運費 160，花 640 塊買到的，往往是工廠做完急速冷凍、送到你家再退冰的蛋糕；解凍過程氣孔會塌、盤底會出水。但甜謐蒔光因為沒有倉儲空間，只能採預訂制，**週三、週六當天現烤現捲，冷卻定型後直接本地面交給你**。」\n* **③ 防坑／信任狀**：「不進冷凍庫的鮮奶油，吃起來才是輕盈的空氣感；搭配真茶葉研磨的阿薩姆紅茶、或是當季鮮草莓，減糖配方吃完整塊也不會膩到想喝水。」\n* **④ 必然收斂與 CTA**：「省下來的宅配運費，剛好讓自己升級一盒『雙拼蒔光盒』，一次吃到兩種季節口味。這週 30 條名額已經開單，點主頁連結加入官方 LINE，看本週自取時段！」\n\n### 口播深稿 B（對應 `T3-01`｜雙拼盒破解 400 元比價與吃膩痛點）\n* **① 逆常識 Hook**：「自己住或小家庭想吃蛋糕捲，是不是常常陷入兩難：買一條同一口味吃到最後好膩，買兩條冰箱又冰不下？」\n* **② 機制與利益鏈**：「這就是為什麼我們把原本單一口味的賣法，升級成這盒 **NT$680 的『蒔光雙拼盒』**——一邊是大人系茶香濃郁的阿薩姆紅茶，另一邊是當季限定的草莓或抹茶紅豆，各半條直接幫你拼好。」\n* **③ 防坑／信任狀**：「全部採用純生動物性鮮奶油與減糖配方，不靠香精提味；而且因為是本地當天現捲、不經過冷凍宅配，你帶回家兩天內吃完，每一口都是剛出爐的濕潤度。」\n* **④ 必然收斂與 CTA**：「週六下午茶想跟家人換換口味？私訊我『雙拼＋自取時段』，每週只接 30 條產能，滿單就關烤箱喔！」\n\n### 口播深稿 C（對應 `T5-01`｜辦公室下午茶 B2B2C 團單）\n* **① 逆常識 Hook**：「每次輪到你當辦公室下午茶主揪，是不是訂手搖飲怕太普通、訂連鎖甜點又怕大家吃膩？」\n* **② 機制與利益鏈**：「推薦你試試看甜謐蒔光的『**辦公室午茶定點團單**』！只要揪滿 6 條或 6 盒雙拼，免收外送費，我直接在約定好的下午茶時間，把當天早上現捲好的蛋糕捲親自送到你們公司樓下。」\n* **③ 防坑／信任狀**：「一人工作室手工減糖製作，阿薩姆紅茶跟抹茶紅豆配無糖黑咖啡最對味，同事一人切一厚片剛剛好，不會甜到影響下午工作。」\n* **④ 必然收斂與 CTA**：「如果你在工作室車程 20 分鐘內的診所、事務所或公司上班，歡迎點擊主頁 LINE 預約下週三或週五的午茶檔期，我先幫你們留名額！」\n"
+        },
+        {
+          "path": "modules/pretotyping_funnel/06_skin_in_the_game.md",
+          "title": "06 行動承諾與微型測謊漏斗 (`tianmi_bakery` / 甜謐蒔光)",
+          "shortTitle": "06 行動承諾與微型測謊漏斗 (`tianmi_bakery` / 甜謐蒔光)",
+          "name": "06_skin_in_the_game.md",
+          "isYaml": false,
+          "raw": "# 06 行動承諾與微型測謊漏斗 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應模組**：`pretotyping_funnel`  \n> **核心鐵律**：在一人工作室裡，「IG 愛心很多、留言說看起來好好吃」等於 **0 商業價值**。只有本地客人願意**加 LINE 填自取時段**並**先付訂金（真金白銀）**，NT$580–680 的高單價假說才算通過測謊！\n\n---\n\n## 一、 三級行動承諾階梯（The 3-Tier Commitment Ladder）\n\n```mermaid\nflowchart TD\n    classDef l1 fill:#ffebee,stroke:#c62828,stroke-width:1px,color:#111827;\n    classDef l2 fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#111827;\n    classDef l3 fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#111827;\n\n    L1[\"階梯 1：注意力階梯（嚴禁誤判為成功）<br/>• 影片播放、愛心、留言『好想吃』但不住本地 ➔ 0 元商業價值\"]:::l1\n    --> L2[\"階梯 2：隱私與時間承諾（初級信號）<br/>• 點進 LINE 官方帳號，留下『姓名＋手機＋週三/週六自取偏好』<br/>➔ 取得有效本地名單 CPL\"]:::l2\n    --> L3[\"階梯 3：真金白銀預付承諾（終極信號）<br/>• 先行匯款／Line Pay 支付 NT$580 單條或 NT$680 雙拼盒全額預訂<br/>➔ 高單價真空市場確立！\"]:::l3\n```\n\n---\n\n## 二、 零成本本地測謊漏斗設計（LINE 表單 / 極簡預約單）\n\n因為一人作業沒有時間寫複雜電商網站，測謊漏斗直接用 **LINE 官方帳號 ＋ Google Form／極簡預約表單（最多 3 個欄位）** 即可於 1 小時內上線：\n\n1. **短影音／貼文 CTA 指令（拒絕空泛追蹤）**：  \n   - ❌ 錯誤：「喜歡的話記得按讚追蹤喔！」  \n   - ✅ 正確：「本週 30 條零冷凍現捲開放登記，點擊主頁連結進 LINE，看週三／週六自取剩餘名額！」\n2. **極簡預約單 3 欄位（摩擦降至最低）**：\n   - **欄位 1（方案選擇）**：`[ ] 蒔光雙拼盒 NT$680（阿薩姆＋當季限定）` / `[ ] 精品單條 NT$580` / `[ ] 辦公室 6 盒午茶免外送`\n   - **欄位 2（取貨梯次）**：`[ ] 週三傍晚自取` / `[ ] 週六下午自取` / `[ ] 工作室 20 分鐘內定點面交`\n   - **欄位 3（聯繫與預付）**：稱呼 ＋ 手機 ＋「確認預付留單（匯款／Line Pay 帳號）」\n3. **B2B2C 辦公室主揪測謊機制**：  \n   - 主動送出 3 盒試吃給周邊診所／事務所，不問「好不好吃」，直接附上一張**「下週三下午茶團購預訂卡（滿 6 盒免外送）」**，看 48 小時內是否收到真實預付訂單。\n\n---\n\n## 三、 測謊判決三色信號燈（Traffic Light Matrix）\n\n| 信號燈 | 量化指標（每週測試 1 輪） | 商業判讀 | 立即修正動作 |\n| :---: | :--- | :--- | :--- |\n| 🔴 **紅燈** | • 貼文／短影音進 LINE 率 < 1%<br>• 或本地試吃／推廣後 **0 筆** NT$580/680 預付 | 切角沒有打中本地客，或高單價價值感沒有傳達出來 | **立即更換 Hook**（改用「省 160 元運費換雙拼」），檢討圖片切面質感，不准盲目投廣告。 |\n| 🟡 **黃燈** | • 進 LINE 問價人數多（> 15 人）<br>• 但看到 NT$580/680 後實際匯款 < 20% | 心智有吸引力，但「從 400 跳到 680」的信任狀或自取便利性不足 | 強化「雙拼兩種口味」與「頂級茶葉／純生鮮奶油」說明；或增加一個方便的定點面交時段。 |\n| 🟢 **綠燈** | • 單週真實預付達到 **18 份以上**（含 1 筆辦公室 6 盒團單）<br>• CPL ≤ NT$60 且 CAC < NT$239 | **高單價真空白確立！** 真金白銀證明市場買單 | 鎖定目前口味與雙拼規格，進入 `scale_defense` 固防期，停止再賣 NT$400 舊價。 |\n"
+        },
+        {
+          "path": "modules/scale_defense/07_moat_and_fulfillment.md",
+          "title": "07 履約瓶頸排查與 7 Powers 防禦壁壘 (`tianmi_bakery` / 甜謐蒔光)",
+          "shortTitle": "07 履約瓶頸排查與 7 Powers 防禦壁壘 (`tianmi_bakery` / 甜謐蒔光)",
+          "name": "07_moat_and_fulfillment.md",
+          "isYaml": false,
+          "raw": "# 07 履約瓶頸排查與 7 Powers 防禦壁壘 (`tianmi_bakery` / 甜謐蒔光)\n\n> **對應模組**：`scale_defense`  \n> **核心任務**：在 NT$580–680 高單價驗證通過（綠燈）後，確保一人工作室在「無大型冷凍庫、週產 30 條上限」下**絕對不會履約崩潰**，並構築連鎖大廠與同業抄不走的 **7 Powers 結構性護城河**。\n\n---\n\n## 一、 一人工作室 TOC 履約瓶頸排查（Theory of Constraints）\n\n當訂單從原本「零星 400 元」升級為「每週穩定 24–30 份高單價單＋節慶禮盒」時，一人工作室最先斷裂的 3 個環節與解法如下：\n\n| 潛在斷裂點（瓶頸） | 崩潰情境 | 標準化防崩潰 SOP（交付極簡化） |\n| :--- | :--- | :--- |\n| **1. 備料種類過多＆冷藏空間爆炸** | 客人點 5 種不同口味，剩餘鮮奶油與草莓在沒有大冰箱下腐敗報廢。 | **單週雙口味鎖定律**：每週固定只出「阿薩姆紅茶（常駐）＋ 1 款當季限定（如草莓或抹茶紅豆）」，所有原料 100% 共用或精準消耗。 |\n| **2. 零散時間面交耗盡製作工時** | 客人約週一中午、週二晚上、週四下午各自面交，老闆每天都在等人取貨，沒空烤蛋糕。 | **雙梯次集中交付制**：全週只開放「**週三 17:00–19:30**」與「**週六 14:00–17:30**」兩個時段自取／定點面交，把交通與等待時間壓縮至最低。 |\n| **3. 節慶禮盒與日常蛋糕捲同時撞單** | 中秋／春節前兩週大家同時要買蛋黃酥又要買蛋糕捲，一人烤箱徹底癱瘓。 | **節慶產線切換日曆**：中秋／春節前 3 週暫停接蛋糕捲，100% 產能切換為可常溫批次烤製的土鳳梨酥／蛋黃酥禮盒，兼顧品質與高客單。 |\n\n---\n\n## 二、 7 Powers 結構性護城河審查矩陣\n\n```mermaid\nflowchart TD\n    classDef moat fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#111827;\n    classDef op fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#111827;\n\n    subgraph DEFENSE [\"【7 Powers 核心護城河】\"]\n        M1[\"1. 反向定位 (Counter-Positioning)<br/>連鎖品牌依賴中央廚房冷凍與全台配送<br/>若學我們做『當日現捲零冷凍』會自傷規模經濟\"]:::moat\n        M2[\"2. 品牌心智壟斷 (Branding)<br/>搶佔本地『沒有大冰箱、週產30條當日鮮捲』第一心智\"]:::moat\n        M3[\"3. 轉換成本 (Switching Costs)<br/>辦公室午茶主揪與節慶熟客已建立信任<br/>換別家有踩雷與失禮的社交風險\"]:::moat\n        M4[\"4. 稀缺資源 (Cornered Resource)<br/>一人職人手藝＋固定熟客社群＋本地面交信任網\"]:::moat\n    end\n\n    subgraph FULFILLMENT [\"【履約護城河紀律】\"]\n        O1[\"只接預付單，滿 30 條即關烤箱\"]:::op\n        O2[\"節慶前三週切換常溫禮盒產線\"]:::op\n    end\n\n    DEFENSE --- FULFILLMENT\n```\n\n### 為什麼巨頭與連鎖名店抄不走？（Counter-Positioning）\n1. **連鎖名店（亞尼克等）的結構性死穴**：他們的獲利模型建立在「中央工廠大量生產 → 急速冷凍 → 全台冷鏈鋪貨」。如果他們學甜謐蒔光做「不進冷凍庫、當日現捲只賣兩天賞味期」，報廢率與門市配送成本會瞬間摧毀他們的毛利結構。\n2. **外縣市網紅宅配店的物理限制**：他們即使抄了「雙拼盒」概念，依然繞不過 NT$160–225 的黑貓低溫運費與冷凍解凍口感問題，永遠無法在本地市場用同價格提供相同的鮮度體驗。\n\n---\n\n## 三、 長期壁壘演化路徑（不擴廠也能持續漲價／獲利）\n1. **第 1 階段（現在～3 個月）**：用「雙拼盒 NT$680」與「辦公室午茶 6 盒團單」穩定吃滿每週 24–30 條，達成月邊際貢獻 NT$36,000+。\n2. **第 2 階段（第 4～12 個月）**：累積 80–120 位本地鐵粉 LINE 熟客名單，推出「**季卡／熟客優先預留權**」（每月固定留 1 盒給鐵粉），幾乎零獲客成本即可滿單。\n3. **第 3 階段（節慶與高階禮盒）**：把平日蛋糕捲的信任度全面變現至中秋／春節土鳳梨酥、蛋黃酥企業採購禮盒，單季即可貢獻半年以上的利潤，真正實現「一人工作室、高單價、不爆肝」的永續經營。\n"
+        }
+      ]
+    },
+    {
+      "id": "thinking_ssot",
+      "name": "🧠 思考神經元與 YAML 母體",
+      "icon": "🧠",
+      "files": [
+        {
+          "path": "_thinking/00_core/01_assets.yaml",
+          "title": "🧠 01_assets (SSOT 母體)",
+          "shortTitle": "01_assets.yaml",
+          "name": "01_assets.yaml",
+          "isYaml": true,
+          "raw": "project_id: \"tianmi_bakery\"\nassets:\n  zero_freeze_freshness:\n    fact: \"因無大型冷凍庫與儲藏空間，採接單後當日現烤現捲、冷卻定型即面交自取\"\n    value: \"避開冷凍宅配破壞蛋糕體氣孔與鮮奶油油水分離，呈現市售網購捲做不到的空氣感與濕潤度\"\n  single_artisan_microbatch:\n    fact: \"一人工作室，每週產能嚴格上限 30 條，依季節更換阿薩姆紅茶、抹茶紅豆、草莓等食材\"\n    value: \"不為庫存妥協保鮮期，每一條都是為已預訂客人量身現做的微批次精品\"\n  local_pickup_zero_shipping:\n    fact: \"全本地面交與工作室自取，客戶免付 NT$160-225 低溫宅配運費\"\n    value: \"將客戶原本要花在物流的預算，轉化為更高品質食材與高單價產品的支付意願\"\n  dual_season_giftbox:\n    fact: \"平日靠季節蛋糕捲養黏著度，特殊節慶加開手工土鳳梨酥、蛋黃酥禮盒\"\n    value: \"常溫/半常溫禮盒可拉高單筆客單價至 NT$1,200-3,000+，並藉送禮完成本地新客裂變\"\nrtb:\n  - id: \"RTB-1\"\n    name: \"零冷凍・當日現捲自取極致新鮮\"\n    evidence: \"無倉儲囤貨，僅依預訂數量當日烘烤捲製，省去冷凍解凍的出水與老化損耗\"\n  - id: \"RTB-2\"\n    name: \"大人系茶香與時令真材實料\"\n    evidence: \"阿薩姆茶葉研磨/煮萃、日本抹茶與飽滿紅豆、當季鮮草莓，減糖不甜膩\"\n  - id: \"RTB-3\"\n    name: \"週產 30 條微批次限量品管\"\n    evidence: \"一人全程把關打發溫度與捲製手勁，滿單即止，不因衝量降低品質\"\n"
+        },
+        {
+          "path": "_thinking/00_core/02_ladder_landmines.yaml",
+          "title": "🧠 02_ladder_landmines (SSOT 母體)",
+          "shortTitle": "02_ladder_landmines.yaml",
+          "name": "02_ladder_landmines.yaml",
+          "isYaml": true,
+          "raw": "project_id: \"tianmi_bakery\"\nladder:\n  category: \"本地高單價手作蛋糕捲 / 精品茶點工作室\"\n  rungs:\n    - rank: 1\n      brand: \"亞尼克 / 連鎖烘焙名店\"\n      perception: \"平價國民生乳捲（NT$380-480）、中央工廠大量標準化、冷凍配送隨時買得到\"\n    - rank: 2\n      brand: \"全台網紅團購甜點店\"\n      perception: \"需搶單排隊、含運費破 NT$650+、冷凍宅配解凍後口感易打折\"\n    - rank: 3\n      brand: \"巷弄咖啡廳切片蛋糕\"\n      perception: \"單片 NT$160-220 內用儀式感強，但外帶整條選擇少且價格高\"\n    - rank: \"white_space\"\n      brand: \"甜謐蒔光 (目標佔位)\"\n      perception: \"免運費、零冷凍、當日現捲的『本地時令微批次茶香蛋糕捲』（NT$580-750）\"\nlandmines:\n  - id: \"LM-1\"\n    name: \"400 元死亡價格帶陷阱\"\n    risk: \"30 條 × 400 元週營收上限僅 NT$12,000，扣食材與包材後時薪過低，直接撞擊大廠成本線\"\n  - id: \"LM-2\"\n    name: \"無儲存空間卻硬做多口味現貨\"\n    risk: \"備料種類過多導致鮮奶油與季節水果報廢，擠壓本就緊繃的淨利\"\n  - id: \"LM-3\"\n    name: \"未升級價值感就純漲價\"\n    risk: \"舊客看到同一條蛋糕捲從 400 漲到 650 會反彈；必須用雙拼組、茶香升級、禮盒包裝重塑價值錨點\"\n  - id: \"LM-4\"\n    name: \"盲目追求全台網購曝光\"\n    risk: \"本地自取無法服務外縣市流量，投廣吸來外地客只會消耗客服時間卻無法成交\"\n"
+        },
+        {
+          "path": "_thinking/00_core/03_hypotheses.yaml",
+          "title": "🧠 03_hypotheses (SSOT 母體)",
+          "shortTitle": "03_hypotheses.yaml",
+          "name": "03_hypotheses.yaml",
+          "isYaml": true,
+          "raw": "project_id: \"tianmi_bakery\"\nhypotheses:\n  - id: \"H1\"\n    title: \"零冷凍當日鮮捲 ✕ 雙拼蒔光盒（高單價重構路線）\"\n    core_claim: \"把『無儲存空間／本地面交』轉為『零冷凍當日現捲』的口感優勢，並以『雙拼半條組（NT$680-750）』與『精品單條（NT$580-620）』取代單一 NT$400 售價。\"\n    target_segment: \"工作室 20 分鐘車程內 28-45 歲自癒系輕熟客、精緻社區家庭與辦公室下午茶團單\"\n    revenue_ceiling_shift: \"週銷 24 條 × 均價 NT$620 = NT$14,880/週（工時減 20%，營收反超滿載 30 條）\"\n  - id: \"H2\"\n    title: \"純社區團購平價走量路線（對照組／淘汰候選）\"\n    core_claim: \"維持 NT$400-450 走社區團購薄利多銷\"\n    fatal_flaw: \"一人週產能上限鎖死在 30 條，根本沒有『量』可走，維持低價必死於過勞與低毛利\"\n  - id: \"H3\"\n    title: \"節慶伴手禮為主、蛋糕捲為輔路線\"\n    core_claim: \"把主力全押在土鳳梨酥與蛋黃酥，平日蛋糕捲隨緣接單\"\n    fatal_flaw: \"節慶一年只有 2-3 波（中秋/春節），無法支撐平日 10 個月的現金流與熟客黏著度\"\n"
+        },
+        {
+          "path": "_thinking/00_core/04_red_team_scores.yaml",
+          "title": "🧠 04_red_team_scores (SSOT 母體)",
+          "shortTitle": "04_red_team_scores.yaml",
+          "name": "04_red_team_scores.yaml",
+          "isYaml": true,
+          "raw": "project_id: \"tianmi_bakery\"\nred_team:\n  evaluations:\n    - hypothesis_id: \"H1\"\n      scores:\n        capacity_fit: 9.5\n        margin_unlock: 9.0\n        local_moat: 9.0\n        customer_willingness: 8.5\n        total_score: 9.0\n      critique: \"唯一能同時滿足『週產 30 條天花板』、『無儲藏空間』與『高單價升級』的解法。需特別注意舊客（原本買 400 元者）的價格過渡溝通，建議用『新規格／雙拼盒／頂級茶葉升級款』自然拉開價差，不讓舊客感到純漲價。\"\n    - hypothesis_id: \"H2\"\n      scores:\n        capacity_fit: 2.0\n        margin_unlock: 1.5\n        local_moat: 3.0\n        customer_willingness: 7.0\n        total_score: 3.4\n      critique: \"在週上限 30 條的物理限制下，走平價路線等同自我剝削，無法永續。\"\n    - hypothesis_id: \"H3\"\n      scores:\n        capacity_fit: 6.5\n        margin_unlock: 7.5\n        local_moat: 6.0\n        customer_willingness: 7.0\n        total_score: 6.8\n      critique: \"節慶禮盒毛利高但季節性太強，必須與平日蛋糕捲形成『雙引擎互補』，而非互相取代。\"\n  verdict: \"H1 壓倒性勝出，並整合 H3 的節慶禮盒作為第 2 營收引擎。\"\n"
+        },
+        {
+          "path": "_thinking/00_core/05_final_strategy.yaml",
+          "title": "🧠 05_final_strategy (SSOT 母體)",
+          "shortTitle": "05_final_strategy.yaml",
+          "name": "05_final_strategy.yaml",
+          "isYaml": true,
+          "raw": "project_id: \"tianmi_bakery\"\nstrategy:\n  winner: \"零冷凍當日鮮捲 ✕ 本地微批次高單價雙引擎（H1 + 節慶禮盒裂變）\"\n  target_audience: \"工作室車程 20 分鐘內 28-45 歲注重減糖純淨食材的自癒系輕熟客、社區家庭，以及周邊診所/外商/事務所下午茶團主與節慶送禮買家\"\n  core_nail: \"網購名店要冷凍還加運費，甜謐蒔光只做當日現捲、不經冷凍的 30 條。\"\n  analogy_nail: \"把省下的低溫宅配運費，升級成吃得到真實茶香與當季鮮果的職人手捲。\"\ndecision:\n  status: \"PENDING_USER_APPROVAL\"\n  recommended_offer_architecture:\n    - name: \"精品單條（阿薩姆紅茶 / 時令限定）\"\n      target_price: 580\n      note: \"取代原 400 元定價，透過頂級茶葉/純生鮮奶油/減糖升級與質感包裝支撐\"\n    - name: \"蒔光雙拼盒（任選兩款半條組）\"\n      target_price: 680\n      note: \"打破 400 元比價錨點的主力高客單商品，解決小家庭一次想吃兩口味的痛點\"\n    - name: \"節慶職人禮盒（土鳳梨酥 / 蛋黃酥）\"\n      target_price: 1280\n      note: \"中秋/春節高客單爆衝引擎，兼具熟客回購與新客裂變\"\n"
+        },
+        {
+          "path": "_thinking/mental_weapons/weapons_matrix.yaml",
+          "title": "🧠 weapons_matrix (SSOT 母體)",
+          "shortTitle": "weapons_matrix.yaml",
+          "name": "weapons_matrix.yaml",
+          "isYaml": true,
+          "raw": "project_id: \"tianmi_bakery\"\nbrand_name: \"甜謐蒔光\"\nverbal_nail: \"網購名店要冷凍還加運費，甜謐蒔光只做當日現捲、不經冷凍的 30 條。\"\nvisual_hammer: \"切開瞬間會微微回彈、不滲水、看得見茶葉細粉或整顆草莓的『零冷凍當日鮮捲切面』＋ 雙拼蒔光分隔禮盒。\"\ncategory_coordinate:\n  old_category: \"連鎖平價生乳捲（NT$400） / 網購冷凍宅配甜點（含運 NT$650+）\"\n  new_category: \"本地免運・零冷凍當日現捲・時令微批次茶香蛋糕捲（NT$580–680）\"\nanti_position:\n  target: \"中央工廠冷凍配送生乳捲 ＆ 高糖香精廉價蛋糕捲\"\n  sins:\n    - \"冷凍破壞蛋糕氣孔，退冰後濕軟出水、鮮奶油油水分離\"\n    - \"高糖與厚重植物性鮮奶油掩蓋食材原味，吃兩片就膩\"\n    - \"運費轉嫁消費者（NT$160–225 黑貓低溫運費），錢花在保麗龍而非食材\"\nrtbs:\n  - id: \"RTB-1\"\n    name: \"無大型冷凍庫的物理鐵證\"\n    detail: \"工作室無倉儲空間，接單後當日現烤現捲、冷卻定型即通知本地自取面交\"\n  - id: \"RTB-2\"\n    name: \"一人微批次週產 30 條上限\"\n    detail: \"單人全程把關打發溫度與捲製手勁，滿單即關烤箱，絕不超接趕工\"\n  - id: \"RTB-3\"\n    name: \"真茶葉與時令原果減糖配方\"\n    detail: \"阿薩姆紅茶萃香、日本抹茶配慢熬紅豆、冬季鮮草莓，搭配節慶土鳳梨酥/蛋黃酥\"\nobjection_killers:\n  - objection: \"之前一條 400 元，現在 580 / 雙拼 680 會不會太貴？\"\n    killer: \"網購名店含低溫運費也要 650+，還只能吃冷凍退冰貨；在甜謐蒔光你省下 160 元運費，全部換成當日現捲的純生鮮奶油與雙拼兩口味。\"\n  - objection: \"只有一個人做，要預訂又要配合自取時間會不會很麻煩？\"\n    killer: \"固定週三、週六兩梯次出爐自取與辦公室定點面交，先付訂才進烤箱，不用排隊也不用在家苦等黑貓貨車。\"\n  - objection: \"買一條吃同一種口味很容易吃膩或冰過期怎麼辦？\"\n    killer: \"直接選『蒔光雙拼盒（NT$680）』，一次帶走兩種季節半條口味，小家庭兩天內新鮮完食。\"\nsocial_currency: \"這間一人工作室根本沒有大冰箱，每週只做 30 條當日現捲，我跟同事都直接訂雙拼盒面交，比網購冷凍捲新鮮太多還免運！\"\npr_spike: \"為什麼網購名店含運 650 卻給你吃冷凍蛋糕？揭開『沒有大冰箱的一人烘焙室』反而做出最極致口感的秘密。\"\n"
+        },
+        {
+          "path": "input.yaml",
+          "title": "🧠 input (SSOT 母體)",
+          "shortTitle": "input.yaml",
+          "name": "input.yaml",
+          "isYaml": true,
+          "raw": "# 專案輸入設定檔：甜謐蒔光 一人手作時令蛋糕捲 ✕ 高單價轉型 (tianmi_bakery)\nproject_id: \"tianmi_bakery\"\nproject_type: \"ARTISAN_UPMARKET_REPOSITIONING\" # 一人手作烘焙 ✕ 本地鮮做高單價轉型\n\ngeography:\n  country: \"TW\"\n  market_scope: \"LOCAL_PICKUP\" # 本地工作室自取 ✕ 定點面交為主\n  target_regions: [\"工作室車程 20 分鐘內生活圈\", \"周邊社區家庭\", \"鄰近辦公室/診所下午茶團單\"]\n  currency: \"TWD\"\n  language: \"zh-TW\"\n\nmodules:\n  enable_market_sizing: false\n  enable_jtbd_forces: true\n  enable_unit_economics: true\n  enable_mental_weapons: true\n  enable_pretotyping_funnel: true\n  enable_scale_defense: true\n  enable_cross_industry: false\n  enable_web_translation: true\n\nraw_idea:\n  brand_name: \"甜謐蒔光\"\n  one_sentence: \"一人手作、無囤貨空間的限量烘焙工作室：平時專注當日鮮捲、不經冷凍的時令茶香與果物蛋糕捲（阿薩姆紅茶、抹茶紅豆、草莓等），特殊節慶推出土鳳梨酥與蛋黃酥禮盒，藉由本地自取面交與微批次稀缺性，從 NT$400 紅海價位帶升級為 NT$580-780+ 高單價精品甜點。\"\n  current_state:\n    production_capacity: \"一人獨立作業，每週上限 30 條蛋糕捲\"\n    storage_constraint: \"無大型冷凍庫或倉儲空間，無法大量囤貨或低溫宅配堆倉\"\n    fulfillment_model: \"本地面交 / 工作室自取為主\"\n    current_pricing: \"NT$400 / 條（週營收天花板僅 NT$12,000）\"\n    customer_base: \"目前有少許熟客客源，但數量不多，希望朝高單價發展\"\n  target_audience_hint: \"重視食材純淨、厭倦連鎖生乳捲甜膩與冷凍口感、省下宅配運費預算轉投品質的本地 28-45 歲質感自癒客、社區家庭，以及周邊辦公室下午茶／節慶送禮買家。\"\n  target_problem_hint: \"市售 400 元級蛋糕捲多為中央廚房大量生產或經冷凍宅配，口感濕軟且香精/鮮奶油厚重；一人手作若賣 400 元會被工時與食材成本吃光利潤，必須透過高單價價值重構突破月營收天花板。\"\n\nproducts:\n  regular_hero:\n    - \"阿薩姆紅茶蛋糕捲（常駐經典茶香）\"\n    - \"抹茶紅豆蛋糕捲（季節限定）\"\n    - \"草莓蛋糕捲（冬季時令限定）\"\n    - \"其餘依當季新鮮食材調整之限量口味\"\n  festival_giftboxes:\n    - \"手工土鳳梨酥禮盒（節慶應景）\"\n    - \"手工蛋黃酥禮盒（中秋/春節應景）\"\n\niteration_history:\n  - timestamp: \"2026-12-27T22:44:00+08:00\"\n    user_directive: \"正式建立 tianmi_bakery（甜謐蒔光）專案：記錄現況（一人作業、一週 30 條、400 元/條、無太多儲存空間、本地面交/工作室自取、少許客源）與高單價轉型目標，並啟動核心定位分析。\"\n    notes: \"將『無儲藏空間/本地自取/週產 30 條』物理限制反轉為『零冷凍、當日現捲交付』的高單價核心護城河。\"\n    action_taken: \"建立專案 input.yaml、state.yaml、_thinking/00_core/ SSOT 母體與 00_core_positioning/ 核心定位七份報告。\"\n  - timestamp: \"2026-12-27T22:48:00+08:00\"\n    user_directive: \"使用者指示『繼續』推進分析。\"\n    notes: \"掛載並完成 jtbd_forces（顧客四力痛點與前 3 秒 Hook）與 unit_economics（NT$400 淘汰對比 NT$580/680/1,280 單元毛利與本地 CAC Cap）。\"\n    action_taken: \"更新 input.yaml 與 state.yaml，產出 modules/jtbd_forces/01_jtbd_pain_matrix.md 與 modules/unit_economics/02_breakeven_cap.md。\"\n  - timestamp: \"2026-12-27T22:50:00+08:00\"\n    user_directive: \"使用者指示執行 mental_weapons 模組。\"\n    notes: \"產出心智作戰完整五件套（weapons_matrix.yaml + 8 大武器手冊 + 36 條直球標題與大師口播深稿 + P-1~P-5 實拍載體 + 頻道 IP 與 1-4 週開機 SOP）。\"\n    action_taken: \"更新 input.yaml 與 state.yaml，產出 _thinking/mental_weapons/weapons_matrix.yaml 與 modules/mental_weapons/ 四份交付物。\"\n  - timestamp: \"2026-12-27T22:53:00+08:00\"\n    user_directive: \"使用者指示執行 pretotyping_funnel ＋ scale_defense。\"\n    notes: \"完成零成本本地預訂測謊漏斗（三級承諾階梯與紅黃綠燈判決）及一人工作室 TOC 履約防崩潰 SOP 與 7 Powers 護城河。\"\n    action_taken: \"更新 input.yaml 與 state.yaml，產出 modules/pretotyping_funnel/06_skin_in_the_game.md 與 modules/scale_defense/07_moat_and_fulfillment.md。\"\n  - timestamp: \"2026-12-27T22:55:00+08:00\"\n    user_directive: \"使用者指示執行 web_translation。\"\n    notes: \"產出面向顧客之高轉化品牌落地頁（0% 定位理論黑話，整合 8 大轉化段落、雙拼盒視覺錘與互動預訂彈窗），並鏡像至專案根目錄 index.html。\"\n    action_taken: \"更新 input.yaml 與 state.yaml，產出 modules/web_translation/index.html 與 index.html。\"\n"
+        },
+        {
+          "path": "state.yaml",
+          "title": "🧠 state (SSOT 母體)",
+          "shortTitle": "state.yaml",
+          "name": "state.yaml",
+          "isYaml": true,
+          "raw": "project_id: \"tianmi_bakery\"\ncurrent_phase: \"COMPLETED\"\nstatus: \"COMPLETED\"\nmodules:\n  core_positioning: \"COMPLETED\"\n  jtbd_forces: \"COMPLETED\"\n  unit_economics: \"COMPLETED\"\n  mental_weapons: \"COMPLETED\"\n  pretotyping_funnel: \"COMPLETED\"\n  scale_defense: \"COMPLETED\"\n  web_translation: \"COMPLETED\"\nlast_updated: \"2026-12-27T22:55:00+08:00\"\n"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <script>
+    const DOCS_DATA = JSON.parse(document.getElementById('project-docs-payload').textContent);
+    let currentDocPath = "README.md";
+
+    // Configure marked
+    marked.setOptions({
+      gfm: true,
+      breaks: true,
+      highlight: function(code, lang) {
+        const language = hljs.getLanguage(lang) ? lang : 'plaintext';
+        return hljs.highlight(code, { language }).value;
+      }
+    });
+
+    // Initialize Mermaid
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: document.body.classList.contains('theme-light') ? 'default' : 'dark'
+    });
+
+    // Build Sidebar Nav
+    function buildSidebar(filterText = '') {
+      const navContainer = document.getElementById('nav-tree');
+      navContainer.innerHTML = '';
+      
+      const filter = filterText.toLowerCase().trim();
+
+      DOCS_DATA.categories.forEach(cat => {
+        const matchingFiles = cat.files.filter(f => {
+          if (!filter) return true;
+          const display = (f.shortTitle || f.title).toLowerCase();
+          return display.includes(filter) || f.title.toLowerCase().includes(filter) || f.path.toLowerCase().includes(filter);
+        });
+
+        if (matchingFiles.length === 0) return;
+
+        const catEl = document.createElement('div');
+        catEl.className = 'nav-category';
+
+        const isCollapsedDefault = (cat.id === 'thinking_ssot' || cat.id === 'others') && !filter;
+        let isCollapsed = isCollapsedDefault;
+
+        const catTitle = document.createElement('div');
+        catTitle.className = 'category-title';
+        catTitle.style.cursor = 'pointer';
+        catTitle.style.justifyContent = 'space-between';
+        catTitle.innerHTML = `<span style="display:flex;align-items:center;gap:6px;"><span>${cat.icon}</span> <span>${cat.name}</span></span><span class="cat-arrow" style="font-size:0.7rem;opacity:0.6;">${isCollapsed ? '▸' : '▾'}</span>`;
+        catEl.appendChild(catTitle);
+
+        const filesWrap = document.createElement('div');
+        filesWrap.style.display = isCollapsed ? 'none' : 'block';
+
+        catTitle.onclick = () => {
+          isCollapsed = !isCollapsed;
+          filesWrap.style.display = isCollapsed ? 'none' : 'block';
+          catTitle.querySelector('.cat-arrow').textContent = isCollapsed ? '▸' : '▾';
+        };
+
+        matchingFiles.forEach(file => {
+          const item = document.createElement('a');
+          item.className = 'nav-item' + (file.path === currentDocPath ? ' active' : '');
+          item.href = '#' + encodeURIComponent(file.path);
+          const label = file.shortTitle || file.title;
+          item.innerHTML = `<span class="nav-item-icon">${file.isYaml ? '🧠' : '📄'}</span> <span title="${file.path}">${label}</span>`;
+          
+          item.onclick = (e) => {
+            e.preventDefault();
+            loadDocument(file.path);
+          };
+
+          filesWrap.appendChild(item);
+        });
+
+        catEl.appendChild(filesWrap);
+        navContainer.appendChild(catEl);
+      });
+    }
+
+    // Load Document
+    async function loadDocument(filePath) {
+      const fileData = DOCS_DATA.files[filePath];
+      if (!fileData) {
+        console.error('File not found:', filePath);
+        return;
+      }
+
+      currentDocPath = filePath;
+      window.location.hash = encodeURIComponent(filePath);
+
+      // Update sidebar active state
+      document.querySelectorAll('.nav-item').forEach(el => {
+        if (el.getAttribute('href') === '#' + encodeURIComponent(filePath)) {
+          el.classList.add('active');
+        } else {
+          el.classList.remove('active');
+        }
+      });
+
+      // Update breadcrumbs
+      document.getElementById('current-doc-title').textContent = fileData.title;
+
+      const container = document.getElementById('article-content');
+
+      if (fileData.isYaml) {
+        container.innerHTML = `<h1>${fileData.title}</h1><p style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.85rem;">路徑: ${filePath}</p><div class="yaml-viewer"><code class="language-yaml">${escapeHtml(fileData.raw)}</code></div>`;
+        hljs.highlightAll();
+        generateTOC([]);
+        return;
+      }
+
+      // Custom Markdown processing: Callouts and Mermaid
+      let rawMd = fileData.raw;
+
+      // Extract Mermaid blocks
+      const mermaidBlocks = [];
+      rawMd = rawMd.replace(/```mermaid([\s\S]*?)```/g, function(match, code) {
+        const placeholder = `<!--MERMAID_PLACEHOLDER_${mermaidBlocks.length}-->`;
+        mermaidBlocks.push(code.trim());
+        return placeholder;
+      });
+
+      // Render Markdown
+      let html = marked.parse(rawMd);
+
+      // Restore Mermaid blocks into interactive cards with toolbar & lightbox triggers
+      mermaidBlocks.forEach((code, idx) => {
+        const placeholder = `<!--MERMAID_PLACEHOLDER_${idx}-->`;
+        const cardHtml = `
+          <div class="mermaid-card" id="mermaid-card-${idx}">
+            <div class="mermaid-toolbar">
+              <div class="mermaid-badge">📊 架構流程圖</div>
+              <div class="mermaid-actions">
+                <button class="mermaid-btn" onclick="zoomCard(this, 1.25)" title="放大">+</button>
+                <button class="mermaid-btn" onclick="zoomCard(this, 0.8)" title="縮小">−</button>
+                <button class="mermaid-btn" onclick="resetCard(this)" title="還原">↺</button>
+                <button class="mermaid-btn primary" onclick="openMermaidModal(this)" title="全螢幕互動放大檢視">🔍 放大檢視</button>
+              </div>
+            </div>
+            <div class="mermaid-viewport" onclick="openMermaidModal(this)" title="點擊放大至全螢幕 (可滑鼠滾輪縮放、拖曳平移)">
+              <div class="mermaid-canvas" style="transform: scale(1);">
+                <pre class="mermaid">${escapeHtml(code)}</pre>
+              </div>
+            </div>
+          </div>
+        `;
+        html = html.replace(placeholder, cardHtml);
+      });
+
+      container.innerHTML = html;
+
+      // Render Mermaid diagrams
+      try {
+        await mermaid.run({
+          nodes: container.querySelectorAll('.mermaid')
+        });
+      } catch (err) {
+        console.warn('Mermaid render error:', err);
+      }
+
+      // Hijack internal links (.md or relative links)
+      container.querySelectorAll('a').forEach(anchor => {
+        const href = anchor.getAttribute('href');
+        if (!href) return;
+
+        // Check if relative markdown or yaml
+        if (!href.startsWith('http://') && !href.startsWith('https://') && !href.startsWith('#')) {
+          // Normalize path
+          const cleanHref = href.replace(/^\.\//, '').split('#')[0];
+          
+          // Match against DOCS_DATA keys
+          let targetPath = null;
+          for (let key in DOCS_DATA.files) {
+            if (key.endsWith(cleanHref) || cleanHref.endsWith(key)) {
+              targetPath = key;
+              break;
+            }
+          }
+
+          if (targetPath) {
+            anchor.style.color = 'var(--gold-primary)';
+            anchor.style.textDecoration = 'underline';
+            anchor.onclick = (e) => {
+              e.preventDefault();
+              loadDocument(targetPath);
+            };
+          }
+        }
+      });
+
+      // Generate TOC
+      buildTOC();
+
+      // Scroll to top
+      document.getElementById('main').scrollTop = 0;
+    }
+
+    // Build Table of Contents
+    function buildTOC() {
+      const container = document.getElementById('article-content');
+      const tocList = document.getElementById('toc-list');
+      tocList.innerHTML = '';
+
+      const headings = container.querySelectorAll('h1, h2, h3');
+      if (headings.length === 0) {
+        document.getElementById('toc-container').style.display = 'none';
+        return;
+      }
+      document.getElementById('toc-container').style.display = 'block';
+
+      headings.forEach((h, idx) => {
+        const id = 'heading-' + idx;
+        h.id = id;
+
+        const li = document.createElement('li');
+        li.className = 'toc-item depth-' + h.tagName.substring(1);
+
+        const a = document.createElement('a');
+        a.className = 'toc-link';
+        a.href = '#' + id;
+        a.textContent = h.textContent.replace(/^[#\s]+/, '');
+        a.onclick = (e) => {
+          e.preventDefault();
+          h.scrollIntoView({ behavior: 'smooth' });
+        };
+
+        li.appendChild(a);
+        tocList.appendChild(li);
+      });
+    }
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function copyMarkdown() {
+      const fileData = DOCS_DATA.files[currentDocPath];
+      if (fileData) {
+        navigator.clipboard.writeText(fileData.raw).then(() => {
+          alert('✅ 已複製本篇 Markdown 原始碼至剪貼簿！');
+        });
+      }
+    }
+
+    // Inline Card Zooming
+    function zoomCard(btn, factor) {
+      const card = btn.closest('.mermaid-card');
+      const canvas = card.querySelector('.mermaid-canvas');
+      let currentScale = parseFloat(canvas.dataset.scale || '1');
+      currentScale = Math.min(Math.max(currentScale * factor, 0.5), 3.0);
+      canvas.dataset.scale = currentScale;
+      canvas.style.transform = `scale(${currentScale})`;
+    }
+
+    function resetCard(btn) {
+      const card = btn.closest('.mermaid-card');
+      const canvas = card.querySelector('.mermaid-canvas');
+      canvas.dataset.scale = '1';
+      canvas.style.transform = 'scale(1)';
+    }
+
+    // Lightbox Modal Interactive Zoom & Pan
+    let modalScale = 1.0;
+    let modalPanX = 0;
+    let modalPanY = 0;
+    let isDragging = false;
+    let startDragX = 0;
+    let startDragY = 0;
+
+    function openMermaidModal(element) {
+      const card = element.closest('.mermaid-card');
+      if (!card) return;
+      const originalSvg = card.querySelector('svg');
+      if (!originalSvg) return;
+
+      const modal = document.getElementById('mermaid-modal');
+      const canvas = document.getElementById('modal-canvas');
+      
+      // Clone svg into modal canvas
+      const clonedSvg = originalSvg.cloneNode(true);
+      canvas.innerHTML = '';
+      canvas.appendChild(clonedSvg);
+      
+      // Reset pan offset
+      modalPanX = 0;
+      modalPanY = 0;
+      
+      // Extract natural dimensions from viewBox string
+      let naturalWidth = 800;
+      let naturalHeight = 500;
+      
+      const vbAttr = clonedSvg.getAttribute('viewBox');
+      if (vbAttr) {
+        const parts = vbAttr.trim().split(/[\s,]+/);
+        if (parts.length === 4) {
+          naturalWidth = parseFloat(parts[2]) || naturalWidth;
+          naturalHeight = parseFloat(parts[3]) || naturalHeight;
+        }
+      } else {
+        const b = originalSvg.getBoundingClientRect();
+        if (b.width > 0) naturalWidth = b.width;
+        if (b.height > 0) naturalHeight = b.height;
+      }
+      
+      // Set explicit dimensions on cloned SVG so it never collapses
+      clonedSvg.setAttribute('width', naturalWidth + 'px');
+      clonedSvg.setAttribute('height', naturalHeight + 'px');
+      clonedSvg.style.width = naturalWidth + 'px';
+      clonedSvg.style.height = naturalHeight + 'px';
+      clonedSvg.style.maxWidth = 'none';
+      clonedSvg.style.maxHeight = 'none';
+      clonedSvg.style.display = 'block';
+
+      // Smart Auto-Fit: Calculate optimal initial scale to comfortably fill 85% of modal
+      const modalBody = document.getElementById('modal-viewport');
+      const availW = modalBody && modalBody.clientWidth > 0 ? modalBody.clientWidth * 0.9 : window.innerWidth * 0.85;
+      const availH = modalBody && modalBody.clientHeight > 0 ? modalBody.clientHeight * 0.85 : window.innerHeight * 0.75;
+      let fitScale = Math.min(availW / naturalWidth, availH / naturalHeight);
+      if (fitScale > 2.5) fitScale = 2.5;
+      if (fitScale < 0.3) fitScale = 0.3;
+      modalScale = parseFloat(fitScale.toFixed(2));
+
+      updateModalTransform();
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMermaidModal() {
+      const modal = document.getElementById('mermaid-modal');
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+      const canvas = document.getElementById('modal-canvas');
+      canvas.innerHTML = '';
+    }
+
+    function onModalBackdropClick(event) {
+      // Only close if clicking outside modal dialog (the backdrop itself)
+      if (event.target.id === 'mermaid-modal') {
+        closeMermaidModal();
+      }
+    }
+
+    function updateModalTransform() {
+      const canvas = document.getElementById('modal-canvas');
+      canvas.style.transform = `translate(${modalPanX}px, ${modalPanY}px) scale(${modalScale})`;
+      document.getElementById('modal-zoom-text').textContent = `${Math.round(modalScale * 100)}%`;
+    }
+
+    function zoomModal(factor) {
+      modalScale = Math.min(Math.max(modalScale * factor, 0.25), 6.0);
+      updateModalTransform();
+    }
+
+    function resetModalZoom() {
+      modalScale = 1.0;
+      modalPanX = 0;
+      modalPanY = 0;
+      updateModalTransform();
+    }
+
+    function setupModalListeners() {
+      const viewport = document.getElementById('modal-viewport');
+      if (!viewport) return;
+
+      // Mouse Wheel Zoom
+      viewport.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.15 : 0.85;
+        zoomModal(factor);
+      }, { passive: false });
+
+      // Mouse Drag Pan
+      viewport.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return; // Left click only
+        isDragging = true;
+        startDragX = e.clientX - modalPanX;
+        startDragY = e.clientY - modalPanY;
+        viewport.style.cursor = 'grabbing';
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        modalPanX = e.clientX - startDragX;
+        modalPanY = e.clientY - startDragY;
+        updateModalTransform();
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isDragging) {
+          isDragging = false;
+          const viewport = document.getElementById('modal-viewport');
+          if (viewport) viewport.style.cursor = 'grab';
+        }
+      });
+
+      // Double click to reset
+      viewport.addEventListener('dblclick', (e) => {
+        if (e.target.closest('.modal-controls') || e.target.closest('.modal-header')) return;
+        resetModalZoom();
+      });
+
+      // Keyboard Esc to close
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeMermaidModal();
+        }
+      });
+    }
+
+    function toggleTheme() {
+      const body = document.body;
+      const isLight = body.classList.toggle('theme-light');
+      document.getElementById('theme-icon').textContent = isLight ? '☀️' : '🌙';
+      document.getElementById('theme-text').textContent = isLight ? '淺色模式' : '深色模式';
+    }
+
+    // Setup Search
+    document.getElementById('search-box').addEventListener('input', (e) => {
+      buildSidebar(e.target.value);
+    });
+
+    // Initialize on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      buildSidebar();
+      setupModalListeners();
+
+      // Check hash
+      const hash = window.location.hash.substring(1);
+      if (hash && DOCS_DATA.files[decodeURIComponent(hash)]) {
+        loadDocument(decodeURIComponent(hash));
+      } else {
+        loadDocument(currentDocPath);
+      }
+    });
+  </script>
+</body>
+</html>

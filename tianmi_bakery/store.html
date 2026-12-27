@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>甜謐蒔光 Tianmi Bakery｜當日現捲・零冷凍的每週 30 條手作蛋糕捲</title>
+  <meta name="description" content="網購名店要冷凍還加運費，甜謐蒔光只做當日現捲、不經冷凍的 30 條。阿薩姆紅茶、抹茶紅豆、季節草莓雙拼蒔光盒，本地工作室自取與定點面交。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #faf7f2;
+      --bg-warm: #f3ede3;
+      --bg-card: #ffffff;
+      --ink-dark: #2a211b;
+      --ink-muted: #6b5b50;
+      --tea-amber: #8b5a2b;
+      --tea-amber-dark: #6d441e;
+      --matcha-sage: #5a6e58;
+      --berry-blush: #c86d6d;
+      --border-soft: rgba(42, 33, 27, 0.1);
+      --shadow-soft: 0 12px 32px rgba(42, 33, 27, 0.06);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink-dark);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .serif {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      letter-spacing: 0.02em;
+    }
+    .container {
+      width: min(1120px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink-dark);
+    }
+    .brand-title { font-size: 1.3rem; font-weight: 700; font-family: 'Noto Serif TC', serif; }
+    .brand-sub { font-size: 0.78rem; color: var(--tea-amber); letter-spacing: 0.08em; text-transform: uppercase; }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--tea-amber); }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--tea-amber);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--tea-amber-dark); transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: var(--tea-amber);
+      border: 1.5px solid var(--tea-amber);
+      padding: 11px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--tea-amber); color: #fff; }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 64px;
+      background: radial-gradient(circle at 85% 20%, rgba(139, 90, 43, 0.08), transparent 45%),
+                  radial-gradient(circle at 15% 80%, rgba(90, 110, 88, 0.08), transparent 40%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      color: var(--tea-amber);
+      font-weight: 500;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      line-height: 1.32;
+      margin-bottom: 20px;
+      color: var(--ink-dark);
+    }
+    .hero h1 .highlight {
+      color: var(--tea-amber);
+      border-bottom: 3px solid rgba(139, 90, 43, 0.25);
+    }
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+    .hero-trust span::before {
+      content: "✓ ";
+      color: var(--matcha-sage);
+      font-weight: 700;
+    }
+    .hero-visual {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+    }
+    .visual-swatch {
+      border-radius: 14px;
+      padding: 24px;
+      background: linear-gradient(135deg, #f7efe4 0%, #efe2d1 100%);
+      margin-bottom: 18px;
+      position: relative;
+    }
+    .swatch-tag {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--ink-dark);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .roll-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .roll-half {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid var(--border-soft);
+    }
+    .roll-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #fff;
+      box-shadow: inset 0 0 0 6px rgba(255,255,255,0.45);
+    }
+    .roll-assam { background: radial-gradient(circle, #f6efe6 32%, #8b5a2b 34%); color: var(--ink-dark); }
+    .roll-berry { background: radial-gradient(circle, #fff5f5 32%, #c86d6d 34%); color: var(--ink-dark); }
+    .quota-bar {
+      background: var(--bg-warm);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .quota-num { font-weight: 700; color: var(--berry-blush); }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .section-alt { background: var(--bg-warm); }
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 44px;
+    }
+    .section-head .eyebrow {
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      color: var(--tea-amber);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      margin-bottom: 12px;
+    }
+    .section-head p { color: var(--ink-muted); }
+
+    /* Pain cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 6px 20px rgba(42, 33, 27, 0.04);
+    }
+    .card-icon {
+      font-size: 1.7rem;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+    .card p { font-size: 0.94rem; color: var(--ink-muted); }
+
+    /* Comparison Table */
+    .compare-wrap {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th, td {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.95rem;
+    }
+    th { background: #f6f0e6; font-family: 'Noto Serif TC', serif; font-size: 1rem; }
+    .col-win { background: rgba(139, 90, 43, 0.05); font-weight: 500; }
+    .col-win strong { color: var(--tea-amber-dark); }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .step-num {
+      display: inline-flex;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--tea-amber);
+      color: #fff;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* Pricing / Offers */
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .offer-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .offer-card.featured {
+      border: 2px solid var(--tea-amber);
+      box-shadow: 0 14px 34px rgba(139, 90, 43, 0.12);
+    }
+    .offer-ribbon {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--tea-amber);
+      color: #fff;
+      font-size: 0.76rem;
+      padding: 3px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .offer-price {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--tea-amber-dark);
+      margin: 10px 0 12px;
+      font-family: 'Noto Serif TC', serif;
+    }
+    .offer-list {
+      list-style: none;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+    .offer-list li { margin-bottom: 7px; }
+    .offer-list li::before { content: "• "; color: var(--tea-amber); font-weight: 700; }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 18px 22px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+    }
+    .faq-a {
+      display: none;
+      padding: 0 22px 18px;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(42, 33, 27, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    footer {
+      background: var(--ink-dark);
+      color: rgba(255,255,255,0.75);
+      padding: 40px 0;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+    footer strong { color: #fff; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .steps-grid, .offer-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-title">甜謐蒔光</span>
+        <span class="brand-sub">Tianmi Bakery</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#why-fresh">為什麼不冷凍</a>
+        <a href="#compare">與網購名店差異</a>
+        <a href="#offers">本週預訂菜單</a>
+        <a href="#faq">常見問題</a>
+        <a href="#offers" class="btn-primary">預訂本週 30 條</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill-badge">🌿 沒有大冰箱的一人烘焙室｜本地自取免運</div>
+        <h1>網購名店要冷凍還加運費，<br /><span class="highlight">甜謐蒔光只做當日現捲、不經冷凍的 30 條。</span></h1>
+        <p class="hero-lead">
+          把原本花給黑貓低溫宅配的 160 元運費，升級成當日出爐的純生動物性鮮奶油、真實研磨阿薩姆茶香與當季鮮採草莓。每週三、週六出爐，只為已預訂的你保留最新鮮的一口。
+        </p>
+        <div class="hero-actions">
+          <a href="#offers" class="btn-primary">挑本週口味（NT$580 起）</a>
+          <a href="#why-fresh" class="btn-outline">看雙拼蒔光盒介紹</a>
+        </div>
+        <div class="hero-trust">
+          <span>當日現烤現捲零冷凍</span>
+          <span>減糖純生乳脂不甜膩</span>
+          <span>滿 6 盒辦公室免外送</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-swatch">
+          <span class="swatch-tag">主推招牌</span>
+          <h3 class="serif">蒔光雙拼盒｜NT$ 680</h3>
+          <p style="font-size:0.88rem; color:var(--ink-muted); margin-top:4px;">一次帶走兩種季節半條口味，小家庭兩天內新鮮完食不吃膩。</p>
+          <div class="roll-pair">
+            <div class="roll-half">
+              <div class="roll-circle roll-assam">茶香</div>
+              <strong style="font-size:0.9rem;">阿薩姆紅茶捲</strong>
+              <p style="font-size:0.78rem; color:var(--ink-muted);">常駐經典・茶韻回甘</p>
+            </div>
+            <div class="roll-half">
+              <div class="roll-circle roll-berry">時令</div>
+              <strong style="font-size:0.9rem;">草莓 / 抹茶紅豆</strong>
+              <p style="font-size:0.78rem; color:var(--ink-muted);">當季限定・減糖清爽</p>
+            </div>
+          </div>
+        </div>
+        <div class="quota-bar">
+          <span>本週總產能上限：<strong>30 條</strong>（週三／週六梯次）</span>
+          <span class="quota-num">開放預訂中</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why-fresh" class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Real Moments</div>
+        <h2>你是不是也受夠了這些買蛋糕捲的無奈？</h2>
+        <p>花了好幾百塊想犒賞自己或家人，結果拆開盒子卻總是差強人意。</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-icon">🧊</span>
+          <h3>網購含運 650+ 卻吃冷凍退冰</h3>
+          <p>為了全國宅配，工廠只能把蛋糕捲急速冷凍。解凍後蛋糕體氣孔塌陷、盤底滲水，鮮奶油也失去輕盈的空氣感。</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🍯</span>
+          <h3>連鎖生乳捲甜膩到吃兩口就停</h3>
+          <p>過高的糖度與厚重乳脂蓋過了茶香與果味，吃兩片就膩到想喝水，對長輩與孩子來說負擔太重。</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🍰</span>
+          <h3>買整條吃膩、買兩條冰不下</h3>
+          <p>想同時吃阿薩姆紅茶又想吃當季草莓？買兩整條根本吃不完，放進冰箱好幾天只會越吃越乾。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Honest Comparison</div>
+        <h2>為什麼「沒有大冰箱」反而做出最好吃的蛋糕捲？</h2>
+        <p>因為工作室空間有限、不囤貨，每一條都必須在出爐當日交到你手上。</p>
+      </div>
+      <div class="compare-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>連鎖門市 / 網購冷凍名店</th>
+              <th class="col-win">甜謐蒔光（當日現捲工作室）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>保鮮方式</strong></td>
+              <td>中央廚房預先製作，急速冷凍庫存後宅配</td>
+              <td class="col-win"><strong>零冷凍・接單後當日現烤現捲</strong>，冷卻定型即面交</td>
+            </tr>
+            <tr>
+              <td><strong>實際花費</strong></td>
+              <td>蛋糕 450~480 + 低溫運費 160~225 ＝ <strong>640~705 元</strong></td>
+              <td class="col-win"><strong>免低溫運費！</strong>預算全數換成頂級純生鮮奶油與雙拼口味</td>
+            </tr>
+            <tr>
+              <td><strong>口感與甜度</strong></td>
+              <td>解凍易出水，甜度偏高易膩口</td>
+              <td class="col-win"><strong>海綿蛋糕濕潤回彈</strong>，減糖真茶葉與季節鮮果清爽耐吃</td>
+            </tr>
+            <tr>
+              <td><strong>口味彈性</strong></td>
+              <td>一次只能買一整條單一口味</td>
+              <td class="col-win"><strong>蒔光雙拼盒（NT$ 680）</strong>一次享受兩種口味各半條</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">How It Works</div>
+        <h2>三步驟把剛出爐的甜謐蒔光帶回家</h2>
+        <p>固定週三、週六兩梯次出爐，先預訂才備料，不排隊也不在家苦等貨車。</p>
+      </div>
+      <div class="steps-grid">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>選擇口味與取貨梯次</h3>
+          <p>挑選「精品單條」或「蒔光雙拼盒」，選定週三傍晚或週六下午取貨。</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>預付留單・專屬備料</h3>
+          <p>完成預付後即為您保留本週 30 條中的名額，不接未付款現貨單，確保零浪費。</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>當日現捲・自取或定點面交</h3>
+          <p>工作室自取免運；同城辦公室／診所揪滿 6 盒，約定午茶時段免費送到樓下。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="offers">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Weekly Limited Menu</div>
+        <h2>本週限量 30 條預訂方案</h2>
+        <p>每一季依當令食材調整（阿薩姆紅茶／抹茶紅豆／冬季草莓），特殊節慶開放土鳳梨酥與蛋黃酥禮盒。</p>
+      </div>
+
+      <div class="offer-grid">
+        <div class="offer-card">
+          <div>
+            <h3 class="serif">精品單條捲</h3>
+            <div class="offer-price">NT$ 580</div>
+            <ul class="offer-list">
+              <li>阿薩姆紅茶（常駐經典）</li>
+              <li>或當季限定口味（草莓／抹茶紅豆）</li>
+              <li>純生動物性鮮奶油減糖配方</li>
+              <li>當日現捲・工作室自取免運</li>
+            </ul>
+          </div>
+          <button class="btn-outline" onclick="openOrderModal('精品單條捲 (NT$ 580)')">預訂此方案</button>
+        </div>
+
+        <div class="offer-card featured">
+          <span class="offer-ribbon">最受歡迎｜省運費首選</span>
+          <div>
+            <h3 class="serif">蒔光雙拼盒</h3>
+            <div class="offer-price">NT$ 680</div>
+            <ul class="offer-list">
+              <li>任選 2 種口味各半條組合成一盒</li>
+              <li>一次滿足茶香與季節鮮果</li>
+              <li>小家庭 2 天內新鮮完食不膩口</li>
+              <li>質感雙拼分隔禮盒＋提袋</li>
+            </ul>
+          </div>
+          <button class="btn-primary" onclick="openOrderModal('蒔光雙拼盒 (NT$ 680)')">立即預訂雙拼</button>
+        </div>
+
+        <div class="offer-card">
+          <div>
+            <h3 class="serif">辦公室午茶 6 盒組</h3>
+            <div class="offer-price">NT$ 3,880</div>
+            <ul class="offer-list">
+              <li>6 盒雙拼（或單條自由混搭）</li>
+              <li>工作室車程 20 分鐘內免費定點面交</li>
+              <li>診所／公司／事務所下午茶首選</li>
+              <li>免費附上分切建議與茶點小卡</li>
+            </ul>
+          </div>
+          <button class="btn-outline" onclick="openOrderModal('辦公室午茶 6 盒組 (NT$ 3,880)')">預約午茶團單</button>
+        </div>
+
+        <div class="offer-card">
+          <div>
+            <h3 class="serif">節慶職人禮盒</h3>
+            <div class="offer-price">NT$ 1,280</div>
+            <ul class="offer-list">
+              <li>手工土鳳梨酥 / 蛋黃酥應景禮盒</li>
+              <li>中秋、春節前 3 週專屬開爐</li>
+              <li>常溫好保存・長輩與客戶送禮體面</li>
+              <li>支援企業客製小卡與早鳥預留</li>
+            </ul>
+          </div>
+          <button class="btn-outline" onclick="openOrderModal('節慶職人禮盒 (NT$ 1,280)')">登記節慶早鳥</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Local Voices</div>
+        <h2>本地熟客與辦公室主揪的真實回饋</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <p>「以前買網購名店都要付 160 元運費還要等好幾天，吃起來又偏甜。自從改訂甜謐蒔光的雙拼盒，當天現捲真的吃得出濕潤感，阿薩姆茶香超濃！」</p>
+          <p style="margin-top:14px; font-weight:700; color:var(--ink-dark);">— 林小姐｜附近社區家庭・雙拼回購 5 次</p>
+        </div>
+        <div class="card">
+          <p>「我們診所週三下午茶固定揪 6 盒，老闆娘準時送到樓下。減糖配方配黑咖啡剛剛好，醫生跟護理師都說吃完不會膩到想睡覺。」</p>
+          <p style="margin-top:14px; font-weight:700; color:var(--ink-dark);">— 陳小姐｜牙醫診所下午茶主揪</p>
+        </div>
+        <div class="card">
+          <p>「平常吃過他們家蛋糕捲覺得用料很實在，今年中秋直接訂了 8 盒蛋黃酥送重要客戶，大家都問這是哪一間隱藏版手工烘焙。」</p>
+          <p style="margin-top:14px; font-weight:700; color:var(--ink-dark);">— 張先生｜科技業採購・節慶禮盒買家</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">FAQ</div>
+        <h2>預訂前你可能想確認的事</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q" onclick="toggleFaq(this)">為什麼不提供低溫宅配，只能本地自取或面交？<span>＋</span></button>
+          <div class="faq-a">為了維持蛋糕捲最輕盈濕潤的口感，我們堅持不進冷凍庫，也不在鮮奶油裡添加延長物流壽命的安定劑；同時省下 160～225 元低溫運費，讓您的每一分預算都花在頂級茶葉與當季鮮果上。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">當日現捲買回家可以放幾天？<span>＋</span></button>
+          <div class="faq-a">因為完全無添加防腐劑且採用純生動物性鮮奶油，冷藏建議於 2 日內食用完畢（草莓限定款建議 24 小時內享用風味最佳）。這也是我們特別設計「雙拼盒」的原因，讓小家庭能在最新鮮時輕鬆吃完。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">如何確保每週限量 30 條不會搶不到？<span>＋</span></button>
+          <div class="faq-a">點擊上方預訂按鈕登記後，加入官方 LINE 即可收到每週日晚上 20:00 的開單通知；完成預付後即為您鎖定週三或週六的出爐名額。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>甜謐蒔光 Tianmi Bakery</strong>｜一人手作・每週限量 30 條零冷凍當日鮮捲</p>
+      <p style="margin-top:6px;">本地工作室自取 ✕ 辦公室定點面交 ✕ 節慶土鳳梨酥／蛋黃酥禮盒</p>
+    </div>
+  </footer>
+
+  <!-- Reservation Modal -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal-box">
+      <h3 class="serif" style="margin-bottom:6px;">預訂本週 30 條名額</h3>
+      <p style="font-size:0.88rem; color:var(--ink-muted); margin-bottom:18px;">填寫以下 3 項資訊即可產生預訂清單，帶入官方 LINE 完成預付留單。</p>
+      <form onsubmit="submitOrder(event)">
+        <div class="form-group">
+          <label>選擇方案</label>
+          <select id="planSelect">
+            <option value="蒔光雙拼盒 (NT$ 680)">蒔光雙拼盒 (NT$ 680) — 阿薩姆＋當季限定</option>
+            <option value="精品單條捲 (NT$ 580)">精品單條捲 (NT$ 580) — 阿薩姆 / 季節限定</option>
+            <option value="辦公室午茶 6 盒組 (NT$ 3,880)">辦公室午茶 6 盒組 (NT$ 3,880) — 免外送</option>
+            <option value="節慶職人禮盒 (NT$ 1,280)">節慶職人禮盒 (NT$ 1,280) — 土鳳梨酥 / 蛋黃酥</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>取貨梯次</label>
+          <select id="slotSelect">
+            <option value="週三傍晚工作室自取 (17:00-19:30)">週三傍晚工作室自取 (17:00-19:30)</option>
+            <option value="週六下午工作室自取 (14:00-17:30)">週六下午工作室自取 (14:00-17:30)</option>
+            <option value="辦公室 6 盒以上定點面交">辦公室 6 盒以上定點面交（請備註時段）</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>您的稱呼與手機（保留名額用）</label>
+          <input type="text" id="contactInput" placeholder="例：林小姐 0912-345-678" required />
+        </div>
+        <div style="display:flex; gap:10px; margin-top:20px;">
+          <button type="submit" class="btn-primary" style="flex:1;">產生預訂摘要</button>
+          <button type="button" class="btn-outline" onclick="closeOrderModal()">取消</button>
+        </div>
+      </form>
+      <div id="orderResult" style="display:none; margin-top:16px; background:var(--bg-warm); padding:14px; border-radius:10px; font-size:0.88rem;"></div>
+    </div>
+  </div>
+
+  <script>
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      item.classList.toggle('open');
+    }
+    function openOrderModal(plan) {
+      document.getElementById('planSelect').value = plan;
+      document.getElementById('orderResult').style.display = 'none';
+      document.getElementById('orderModal').classList.add('show');
+    }
+    function closeOrderModal() {
+      document.getElementById('orderModal').classList.remove('show');
+    }
+    function submitOrder(e) {
+      e.preventDefault();
+      const plan = document.getElementById('planSelect').value;
+      const slot = document.getElementById('slotSelect').value;
+      const contact = document.getElementById('contactInput').value;
+      const box = document.getElementById('orderResult');
+      box.innerHTML = `<strong>✅ 已為您生成預訂明細：</strong><br/>• 方案：${plan}<br/>• 梯次：${slot}<br/>• 聯絡：${contact}<br/><span style="color:var(--tea-amber-dark);">請截圖此訊息傳送至甜謐蒔光官方 LINE，完成預付後即保留本週出爐名額！</span>`;
+      box.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
