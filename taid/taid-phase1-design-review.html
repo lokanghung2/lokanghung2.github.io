@@ -152,7 +152,7 @@
     <div class="wrap">
       <span class="badge">TAID 公會管理系統・第一階段工程檢討</span>
       <h1>原型設計檢討與業務決策確認單</h1>
-      <p>比對 UI/UX 原型（taid-uiux）與正式系統架構後，以下 4 項需請 PM / 承辦窗口確認業務規則後一併調整。</p>
+      <p>比對 UI/UX 原型（taid-uiux）與正式系統架構後，以下 5 項需請 PM / 承辦窗口確認業務規則後一併調整。</p>
     </div>
   </header>
 
@@ -289,6 +289,39 @@
       </div>
     </section>
 
+    <section class="card" data-q="q5">
+      <div class="card-head">
+        <h2>5. Email 寄信服務選型（Resend vs 公會現有 Mail Server）</h2>
+        <span class="tag">基礎設施</span>
+      </div>
+      <div class="grid">
+        <div class="box">
+          <h3>目前架構狀態</h3>
+          <p>系統已將所有通知信件寫入資料庫寄送紀錄，目前暫不實際發信；可彈性對接 Resend 或標準 SMTP。</p>
+        </div>
+        <div class="box risk">
+          <h3>需確認事項</h3>
+          <p>需確認公會是否已有可對外發信的 Mail Server（SMTP 帳號密碼），或採用第三方雲端發信服務（影響每日上限與退信追蹤）。</p>
+        </div>
+      </div>
+      <div class="opts">
+        <label class="opt active">
+          <input type="radio" name="q5" value="5A（採用 Resend 雲端發信＋退信 Webhook 追蹤）" checked />
+          <div>
+            <b>方案 A：採用 Resend 雲端寄信服務</b><span class="rec">推薦</span>
+            <small>支援退信／送達自動追蹤（Webhook），免費每月 3,000 封、付費方案高發信量，需設定公會網域 SPF/DKIM。</small>
+          </div>
+        </label>
+        <label class="opt">
+          <input type="radio" name="q5" value="5B（使用公會現有 Mail Server / Google Workspace SMTP）" />
+          <div>
+            <b>方案 B：使用公會現有 Mail Server（標準 SMTP）</b>
+            <small>請公會提供 SMTP 主機、Port、帳號與密碼；無退信 Webhook，且須留意每日發信上限。</small>
+          </div>
+        </label>
+      </div>
+    </section>
+
     <div class="summary">
       <div>
         <strong>已選擇的決策彙整（可一鍵複製回覆）：</strong>
@@ -302,7 +335,7 @@
 
   <script>
     function refresh() {
-      const picks = ['q1', 'q2', 'q3', 'q4'].map(name => {
+      const picks = ['q1', 'q2', 'q3', 'q4', 'q5'].map(name => {
         const checked = document.querySelector(`input[name="${name}"]:checked`);
         return checked ? '• ' + checked.value : '';
       }).filter(Boolean);
