@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TAID 公會管理系統｜第一階段原型設計檢討與業務決策確認單</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --ink: #162033;
+      --mut: #5c6880;
+      --line: #dfe5f0;
+      --pri: #1f4b99;
+      --pri-soft: #eef3fc;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .hero {
+      background: linear-gradient(135deg, #163672 0%, #1f4b99 100%);
+      color: #fff;
+      padding: 40px 24px 36px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .hero h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: .3px; }
+    .hero p { margin: 0; opacity: .88; font-size: 15px; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    main { padding: 28px 24px 64px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(20, 35, 70, 0.04);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .card-head h2 { margin: 0; font-size: 19px; color: var(--pri); }
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      background: var(--pri-soft);
+      color: var(--pri);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+    .box {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #fafbfe;
+    }
+    .box.risk { background: var(--warn-bg); border-color: #fde68a; }
+    .box h3 { margin: 0 0 6px; font-size: 13px; color: var(--mut); text-transform: uppercase; }
+    .box.risk h3 { color: var(--warn); }
+    .box p { margin: 0; font-size: 14px; }
+    .opts { display: grid; gap: 10px; }
+    .opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: .15s;
+      background: #fff;
+    }
+    .opt:hover { border-color: #9bb4e4; }
+    .opt.active { border-color: var(--pri); background: var(--pri-soft); }
+    .opt input { margin-top: 4px; accent-color: var(--pri); }
+    .opt b { font-size: 14px; }
+    .rec {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid #bbf7d0;
+    }
+    .opt small { display: block; color: var(--mut); font-size: 13px; margin-top: 2px; }
+    .summary {
+      position: sticky;
+      bottom: 16px;
+      background: #162033;
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 30px rgba(15, 25, 45, 0.25);
+    }
+    .summary pre {
+      margin: 6px 0 0;
+      font-family: inherit;
+      font-size: 14px;
+      white-space: pre-wrap;
+      color: #dbeafe;
+    }
+    .btn {
+      background: #3b82f6;
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #2563eb; }
+    footer { text-align: center; color: var(--mut); font-size: 13px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <span class="badge">TAID 公會管理系統・第一階段工程檢討</span>
+      <h1>原型設計檢討與業務決策確認單</h1>
+      <p>比對 UI/UX 原型（taid-uiux）與正式系統架構後，以下 5 項需請 PM / 承辦窗口確認業務規則後一併調整。</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card" data-q="q1">
+      <div class="card-head">
+        <h2>1. 登記證必填 vs 秘書處選會員類型順序</h2>
+        <span class="tag">入會流程</span>
+      </div>
+      <div class="grid">
+        <div class="box">
+          <h3>原型目前做法</h3>
+          <p>前台入會申請不讓申請人選會員類型，送出後由後台秘書處審核時再指定類型，並檢查該類型是否「登記證必填」。</p>
+        </div>
+        <div class="box risk">
+          <h3>實務風險／卡關點</h3>
+          <p>若秘書處選了「登記證必填」的類型，但申請人入會時未填，審核會直接卡住無法通過，只能退回「待補件」請會員重傳再重審。</p>
+        </div>
+      </div>
+      <div class="opts">
+        <label class="opt active">
+          <input type="radio" name="q1" value="1A（前台先選意向類別並提示登記證）" checked />
+          <div>
+            <b>方案 A：前台入會第 1 步先選「申請類別」</b><span class="rec">推薦</span>
+            <small>依所選類別即時提示或驗證登記證是否必填；後台秘書處仍保有最終修改權限。</small>
+          </div>
+        </label>
+        <label class="opt">
+          <input type="radio" name="q1" value="1B（維持原型，後台退回補件）" />
+          <div>
+            <b>方案 B：維持原型做法</b>
+            <small>前台不選類型，若缺少登記證則由秘書處點選「要求補件」。</small>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section class="card" data-q="q2">
+      <div class="card-head">
+        <h2>2. 年中欠費會員在 12 月跨年開單（dueFee）</h2>
+        <span class="tag">會費計算</span>
+      </div>
+      <div class="grid">
+        <div class="box">
+          <h3>原型目前做法</h3>
+          <p>當年已繳清至 12 月者，12 月起可預開明年度會費；但只繳到年中的會員（如繳到 6 月），12 月只會算出 7–12 月欠費。</p>
+        </div>
+        <div class="box risk">
+          <h3>實務風險／卡關點</h3>
+          <p>12 月開單催繳時，只繳到年中的會員不會一次收到「補繳今年＋預繳明年」，容易漏收明年度會費。</p>
+        </div>
+      </div>
+      <div class="opts">
+        <label class="opt active">
+          <input type="radio" name="q2" value="2A（12 月開單可選擇合併計算至次年 12 月）" checked />
+          <div>
+            <b>方案 A：12 月開單支援「補繳今年＋預繳明年」合併計算</b><span class="rec">推薦</span>
+            <small>12 月尚有當年未繳清月份時，提供選項合併結算至次年 12 月。</small>
+          </div>
+        </label>
+        <label class="opt">
+          <input type="radio" name="q2" value="2B（維持原型，僅結算至當年 12 月）" />
+          <div>
+            <b>方案 B：維持原型做法</b>
+            <small>12 月僅結算至當年 12 月，繳清後才可開立明年度繳費單。</small>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section class="card" data-q="q3">
+      <div class="card-head">
+        <h2>3. 批次寄送每日上限（Resend）</h2>
+        <span class="tag">通知管理</span>
+      </div>
+      <div class="grid">
+        <div class="box">
+          <h3>原型目前做法</h3>
+          <p>批次寄信預設每日上限 30 封，超過自動拆成多天排程。</p>
+        </div>
+        <div class="box risk">
+          <h3>實務風險／卡關點</h3>
+          <p>公會會員數百至上千家，若上線寄發「首次登入通知」或 12/15 催繳，30 封/天會被拆成十幾天甚至數週才寄完。</p>
+        </div>
+      </div>
+      <div class="opts">
+        <label class="opt active">
+          <input type="radio" name="q3" value="3A（預設調整為 100 或 500 封，並保留可調欄位）" checked />
+          <div>
+            <b>方案 A：依 Resend 方案調高預設上限（100 封免費／500 封付費）</b><span class="rec">推薦</span>
+            <small>後台仍保留每日上限欄位，可依實際發信量彈性調整。</small>
+          </div>
+        </label>
+        <label class="opt">
+          <input type="radio" name="q3" value="3B（維持每日 30 封）" />
+          <div>
+            <b>方案 B：維持每日 30 封上限</b>
+            <small>沿用原型保守預設值。</small>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section class="card" data-q="q4">
+      <div class="card-head">
+        <h2>4. 證件檔案上傳與公會印章儲存</h2>
+        <span class="tag">資安與儲存</span>
+      </div>
+      <div class="grid">
+        <div class="box">
+          <h3>原型目前做法</h3>
+          <p>證件上傳僅記錄檔名字串；公會大印、理事長職章與簽名存於瀏覽器 localStorage。</p>
+        </div>
+        <div class="box risk">
+          <h3>實務風險／卡關點</h3>
+          <p>後台無法預覽／下載會員證件，且正式版多台電腦無法共用印章圖檔；印章嚴禁直接放進 Git 或公開網址。</p>
+        </div>
+      </div>
+      <div class="opts">
+        <label class="opt active">
+          <input type="radio" name="q4" value="4A（採用私有 Vercel Blob + 後端短效簽名網址與稽核）" checked />
+          <div>
+            <b>方案 A：採用私有 Vercel Blob 儲存</b><span class="rec">推薦</span>
+            <small>證件與印章皆存私有空間，透過後端簽發短效讀取網址並寫入下載稽核紀錄（需設定 BLOB_READ_WRITE_TOKEN）。</small>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section class="card" data-q="q5">
+      <div class="card-head">
+        <h2>5. 前台未登入導覽列與「忘記密碼」流程</h2>
+        <span class="tag">前台體驗</span>
+      </div>
+      <div class="grid">
+        <div class="box">
+          <h3>現況對照</h3>
+          <p>原型 /member/apply 與 /member/progress 頂部有藍色導覽列；登入頁具備 /member/forgot 忘記密碼重設流程。</p>
+        </div>
+        <div class="box risk">
+          <h3>目前差異</h3>
+          <p>正式版目前未登入頁僅有「返回登入」按鈕，且尚未串接 /member/forgot 寄送 24 小時重設連結。</p>
+        </div>
+      </div>
+      <div class="opts">
+        <label class="opt active">
+          <input type="radio" name="q5" value="5A（補齊藍色導覽列與忘記密碼 Resend 流程）" checked />
+          <div>
+            <b>方案 A：補齊頂部藍色導覽列與 /member/forgot 流程</b><span class="rec">推薦</span>
+            <small>與原型視覺 100% 一致，並接通 Resend 寄發 24 小時一次性重設密碼連結。</small>
+          </div>
+        </label>
+        <label class="opt">
+          <input type="radio" name="q5" value="5B（維持精簡版，暫不補忘記密碼）" />
+          <div>
+            <b>方案 B：暫不補齊，由秘書處於後台重設</b>
+            <small>會員忘記密碼需聯繫秘書處點擊後台「重設密碼」。</small>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <div class="summary">
+      <div>
+        <strong>已選擇的決策彙整（可一鍵複製回覆）：</strong>
+        <pre id="out"></pre>
+      </div>
+      <button type="button" class="btn" id="copyBtn">複製決策結果</button>
+    </div>
+
+    <footer>TAID 公會管理系統・第一階段設計檢討報告（2026-12-28）</footer>
+  </main>
+
+  <script>
+    function refresh() {
+      const picks = ['q1', 'q2', 'q3', 'q4', 'q5'].map(name => {
+        const checked = document.querySelector(`input[name="${name}"]:checked`);
+        return checked ? '• ' + checked.value : '';
+      }).filter(Boolean);
+      document.getElementById('out').textContent = picks.join('\n');
+      document.querySelectorAll('.opt').forEach(el => {
+        const inp = el.querySelector('input');
+        el.classList.toggle('active', !!inp && inp.checked);
+      });
+    }
+    document.querySelectorAll('input[type="radio"]').forEach(el => el.addEventListener('change', refresh));
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const text = document.getElementById('out').textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById('copyBtn').textContent = '已複製！';
+        setTimeout(() => { document.getElementById('copyBtn').textContent = '複製決策結果'; }, 1800);
+      } catch {
+        alert(text);
+      }
+    });
+    refresh();
+  </script>
+</body>
+</html>
